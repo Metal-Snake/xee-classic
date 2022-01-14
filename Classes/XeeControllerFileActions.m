@@ -149,7 +149,7 @@
 	if ([source isCurrentImageRemote]) {
 		[alert setInformativeText:[NSString stringWithFormat:NSLocalizedString(@"Do you want to delete the image file \"%@\"?\nThe file will be removed immediately.", @"Content of the delete confirmation dialog for remote files"),
 															 [source descriptiveNameOfCurrentImage]]];
-		[alert setAlertStyle:NSCriticalAlertStyle];
+        [alert setAlertStyle:NSAlertStyleCritical];
 	} else {
 		[alert setInformativeText:[NSString stringWithFormat:NSLocalizedString(@"Do you want to delete the image file \"%@\"?", @"Content of the delete confirmation dialog"),
 															 [source descriptiveNameOfCurrentImage]]];
@@ -359,25 +359,20 @@
 		[source setActionsBlocked:YES];
 
 		[panel beginSheetModalForWindow:window
-					  completionHandler:^(NSInteger result) {
-						  [self destinationPanelEnd:panel returnCode:result contextInfo:NULL];
-					  }];
+                      completionHandler:^(NSInteger result) {
+            if (result == NSModalResponseOK) {
+                NSString *destdir = [[[panel URLs] objectAtIndex:0] path];
+                NSString *destination = [destdir stringByAppendingPathComponent:[source filenameOfCurrentImage]];
+                
+                [XeeDestinationView suggestInsertion:destdir];
+                
+                [self attemptToTransferCurrentImageTo:destination mode:drawer_mode];
+            } else {
+                [source setActionsBlocked:NO];
+            }
+        }];
 	} else {
 		[self transferToDestination:index mode:drawer_mode];
-	}
-}
-
-- (void)destinationPanelEnd:(NSOpenPanel *)panel returnCode:(NSInteger)res contextInfo:(void *)info
-{
-	if (res == NSFileHandlingPanelOKButton) {
-		NSString *destdir = [[[panel URLs] objectAtIndex:0] path];
-		NSString *destination = [destdir stringByAppendingPathComponent:[source filenameOfCurrentImage]];
-
-		[XeeDestinationView suggestInsertion:destdir];
-
-		[self attemptToTransferCurrentImageTo:destination mode:drawer_mode];
-	} else {
-		[source setActionsBlocked:NO];
 	}
 }
 

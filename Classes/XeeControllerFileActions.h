@@ -42,9 +42,6 @@
 - (void)triggerDrawer:(XeeDrawerMode)mode;
 - (void)drawerDidClose:(NSNotification *)notification;
 - (void)destinationListClick:(id)sender;
-- (void)destinationPanelEnd:(NSOpenPanel *)panel
-				 returnCode:(NSInteger)res
-				contextInfo:(void *)info;
 - (void)transferToDestination:(NSInteger)index mode:(XeeDrawerMode)mode;
 - (void)attemptToTransferCurrentImageTo:(NSString *)destination
 								   mode:(XeeDrawerMode)mode;

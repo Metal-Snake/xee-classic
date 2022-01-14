@@ -33,9 +33,9 @@ int main(int argc, char *argv[])
 										   @YES, XeeOpenFilePanelOnLaunchKey,
 										   @NO, XeeUpsampleImageKey,
 										   @NO, XeeQuitOnCloseKey,
-										   [NSArchiver archivedDataWithRootObject:[NSColor whiteColor]], XeeDefaultImageBackgroundKey,
-										   [NSArchiver archivedDataWithRootObject:[NSColor grayColor]], XeeWindowBackgroundKey,
-										   [NSArchiver archivedDataWithRootObject:[NSColor grayColor]], XeeFullScreenBackgroundKey,
+										   [NSKeyedArchiver archivedDataWithRootObject:[NSColor whiteColor]], XeeDefaultImageBackgroundKey,
+										   [NSKeyedArchiver archivedDataWithRootObject:[NSColor grayColor]], XeeWindowBackgroundKey,
+										   [NSKeyedArchiver archivedDataWithRootObject:[NSColor grayColor]], XeeFullScreenBackgroundKey,
 										   nil]];
 
 	// Include the system sound prefs on Leopard

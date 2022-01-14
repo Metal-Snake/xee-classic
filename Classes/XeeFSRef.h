@@ -2,6 +2,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+//__OSX_AVAILABLE_BUT_DEPRECATED(__MAC_10_0, __MAC_10_8, __IPHONE_NA, __IPHONE_NA)
 @interface XeeFSRef : NSObject <NSCopying> {
 	FSRef ref;
 	FSIterator iterator;
@@ -16,7 +17,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)initWithFSRef:(FSRef *)fsref NS_DESIGNATED_INITIALIZER;
 - (instancetype)init UNAVAILABLE_ATTRIBUTE;
 
-@property (readonly) FSRef *FSRef NS_RETURNS_INNER_POINTER;
+@property (readonly) FSRef *FSRef NS_RETURNS_INNER_POINTER __OSX_AVAILABLE_BUT_DEPRECATED(__MAC_10_0, __MAC_10_8, __IPHONE_NA, __IPHONE_NA);
 
 @property (readonly, getter=isValid) BOOL valid;
 @property (readonly, getter=isDirectory) BOOL directory;

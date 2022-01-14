@@ -43,7 +43,7 @@
 	NSInteger bpcomponent = [imagerep bitsPerSample];
 	NSInteger bprow = [imagerep bytesPerRow];
 
-	int bitmapformat = [imagerep respondsToSelector:@selector(bitmapFormat)] ? [imagerep bitmapFormat] : 0;
+    NSBitmapFormat bitmapformat = [imagerep respondsToSelector:@selector(bitmapFormat)] ? [imagerep bitmapFormat] : 0;
 	NSString *colorspace = [imagerep colorSpaceName];
 
 	int components, mode, alpha, flags = 0;

@@ -162,14 +162,14 @@ void XeePlayPoof(NSWindow *somewindow);
 	//	if(row>=0) [self selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO];
 
 	if (index >= 0) {
-		NSEvent *newevent = [[self window] nextEventMatchingMask:(NSLeftMouseDraggedMask | NSLeftMouseUpMask)
+        NSEvent *newevent = [[self window] nextEventMatchingMask:(NSEventMaskLeftMouseDragged | NSEventMaskLeftMouseUp)
 													   untilDate:[NSDate distantFuture]
 														  inMode:NSEventTrackingRunLoopMode
 														 dequeue:NO];
 
-		if (newevent && [newevent type] == NSLeftMouseDragged) {
+        if (newevent && [newevent type] == NSEventTypeLeftMouseDragged) {
 			NSMutableDictionary *dict = [[destinations objectAtIndex:index] retain];
-			NSPasteboard *pboard = [NSPasteboard pasteboardWithName:NSDragPboard];
+            NSPasteboard *pboard = [NSPasteboard pasteboardWithName:NSPasteboardNameDrag];
 			[pboard declareTypes:[NSArray arrayWithObject:@"XeeDestinationPath"] owner:self];
 			[pboard setString:[dict objectForKey:@"path"] forType:@"XeeDestinationPath"];
 
