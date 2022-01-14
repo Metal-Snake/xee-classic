@@ -1,6 +1,29 @@
+/*
+ * XADUnarchiver.h
+ *
+ * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+ * MA 02110-1301  USA
+ */
 #import <Foundation/Foundation.h>
-
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
+#import "XADTypes.h"
 #import "XADArchiveParser.h"
+#pragma clang diagnostic pop
 
 typedef NS_ENUM(int, XADForkStyle) {
 	XADForkStyleIgnored = 0,
@@ -9,25 +32,18 @@ typedef NS_ENUM(int, XADForkStyle) {
 	XADForkStyleVisibleAppleDouble = 3,
 	XADForkStyleHFVExplorerAppleDouble = 4,
 	
-#ifdef __APPLE__
+#if defined(__APPLE__) && TARGET_OS_OSX
 	XADForkStyleDefault = XADForkStyleMacOSX,
 #else
-	XADForkStyleDefault = XADVisibleAppleDoubleForkStyle,
+	XADForkStyleDefault = XADForkStyleVisibleAppleDouble,
 #endif
-
-	XADIgnoredForkStyle NS_SWIFT_UNAVAILABLE("Use '.ignored'") = XADForkStyleIgnored,
-	XADMacOSXForkStyle NS_SWIFT_UNAVAILABLE("Use '.macOSX'") = XADForkStyleMacOSX,
-	XADHiddenAppleDoubleForkStyle NS_SWIFT_UNAVAILABLE("Use '.hiddenAppleDouble'") = XADForkStyleHiddenAppleDouble,
-	XADVisibleAppleDoubleForkStyle NS_SWIFT_UNAVAILABLE("Use '.visibleAppleDouble'") = XADForkStyleVisibleAppleDouble,
-	XADHFVExplorerAppleDoubleForkStyle NS_SWIFT_UNAVAILABLE("Use '.HFVExplorerAppleDouble'") = XADForkStyleHFVExplorerAppleDouble,
-	
-	XADDefaultForkStyle NS_SWIFT_UNAVAILABLE("Use '.default'") = XADForkStyleDefault,
 };
 
 NS_ASSUME_NONNULL_BEGIN
 
 @protocol XADUnarchiverDelegate;
 
+XADEXPORT
 @interface XADUnarchiver:NSObject <XADArchiveParserDelegate>
 {
 	XADArchiveParser *parser;
@@ -35,49 +51,52 @@ NS_ASSUME_NONNULL_BEGIN
 
 	BOOL shouldstop;
 
-	NSMutableArray *deferreddirectories,*deferredlinks;
-#if !__OBJC2__
-	__unsafe_unretained id<XADUnarchiverDelegate> delegate;
-	NSString *destination;
-	XADForkStyle forkstyle;
-	double updateinterval;
-#endif
+	NSMutableArray<NSArray*> *deferreddirectories,*deferredlinks;
 }
 
-+(nullable instancetype)unarchiverForArchiveParser:(XADArchiveParser *)archiveparser;
-+(nullable instancetype)unarchiverForPath:(NSString *)path NS_SWIFT_UNAVAILABLE("Call may throw exceptions, use init(for:error:) instead");
++(instancetype)unarchiverForArchiveParser:(XADArchiveParser *)archiveparser;
++(nullable instancetype)unarchiverForPath:(NSString *)path NS_SWIFT_UNAVAILABLE("Call may throw exceptions, use `init(forPath:) throws` instead");
 +(nullable instancetype)unarchiverForPath:(NSString *)path error:(nullable XADError *)errorptr;
++(nullable instancetype)unarchiverForPath:(NSString *)path nserror:(NSError *_Nullable __autoreleasing *_Nullable)errorptr;
 
 -(instancetype)init UNAVAILABLE_ATTRIBUTE;
--(instancetype)initWithArchiveParser:(XADArchiveParser *)archiveparser NS_DESIGNATED_INITIALIZER;
+-(instancetype)initWithArchiveParser:(XADArchiveParser *)archiveParser NS_DESIGNATED_INITIALIZER;
 
 @property (NS_NONATOMIC_IOSONLY, readonly, strong) XADArchiveParser *archiveParser;
 
-@property (NS_NONATOMIC_IOSONLY, assign, nullable) id<XADUnarchiverDelegate> delegate;
+@property (NS_NONATOMIC_IOSONLY, weak, nullable) id<XADUnarchiverDelegate> delegate;
 
-@property (NS_NONATOMIC_IOSONLY, copy) NSString *destination;
+@property (NS_NONATOMIC_IOSONLY, copy, nullable) NSString *destination;
 
 @property (NS_NONATOMIC_IOSONLY) XADForkStyle macResourceForkStyle;
 
-@property (NS_NONATOMIC_IOSONLY, setter=setPreserevesPermissions:) BOOL preservesPermissions;
+@property (NS_NONATOMIC_IOSONLY) BOOL preservesPermissions;
+-(void)setPreserevesPermissions:(BOOL)preserve API_DEPRECATED_WITH_REPLACEMENT("-setPreservesPermissions:", macosx(10.0, 10.8), ios(3.0, 8.0));
 
 @property (NS_NONATOMIC_IOSONLY) double updateInterval;
 
--(XADError)parseAndUnarchive;
+-(XADError)parseAndUnarchive NS_REFINED_FOR_SWIFT;
+-(BOOL)parseAndUnarchiveWithError:(NSError**)outErr NS_SWIFT_NAME(parseAndUnarchive());
 
--(XADError)extractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict;
--(XADError)extractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict forceDirectories:(BOOL)force;
--(XADError)extractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict as:(nullable NSString *)path;
--(XADError)extractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict as:(nullable NSString *)path forceDirectories:(BOOL)force;
+-(XADError)extractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict NS_REFINED_FOR_SWIFT;
+-(XADError)extractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict forceDirectories:(BOOL)force NS_REFINED_FOR_SWIFT;
+-(XADError)extractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict as:(nullable NSString *)path NS_REFINED_FOR_SWIFT;
+-(XADError)extractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict as:(nullable NSString *)path forceDirectories:(BOOL)force NS_REFINED_FOR_SWIFT;
+-(BOOL)extractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict as:(nullable NSString *)path forceDirectories:(BOOL)force error:(NSError**)outErr;
 
 -(XADError)finishExtractions;
 -(XADError)_fixDeferredLinks;
 -(XADError)_fixDeferredDirectories;
 
 -(nullable XADUnarchiver *)unarchiverForEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict
-wantChecksum:(BOOL)checksum error:(nullable XADError *)errorptr;
+wantChecksum:(BOOL)checksum error:(nullable XADError *)errorptr NS_REFINED_FOR_SWIFT;
 -(nullable XADUnarchiver *)unarchiverForEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict
-resourceForkDictionary:(nullable NSDictionary<XADArchiveKeys,id> *)forkdict wantChecksum:(BOOL)checksum error:(nullable XADError *)errorptr;
+resourceForkDictionary:(nullable NSDictionary<XADArchiveKeys,id> *)forkdict wantChecksum:(BOOL)checksum error:(nullable XADError *)errorptr NS_REFINED_FOR_SWIFT;
+
+-(nullable XADUnarchiver *)unarchiverForEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict
+											   wantChecksum:(BOOL)checksum nserror:(NSError *_Nullable __autoreleasing *_Nullable)errorptr;
+-(nullable XADUnarchiver *)unarchiverForEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict
+									 resourceForkDictionary:(nullable NSDictionary<XADArchiveKeys,id> *)forkdict wantChecksum:(BOOL)checksum nserror:(NSError *_Nullable __autoreleasing *_Nullable)errorptr;
 
 -(XADError)_extractFileEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict as:(NSString *)destpath;
 -(XADError)_extractDirectoryEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict as:(NSString *)destpath;
@@ -92,6 +111,10 @@ deferDirectories:(BOOL)defer;
 -(XADError)runExtractorWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict outputHandle:(CSHandle *)handle;
 -(XADError)runExtractorWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict
 outputTarget:(id)target selector:(SEL)sel argument:(id)arg;
+
+-(BOOL)runExtractorWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict outputHandle:(CSHandle *)handle error:(NSError**)outError;
+-(BOOL)runExtractorWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict
+outputTarget:(id)target selector:(SEL)sel argument:(id)arg error:(NSError**)outError;
 
 -(NSString *)adjustPathString:(NSString *)path forEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict;
 
@@ -108,6 +131,7 @@ outputTarget:(id)target selector:(SEL)sel argument:(id)arg;
 -(BOOL)unarchiver:(XADUnarchiver *)unarchiver shouldExtractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict suggestedPath:(NSString *__nullable*__nullable)pathptr;
 -(void)unarchiver:(XADUnarchiver *)unarchiver willExtractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict to:(NSString *)path;
 -(void)unarchiver:(XADUnarchiver *)unarchiver didExtractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict to:(NSString *)path error:(XADError)error;
+-(void)unarchiver:(XADUnarchiver *)unarchiver didExtractEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict to:(NSString *)path nserror:(NSError*)error;
 
 @required
 -(BOOL)unarchiver:(XADUnarchiver *)unarchiver shouldCreateDirectory:(NSString *)directory;
@@ -118,6 +142,7 @@ outputTarget:(id)target selector:(SEL)sel argument:(id)arg;
 -(BOOL)unarchiver:(XADUnarchiver *)unarchiver shouldExtractArchiveEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict to:(NSString *)path;
 -(void)unarchiver:(XADUnarchiver *)unarchiver willExtractArchiveEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict withUnarchiver:(XADUnarchiver *)subunarchiver to:(NSString *)path;
 -(void)unarchiver:(XADUnarchiver *)unarchiver didExtractArchiveEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict withUnarchiver:(XADUnarchiver *)subunarchiver to:(NSString *)path error:(XADError)error;
+-(void)unarchiver:(XADUnarchiver *)unarchiver didExtractArchiveEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict withUnarchiver:(XADUnarchiver *)subunarchiver to:(NSString *)path nserror:(NSError*)error;
 
 @required
 -(nullable NSString *)unarchiver:(XADUnarchiver *)unarchiver destinationForLink:(XADString *)link from:(NSString *)path;
@@ -135,6 +160,14 @@ fileFraction:(double)fileprogress estimatedTotalFraction:(double)totalprogress;
 -(BOOL)unarchiver:(XADUnarchiver *)unarchiver shouldExtractEntryWithDictionary:(null_unspecified NSDictionary *)dict to:(null_unspecified NSString *)path DEPRECATED_ATTRIBUTE;
 -(null_unspecified NSString *)unarchiver:(XADUnarchiver *)unarchiver linkDestinationForEntryWithDictionary:(null_unspecified NSDictionary *)dict from:(null_unspecified NSString *)path DEPRECATED_ATTRIBUTE;
 @end
+
+
+static const XADForkStyle XADIgnoredForkStyle API_DEPRECATED_WITH_REPLACEMENT("XADForkStyleIgnored", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADForkStyleIgnored;
+static const XADForkStyle XADMacOSXForkStyle API_DEPRECATED_WITH_REPLACEMENT("XADForkStyleMacOSX", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADForkStyleMacOSX;
+static const XADForkStyle XADHiddenAppleDoubleForkStyle API_DEPRECATED_WITH_REPLACEMENT("XADForkStyleHiddenAppleDouble", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADForkStyleHiddenAppleDouble;
+static const XADForkStyle XADVisibleAppleDoubleForkStyle API_DEPRECATED_WITH_REPLACEMENT("XADForkStyleVisibleAppleDouble", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADForkStyleVisibleAppleDouble;
+static const XADForkStyle XADHFVExplorerAppleDoubleForkStyle API_DEPRECATED_WITH_REPLACEMENT("XADForkStyleHFVExplorerAppleDouble", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADForkStyleHFVExplorerAppleDouble;
+static const XADForkStyle XADDefaultForkStyle API_DEPRECATED_WITH_REPLACEMENT("XADForkStyleDefault", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADForkStyleDefault;
 
 NS_ASSUME_NONNULL_END
 

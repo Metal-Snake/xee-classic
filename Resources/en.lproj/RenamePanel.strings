@@ -1,0 +1,9 @@
+
+/* Class = "NSTextFieldCell"; title = "Enter a new name for the current image:"; ObjectID = "19"; */
+"19.title" = "Enter a new name for the current image:";
+
+/* Class = "NSButtonCell"; title = "Rename"; ObjectID = "20"; */
+"20.title" = "Rename";
+
+/* Class = "NSButtonCell"; title = "Cancel"; ObjectID = "21"; */
+"21.title" = "Cancel";

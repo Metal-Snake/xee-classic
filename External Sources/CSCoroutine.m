@@ -59,6 +59,8 @@ static void CSSetEntryPoint(jmp_buf env, void (*entry)(), void *stack, long stac
 #elif defined(__ppc__)
 	env[0] = ((int)stack + stacksize - 64) & ~3;
 	env[21] = (int)entry;
+#elif defined(__aarch64__)
+#warning TODO: implement!
 #else
 #error unknown architecture
 #endif

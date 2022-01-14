@@ -3,7 +3,7 @@
 #import <XADMaster/CSHandle.h>
 #import "PDFNameCollisionPreventer.h"
 
-extern NSString *PDFUnsupportedEncryptionException;
+extern const NSExceptionName PDFUnsupportedEncryptionException;
 
 @class PDFEncryptionAlgorithm;
 @class PDFParser, PDFObjectReference, PDFString;

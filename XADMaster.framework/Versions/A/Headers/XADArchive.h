@@ -1,8 +1,31 @@
+/*
+ * XADArchive.h
+ *
+ * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+ * MA 02110-1301  USA
+ */
 #import <Foundation/Foundation.h>
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
 #import "XADArchiveParser.h"
 #import "XADUnarchiver.h"
 #import "XADException.h"
+#pragma clang diagnostic pop
 
 #ifdef __has_feature
 #  if __has_feature(modules)
@@ -10,20 +33,22 @@
 #  endif
 #endif
 
+NS_ASSUME_NONNULL_BEGIN
+
 typedef NS_ENUM(int, XADAction) {
-	XADAbortAction = 0,
-	XADRetryAction = 1,
-	XADSkipAction = 2,
-	XADOverwriteAction = 3,
-	XADRenameAction = 4
+	XADActionAbort = 0,
+	XADActionRetry = 1,
+	XADActionSkip = 2,
+	XADActionOverwrite = 3,
+	XADActionRename = 4
 };
 
 //typedef off_t xadSize; // deprecated
 
 
-extern NSString *const XADResourceDataKey;
-extern NSString *const XADResourceForkData UNAVAILABLE_ATTRIBUTE;
-extern NSString *const XADFinderFlags;
+XADEXTERN NSString *const XADResourceDataKey;
+XADEXTERN NSString *const XADResourceForkData UNAVAILABLE_ATTRIBUTE;
+XADEXTERN NSString *const XADFinderFlags;
 
 
 @class UniversalDetector;
@@ -32,12 +57,12 @@ extern NSString *const XADFinderFlags;
 @optional
 
 -(NSStringEncoding)archive:(XADArchive *)archive encodingForData:(NSData *)data guess:(NSStringEncoding)guess confidence:(float)confidence;
--(XADAction)archive:(XADArchive *)archive nameDecodingDidFailForEntry:(NSInteger)n data:(NSData *)data;
+-(XADAction)archive:(XADArchive *)archive nameDecodingDidFailForEntry:(NSInteger)n data:(nullable NSData *)data;
 
 -(BOOL)archiveExtractionShouldStop:(XADArchive *)archive;
 -(BOOL)archive:(XADArchive *)archive shouldCreateDirectory:(NSString *)directory;
--(XADAction)archive:(XADArchive *)archive entry:(NSInteger)n collidesWithFile:(NSString *)file newFilename:(NSString **)newname;
--(XADAction)archive:(XADArchive *)archive entry:(NSInteger)n collidesWithDirectory:(NSString *)file newFilename:(NSString **)newname;
+-(XADAction)archive:(XADArchive *)archive entry:(NSInteger)n collidesWithFile:(NSString *)file newFilename:(NSString *__nullable*__nullable)newname;
+-(XADAction)archive:(XADArchive *)archive entry:(NSInteger)n collidesWithDirectory:(NSString *)file newFilename:(NSString *__nullable*__nullable)newname;
 -(XADAction)archive:(XADArchive *)archive creatingDirectoryDidFailForEntry:(NSInteger)n;
 
 -(void)archiveNeedsPassword:(XADArchive *)archive;
@@ -55,11 +80,12 @@ extern NSString *const XADFinderFlags;
 
 @optional
 // Deprecated
--(NSStringEncoding)archive:(XADArchive *)archive encodingForName:(const char *)bytes guess:(NSStringEncoding)guess confidence:(float)confidence DEPRECATED_ATTRIBUTE;
--(XADAction)archive:(XADArchive *)archive nameDecodingDidFailForEntry:(NSInteger)n bytes:(const char *)bytes DEPRECATED_ATTRIBUTE;
+-(NSStringEncoding)archive:(null_unspecified XADArchive *)archive encodingForName:(null_unspecified const char *)bytes guess:(NSStringEncoding)guess confidence:(float)confidence DEPRECATED_ATTRIBUTE;
+-(XADAction)archive:(null_unspecified XADArchive *)archive nameDecodingDidFailForEntry:(NSInteger)n bytes:(null_unspecified const char *)bytes DEPRECATED_ATTRIBUTE;
 
 @end
 
+XADEXPORT
 @interface XADArchive:NSObject <XADArchiveDelegate, XADUnarchiverDelegate, XADArchiveParserDelegate>
 {
 	XADArchiveParser *parser;
@@ -78,32 +104,43 @@ extern NSString *const XADFinderFlags;
 	BOOL immediatesubarchives,immediatefailed;
 	off_t immediatesize;
 	XADArchive *parentarchive;
-#if !__OBJC2__
-	__unsafe_unretained id<XADArchiveDelegate> delegate;
-#endif
 }
 
-+(instancetype)archiveForFile:(NSString *)filename;
-+(instancetype)recursiveArchiveForFile:(NSString *)filename;
++(nullable instancetype)archiveForFile:(NSString *)filename;
++(nullable instancetype)recursiveArchiveForFile:(NSString *)filename;
 
 
 
 -(instancetype)init NS_DESIGNATED_INITIALIZER;
--(instancetype)initWithFile:(NSString *)file NS_SWIFT_UNAVAILABLE("Call throws on failure");
--(instancetype)initWithFile:(NSString *)file error:(XADError *)error;
--(instancetype)initWithFile:(NSString *)file delegate:(id<XADArchiveDelegate>)del error:(XADError *)error;
--(instancetype)initWithData:(NSData *)data NS_SWIFT_UNAVAILABLE("Call throws on failure");
--(instancetype)initWithData:(NSData *)data error:(XADError *)error;
--(instancetype)initWithData:(NSData *)data delegate:(id<XADArchiveDelegate>)del error:(XADError *)error;
--(instancetype)initWithArchive:(XADArchive *)archive entry:(NSInteger)n NS_SWIFT_UNAVAILABLE("Call throws on failure");
--(instancetype)initWithArchive:(XADArchive *)archive entry:(NSInteger)n error:(XADError *)error;
--(instancetype)initWithArchive:(XADArchive *)otherarchive entry:(NSInteger)n delegate:(id<XADArchiveDelegate>)del error:(XADError *)error;
--(instancetype)initWithArchive:(XADArchive *)otherarchive entry:(NSInteger)n
-     immediateExtractionTo:(NSString *)destination error:(XADError *)error;
--(instancetype)initWithArchive:(XADArchive *)otherarchive entry:(NSInteger)n
-     immediateExtractionTo:(NSString *)destination subArchives:(BOOL)sub error:(XADError *)error;
+-(nullable instancetype)initWithFile:(NSString *)file NS_SWIFT_UNAVAILABLE("Call throws on failure");
+-(nullable instancetype)initWithFile:(NSString *)file error:(nullable XADError *)error;
+-(nullable instancetype)initWithFile:(NSString *)file delegate:(nullable id<XADArchiveDelegate>)del error:(nullable XADError *)error;
+-(nullable instancetype)initWithData:(NSData *)data NS_SWIFT_UNAVAILABLE("Call throws on failure");
+-(nullable instancetype)initWithData:(NSData *)data error:(nullable XADError *)error;
+-(nullable instancetype)initWithData:(NSData *)data delegate:(nullable id<XADArchiveDelegate>)del error:(nullable XADError *)error;
+-(nullable instancetype)initWithArchive:(XADArchive *)archive entry:(NSInteger)n NS_SWIFT_UNAVAILABLE("Call throws on failure");
+-(nullable instancetype)initWithArchive:(XADArchive *)archive entry:(NSInteger)n error:(nullable XADError *)error;
+-(nullable instancetype)initWithArchive:(XADArchive *)otherarchive entry:(NSInteger)n delegate:(nullable id<XADArchiveDelegate>)del error:(nullable XADError *)error;
+-(nullable instancetype)initWithArchive:(XADArchive *)otherarchive entry:(NSInteger)n
+     immediateExtractionTo:(NSString *)destination error:(nullable XADError *)error;
+-(nullable instancetype)initWithArchive:(nullable XADArchive *)otherarchive entry:(NSInteger)n
+     immediateExtractionTo:(NSString *)destination subArchives:(BOOL)sub error:(nullable XADError *)error;
 
--(BOOL)_parseWithErrorPointer:(XADError *)error;
+-(nullable instancetype)initWithFile:(NSString *)file nserror:(NSError *_Nullable __autoreleasing *_Nullable)error;
+-(nullable instancetype)initWithFile:(NSString *)file delegate:(nullable id<XADArchiveDelegate>)del nserror:(NSError *_Nullable __autoreleasing *_Nullable)error;
+-(nullable instancetype)initWithData:(NSData *)data nserror:(NSError *_Nullable __autoreleasing *_Nullable)error;
+-(nullable instancetype)initWithData:(NSData *)data delegate:(nullable id<XADArchiveDelegate>)del nserror:(NSError *_Nullable __autoreleasing *_Nullable)error;
+-(nullable instancetype)initWithArchive:(XADArchive *)archive entry:(NSInteger)n nserror:(NSError *_Nullable __autoreleasing *_Nullable)error;
+-(nullable instancetype)initWithArchive:(XADArchive *)otherarchive entry:(NSInteger)n delegate:(nullable id<XADArchiveDelegate>)del nserror:(NSError *_Nullable __autoreleasing *_Nullable)error;
+-(nullable instancetype)initWithArchive:(XADArchive *)otherarchive entry:(NSInteger)n
+immediateExtractionTo:(NSString *)destination nserror:(NSError *_Nullable __autoreleasing *_Nullable)error;
+-(nullable instancetype)initWithArchive:(nullable XADArchive *)otherarchive entry:(NSInteger)n
+immediateExtractionTo:(NSString *)destination subArchives:(BOOL)sub nserror:(NSError *_Nullable __autoreleasing *_Nullable)error;
+
+-(nullable instancetype)initWithFileURL:(NSURL *)file delegate:(nullable id<XADArchiveDelegate>)del error:(NSError *_Nullable __autoreleasing *_Nullable)error;
+
+
+-(BOOL)_parseWithErrorPointer:(nullable XADError *)error;
 
 @property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *filename;
 @property (NS_NONATOMIC_IOSONLY, readonly, copy) NSArray<NSString*> *allFilenames;
@@ -113,29 +150,30 @@ extern NSString *const XADFinderFlags;
 @property (NS_NONATOMIC_IOSONLY, getter=isCorrupted, readonly) BOOL corrupted;
 @property (NS_NONATOMIC_IOSONLY, readonly) NSInteger numberOfEntries;
 @property (NS_NONATOMIC_IOSONLY, readonly) BOOL immediateExtractionFailed;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *commonTopDirectory;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *comment;
+@property (NS_NONATOMIC_IOSONLY, readonly, copy, nullable) NSString *commonTopDirectory;
+@property (NS_NONATOMIC_IOSONLY, readonly, copy, nullable) NSString *comment;
 
-@property (NS_NONATOMIC_IOSONLY, assign) id<XADArchiveDelegate> delegate;
+@property (NS_NONATOMIC_IOSONLY, weak, nullable) id<XADArchiveDelegate> delegate;
 
-@property (NS_NONATOMIC_IOSONLY, copy) NSString *password;
+@property (NS_NONATOMIC_IOSONLY, copy, nullable) NSString *password;
 
-@property (NS_NONATOMIC_IOSONLY) NSStringEncoding nameEncoding;
+@property (NS_NONATOMIC_IOSONLY) NSStringEncoding nameEncoding NS_REFINED_FOR_SWIFT;
 
 @property (NS_NONATOMIC_IOSONLY, readonly) XADError lastError;
 -(void)clearLastError;
--(NSString *)describeLastError;
--(NSString *)describeError:(XADError)error;
+@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString * _Nullable describeLastError;
+-(nullable NSString *)describeError:(XADError)error;
++(nullable NSString *)describeError:(XADError)error;
 
 @property (readonly, copy) NSString *description;
 
 
 
--(NSDictionary *)dataForkParserDictionaryForEntry:(NSInteger)n;
--(NSDictionary *)resourceForkParserDictionaryForEntry:(NSInteger)n;
--(NSDictionary *)combinedParserDictionaryForEntry:(NSInteger)n;
+-(nullable NSDictionary<XADArchiveKeys,id> *)dataForkParserDictionaryForEntry:(NSInteger)n;
+-(nullable NSDictionary<XADArchiveKeys,id> *)resourceForkParserDictionaryForEntry:(NSInteger)n;
+-(nullable NSDictionary<XADArchiveKeys,id> *)combinedParserDictionaryForEntry:(NSInteger)n;
 
--(NSString *)nameOfEntry:(NSInteger)n;
+-(nullable NSString *)nameOfEntry:(NSInteger)n;
 -(BOOL)entryHasSize:(NSInteger)n;
 -(off_t)uncompressedSizeOfEntry:(NSInteger)n;
 -(off_t)compressedSizeOfEntry:(NSInteger)n;
@@ -145,14 +183,17 @@ extern NSString *const XADFinderFlags;
 -(BOOL)entryIsEncrypted:(NSInteger)n;
 -(BOOL)entryIsArchive:(NSInteger)n;
 -(BOOL)entryHasResourceFork:(NSInteger)n;
--(NSString *)commentForEntry:(NSInteger)n;
--(NSDictionary *)attributesOfEntry:(NSInteger)n;
--(NSDictionary *)attributesOfEntry:(NSInteger)n withResourceFork:(BOOL)resfork;
--(CSHandle *)handleForEntry:(NSInteger)n;
--(CSHandle *)handleForEntry:(NSInteger)n error:(XADError *)error;
--(CSHandle *)resourceHandleForEntry:(NSInteger)n;
--(CSHandle *)resourceHandleForEntry:(NSInteger)n error:(XADError *)error;
--(NSData *)contentsOfEntry:(NSInteger)n;
+-(nullable NSString *)commentForEntry:(NSInteger)n;
+-(NSDictionary<NSFileAttributeKey,id> *)attributesOfEntry:(NSInteger)n;
+-(NSDictionary<NSFileAttributeKey,id> *)attributesOfEntry:(NSInteger)n withResourceFork:(BOOL)resfork;
+-(nullable CSHandle *)handleForEntry:(NSInteger)n NS_SWIFT_UNAVAILABLE("Use error-throwing type instead");
+-(nullable CSHandle *)handleForEntry:(NSInteger)n error:(nullable XADError *)error NS_REFINED_FOR_SWIFT;
+-(nullable CSHandle *)handleForEntry:(NSInteger)n nserror:(NSError *_Nullable __autoreleasing *_Nullable)error;
+-(nullable CSHandle *)resourceHandleForEntry:(NSInteger)n NS_SWIFT_UNAVAILABLE("Use error-throwing type instead");
+-(nullable CSHandle *)resourceHandleForEntry:(NSInteger)n error:(nullable XADError *)error NS_REFINED_FOR_SWIFT;
+-(nullable CSHandle *)resourceHandleForEntry:(NSInteger)n nserror:(NSError *_Nullable __autoreleasing *_Nullable)error NS_REFINED_FOR_SWIFT;
+-(nullable NSData *)contentsOfEntry:(NSInteger)n NS_REFINED_FOR_SWIFT;
+-(nullable NSData *)contentsOfEntry:(NSInteger)n error:(NSError**)error NS_SWIFT_NAME(contents(ofEntry:));
 //-(NSData *)resourceContentsOfEntry:(int)n;
 
 -(BOOL)extractTo:(NSString *)destination;
@@ -177,12 +218,12 @@ dataFork:(BOOL)datafork resourceFork:(BOOL)resfork;
 
 // Deprecated
 
-+(NSArray *)volumesForFile:(NSString *)filename DEPRECATED_ATTRIBUTE;
++(null_unspecified NSArray *)volumesForFile:(null_unspecified NSString *)filename DEPRECATED_ATTRIBUTE;
 
 -(int)sizeOfEntry:(int)n DEPRECATED_ATTRIBUTE;
--(void *)xadFileInfoForEntry:(int)n NS_RETURNS_INNER_POINTER DEPRECATED_ATTRIBUTE;
--(BOOL)extractEntry:(int)n to:(NSString *)destination overrideWritePermissions:(BOOL)override DEPRECATED_ATTRIBUTE;
--(BOOL)extractEntry:(int)n to:(NSString *)destination overrideWritePermissions:(BOOL)override resourceFork:(BOOL)resfork DEPRECATED_ATTRIBUTE;
+-(null_unspecified void *)xadFileInfoForEntry:(int)n NS_RETURNS_INNER_POINTER DEPRECATED_ATTRIBUTE;
+-(BOOL)extractEntry:(int)n to:(null_unspecified NSString *)destination overrideWritePermissions:(BOOL)override DEPRECATED_ATTRIBUTE;
+-(BOOL)extractEntry:(int)n to:(null_unspecified NSString *)destination overrideWritePermissions:(BOOL)overrided resourceFork:(BOOL)resfork DEPRECATED_ATTRIBUTE;
 -(void)fixWritePermissions DEPRECATED_ATTRIBUTE;
 
 @end
@@ -235,3 +276,11 @@ typedef off_t xadSize;
 #define XADRename XADRenameAction
 
 #endif
+
+static const XADAction XADAbortAction API_DEPRECATED_WITH_REPLACEMENT("XADActionAbort", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADActionAbort;
+static const XADAction XADRetryAction API_DEPRECATED_WITH_REPLACEMENT("XADActionRetry", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADActionRetry;
+static const XADAction XADSkipAction API_DEPRECATED_WITH_REPLACEMENT("XADActionSkip", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADActionSkip;
+static const XADAction XADOverwriteAction API_DEPRECATED_WITH_REPLACEMENT("XADActionOverwrite", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADActionOverwrite;
+static const XADAction XADRenameAction API_DEPRECATED_WITH_REPLACEMENT("XADActionRename", macosx(10.0, 10.8), ios(3.0, 8.0)) = XADActionRename;
+
+NS_ASSUME_NONNULL_END

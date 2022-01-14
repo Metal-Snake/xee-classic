@@ -1,8 +1,31 @@
+/*
+ * XADSWFTagParser.h
+ *
+ * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+ * MA 02110-1301  USA
+ */
 #import <Foundation/Foundation.h>
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
 #import "XADSWFGeometry.h"
 
 #import "CSHandle.h"
+#pragma clang diagnostic pop
 
 #define SWFEndTag 0
 #define SWFShowFrameTag 1
@@ -30,9 +53,10 @@
 #define SWFDefineFont3Tag 75
 #define SWFDefineBitsJPEG4Tag 90
 
-extern NSString *const SWFWrongMagicException;
-extern NSString *const SWFNoMoreTagsException;
+XADEXTERN NSExceptionName const SWFWrongMagicException;
+XADEXTERN NSExceptionName const SWFNoMoreTagsException;
 
+XADEXPORT
 @interface XADSWFTagParser:NSObject
 {
 	CSHandle *fh;
@@ -54,6 +78,7 @@ extern NSString *const SWFNoMoreTagsException;
 +(instancetype)parserWithHandle:(CSHandle *)handle;
 +(instancetype)parserForPath:(NSString *)path;
 
+-(instancetype)init UNAVAILABLE_ATTRIBUTE;
 -(instancetype)initWithHandle:(CSHandle *)handle NS_DESIGNATED_INITIALIZER;
 
 -(void)parseHeader;
@@ -64,7 +89,7 @@ extern NSString *const SWFNoMoreTagsException;
 @property (NS_NONATOMIC_IOSONLY, readonly) int frames;
 @property (NS_NONATOMIC_IOSONLY, readonly) int framesPerSecond;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) int nextTag;
+-(int)nextTag;
 
 @property (NS_NONATOMIC_IOSONLY, readonly) int tag;
 @property (NS_NONATOMIC_IOSONLY, readonly) int tagLength;
@@ -72,7 +97,7 @@ extern NSString *const SWFNoMoreTagsException;
 @property (NS_NONATOMIC_IOSONLY, readonly) int frame;
 @property (NS_NONATOMIC_IOSONLY, readonly) double time;
 
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) XADHandle *handle;
+@property (NS_NONATOMIC_IOSONLY, readonly, retain) XADHandle *handle;
 @property (NS_NONATOMIC_IOSONLY, readonly, copy) XADHandle *tagHandle;
 @property (NS_NONATOMIC_IOSONLY, readonly, copy) NSData *tagContents;
 
@@ -81,7 +106,7 @@ extern NSString *const SWFNoMoreTagsException;
 @property (NS_NONATOMIC_IOSONLY, readonly) int spriteID;
 @property (NS_NONATOMIC_IOSONLY, readonly) int subFrames;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) int nextSubTag;
+-(int)nextSubTag;
 @property (NS_NONATOMIC_IOSONLY, readonly) int subTag;
 @property (NS_NONATOMIC_IOSONLY, readonly) int subTagLength;
 @property (NS_NONATOMIC_IOSONLY, readonly) int subTagBytesLeft;

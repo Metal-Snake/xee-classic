@@ -4,9 +4,9 @@
 #import "PDFStream.h"
 #import "PDFEncryptionHandler.h"
 
-extern NSString *PDFWrongMagicException;
-extern NSString *PDFInvalidFormatException;
-extern NSString *PDFParserException;
+extern const NSExceptionName PDFWrongMagicException;
+extern const NSExceptionName PDFInvalidFormatException;
+extern const NSExceptionName PDFParserException;
 
 @interface PDFParser : NSObject {
 	CSHandle *fh;

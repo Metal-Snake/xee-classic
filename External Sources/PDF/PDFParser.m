@@ -3,9 +3,9 @@
 #import <XADMaster/XADRegex.h>
 #import <XADMaster/CSFileHandle.h>
 
-NSString *PDFWrongMagicException = @"PDFWrongMagicException";
-NSString *PDFInvalidFormatException = @"PDFInvalidFormatException";
-NSString *PDFParserException = @"PDFParserException";
+NSString *const PDFWrongMagicException = @"PDFWrongMagicException";
+NSString *const PDFInvalidFormatException = @"PDFInvalidFormatException";
+NSString *const PDFParserException = @"PDFParserException";
 
 static int HexDigit(uint8_t c);
 static BOOL IsHexDigit(uint8_t c);

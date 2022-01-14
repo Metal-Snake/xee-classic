@@ -2,7 +2,7 @@
 #import <XADMaster/XADPrefixCode.h>
 #import "PDFNameCollisionPreventer.h"
 
-extern NSString *CCITTCodeException;
+//extern const NSString *CCITTCodeException;
 
 @interface CCITTFaxHandle : CSByteStreamHandle {
 	int cols, white;

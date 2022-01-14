@@ -1,3 +1,23 @@
+/*
+ * CSInputBuffer.h
+ *
+ * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+ * MA 02110-1301  USA
+ */
 #import <Foundation/Foundation.h>
 #import "CSHandle.h"
 
@@ -18,12 +38,12 @@ typedef struct CSInputBuffer
 
 // Allocation and management
 
-CSInputBuffer *CSInputBufferAlloc(CSHandle *parent,int size);
-CSInputBuffer *CSInputBufferAllocWithBuffer(const uint8_t *buffer,int length,off_t startoffs);
-CSInputBuffer *CSInputBufferAllocEmpty();
-void CSInputBufferFree(CSInputBuffer *self);
+XADEXTERN CSInputBuffer *CSInputBufferAlloc(CSHandle *parent,int size);
+XADEXTERN CSInputBuffer *CSInputBufferAllocWithBuffer(const uint8_t *buffer,int length,off_t startoffs);
+XADEXTERN CSInputBuffer *CSInputBufferAllocEmpty(void);
+XADEXTERN void CSInputBufferFree(CSInputBuffer *self);
 
-void CSInputSetMemoryBuffer(CSInputBuffer *self,uint8_t *buffer,int length,off_t startoffs);
+XADEXTERN void CSInputSetMemoryBuffer(CSInputBuffer *self,uint8_t *buffer,int length,off_t startoffs);
 
 static inline CSHandle *CSInputHandle(CSInputBuffer *self)
 {
@@ -34,18 +54,18 @@ static inline CSHandle *CSInputHandle(CSInputBuffer *self)
 
 // Buffer and file positioning
 
-void CSInputRestart(CSInputBuffer *self);
-void CSInputFlush(CSInputBuffer *self);
+XADEXTERN void CSInputRestart(CSInputBuffer *self);
+XADEXTERN void CSInputFlush(CSInputBuffer *self);
 
-void CSInputSynchronizeFileOffset(CSInputBuffer *self);
-void CSInputSeekToFileOffset(CSInputBuffer *self,off_t offset);
-void CSInputSeekToBufferOffset(CSInputBuffer *self,off_t offset);
-void CSInputSetStartOffset(CSInputBuffer *self,off_t offset);
-off_t CSInputBufferOffset(CSInputBuffer *self);
-off_t CSInputFileOffset(CSInputBuffer *self);
-off_t CSInputBufferBitOffset(CSInputBuffer *self);
+XADEXTERN void CSInputSynchronizeFileOffset(CSInputBuffer *self);
+XADEXTERN void CSInputSeekToFileOffset(CSInputBuffer *self,off_t offset);
+XADEXTERN void CSInputSeekToBufferOffset(CSInputBuffer *self,off_t offset);
+XADEXTERN void CSInputSetStartOffset(CSInputBuffer *self,off_t offset);
+XADEXTERN off_t CSInputBufferOffset(CSInputBuffer *self);
+XADEXTERN off_t CSInputFileOffset(CSInputBuffer *self);
+XADEXTERN off_t CSInputBufferBitOffset(CSInputBuffer *self);
 
-void _CSInputFillBuffer(CSInputBuffer *self);
+XADEXTERN void _CSInputFillBuffer(CSInputBuffer *self);
 
 
 
@@ -56,7 +76,9 @@ void _CSInputFillBuffer(CSInputBuffer *self);
 
 static inline void _CSInputBufferRaiseEOF(CSInputBuffer *self)
 {
-	[self->parent _raiseEOF];
+	if(self->parent) [self->parent _raiseEOF];
+	else [NSException raise:CSEndOfFileException
+	format:@"Attempted to read past the end of memory buffer."];
 }
 
 static inline int _CSInputBytesLeftInBuffer(CSInputBuffer *self)
@@ -74,7 +96,7 @@ static inline void CSInputSkipBytes(CSInputBuffer *self,int num)
 	self->currbyte+=num;
 }
 
-static inline int _CSInputPeekByteWithoutEOF(CSInputBuffer *self,int offs)
+static inline uint32_t _CSInputPeekByteWithoutEOF(CSInputBuffer *self,int offs)
 {
 	return self->buffer[self->currbyte+offs];
 }
@@ -104,21 +126,21 @@ static inline BOOL CSInputAtEOF(CSInputBuffer *self)
 
 // Bitstream reading
 
-void _CSInputFillBits(CSInputBuffer *self);
-void _CSInputFillBitsLE(CSInputBuffer *self);
+XADEXTERN void _CSInputFillBits(CSInputBuffer *self);
+XADEXTERN void _CSInputFillBitsLE(CSInputBuffer *self);
 
-unsigned int CSInputNextBit(CSInputBuffer *self);
-unsigned int CSInputNextBitLE(CSInputBuffer *self);
-unsigned int CSInputNextBitString(CSInputBuffer *self,int numbits);
-unsigned int CSInputNextBitStringLE(CSInputBuffer *self,int numbits);
-unsigned int CSInputNextLongBitString(CSInputBuffer *self,int numbits);
-unsigned int CSInputNextLongBitStringLE(CSInputBuffer *self,int numbits);
+XADEXTERN unsigned int CSInputNextBit(CSInputBuffer *self);
+XADEXTERN unsigned int CSInputNextBitLE(CSInputBuffer *self);
+XADEXTERN unsigned int CSInputNextBitString(CSInputBuffer *self,int numbits);
+XADEXTERN unsigned int CSInputNextBitStringLE(CSInputBuffer *self,int numbits);
+XADEXTERN unsigned int CSInputNextLongBitString(CSInputBuffer *self,int numbits);
+XADEXTERN unsigned int CSInputNextLongBitStringLE(CSInputBuffer *self,int numbits);
 
-void CSInputSkipBits(CSInputBuffer *self,int numbits);
-void CSInputSkipBitsLE(CSInputBuffer *self,int numbits);
-BOOL CSInputOnByteBoundary(CSInputBuffer *self);
-void CSInputSkipToByteBoundary(CSInputBuffer *self);
-void CSInputSkipTo16BitBoundary(CSInputBuffer *self);
+XADEXTERN void CSInputSkipBits(CSInputBuffer *self,int numbits);
+XADEXTERN void CSInputSkipBitsLE(CSInputBuffer *self,int numbits);
+XADEXTERN BOOL CSInputOnByteBoundary(CSInputBuffer *self);
+XADEXTERN void CSInputSkipToByteBoundary(CSInputBuffer *self);
+XADEXTERN void CSInputSkipTo16BitBoundary(CSInputBuffer *self);
 
 static inline unsigned int CSInputBitsLeftInBuffer(CSInputBuffer *self)
 {

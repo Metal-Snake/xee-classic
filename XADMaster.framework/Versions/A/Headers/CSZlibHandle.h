@@ -1,26 +1,35 @@
+/*
+ * CSZlibHandle.h
+ *
+ * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+ * MA 02110-1301  USA
+ */
+#import <Foundation/Foundation.h>
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
 #import "CSStreamHandle.h"
-
-#ifndef __MACTYPES__
-#define Byte zlibByte
-#include <zlib.h>
-#undef Byte
-#else
-#include <zlib.h>
-#endif
+#pragma clang diagnostic pop
 
 #define CSZlibHandle XADZlibHandle
 
-extern NSString *const CSZlibException;
+XADEXTERN NSExceptionName const CSZlibException;
 
+XADEXPORT
 @interface CSZlibHandle:CSStreamHandle
-{
-	CSHandle *parent;
-	off_t startoffs;
-	z_stream zs;
-	BOOL inited,seekback,endstreamateof;
-
-	uint8_t inbuffer[0x4000];
-}
 
 +(CSZlibHandle *)zlibHandleWithHandle:(CSHandle *)handle;
 +(CSZlibHandle *)zlibHandleWithHandle:(CSHandle *)handle length:(off_t)length;
@@ -28,7 +37,7 @@ extern NSString *const CSZlibException;
 +(CSZlibHandle *)deflateHandleWithHandle:(CSHandle *)handle length:(off_t)length;
 
 // Intializers
--(instancetype)initWithHandle:(CSHandle *)handle length:(off_t)length header:(BOOL)header name:(NSString *)descname;
+-(instancetype)initWithHandle:(CSHandle *)handle length:(off_t)length header:(BOOL)header ;
 -(instancetype)initAsCopyOf:(CSZlibHandle *)other;
 
 // Public methods

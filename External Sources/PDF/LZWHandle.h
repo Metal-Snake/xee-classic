@@ -2,7 +2,7 @@
 #import <XADMaster/LZW.h>
 #import "PDFNameCollisionPreventer.h"
 
-extern NSString *LZWInvalidCodeException;
+extern const NSExceptionName LZWInvalidCodeException;
 
 @interface LZWHandle : CSByteStreamHandle {
 	BOOL early;

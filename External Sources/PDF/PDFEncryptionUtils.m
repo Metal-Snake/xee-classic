@@ -1,6 +1,6 @@
 #import "PDFEncryptionUtils.h"
 
-NSString *PDFMD5FinishedException = @"PDFMD5FinishedException";
+NSString *const PDFMD5FinishedException = @"PDFMD5FinishedException";
 
 @implementation PDFMD5Engine
 

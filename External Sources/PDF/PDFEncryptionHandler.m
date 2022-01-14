@@ -5,7 +5,7 @@
 #import <XADMaster/CSMemoryHandle.h>
 #import <XADMaster/XADRC4Handle.h>
 
-NSString *PDFUnsupportedEncryptionException = @"PDFUnsupportedEncryptionException";
+NSString *const PDFUnsupportedEncryptionException = @"PDFUnsupportedEncryptionException";
 
 static const char PDFPasswordPadding[32] =
 	{

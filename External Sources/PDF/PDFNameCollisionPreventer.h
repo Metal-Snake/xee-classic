@@ -9,6 +9,8 @@
 #ifndef PDFNameCollisionPreventer_h
 #define PDFNameCollisionPreventer_h
 
+#import <XADMaster/PDF/PDFEncryptionUtils.h>
+
 #define PDFParser XeePDFParser
 #define PDFString XeePDFString
 #define PDFObjectReference XeePDFObjectReference
@@ -20,6 +22,7 @@
 #define PDFRC4Algorithm XeePDFRC4Algorithm
 #define PDFMD5Engine XeePDFMD5Engine
 #define PDFAESHandle XeePDFAESHandle
+#define PDFHexHandle XeePDFHexHandle
 
 #define PDFStream XeePDFStream
 #define PDFASCII85Handle XeePDFASCII85Handle

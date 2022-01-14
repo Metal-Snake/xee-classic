@@ -24,7 +24,7 @@ static const CCITTCodeTable T41DBlackCodeTable;
 //static int T42DCodeTable[][2];
 static const CCITTCodeTable T62DCodeTable;
 
-NSString *CCITTCodeException = @"CCITTCodeException";
+NSString *const CCITTCodeException = @"CCITTCodeException";
 
 @implementation CCITTFaxHandle
 

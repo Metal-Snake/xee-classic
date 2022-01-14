@@ -1,4 +1,25 @@
+/*
+ * XADRegex.h
+ *
+ * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+ * MA 02110-1301  USA
+ */
 #import <Foundation/Foundation.h>
+#import "XADTypes.h"
 
 #ifdef _WIN32
 #import "regex.h"
@@ -6,6 +27,11 @@
 #import <regex.h>
 #endif
 
+NS_ASSUME_NONNULL_BEGIN
+
+XADEXTERN NSExceptionName const XADRegexException;
+
+XADEXPORT
 @interface XADRegex:NSObject
 {
 	NSString *patternstring;
@@ -15,8 +41,8 @@
 	NSData *currdata;
 }
 
-+(XADRegex *)regexWithPattern:(NSString *)pattern options:(int)options;
-+(XADRegex *)regexWithPattern:(NSString *)pattern;
++(nullable instancetype)regexWithPattern:(NSString *)pattern options:(int)options;
++(nullable instancetype)regexWithPattern:(NSString *)pattern;
 
 +(NSString *)patternForLiteralString:(NSString *)string;
 +(NSString *)patternForGlob:(NSString *)glob;
@@ -24,7 +50,7 @@
 +(NSString *)null;
 
 -(instancetype)init UNAVAILABLE_ATTRIBUTE;
--(instancetype)initWithPattern:(NSString *)pattern options:(int)options NS_DESIGNATED_INITIALIZER;
+-(nullable instancetype)initWithPattern:(NSString *)pattern options:(int)options NS_DESIGNATED_INITIALIZER;
 
 -(void)beginMatchingString:(NSString *)string;
 //-(void)beginMatchingString:(NSString *)string range:(NSRange)range;
@@ -32,15 +58,15 @@
 -(void)beginMatchingData:(NSData *)data range:(NSRange)range;
 -(void)finishMatching;
 @property (NS_NONATOMIC_IOSONLY, readonly) BOOL matchNext;
--(NSString *)stringForMatch:(int)n;
+-(nullable NSString *)stringForMatch:(int)n;
 @property (NS_NONATOMIC_IOSONLY, readonly, copy) NSArray<NSString*> *allMatches;
 
 -(BOOL)matchesString:(NSString *)string;
--(NSString *)matchedSubstringOfString:(NSString *)string;
--(NSArray *)capturedSubstringsOfString:(NSString *)string;
--(NSArray *)allMatchedSubstringsOfString:(NSString *)string;
--(NSArray *)allCapturedSubstringsOfString:(NSString *)string;
--(NSArray *)componentsOfSeparatedString:(NSString *)string;
+-(nullable NSString *)matchedSubstringOfString:(NSString *)string;
+-(nullable NSArray<NSString*> *)capturedSubstringsOfString:(NSString *)string;
+-(NSArray<NSString*> *)allMatchedSubstringsOfString:(NSString *)string;
+-(NSArray<NSString*> *)allCapturedSubstringsOfString:(NSString *)string;
+-(NSArray<NSString*> *)componentsOfSeparatedString:(NSString *)string;
 
 /*
 -(NSString *)expandReplacementString:(NSString *)replacement;
@@ -56,11 +82,11 @@
 -(BOOL)matchedByPattern:(NSString *)pattern;
 -(BOOL)matchedByPattern:(NSString *)pattern options:(int)options;
 
--(NSString *)substringMatchedByPattern:(NSString *)pattern;
--(NSString *)substringMatchedByPattern:(NSString *)pattern options:(int)options;
+-(nullable NSString *)substringMatchedByPattern:(NSString *)pattern;
+-(nullable NSString *)substringMatchedByPattern:(NSString *)pattern options:(int)options;
 
--(NSArray<NSString*> *)substringsCapturedByPattern:(NSString *)pattern;
--(NSArray<NSString*> *)substringsCapturedByPattern:(NSString *)pattern options:(int)options;
+-(nullable NSArray<NSString*> *)substringsCapturedByPattern:(NSString *)pattern;
+-(nullable NSArray<NSString*> *)substringsCapturedByPattern:(NSString *)pattern options:(int)options;
 
 -(NSArray<NSString*> *)allSubstringsMatchedByPattern:(NSString *)pattern;
 -(NSArray<NSString*> *)allSubstringsMatchedByPattern:(NSString *)pattern options:(int)options;
@@ -87,3 +113,5 @@
 -(void)replaceEveryPattern:(NSString *)pattern usingSelector:(SEL)selector onObject:(id)object options:(int)options;
 
 @end*/
+
+NS_ASSUME_NONNULL_END

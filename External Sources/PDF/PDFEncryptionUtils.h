@@ -5,7 +5,7 @@
 #include <CommonCrypto/CommonDigest.h>
 #include <Security/Security.h>
 
-extern NSString *PDFMD5FinishedException;
+extern const NSExceptionName PDFMD5FinishedException;
 
 @interface PDFMD5Engine : NSObject {
 	CC_MD5_CTX md5;
@@ -28,7 +28,7 @@ extern NSString *PDFMD5FinishedException;
 @end
 
 @interface PDFAESHandle : CSBlockStreamHandle {
-	CSHandle *parent;
+//	CSHandle *parent;
 	off_t startoffs;
 
 	NSData *key, *iv;

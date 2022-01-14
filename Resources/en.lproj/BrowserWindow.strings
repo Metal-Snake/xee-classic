@@ -1,0 +1,21 @@
+
+/* Class = "NSWindow"; title = "Xee"; ObjectID = "5"; */
+"5.title" = "Xee";
+
+/* Class = "NSMenu"; title = "Menu"; ObjectID = "172"; */
+"172.title" = "Menu";
+
+/* Class = "NSMenuItem"; title = "Open in Finder"; ObjectID = "173"; */
+"173.title" = "Open in Finder";
+
+/* Class = "NSMenuItem"; title = "Remove From List"; ObjectID = "174"; */
+"174.title" = "Remove From List";
+
+/* Class = "NSMenuItem"; title = "Browse Images"; ObjectID = "196"; */
+"196.title" = "Browse Images";
+
+/* Class = "NSSegmentedCell"; 253.ibShadowedLabels[0] = "Copy file"; ObjectID = "253"; */
+"253.ibShadowedLabels[0]" = "Copy file";
+
+/* Class = "NSSegmentedCell"; 253.ibShadowedLabels[1] = "Move file"; ObjectID = "253"; */
+"253.ibShadowedLabels[1]" = "Move file";

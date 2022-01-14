@@ -4,3 +4,8 @@ framework module UniversalDetector {
   export *
   module * { export * }
 }
+
+module UniversalDetector.Swift {
+    header "UniversalDetector-Swift.h"
+    requires objc
+}

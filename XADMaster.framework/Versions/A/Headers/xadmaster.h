@@ -25,6 +25,33 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <stdint.h>
 #include <stdio.h>
+//#include "XADTypes.h"
+#ifndef XADTypes_h
+#define XADTypes_h
+
+#ifndef XADEXPORT
+# if defined(__WIN32__) || defined(__WINRT__)
+#  ifdef __BORLANDC__
+#   ifdef BUILD_XADMASTER
+#    define XADEXPORT
+#   else
+#    define XADEXPORT  __declspec(dllimport)
+#   endif
+#  else
+#   define XADEXPORT __declspec(dllexport)
+#  endif
+# else
+#  if defined(__GNUC__) && __GNUC__ >= 4
+#   define XADEXPORT __attribute__ ((visibility("default")))
+#  else
+#   define XADEXPORT
+#  endif
+# endif
+#endif
+
+#define XADEXTERN extern XADEXPORT
+
+#endif /* XADTypes_h */
 
 #ifdef __cplusplus
 extern "C" {
@@ -45,7 +72,10 @@ typedef xadSTRING *        xadSTRPTR;
 typedef unsigned int       xadUINT;
 typedef int                xadINT;
 typedef xadINT             xadERROR;
-typedef xadINT             xadBOOL;
+typedef CF_ENUM(xadINT,    xadBOOL) {
+  XADFALSE        CF_SWIFT_NAME(xadBOOL.FALSE) = 0 ,
+  XADTRUE         CF_SWIFT_NAME(xadBOOL.TRUE) = 1
+};
 
 #define XADFALSE        0
 #define XADTRUE         1
@@ -84,7 +114,7 @@ typedef const struct TagItem * xadTAGPTR;
 /*! a standard callback system */
 struct Hook {
   /* h_MinNode, used for hook linking on Amiga, is not needed by XAD */
-  xadUINT32 (*h_Entry)();    /*!< entry point of callback */
+  xadUINT32 (*h_Entry)(struct Hook *,xadPTR ,void*);    /*!< entry point of callback */
   /* h_SubEntry, used when h_Entry on Amiga is an asm stub, is not needed */
   xadPTR *h_Data;            /*!< data parameter always passed to callback */
 };
@@ -276,31 +306,49 @@ struct xadMasterBase {
 *                                                                       *
 ************************************************************************/
 
-#define XADHC_READ      1       /* read data into buffer */
-#define XADHC_WRITE     2       /* write buffer data to file/memory */
-#define XADHC_SEEK      3       /* seek in file */
-#define XADHC_INIT      4       /* initialize the hook */
-#define XADHC_FREE      5       /* end up hook work, free stuff */
-#define XADHC_ABORT     6       /* an error occured, delete partial stuff */
-#define XADHC_FULLSIZE  7       /* complete input size is needed */
-#define XADHC_IMAGEINFO 8       /* return disk image info (V4) */
+typedef CF_ENUM(xadUINT32, xadHookCommands) {
+  xadHookCommandsRead       = 1,       /*!< read data into buffer */
+  xadHookCommandsWrite      = 2,       /*!< write buffer data to file/memory */
+  xadHookCommandsSeek       = 3,       /*!< seek in file */
+  xadHookCommandsInit       = 4,       /*!< initialize the hook */
+  xadHookCommandsFree       = 5,       /*!< end up hook work, free stuff */
+  xadHookCommandsAbort      = 6,       /*!< an error occured, delete partial stuff */
+  xadHookCommandsFullSize   = 7,       /*!< complete input size is needed */
+  xadHookCommandsImageInfo  = 8,       /*!< return disk image info (V4) */
+};
+  
+#define XADHC_READ      xadHookCommandsRead       /* read data into buffer */
+#define XADHC_WRITE     xadHookCommandsWrite      /* write buffer data to file/memory */
+#define XADHC_SEEK      xadHookCommandsSeek       /* seek in file */
+#define XADHC_INIT      xadHookCommandsInit       /* initialize the hook */
+#define XADHC_FREE      xadHookCommandsFree       /* end up hook work, free stuff */
+#define XADHC_ABORT     xadHookCommandsAbort      /* an error occured, delete partial stuff */
+#define XADHC_FULLSIZE  xadHookCommandsFullSize   /* complete input size is needed */
+#define XADHC_IMAGEINFO xadHookCommandsImageInfo  /* return disk image info (V4) */
 
 struct xadHookParam {
-  xadUINT32    xhp_Command;
-  xadSignSize  xhp_CommandData;
-  xadPTR       xhp_BufferPtr;
-  xadSize      xhp_BufferSize;
-  xadSize      xhp_DataPos;        /*!< current seek position */
-  xadPTR       xhp_PrivatePtr;
-  xadTAGPTR    xhp_TagList;        /*!< allows to transport tags to hook (V9) */
+  xadHookCommands xhp_Command;
+  xadSignSize     xhp_CommandData;
+  xadPTR          xhp_BufferPtr;
+  xadSize         xhp_BufferSize;
+  xadSize         xhp_DataPos;        /*!< current seek position */
+  xadPTR          xhp_PrivatePtr;
+  xadTAGPTR       xhp_TagList;        /*!< allows to transport tags to hook (V9) */
 };
 
-/* xadHookAccess commands */
-#define XADAC_READ              10      /* get data */
-#define XADAC_WRITE             11      /* write data */
-#define XADAC_COPY              12      /* copy input to output */
-#define XADAC_INPUTSEEK         13      /* seek in input file */
-#define XADAC_OUTPUTSEEK        14      /* seek in output file */
+/*! xadHookAccess commands */
+typedef CF_ENUM(xadUINT32, xadHookAccessCommands) {
+  xadHookAccessRead       = 10, /*!< get data */
+  xadHookAccessWrite      = 11, /*!< write data */
+  xadHookAccessCopy       = 12, /*!< copy input to output */
+  xadHookAccessInputSeek  = 13, /*!< seek in input file */
+  xadHookAccessOutputSeek = 14, /*!< seek in output file */
+};
+#define XADAC_READ              xadHookAccessRead      /*!< get data */
+#define XADAC_WRITE             xadHookAccessWrite      /*!< write data */
+#define XADAC_COPY              xadHookAccessCopy      /*!< copy input to output */
+#define XADAC_INPUTSEEK         xadHookAccessInputSeek      /*!< seek in input file */
+#define XADAC_OUTPUTSEEK        xadHookAccessOutputSeek      /*!< seek in output file */
 
 /************************************************************************
 *                                                                       *
@@ -316,18 +364,32 @@ struct xadHookParam {
 #define XADDAY_SATURDAY         6
 #define XADDAY_SUNDAY           7       /* sunday the last day of a week */
 
-/* Own date structure to cover all possible dates in a human friendly
+typedef CF_ENUM(xadUINT8, xadWeekDay) {
+  //! monday is the first day and...
+  xadWeekDayMonday    = XADDAY_MONDAY,
+  
+  xadWeekDayTuesday   = XADDAY_TUESDAY,
+  
+  xadWeekDayWednesday = XADDAY_WEDNESDAY,
+  xadWeekDayThursday  = XADDAY_THURSDAY,
+  xadWeekDayFriday    = XADDAY_FRIDAY,
+  xadWeekDaySaturday  = XADDAY_SATURDAY,
+  //! ...sunday the last day of a week
+  xadWeekDaySunday    = XADDAY_SUNDAY
+};
+  
+/*! Own date structure to cover all possible dates in a human friendly
    format. xadConvertDates may be used to convert between different date
    structures and variables. */
 struct xadDate {
-  xadUINT32 xd_Micros;  /*!< values 0 to 999999     */
-  xadINT32  xd_Year;    /*!< values 1 to 2147483648 */
-  xadUINT8  xd_Month;   /*!< values 1 to 12         */
-  xadUINT8  xd_WeekDay; /*!< values 1 to 7          */
-  xadUINT8  xd_Day;     /*!< values 1 to 31         */
-  xadUINT8  xd_Hour;    /*!< values 0 to 23         */
-  xadUINT8  xd_Minute;  /*!< values 0 to 59         */
-  xadUINT8  xd_Second;  /*!< values 0 to 59         */
+  xadUINT32   xd_Micros;  /*!< values 0 to 999999     */
+  xadINT32    xd_Year;    /*!< values 1 to 2147483648 */
+  xadUINT8    xd_Month;   /*!< values 1 to 12         */
+  xadWeekDay  xd_WeekDay; /*!< values 1 to 7          */
+  xadUINT8    xd_Day;     /*!< values 1 to 31         */
+  xadUINT8    xd_Hour;    /*!< values 0 to 23         */
+  xadUINT8    xd_Minute;  /*!< values 0 to 59         */
+  xadUINT8    xd_Second;  /*!< values 0 to 59         */
 };
 
 struct xadDeviceInfo { /* for XAD_OUTDEVICE tag */
@@ -338,9 +400,9 @@ struct xadDeviceInfo { /* for XAD_OUTDEVICE tag */
 
 struct xadSplitFile { /* for XAD_INSPLITTED */
   struct xadSplitFile *xsf_Next;
-  xadUINT32            xsf_Type; /*!< XAD_INFILENAME, XAD_INFILEHANDLE, XAD_INMEMORY, XAD_INHOOK */
-  xadSize              xsf_Size; /*!< necessary for XAD_INMEMORY, useful for others */
-  xadSize            xsf_Data; /*!< FileName, Filehandle, Hookpointer or Memory */
+  xadUINT32           xsf_Type; /*!< XAD_INFILENAME, XAD_INFILEHANDLE, XAD_INMEMORY, XAD_INHOOK */
+  xadSize             xsf_Size; /*!< necessary for XAD_INMEMORY, useful for others */
+  xadSize             xsf_Data; /*!< FileName, Filehandle, Hookpointer or Memory */
 };
 
 struct xadSkipInfo {
@@ -349,16 +411,16 @@ struct xadSkipInfo {
   xadSize             xsi_SkipSize; /*!< size to skip */
 };
 
+/* If the image file holds total data of disk xii_TotalSectors equals
+   xii_NumSectors and xii_FirstSector is zero. Addition of xii_FirstSector
+   and xii_NumSectors cannot exceed xii_TotalSectors value!
+*/
 struct xadImageInfo { /* for XADHC_IMAGEINFO */
   xadUINT32 xii_SectorSize;   /*!< usually 512 */
   xadUINT32 xii_FirstSector;  /*!< of the image file */
   xadUINT32 xii_NumSectors;   /*!< of the image file */
   xadUINT32 xii_TotalSectors; /*!< of this device type */
 };
-/* If the image file holds total data of disk xii_TotalSectors equals
-   xii_NumSectors and xii_FirstSector is zero. Addition of xii_FirstSector
-   and xii_NumSectors cannot exceed xii_TotalSectors value!
-*/
 
 /************************************************************************
 *                                                                       *
@@ -376,33 +438,6 @@ struct xadSystemInfo {
 *    information structures                                             *
 *                                                                       *
 ************************************************************************/
-
-struct xadArchiveInfo {
-  struct xadClient *   xai_Client;   /*!< pointer to unarchiving client */
-  xadPTR               xai_PrivateClient; /*!< private client data */
-  xadSTRPTR            xai_Password; /*!< password for crypted archives */
-  xadUINT32            xai_Flags;    /*!< read only XADAIF_ flags */
-  xadUINT32            xai_LowCyl;   /*!< lowest cylinder to unarchive */
-  xadUINT32            xai_HighCyl;  /*!< highest cylinder to unarchive */
-  xadSize              xai_InPos;    /*!< input position, read only */
-  xadSize              xai_InSize;   /*!< input size, read only */
-  xadSize              xai_OutPos;   /*!< output position, read only */
-  xadSize              xai_OutSize;  /*!< output file size, read only */
-  struct xadFileInfo * xai_FileInfo; /*!< data pointer for file arcs */
-  struct xadDiskInfo * xai_DiskInfo; /*!< data pointer for disk arcs */
-  struct xadFileInfo * xai_CurFile;  /*!< data pointer for current file arc */
-  struct xadDiskInfo * xai_CurDisk;  /*!< data pointer for current disk arc */
-  xadERROR             xai_LastError;   /*!< last error, when XADAIF_FILECORRUPT (V2) */
-  xadSize *            xai_MultiVolume; /*!< array of start offsets from parts (V2) */
-  struct xadSkipInfo * xai_SkipInfo;    /*!< linked list of skip entries (V3) */
-  struct xadImageInfo *xai_ImageInfo;   /*!< for filesystem clients (V5) */
-  xadSTRPTR            xai_InName;   /*!< Input archive name if available (V7) */
-};
-/* This structure is nearly complete private to either xadmaster or its
-clients. An application program may access for reading only xai_Client,
-xai_Flags, xai_FileInfo and xai_DiskInfo. For xai_Flags only XADAIF_CRYPTED
-and XADAIF_FILECORRUPT are useful. All the other stuff is private and should
-not be accessed! */
 
 #define XADAIB_CRYPTED           0 /* archive entries are encrypted */
 #define XADAIB_FILECORRUPT       1 /* file is corrupt, but valid entries are in the list */
@@ -436,18 +471,66 @@ not be accessed! */
 #define XADAIF_ONLYOUT          (1<<XADAIB_ONLYOUT)
 #define XADAIF_USESECTORLABELS  (1<<XADAIB_USESECTORLABELS)
 
-/* Multiuser fields (xfi_OwnerUID, xfi_OwnerUID, xfi_UserName, xfi_GroupName)
-   and multiuser bits (see <dos/dos.h>) are currently not supported with normal
-   Amiga filesystem. But the clients support them, if archive format holds
-   such information.
- 
-   The protection bits (all 3 fields) should always be set using the
-   xadConvertProtection procedure. Call it with as much protection information
-   as possible. It extracts the relevant data at best (and also sets the 2 flags).
-   DO NOT USE these fields directly, but always through xadConvertProtection
-   call.
- */
-  
+typedef CF_OPTIONS(xadUINT32, XADArchiveInfoFlags) {
+  /*! archive entries are encrypted */
+  XADArchiveInfoCrypted = XADAIF_CRYPTED,
+  /*! file is corrupt, but valid entries are in the list */
+  XADArchiveInfoFileCorrupt = XADAIF_FILECORRUPT,
+  /*! unarchive file entry */
+  XADArchiveInfoFileArchive = XADAIF_FILEARCHIVE,
+  /*! unarchive disk entry */
+  XADArchiveInfoDiskArchive = XADAIF_DISKIMAGE,
+  /*! overwrite the file (PRIVATE) */
+  XADArchiveInfoOverwrite = XADAIF_OVERWRITE,
+  /*! create directory when missing (PRIVATE) */
+  XADArchiveInfoMakeDirectory = XADAIF_MAKEDIRECTORY,
+  /*! ignore drive geometry (PRIVATE) */
+  XADArchiveInfoIgnoreGeometry = XADAIF_IGNOREGEOMETRY,
+  /*! verify is turned on for disk hook (PRIVATE) */
+  XADArchiveInfoVerify = XADAIF_VERIFY,
+  /*! do not delete partial files (PRIVATE) */
+  XADArchiveInfoNoKillPartial = XADAIF_NOKILLPARTIAL,
+  /*! is disk image extraction (V5) */
+  XADArchiveInfoDiskImage = XADAIF_DISKIMAGE,
+  /*! format in disk hook (PRIVATE) */
+  XADArchiveInfoFormat = XADAIF_FORMAT,
+  /*! do not create empty error (PRIVATE) */
+  XADArchiveInfoNoEmptyError = XADAIF_NOEMPTYERROR,
+  /*! in stuff only (PRIVATE) */
+  XADArchiveInfoOnlyIn = XADAIF_ONLYIN,
+  /*! out stuff only (PRIVATE) */
+  XADArchiveInfoOnlyOut = XADAIF_ONLYOUT,
+  /*! use SectorLabels (PRIVATE) */
+  XADArchiveInfoUseSectorLabels = XADAIF_USESECTORLABELS
+};
+
+/*! This structure is nearly complete private to either xadmaster or its
+   clients. An application program may access for reading only xai_Client,
+   xai_Flags, xai_FileInfo and xai_DiskInfo. For xai_Flags only XADAIF_CRYPTED
+   and \c XADAIF_FILECORRUPT are useful. All the other stuff is private and should
+   not be accessed! */
+struct xadArchiveInfo {
+  struct xadClient *   xai_Client;   /*!< pointer to unarchiving client */
+  xadPTR               xai_PrivateClient; /*!< private client data */
+  xadSTRPTR            xai_Password; /*!< password for crypted archives */
+  XADArchiveInfoFlags  xai_Flags;    /*!< read only XADAIF_ flags */
+  xadUINT32            xai_LowCyl;   /*!< lowest cylinder to unarchive */
+  xadUINT32            xai_HighCyl;  /*!< highest cylinder to unarchive */
+  xadSize              xai_InPos;    /*!< input position, read only */
+  xadSize              xai_InSize;   /*!< input size, read only */
+  xadSize              xai_OutPos;   /*!< output position, read only */
+  xadSize              xai_OutSize;  /*!< output file size, read only */
+  struct xadFileInfo * xai_FileInfo; /*!< data pointer for file arcs */
+  struct xadDiskInfo * xai_DiskInfo; /*!< data pointer for disk arcs */
+  struct xadFileInfo * xai_CurFile;  /*!< data pointer for current file arc */
+  struct xadDiskInfo * xai_CurDisk;  /*!< data pointer for current disk arc */
+  xadERROR             xai_LastError;   /*!< last error, when XADAIF_FILECORRUPT (V2) */
+  xadSize *            xai_MultiVolume; /*!< array of start offsets from parts (V2) */
+  struct xadSkipInfo * xai_SkipInfo;    /*!< linked list of skip entries (V3) */
+  struct xadImageInfo *xai_ImageInfo;   /*!< for filesystem clients (V5) */
+  xadSTRPTR            xai_InName;   /*!< Input archive name if available (V7) */
+};
+
 #define XADFIB_CRYPTED          0 /* entry is crypted */
 #define XADFIB_DIRECTORY        1 /* entry is a directory */
 #define XADFIB_LINK             2 /* entry is a link */
@@ -553,32 +636,54 @@ typedef CF_OPTIONS(uint32_t, XADFileInfoFlags) {
   
 #define XADFILETYPE_MSDOSEXECRUNCHER 31  /* infile was an MSDOS exe cruncher */
 
-/** These are used for xfi_FileType to define file type. (V11) */
+/*! These are used for xfi_FileType to define file type. (V11) */
 typedef CF_ENUM(xadUINT8, XADFileType) {
+  /*! infile was only one data file */
   XADFileTypeDataCruncher = XADFILETYPE_DATACRUNCHER,
+  /*! infile was text-linked */
   XADFileTypeTextLinker = XADFILETYPE_TEXTLINKER,
   
+  /*! infile was an Amiga exe cruncher */
   XADFileTypeAmigaExeCruncher = XADFILETYPE_AMIGAEXECRUNCHER,
+  /*! infile was an Amiga exe linker */
   XADFileTypeAmigaExeLinker = XADFILETYPE_AMIGAEXELINKER,
+  /*! infile was an Amiga text-exe linker */
   XADFileTypeAmigaTextLinker = XADFILETYPE_AMIGATEXTLINKER,
+  /*! infile was an Amiga address cruncher */
   XADFileTypeAmigaAddress = XADFILETYPE_AMIGAADDRESS,
   
+  /*! this file is a block device */
   XADFileTypeUnixBlockDevice = XADFILETYPE_UNIXBLOCKDEVICE,
+  /*! this file is a character device */
   XADFileTypeUnixCharDevice = XADFILETYPE_UNIXCHARDEVICE,
+  /*! this file is a named pipe */
   XADFileTypeUnixFifo = XADFILETYPE_UNIXFIFO,
+  /*! this file is a socket */
   XADFileTypeUnixSocket = XADFILETYPE_UNIXSOCKET,
   
+  /*! infile was an MSDOS exe cruncher */
   XADFileTypeMSDOSExeCruncher = XADFILETYPE_MSDOSEXECRUNCHER,
 };
 
+/* Multiuser fields (xfi_OwnerUID, xfi_OwnerUID, xfi_UserName, xfi_GroupName)
+   and multiuser bits (see <dos/dos.h>) are currently not supported with normal
+   Amiga filesystem. But the clients support them, if archive format holds
+   such information.
+   
+   The protection bits (all 3 fields) should always be set using the
+   \c xadConvertProtection procedure. Call it with as much protection information
+   as possible. It extracts the relevant data at best (and also sets the 2 flags).
+   DO NOT USE these fields directly, but always through \c xadConvertProtection
+   call.
+*/
 struct xadFileInfo {
   struct xadFileInfo * xfi_Next;
   xadUINT32            xfi_EntryNumber;/*!< number of entry */
   xadSTRPTR            xfi_EntryInfo;  /*!< additional archiver text */
   xadPTR               xfi_PrivateInfo;/*!< client private, see XAD_OBJPRIVINFOSIZE */
   XADFileInfoFlags     xfi_Flags;      /*!< see XADFIF_xxx defines */
-  xadSTRPTR            xfi_FileName;   /*!< see XAD_OBJNAMESIZE tag */
-  xadSTRPTR            xfi_Comment;    /*!< see XAD_OBJCOMMENTSIZE tag */
+  xadSTRPTR            xfi_FileName;   /*!< see \c XAD_OBJNAMESIZE tag */
+  xadSTRPTR            xfi_Comment;    /*!< see \c XAD_OBJCOMMENTSIZE tag */
   xadUINT32            xfi_Protection; /*!< AmigaOS3 bits (including multiuser) */
   xadUINT32            xfi_OwnerUID;   /*!< user ID */
   xadUINT32            xfi_OwnerGID;   /*!< group ID */
@@ -602,10 +707,13 @@ struct xadFileInfo {
 #define XADSPECIALTYPE_AMIGAADDRESS  2 /* xadSpecial entry is xadSpecialAmigaAddress */
 #define XADSPECIALTYPE_CBM8BIT       3 /* xadSpecial entry is xadSpecialCBM8bit */
 
-typedef CF_ENUM(xadUINT32, XADSpecialType) {
-  XADSpecialTypeUnixDevice = XADSPECIALTYPE_UNIXDEVICE,
-  XADSpecialTypeAmigaAddress = XADSPECIALTYPE_AMIGAADDRESS,
-  XADSpecialTypeCBM8Bit = XADSPECIALTYPE_CBM8BIT,
+typedef CF_ENUM(xadUINT32, xadSpecialType) {
+  /*! xadSpecial entry is \c xadSpecialUnixDevice */
+  xadSpecialTypeUnixDevice = XADSPECIALTYPE_UNIXDEVICE,
+  /*! xadSpecial entry is \c xadSpecialAmigaAddress */
+  xadSpecialTypeAmigaAddress = XADSPECIALTYPE_AMIGAADDRESS,
+  /*! xadSpecial entry is \c xadSpecialCBM8bit */
+  xadSpecialTypeCBM8Bit = XADSPECIALTYPE_CBM8BIT,
 };
 
 struct xadSpecialUnixDevice
@@ -631,40 +739,30 @@ struct xadSpecialAmigaAddress
 #define XADCBM8BITTYPE_REL      0x84    /* Disk - Relative records file "REL" */
 #define XADCBM8BITTYPE_CBM      0x85    /* Disk - CBM (partition) "CBM" */
 
-typedef CF_ENUM(xadUINT8, XADCBM8BitType) {
-  /*!        Unknown / Unused */
-  XADCBM8BitUnknown  = 0x00,
-  /*! Tape - BASIC program file */
-  XADCBM8BitBasic    = 0x01,
-  /*! Tape - Data block (SEQ file) */
-  XADCBM8BitData     = 0x02,
-  /*! Tape - Fixed addres program file */
-  XADCBM8BitFixed    = 0x03,
-  /*! Tape - Sequential data file */
-  XADCBM8BitSeqData  = 0x04,
-  /*! Disk - Sequential file "SEQ" */
-  XADCBM8BitSEQ      = 0x81,
-  /*! Disk - Program file "PRG" */
-  XADCBM8BitPRG      = 0x82,
-  /*! Disk - User-defined file "USR" */
-  XADCBM8BitUSR      = 0x83,
-  /*! Disk - Relative records file "REL" */
-  XADCBM8BitREL      = 0x84,
-  /*! Disk - CBM (partition) "CBM" */
-  XADCBM8BitCBM      = 0x85,
+typedef CF_ENUM(xadUINT8, xadCBM8BitType) {
+  xadCBM8BitTypeUnknown  = XADCBM8BITTYPE_UNKNOWN, /*!< Unknown / Unused */
+  xadCBM8BitTypeBASIC    = XADCBM8BITTYPE_BASIC,   /*!< Tape - BASIC program file */
+  xadCBM8BitTypeData     = XADCBM8BITTYPE_DATA,    /*!< Tape - Data block (SEQ file) */
+  xadCBM8BitTypeFixed    = XADCBM8BITTYPE_FIXED,   /*!< Tape - Fixed addres program file */
+  xadCBM8BitTypeSequentialData  = XADCBM8BITTYPE_SEQDATA, /*!< Tape - Sequential data file */
+  xadCBM8BitTypeSequentialFile  = XADCBM8BITTYPE_SEQ,     /*!< Disk - Sequential file "SEQ" */
+  xadCBM8BitTypeProgramFile     = XADCBM8BITTYPE_PRG,     /*!< Disk - Program file "PRG" */
+  xadCBM8BitTypeUserFile        = XADCBM8BITTYPE_USR,     /*!< Disk - User-defined file "USR" */
+  xadCBM8BitTypeRelativeFile    = XADCBM8BITTYPE_REL,     /*!< Disk - Relative records file "REL" */
+  xadCBM8BitTypeCBMPartition    = XADCBM8BITTYPE_CBM,     /*!< Disk - CBM (partition) "CBM" */
 };
   
 struct xadSpecialCBM8bit
 {
-  XADCBM8BitType  xfis_FileType;        /*!< File type XADCBM8BITTYPE_xxx */
+  xadCBM8BitType  xfis_FileType;        /*!< File type XADCBM8BITTYPE_xxx */
   xadUINT8        xfis_RecordLength;    /*!< record length if relative file */
 };
 
 struct xadSpecial
 {
-  XADSpecialType     xfis_Type; /*!< XADSPECIALTYPE to define type of block (V11) */
+  xadSpecialType     xfis_Type; /*!< XADSPECIALTYPE to define type of block (V11) */
   struct xadSpecial *xfis_Next; /*!< pointer to next entry */
-  union
+  union xadSpecialData
   {
     struct xadSpecialUnixDevice   xfis_UnixDevice;
     struct xadSpecialAmigaAddress xfis_AmigaAddress;
@@ -793,7 +891,7 @@ typedef CF_OPTIONS(xadUINT32, XADDiskInfoFlags) {
 #define XADBIF_CLEARED          (1<<XADBIB_CLEARED)
 #define XADBIF_UNUSED           (1<<XADBIB_UNUSED)
 
-typedef CF_ENUM(xadUINT8, XADBlockInfoFlags) {
+typedef CF_OPTIONS(xadUINT8, XADBlockInfoFlags) {
   /** this block was cleared for archiving */
   XADBlockInfoCleared = XADBIF_CLEARED,
   /** this block was not archived */
@@ -802,22 +900,22 @@ typedef CF_ENUM(xadUINT8, XADBlockInfoFlags) {
   
 struct xadDiskInfo {
   struct xadDiskInfo *  xdi_Next;
-  xadUINT32             xdi_EntryNumber;  /* number of entry */
-  xadSTRPTR             xdi_EntryInfo;    /* additional archiver text */
-  xadPTR                xdi_PrivateInfo;  /* client private, see XAD_OBJPRIVINFOSIZE */
-  XADDiskInfoFlags      xdi_Flags;        /* see XADDIF_xxx defines */
+  xadUINT32             xdi_EntryNumber;  /*!< number of entry */
+  xadSTRPTR             xdi_EntryInfo;    /*!< additional archiver text */
+  xadPTR                xdi_PrivateInfo;  /*!< client private, see XAD_OBJPRIVINFOSIZE */
+  XADDiskInfoFlags      xdi_Flags;        /*!< see XADDIF_xxx defines */
   xadUINT32             xdi_SectorSize;
   xadUINT32             xdi_TotalSectors; /* see devices/trackdisk.h */
   xadUINT32             xdi_Cylinders;    /* to find out what these */
   xadUINT32             xdi_CylSectors;   /* fields mean, they are equal */
   xadUINT32             xdi_Heads;        /* to struct DriveGeometry */
   xadUINT32             xdi_TrackSectors;
-  xadUINT32             xdi_LowCyl;       /* lowest cylinder stored */
-  xadUINT32             xdi_HighCyl;      /* highest cylinder stored */
-  xadUINT32             xdi_BlockInfoSize;/* number of BlockInfo entries */
-  XADBlockInfoFlags *   xdi_BlockInfo;    /* see XADBIF_xxx defines and XAD_OBJBLOCKENTRIES tag */
-  struct xadTextInfo *  xdi_TextInfo;     /* linked list with info texts */
-  xadSize               xdi_DataPos;      /* crunched data position (V3) */
+  xadUINT32             xdi_LowCyl;       /*!< lowest cylinder stored */
+  xadUINT32             xdi_HighCyl;      /*!< highest cylinder stored */
+  xadUINT32             xdi_BlockInfoSize;/*!< number of BlockInfo entries */
+  XADBlockInfoFlags *   xdi_BlockInfo;    /*!< see XADBIF_xxx defines and XAD_OBJBLOCKENTRIES tag */
+  struct xadTextInfo *  xdi_TextInfo;     /*!< linked list with info texts */
+  xadSize               xdi_DataPos;      /*!< crunched data position (V3) */
 };
 
 
@@ -836,12 +934,12 @@ struct xadDiskInfo {
 #define XADPMODE_GETINFOEND     6 /* (V11) */
 
 typedef CF_ENUM(xadUINT32, XADProgressMode) {
-  xadProgressModeAsk        = 1,
-  xadProgressModeProgress   = 2,
-  xadProgressModeEnd        = 3,
-  xadProgressModeError      = 4,
-  xadProgressModeNewEntry   = 5,
-  xadProgressModeGetInfoEnd = 6,
+  XADProgressModeAsk        = 1,
+  XADProgressModeProgress   = 2,
+  XADProgressModeEnd        = 3,
+  XADProgressModeError      = 4,
+  XADProgressModeNewEntry   = 5,
+  XADProgressModeGetInfoEnd = 6,
 };
   
 /* flags for progress hook and ProgressInfo status field */
@@ -861,16 +959,26 @@ typedef CF_ENUM(xadUINT32, XADProgressMode) {
 #define XADPIF_OK               (1<<XADPIB_OK)
 #define XADPIF_SKIP             (1<<XADPIB_SKIP)
 
+/*! flags for progress hook and ProgressInfo status field */
 typedef CF_OPTIONS(xadUINT32, XADProgressInfoStatus) {
-  xadProgressInfoOverwrite =        (1<<XADPIB_OVERWRITE),
-  xadProgressInfoMAKEDIRECTORY =    (1<<XADPIB_MAKEDIRECTORY),
-  xadProgressInfoIGNOREGEOMETRY =   (1<<XADPIB_IGNOREGEOMETRY),
-  xadProgressInfoISDIRECTORY =      (1<<XADPIB_ISDIRECTORY),
-  xadProgressInfoRENAME =           (1<<XADPIB_RENAME),
-  xadProgressInfoOK =               (1<<XADPIB_OK),
-  xadProgressInfoSKIP =             (1<<XADPIB_SKIP),
+  /*! overwrite the file */
+  XADProgressInfoStatusOverwrite = XADPIF_OVERWRITE,
+  /*! create the directory */
+  XADProgressInfoStatusMakeDirectory = XADPIF_MAKEDIRECTORY,
+  /*! ignore drive geometry */
+  XADProgressInfoStatusIgnoreGeometry = XADPIF_IGNOREGEOMETRY,
+  /*! destination is a directory (V10) */
+  XADProgressInfoStatusIsDirectory = XADPIF_ISDIRECTORY,
+  /*! rename the file (V2) */
+  XADProgressInfoStatusRename = XADPIF_RENAME,
+  /*! all ok, proceed */
+  XADProgressInfoStatusOkay = XADPIF_OK,
+  /*! skip file */
+  XADProgressInfoStatusSkip = XADPIF_SKIP,
 };
-  
+
+/*! NOTE: For disks \c CurrentSize is \c Sector*SectorSize, where \c SectorSize can
+ be found in \c xadDiskInfo structure. So you may output the sector value. */
 struct xadProgressInfo {
   XADProgressMode       xpi_Mode;       /*!< work modus */
   struct xadClient *    xpi_Client;     /*!< the client doing the work */
@@ -884,8 +992,6 @@ struct xadProgressInfo {
   xadSTRPTR             xpi_FileName;   /*!< name of file to overwrite (V2) */
   xadSTRPTR             xpi_NewName;    /*!< new name buffer, passed by hook (V2) */
 };
-/* NOTE: For disks CurrentSize is Sector*SectorSize, where SectorSize can
-be found in xadDiskInfo structure. So you may output the sector value. */
 
 /************************************************************************
 *                                                                       *
@@ -957,19 +1063,7 @@ be found in xadDiskInfo structure. So you may output the sector value. */
 *                                                                       *
 ************************************************************************/
 
-/* xc_RecogData returns 1 when recognized and 0 when not, all the others
-   return 0 when ok and XADERR values on error. xc_Free has no return
-   value.
-
-   Filesystem clients need to clear xc_RecogSize and xc_RecogData. The
-   recognition is automatically done by GetInfo. XADERR_FILESYSTEM is
-   returned in case of unknown format. If it is known detection should
-   go on and any other code may be returned, if it fails.
-   The field xc_ArchiverName means xc_FileSystemName for filesystem
-   clients.
-*/
-
-#define XADCLIENT_VERSION       1
+#define XADCLIENT_VERSION       ((xadUINT16)1)
 
 #define XADCB_FILEARCHIVER       0 /* archiver is a file archiver */
 #define XADCB_DISKARCHIVER       1 /* archiver is a disk archiver */
@@ -1004,45 +1098,76 @@ be found in xadDiskInfo structure. So you may output the sector value. */
 #define XADCF_FREETEXTINFOTEXT  (1UL<<XADCB_FREETEXTINFOTEXT)
 #define XADCF_FREEFILEINFO      (1UL<<XADCB_FREEFILEINFO)
 #define XADCF_FREEDISKINFO      (1UL<<XADCB_FREEDISKINFO)
-
-typedef CF_OPTIONS(xadUINT32, xadClientFlags) {
+  
+/*! The types 5 to 9 always need XADCB_FILEARCHIVER set also. These only specify
+ the type of the archiver somewhat better. Do not mix real archivers and these
+ single file data clients. */
+typedef CF_OPTIONS(xadUINT32, XADClientFlags) {
   /*! archiver is a file archiver */
-  xadClientFileArchiver =      (1UL<<XADCB_FILEARCHIVER),
+  XADClientFileArchiver = XADCF_FILEARCHIVER,
   /*! archiver is a disk archiver */
-  xadClientDiskArchiver =      (1UL<<XADCB_DISKARCHIVER),
+  XADClientDiskArchiver = XADCF_DISKARCHIVER,
   /*! external client, set by xadmaster */
-  xadClientExtern =            (1UL<<XADCB_EXTERN),
+  XADClientExternal = XADCF_EXTERN,
   /*! filesystem clients (V5) */
-  xadClientFileSystem =        (1UL<<XADCB_FILESYSTEM),
+  XADClientFileSystem = XADCF_FILESYSTEM,
   /*! do not check size for recog call (V6) */
-  xadClientNoCheckSize =       (1UL<<XADCB_NOCHECKSIZE),
+  XADClientNoCheckTime = XADCF_NOCHECKSIZE,
   /*! file archiver is plain data file (V11) */
-  xadClientDataCruncher =      (1UL<<XADCB_DATACRUNCHER),
+  XADClientDataCruncher = XADCF_DATACRUNCHER,
   /*! file archiver is executable file (V11) */
-  xadClientEXECruncher =       (1UL<<XADCB_EXECRUNCHER),
+  XADClientExecutableCruncher = XADCF_EXECRUNCHER,
   /*! file archiver is address crunched file (V11) */
-  xadClientAddressCruncher =   (1UL<<XADCB_ADDRESSCRUNCHER),
+  XADClientAddressCruncher = XADCF_ADDRESSCRUNCHER,
   /*! file archiver is a linker file (V11) */
-  xadClientLinker =            (1UL<<XADCB_LINKER),
+  XADClientIsLinker = XADCF_LINKER,
   /*! master frees XAD strings (V12) */
-  xadClientFreeXADStrings =    (1UL<<XADCB_FREEXADSTRINGS),
+  XADClientFreesXADStrings = XADCF_FREEXADSTRINGS,
   /*! master frees xadSpecial  structures (V11) */
-  xadClientFreeSpecialInfo =   (1UL<<XADCB_FREESPECIALINFO),
+  XADClientFreesSpecialInfo = XADCF_FREESPECIALINFO,
   /*! master frees xadSkipInfo structures (V3) */
-  xadClientFreeSkipInfo =      (1UL<<XADCB_FREESKIPINFO),
+  XADClientFreesSkipInfo = XADCF_FREESKIPINFO,
   /*! master frees xadTextInfo structures (V2) */
-  xadClientFreeTextInfo =      (1UL<<XADCB_FREETEXTINFO),
+  XADClientFreesTextInfo = XADCF_FREETEXTINFO,
   /*! master frees xadTextInfo text block (V2) */
-  xadClientFreeTextInfoText =  (1UL<<XADCB_FREETEXTINFOTEXT),
+  XADClientFreesTextInfoBlocks = XADCF_FREETEXTINFOTEXT,
   /*! master frees xadFileInfo structures (V2) */
-  xadClientFreeFileInfo =      (1UL<<XADCB_FREEFILEINFO),
+  XADClientFreesFileInfo = XADCF_FREEFILEINFO,
   /*! master frees xadDiskInfo structures (V2) */
-  xadClientFreeDiskInfo =      (1UL<<XADCB_FREEDISKINFO),
+  XADClientFreesDiskInfo = XADCF_FREEDISKINFO,
 };
   
-/* The types 5 to 9 always need XADCB_FILEARCHIVER set also. These only specify
-the type of the archiver somewhat better. Do not mix real archivers and these
-single file data clients. */
+struct xadClient {
+  struct xadClient * xc_Next;
+  xadUINT16          xc_Version;    /*!< set to XADCLIENT_VERSION */
+  xadUINT16          xc_MasterVersion;
+  xadUINT16          xc_ClientVersion;
+  xadUINT16          xc_ClientRevision;
+  xadSize            xc_RecogSize;  /*!< needed size to recog the type */
+  XADClientFlags     xc_Flags;      /*!< see XADCF_xxx defines */
+  xadUINT32          xc_Identifier; /*!< ID of internal clients */
+  const char       * xc_ArchiverName;
+  xadBOOL         (* xc_RecogData)(xadSize size, const xadUINT8 *data,
+                  struct xadMasterBase *xadMasterBase);
+  xadERROR        (* xc_GetInfo)(struct xadArchiveInfo *ai,
+                  struct xadMasterBase *xadMasterBase);
+  xadERROR        (* xc_UnArchive)(struct xadArchiveInfo *ai,
+                  struct xadMasterBase *xadMasterBase);
+  void            (* xc_Free)(struct xadArchiveInfo *ai,
+                  struct xadMasterBase *xadMasterBase);
+};
+
+/* xc_RecogData returns 1 when recognized and 0 when not, all the others
+   return 0 when ok and XADERR values on error. xc_Free has no return
+   value.
+
+   Filesystem clients need to clear xc_RecogSize and xc_RecogData. The
+   recognition is automatically done by GetInfo. XADERR_FILESYSTEM is
+   returned in case of unknown format. If it is known detection should
+   go on and any other code may be returned, if it fails.
+   The field xc_ArchiverName means xc_FileSystemName for filesystem
+   clients.
+*/
 
 /************************************************************************
 *                                                                       *
@@ -1140,76 +1265,55 @@ client is replaced. */
 #define XADCID_DMS                      9000
 #define XADCID_DMSSFX                   9001
 
-struct xadClient {
-  struct xadClient * xc_Next;
-  xadUINT16          xc_Version;    /*!< set to XADCLIENT_VERSION */
-  xadUINT16          xc_MasterVersion;
-  xadUINT16          xc_ClientVersion;
-  xadUINT16          xc_ClientRevision;
-  xadSize            xc_RecogSize;  /*!< needed size to recog the type */
-  xadClientFlags     xc_Flags;      /*!< see XADCF_xxx defines */
-  xadUINT32          xc_Identifier; /*!< ID of internal clients */
-  const char       * xc_ArchiverName;
-  xadBOOL         (* xc_RecogData)(xadSize size, const xadUINT8 *data,
-                  struct xadMasterBase *xadMasterBase);
-  xadERROR        (* xc_GetInfo)(struct xadArchiveInfo *ai,
-                  struct xadMasterBase *xadMasterBase);
-  xadERROR        (* xc_UnArchive)(struct xadArchiveInfo *ai,
-                  struct xadMasterBase *xadMasterBase);
-  void            (* xc_Free)(struct xadArchiveInfo *ai,
-                  struct xadMasterBase *xadMasterBase);
-};
-
-
 /* XAD prototypes */
 
 #ifndef XAD_NO_PROTOTYPES
 /*** BEGIN auto-generated section (EXTERNAL VARARGS) */
-extern struct xadMasterBase *xadOpenLibrary( xadINT32 version );
-extern void xadCloseLibrary(struct xadMasterBase *);
-extern xadERROR xadAddDiskEntry(struct xadMasterBase *xadMasterBase, struct xadDiskInfo *di, struct xadArchiveInfo *ai, xadTag tag, ...);
-extern xadERROR xadAddDiskEntryA(struct xadMasterBase *xadMasterBase, struct xadDiskInfo *di, struct xadArchiveInfo *ai, xadTAGPTR tags);
-extern xadERROR xadAddFileEntry(struct xadMasterBase *xadMasterBase, struct xadFileInfo *fi, struct xadArchiveInfo *ai, xadTag tag, ...);
-extern xadERROR xadAddFileEntryA(struct xadMasterBase *xadMasterBase, struct xadFileInfo *fi, struct xadArchiveInfo *ai, xadTAGPTR tags);
-extern xadPTR xadAllocObject(struct xadMasterBase *xadMasterBase, xadUINT32 type, xadTag tag, ...);
-extern xadPTR xadAllocObjectA(struct xadMasterBase *xadMasterBase, xadUINT32 type, xadTAGPTR tags);
-extern xadPTR xadAllocVec(struct xadMasterBase *xadMasterBase, xadSize size, xadUINT32 flags);
-extern xadUINT16 xadCalcCRC16(struct xadMasterBase *xadMasterBase, xadUINT16 id, xadUINT16 init, xadSize size, const xadUINT8 *buffer);
-extern xadUINT32 xadCalcCRC32(struct xadMasterBase *xadMasterBase, xadUINT32 id, xadUINT32 init, xadSize size, const xadUINT8 *buffer);
-extern xadERROR xadConvertDates(struct xadMasterBase *xadMasterBase, xadTag tag, ...);
-extern xadERROR xadConvertDatesA(struct xadMasterBase *xadMasterBase, xadTAGPTR tags);
-extern xadSTRPTR xadConvertName(struct xadMasterBase *xadMasterBase, xadUINT32 charset, xadTag tag, ...);
-extern xadSTRPTR xadConvertNameA(struct xadMasterBase *xadMasterBase, xadUINT32 charset, xadTAGPTR tags);
-extern xadERROR xadConvertProtection(struct xadMasterBase *xadMasterBase, xadTag tag, ...);
-extern xadERROR xadConvertProtectionA(struct xadMasterBase *xadMasterBase, xadTAGPTR tags);
-extern void xadCopyMem(struct xadMasterBase *xadMasterBase, const void *s, xadPTR d, xadSize size);
-extern xadERROR xadDiskUnArc(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
-extern xadERROR xadDiskUnArcA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
-extern xadERROR xadFileUnArc(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
-extern xadERROR xadFileUnArcA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
-extern void xadFreeHookAccess(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
-extern void xadFreeHookAccessA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
-extern void xadFreeInfo(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai);
-extern void xadFreeObject(struct xadMasterBase *xadMasterBase, xadPTR object, xadTag tag, ...);
-extern void xadFreeObjectA(struct xadMasterBase *xadMasterBase, xadPTR object, xadTAGPTR tags);
-extern struct xadClient * xadGetClientInfo(struct xadMasterBase *xadMasterBase);
-extern xadSTRPTR xadGetDefaultName(struct xadMasterBase *xadMasterBase, xadTag tag, ...);
-extern xadSTRPTR xadGetDefaultNameA(struct xadMasterBase *xadMasterBase, xadTAGPTR tags);
-extern xadERROR xadGetDiskInfo(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
-extern xadERROR xadGetDiskInfoA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
-extern xadSTRPTR xadGetErrorText(struct xadMasterBase *xadMasterBase, xadERROR errnum);
-extern xadERROR xadGetFilename(struct xadMasterBase *xadMasterBase, xadUINT32 buffersize, xadSTRPTR buffer, const xadSTRING *path, const xadSTRING *name, xadTag tag, ...);
-extern xadERROR xadGetFilenameA(struct xadMasterBase *xadMasterBase, xadUINT32 buffersize, xadSTRPTR buffer, const xadSTRING *path, const xadSTRING *name, xadTAGPTR tags);
-extern xadERROR xadGetInfo(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
-extern xadERROR xadGetInfoA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
-extern xadERROR xadGetHookAccess(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
-extern xadERROR xadGetHookAccessA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
-extern struct xadSystemInfo * xadGetSystemInfo(struct xadMasterBase *xadMasterBase);
-extern xadERROR xadHookAccess(struct xadMasterBase *xadMasterBase, xadUINT32 command, xadSignSize data, xadPTR buffer, struct xadArchiveInfo *ai);
-extern xadERROR xadHookTagAccess(struct xadMasterBase *xadMasterBase, xadUINT32 command, xadSignSize data, xadPTR buffer, struct xadArchiveInfo *ai, xadTag tag, ...);
-extern xadERROR xadHookTagAccessA(struct xadMasterBase *xadMasterBase, xadUINT32 command, xadSignSize data, xadPTR buffer, struct xadArchiveInfo *ai, xadTAGPTR tags);
-extern struct xadClient * xadRecogFile(struct xadMasterBase *xadMasterBase, xadSize size, const void *mem, xadTag tag, ...);
-extern struct xadClient * xadRecogFileA(struct xadMasterBase *xadMasterBase, xadSize size, const void *mem, xadTAGPTR tags);
+XADEXTERN struct xadMasterBase *xadOpenLibrary( xadINT32 version );
+XADEXTERN void xadCloseLibrary(struct xadMasterBase *);
+XADEXTERN xadERROR xadAddDiskEntry(struct xadMasterBase *xadMasterBase, struct xadDiskInfo *di, struct xadArchiveInfo *ai, xadTag tag, ...);
+XADEXTERN xadERROR xadAddDiskEntryA(struct xadMasterBase *xadMasterBase, struct xadDiskInfo *di, struct xadArchiveInfo *ai, xadTAGPTR tags);
+XADEXTERN xadERROR xadAddFileEntry(struct xadMasterBase *xadMasterBase, struct xadFileInfo *fi, struct xadArchiveInfo *ai, xadTag tag, ...);
+XADEXTERN xadERROR xadAddFileEntryA(struct xadMasterBase *xadMasterBase, struct xadFileInfo *fi, struct xadArchiveInfo *ai, xadTAGPTR tags);
+XADEXTERN xadPTR xadAllocObject(struct xadMasterBase *xadMasterBase, xadUINT32 type, xadTag tag, ...);
+XADEXTERN xadPTR xadAllocObjectA(struct xadMasterBase *xadMasterBase, xadUINT32 type, xadTAGPTR tags);
+XADEXTERN xadPTR xadAllocVec(struct xadMasterBase *xadMasterBase, xadSize size, xadUINT32 flags);
+XADEXTERN xadUINT16 xadCalcCRC16(struct xadMasterBase *xadMasterBase, xadUINT16 id, xadUINT16 init, xadSize size, const xadUINT8 *buffer);
+XADEXTERN xadUINT32 xadCalcCRC32(struct xadMasterBase *xadMasterBase, xadUINT32 id, xadUINT32 init, xadSize size, const xadUINT8 *buffer);
+XADEXTERN xadERROR xadConvertDates(struct xadMasterBase *xadMasterBase, xadTag tag, ...);
+XADEXTERN xadERROR xadConvertDatesA(struct xadMasterBase *xadMasterBase, xadTAGPTR tags);
+XADEXTERN xadSTRPTR xadConvertName(struct xadMasterBase *xadMasterBase, xadUINT32 charset, xadTag tag, ...);
+XADEXTERN xadSTRPTR xadConvertNameA(struct xadMasterBase *xadMasterBase, xadUINT32 charset, xadTAGPTR tags);
+XADEXTERN xadERROR xadConvertProtection(struct xadMasterBase *xadMasterBase, xadTag tag, ...);
+XADEXTERN xadERROR xadConvertProtectionA(struct xadMasterBase *xadMasterBase, xadTAGPTR tags);
+XADEXTERN void xadCopyMem(struct xadMasterBase *xadMasterBase, const void *s, xadPTR d, xadSize size);
+XADEXTERN xadERROR xadDiskUnArc(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
+XADEXTERN xadERROR xadDiskUnArcA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
+XADEXTERN xadERROR xadFileUnArc(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
+XADEXTERN xadERROR xadFileUnArcA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
+XADEXTERN void xadFreeHookAccess(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
+XADEXTERN void xadFreeHookAccessA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
+XADEXTERN void xadFreeInfo(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai);
+XADEXTERN void xadFreeObject(struct xadMasterBase *xadMasterBase, xadPTR object, xadTag tag, ...);
+XADEXTERN void xadFreeObjectA(struct xadMasterBase *xadMasterBase, xadPTR object, xadTAGPTR tags);
+XADEXTERN struct xadClient * xadGetClientInfo(struct xadMasterBase *xadMasterBase);
+XADEXTERN xadSTRPTR xadGetDefaultName(struct xadMasterBase *xadMasterBase, xadTag tag, ...);
+XADEXTERN xadSTRPTR xadGetDefaultNameA(struct xadMasterBase *xadMasterBase, xadTAGPTR tags);
+XADEXTERN xadERROR xadGetDiskInfo(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
+XADEXTERN xadERROR xadGetDiskInfoA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
+XADEXTERN xadSTRPTR xadGetErrorText(struct xadMasterBase *xadMasterBase, xadERROR errnum);
+XADEXTERN xadERROR xadGetFilename(struct xadMasterBase *xadMasterBase, xadUINT32 buffersize, xadSTRPTR buffer, const xadSTRING *path, const xadSTRING *name, xadTag tag, ...);
+XADEXTERN xadERROR xadGetFilenameA(struct xadMasterBase *xadMasterBase, xadUINT32 buffersize, xadSTRPTR buffer, const xadSTRING *path, const xadSTRING *name, xadTAGPTR tags);
+XADEXTERN xadERROR xadGetInfo(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
+XADEXTERN xadERROR xadGetInfoA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
+XADEXTERN xadERROR xadGetHookAccess(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTag tag, ...);
+XADEXTERN xadERROR xadGetHookAccessA(struct xadMasterBase *xadMasterBase, struct xadArchiveInfo *ai, xadTAGPTR tags);
+XADEXTERN struct xadSystemInfo * xadGetSystemInfo(struct xadMasterBase *xadMasterBase);
+XADEXTERN xadERROR xadHookAccess(struct xadMasterBase *xadMasterBase, xadHookAccessCommands command, xadSignSize data, xadPTR buffer, struct xadArchiveInfo *ai);
+XADEXTERN xadERROR xadHookTagAccess(struct xadMasterBase *xadMasterBase, xadUINT32 command, xadSignSize data, xadPTR buffer, struct xadArchiveInfo *ai, xadTag tag, ...);
+XADEXTERN xadERROR xadHookTagAccessA(struct xadMasterBase *xadMasterBase, xadUINT32 command, xadSignSize data, xadPTR buffer, struct xadArchiveInfo *ai, xadTAGPTR tags);
+XADEXTERN struct xadClient * xadRecogFile(struct xadMasterBase *xadMasterBase, xadSize size, const void *mem, xadTag tag, ...);
+XADEXTERN struct xadClient * xadRecogFileA(struct xadMasterBase *xadMasterBase, xadSize size, const void *mem, xadTAGPTR tags);
 /*** END auto-generated section */
 #endif
 

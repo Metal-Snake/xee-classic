@@ -6,7 +6,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// In this case, only -encoding wll be valid and -MIMECharset will be invalid.
 extern NSString * const	UniversalDetectorUseMacRomanHeuristic;
 
-typedef NS_OPTIONS(signed char, UDLanguageFilter) {
+typedef NS_OPTIONS(uint32_t, UDLanguageFilter) {
 	UDLanguageChineseSimplified = 1 << 0,
 	UDLanguageChineseTraditional = 1 << 1,
 	UDLanguageJapanese = 1 << 2,
@@ -23,14 +23,6 @@ typedef NS_OPTIONS(signed char, UDLanguageFilter) {
 };
 
 @interface UniversalDetector:NSObject
-#if __i386__
-{
-	void *detectorPtr;
-	BOOL possiblyMacRoman;
-	float confidence;
-	NSString *charsetName;
-}
-#endif
 
 +(instancetype)detector NS_SWIFT_UNAVAILABLE("Use UniversalDetector() instead");
 +(instancetype)detectorWithFilter:(UDLanguageFilter)aFilter NS_SWIFT_UNAVAILABLE("Use UniversalDetector(filter:) instead");
@@ -50,7 +42,7 @@ typedef NS_OPTIONS(signed char, UDLanguageFilter) {
 
 @property (nonatomic, readonly, getter=isDone) BOOL done;
 @property (nonatomic, copy, readonly, nullable) NSString *MIMECharset;
-@property (nonatomic, readonly) NSStringEncoding encoding;
+@property (nonatomic, readonly) NSStringEncoding encoding NS_REFINED_FOR_SWIFT;
 @property (nonatomic, readonly) float confidence;
 @property (nonatomic, readonly) UDLanguageFilter languageFilter;
 
