@@ -1,0 +1,21 @@
+
+/* Class = "NSWindow"; title = "Xee"; ObjectID = "5"; */
+"5.title" = "Xee";
+
+/* Class = "NSMenu"; title = "Nabídka"; ObjectID = "172"; */
+"172.title" = "Nabídka";
+
+/* Class = "NSMenuItem"; title = "Otevřít v programu Finder"; ObjectID = "173"; */
+"173.title" = "Otevřít v programu Finder";
+
+/* Class = "NSMenuItem"; title = "Odstranit ze seznamu"; ObjectID = "174"; */
+"174.title" = "Odstranit ze seznamu";
+
+/* Class = "NSMenuItem"; title = "Procházet obrázky"; ObjectID = "196"; */
+"196.title" = "Procházet obrázky";
+
+/* Class = "NSSegmentedCell"; 253.ibShadowedLabels[0] = "Kopírovat soubor"; ObjectID = "253"; */
+"253.ibShadowedLabels[0]" = "Kopírovat soubor";
+
+/* Class = "NSSegmentedCell"; 253.ibShadowedLabels[1] = "Přesunout soubor"; ObjectID = "253"; */
+"253.ibShadowedLabels[1]" = "Přesunout soubor";

@@ -1,0 +1,21 @@
+
+/* Class = "NSWindow"; title = "Xee"; ObjectID = "5"; */
+"5.title" = "Xee";
+
+/* Class = "NSMenu"; title = "菜单"; ObjectID = "172"; */
+"172.title" = "菜单";
+
+/* Class = "NSMenuItem"; title = "在Finder中打开"; ObjectID = "173"; */
+"173.title" = "在Finder中打开";
+
+/* Class = "NSMenuItem"; title = "从列表中移去"; ObjectID = "174"; */
+"174.title" = "从列表中移去";
+
+/* Class = "NSMenuItem"; title = "浏览图像"; ObjectID = "196"; */
+"196.title" = "浏览图像";
+
+/* Class = "NSSegmentedCell"; 253.ibShadowedLabels[0] = "复制文件"; ObjectID = "253"; */
+"253.ibShadowedLabels[0]" = "复制文件";
+
+/* Class = "NSSegmentedCell"; 253.ibShadowedLabels[1] = "移动文件"; ObjectID = "253"; */
+"253.ibShadowedLabels[1]" = "移动文件";

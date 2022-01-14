@@ -1,0 +1,51 @@
+
+/* Class = "NSBox"; title = "Box"; ObjectID = "12"; */
+"12.title" = "Box";
+
+/* Class = "NSButtonCell"; title = "Zrušit"; ObjectID = "46"; */
+"46.title" = "Zrušit";
+
+/* Class = "NSButtonCell"; title = "Nahradit"; ObjectID = "47"; */
+"47.title" = "Nahradit";
+
+/* Class = "NSTextFieldCell"; title = "Systémové písmo textu"; ObjectID = "48"; */
+"48.title" = "Systémové písmo textu";
+
+/* Class = "NSTextFieldCell"; title = "Nové jméno:"; ObjectID = "50"; */
+"50.title" = "Nové jméno:";
+
+/* Class = "NSButtonCell"; title = "Přejmenovat"; ObjectID = "51"; */
+"51.title" = "Přejmenovat";
+
+/* Class = "NSTextFieldCell"; title = "Formát:"; ObjectID = "52"; */
+"52.title" = "Formát:";
+
+/* Class = "NSTextFieldCell"; title = "Velikost:"; ObjectID = "53"; */
+"53.title" = "Velikost:";
+
+/* Class = "NSTextFieldCell"; title = "Změněno:"; ObjectID = "54"; */
+"54.title" = "Změněno:";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "55"; */
+"55.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "56"; */
+"56.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "57"; */
+"57.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "58"; */
+"58.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "59"; */
+"59.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "60"; */
+"60.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "Stávající soubor"; ObjectID = "61"; */
+"61.title" = "Stávající soubor";
+
+/* Class = "NSTextFieldCell"; title = "Nový soubor"; ObjectID = "62"; */
+"62.title" = "Nový soubor";

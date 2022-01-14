@@ -1,5 +1,5 @@
 #import "XeeFileSource.h"
-#import "PDFStream.h"
+#import <XADMaster/PDF/PDFStream.h>
 
 @interface XeePDFSource : XeeListSource {
 	NSString *filename;

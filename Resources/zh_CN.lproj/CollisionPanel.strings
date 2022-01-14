@@ -1,0 +1,51 @@
+
+/* Class = "NSBox"; title = "Box"; ObjectID = "12"; */
+"12.title" = "Box";
+
+/* Class = "NSButtonCell"; title = "取消"; ObjectID = "46"; */
+"46.title" = "取消";
+
+/* Class = "NSButtonCell"; title = "替换"; ObjectID = "47"; */
+"47.title" = "替换";
+
+/* Class = "NSTextFieldCell"; title = "系统字体文本"; ObjectID = "48"; */
+"48.title" = "系统字体文本";
+
+/* Class = "NSTextFieldCell"; title = "假项"; ObjectID = "50"; */
+"50.title" = "假项";
+
+/* Class = "NSTextFieldCell"; title = "当前文件"; ObjectID = "51"; */
+"51.title" = "当前文件";
+
+/* Class = "NSTextFieldCell"; title = "假项"; ObjectID = "52"; */
+"52.title" = "假项";
+
+/* Class = "NSTextFieldCell"; title = "假项"; ObjectID = "53"; */
+"53.title" = "假项";
+
+/* Class = "NSTextFieldCell"; title = "新文件"; ObjectID = "54"; */
+"54.title" = "新文件";
+
+/* Class = "NSTextFieldCell"; title = "格式："; ObjectID = "55"; */
+"55.title" = "格式：";
+
+/* Class = "NSTextFieldCell"; title = "假项"; ObjectID = "56"; */
+"56.title" = "假项";
+
+/* Class = "NSTextFieldCell"; title = "假项"; ObjectID = "57"; */
+"57.title" = "假项";
+
+/* Class = "NSTextFieldCell"; title = "假项"; ObjectID = "58"; */
+"58.title" = "假项";
+
+/* Class = "NSTextFieldCell"; title = "文件大小："; ObjectID = "59"; */
+"59.title" = "文件大小：";
+
+/* Class = "NSTextFieldCell"; title = "修改："; ObjectID = "60"; */
+"60.title" = "修改：";
+
+/* Class = "NSTextFieldCell"; title = "新名称："; ObjectID = "61"; */
+"61.title" = "新名称：";
+
+/* Class = "NSButtonCell"; title = "重命名"; ObjectID = "62"; */
+"62.title" = "重命名";

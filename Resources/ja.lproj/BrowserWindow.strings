@@ -1,0 +1,21 @@
+
+/* Class = "NSWindow"; title = "Xee"; ObjectID = "5"; */
+"5.title" = "Xee";
+
+/* Class = "NSMenu"; title = "メニュー"; ObjectID = "172"; */
+"172.title" = "メニュー";
+
+/* Class = "NSMenuItem"; title = "Finder で開く"; ObjectID = "173"; */
+"173.title" = "Finder で開く";
+
+/* Class = "NSMenuItem"; title = "リストから削除"; ObjectID = "174"; */
+"174.title" = "リストから削除";
+
+/* Class = "NSMenuItem"; title = "イメージをブラウズ"; ObjectID = "196"; */
+"196.title" = "イメージをブラウズ";
+
+/* Class = "NSSegmentedCell"; 253.ibShadowedLabels[0] = "ファイルをコピー"; ObjectID = "253"; */
+"253.ibShadowedLabels[0]" = "ファイルをコピー";
+
+/* Class = "NSSegmentedCell"; 253.ibShadowedLabels[1] = "ファイルを移動"; ObjectID = "253"; */
+"253.ibShadowedLabels[1]" = "ファイルを移動";

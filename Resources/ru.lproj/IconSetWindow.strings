@@ -1,0 +1,12 @@
+
+/* Class = "NSWindow"; title = "Установка набора иконок"; ObjectID = "5"; */
+"5.title" = "Установка набора иконок";
+
+/* Class = "NSTextFieldCell"; title = "Вы хотите заменить иконки, используемые Xee, данным набором иконок?"; ObjectID = "16"; */
+"16.title" = "Вы хотите заменить иконки, используемые Xee, данным набором иконок?";
+
+/* Class = "NSButtonCell"; title = "Отмена"; ObjectID = "17"; */
+"17.title" = "Отмена";
+
+/* Class = "NSButtonCell"; title = "Установить"; ObjectID = "19"; */
+"19.title" = "Установить";

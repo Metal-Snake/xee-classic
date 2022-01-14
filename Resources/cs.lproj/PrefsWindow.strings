@@ -1,0 +1,162 @@
+
+/* Class = "NSWindow"; title = "Předvolby Xee"; ObjectID = "388"; */
+"388.title" = "Předvolby Xee";
+
+/* Class = "NSTabViewItem"; label = "Hlavní"; ObjectID = "393"; */
+"393.label" = "Hlavní";
+
+/* Class = "NSButtonCell"; title = "Použít jedno okno"; ObjectID = "399"; */
+"399.title" = "Použít jedno okno";
+
+/* Class = "NSButtonCell"; title = "Použít jedno okno na složku"; ObjectID = "400"; */
+"400.title" = "Použít jedno okno na složku";
+
+/* Class = "NSButtonCell"; title = "Vždy otevírat nové okno"; ObjectID = "401"; */
+"401.title" = "Vždy otevírat nové okno";
+
+/* Class = "NSTabViewItem"; label = "Rozšířené"; ObjectID = "541"; */
+"541.label" = "Rozšířené";
+
+/* Class = "NSButtonCell"; title = "Použít YUV (nepřesné, menší spotřeba paměti)"; ObjectID = "545"; */
+"545.title" = "Použít YUV (nepřesné, menší spotřeba paměti)";
+
+/* Class = "NSButtonCell"; title = "Použít RGB (přesné, větší spotřeba paměti)"; ObjectID = "546"; */
+"546.title" = "Použít RGB (přesné, větší spotřeba paměti)";
+
+/* Class = "NSTabViewItem"; label = "Klávesnice"; ObjectID = "584"; */
+"584.label" = "Klávesnice";
+
+/* Class = "NSButtonCell"; title = "Vždy přizpůsobit rozměr okna jak je třeba"; ObjectID = "621"; */
+"621.title" = "Vždy přizpůsobit rozměr okna jak je třeba";
+
+/* Class = "NSButtonCell"; title = "Nepřizpůsobovat při zobrazení řádku nástrojů"; ObjectID = "622"; */
+"622.title" = "Nepřizpůsobovat při zobrazení řádku nástrojů";
+
+/* Class = "NSButtonCell"; title = "Nikdy nepřizpůsobovat"; ObjectID = "623"; */
+"623.title" = "Nikdy nepřizpůsobovat";
+
+/* Class = "NSTabViewItem"; label = "Formáty"; ObjectID = "633"; */
+"633.label" = "Formáty";
+
+/* Class = "NSTableColumn"; headerCell.title = "Formát souboru"; ObjectID = "637"; */
+"637.headerCell.title" = "Formát souboru";
+
+/* Class = "NSTableColumn"; headerCell.title = "Přípony"; ObjectID = "642"; */
+"642.headerCell.title" = "Přípony";
+
+/* Class = "NSTableColumn"; headerCell.title = "Akce"; ObjectID = "671"; */
+"671.headerCell.title" = "Akce";
+
+/* Class = "NSTableColumn"; headerCell.title = "Klávesové zkratky"; ObjectID = "672"; */
+"672.headerCell.title" = "Klávesové zkratky";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Přidat novou kl. zkratku aktuálně vybrané akci."; ObjectID = "704"; */
+"704.ibShadowedToolTip" = "Přidat novou kl. zkratku aktuálně vybrané akci.";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Odstranit aktuálně vybranou kl. zkratku."; ObjectID = "705"; */
+"705.ibShadowedToolTip" = "Odstranit aktuálně vybranou kl. zkratku.";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Nastavit výchozí kl. zkratku aktuálně vybrané akci."; ObjectID = "706"; */
+"706.ibShadowedToolTip" = "Nastavit výchozí kl. zkratku aktuálně vybrané akci.";
+
+/* Class = "NSButtonCell"; title = "Automatická orientace obrázku"; ObjectID = "847"; */
+"847.title" = "Automatická orientace obrázku";
+
+/* Class = "NSButtonCell"; title = "Nepoužívat automatickou orientaci obrázku"; ObjectID = "848"; */
+"848.title" = "Nepoužívat automatickou orientaci obrázku";
+
+/* Class = "NSButtonCell"; title = "Prochází obrázky"; ObjectID = "887"; */
+"887.title" = "Prochází obrázky";
+
+/* Class = "NSButtonCell"; title = "Pohybuje obrázkem"; ObjectID = "888"; */
+"888.title" = "Pohybuje obrázkem";
+
+/* Class = "NSMenu"; title = "OtherViews"; ObjectID = "964"; */
+"964.title" = "OtherViews";
+
+/* Class = "NSMenuItem"; title = "Podle velikosti"; ObjectID = "965"; */
+"965.title" = "Podle velikosti";
+
+/* Class = "NSMenuItem"; title = "Podle jména souboru"; ObjectID = "966"; */
+"966.title" = "Podle jména souboru";
+
+/* Class = "NSMenuItem"; title = "Podle data"; ObjectID = "967"; */
+"967.title" = "Podle data";
+
+/* Class = "NSMenuItem"; title = "Stejné jako v programu Finder"; ObjectID = "968"; */
+"968.title" = "Stejné jako v programu Finder";
+
+/* Class = "NSTextFieldCell"; title = "Otevírá se okno:"; ObjectID = "1067"; */
+"1067.title" = "Otevírá se okno:";
+
+/* Class = "NSTextFieldCell"; title = "Přizpůsobuje se okno:"; ObjectID = "1068"; */
+"1068.title" = "Přizpůsobuje se okno:";
+
+/* Class = "NSTextFieldCell"; title = "Barvy:"; ObjectID = "1069"; */
+"1069.title" = "Barvy:";
+
+/* Class = "NSTextFieldCell"; title = "Pozadí okna"; ObjectID = "1070"; */
+"1070.title" = "Pozadí okna";
+
+/* Class = "NSTextFieldCell"; title = "Výchozí pozadí obrázku"; ObjectID = "1071"; */
+"1071.title" = "Výchozí pozadí obrázku";
+
+/* Class = "NSTextFieldCell"; title = "Pozadí celoobrazovkového režimu"; ObjectID = "1072"; */
+"1072.title" = "Pozadí celoobrazovkového režimu";
+
+/* Class = "NSTextFieldCell"; title = "Kolečko myši:"; ObjectID = "1073"; */
+"1073.title" = "Kolečko myši:";
+
+/* Class = "NSTextFieldCell"; title = "Načítá se JPEG:"; ObjectID = "1074"; */
+"1074.title" = "Načítá se JPEG:";
+
+/* Class = "NSTextFieldCell"; title = "Načítá se IFF-ILBM:"; ObjectID = "1075"; */
+"1075.title" = "Načítá se IFF-ILBM:";
+
+/* Class = "NSButtonCell"; title = "Použít průhlednou barvu"; ObjectID = "1076"; */
+"1076.title" = "Použít průhlednou barvu";
+
+/* Class = "NSButtonCell"; title = "Použít masku průhlednosti"; ObjectID = "1077"; */
+"1077.title" = "Použít masku průhlednosti";
+
+/* Class = "NSTextFieldCell"; title = "Načítá se PNG:"; ObjectID = "1078"; */
+"1078.title" = "Načítá se PNG:";
+
+/* Class = "NSButtonCell"; title = "Načítat 16bitová data (šetří paměť)"; ObjectID = "1079"; */
+"1079.title" = "Načítat 16bitová data (šetří paměť)";
+
+/* Class = "NSTextFieldCell"; title = "Orientace obrázku:"; ObjectID = "1080"; */
+"1080.title" = "Orientace obrázku:";
+
+/* Class = "NSTextFieldCell"; title = "Výchozí třídění:"; ObjectID = "1081"; */
+"1081.title" = "Výchozí třídění:";
+
+/* Class = "NSTextFieldCell"; title = "Přesouvejte ikony klávesových zkratek metodou Táhni a pusť."; ObjectID = "1086"; */
+"1086.title" = "Přesouvejte ikony klávesových zkratek metodou Táhni a pusť.";
+
+/* Class = "NSTextFieldCell"; title = "Použít Xee pro otevírání těchto typů souborů:\n"; ObjectID = "1087"; */
+"1087.title" = "Použít Xee pro otevírání těchto typů souborů:\n";
+
+/* Class = "NSButtonCell"; title = "Vybrat vše"; ObjectID = "1088"; */
+"1088.title" = "Vybrat vše";
+
+/* Class = "NSButtonCell"; title = "Nevybrat nic"; ObjectID = "1089"; */
+"1089.title" = "Nevybrat nic";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
+"1090.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1091"; */
+"1091.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1092"; */
+"1092.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1093"; */
+"1093.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1094"; */
+"1094.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Quit application when last window is closed"; ObjectID = "2I5-fc-czJ"; */
+"2I5-fc-czJ.title" = "Quit application when last window is closed";

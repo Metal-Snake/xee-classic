@@ -1,0 +1,51 @@
+
+/* Class = "NSBox"; title = "Box"; ObjectID = "12"; */
+"12.title" = "Box";
+
+/* Class = "NSButtonCell"; title = "キャンセル"; ObjectID = "46"; */
+"46.title" = "キャンセル";
+
+/* Class = "NSButtonCell"; title = "置換"; ObjectID = "47"; */
+"47.title" = "置換";
+
+/* Class = "NSTextFieldCell"; title = "System Font Text"; ObjectID = "48"; */
+"48.title" = "System Font Text";
+
+/* Class = "NSTextFieldCell"; title = "新規ファイル名："; ObjectID = "50"; */
+"50.title" = "新規ファイル名：";
+
+/* Class = "NSButtonCell"; title = "名前を変更"; ObjectID = "51"; */
+"51.title" = "名前を変更";
+
+/* Class = "NSTextFieldCell"; title = "形式："; ObjectID = "52"; */
+"52.title" = "形式：";
+
+/* Class = "NSTextFieldCell"; title = "サイズ："; ObjectID = "53"; */
+"53.title" = "サイズ：";
+
+/* Class = "NSTextFieldCell"; title = "変更日："; ObjectID = "54"; */
+"54.title" = "変更日：";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "55"; */
+"55.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "56"; */
+"56.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "57"; */
+"57.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "58"; */
+"58.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "59"; */
+"59.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "60"; */
+"60.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "既存のファイル"; ObjectID = "61"; */
+"61.title" = "既存のファイル";
+
+/* Class = "NSTextFieldCell"; title = "新規ファイル"; ObjectID = "62"; */
+"62.title" = "新規ファイル";

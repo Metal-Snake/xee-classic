@@ -1,0 +1,162 @@
+
+/* Class = "NSWindow"; title = "Xee 環境設定"; ObjectID = "388"; */
+"388.title" = "Xee 環境設定";
+
+/* Class = "NSTabViewItem"; label = "一般"; ObjectID = "393"; */
+"393.label" = "一般";
+
+/* Class = "NSButtonCell"; title = "単一ウインドウを使用"; ObjectID = "399"; */
+"399.title" = "単一ウインドウを使用";
+
+/* Class = "NSButtonCell"; title = "1 フォルダ毎に 1 ウインドウ"; ObjectID = "400"; */
+"400.title" = "1 フォルダ毎に 1 ウインドウ";
+
+/* Class = "NSButtonCell"; title = "常に新規ウインドウを開く"; ObjectID = "401"; */
+"401.title" = "常に新規ウインドウを開く";
+
+/* Class = "NSTabViewItem"; label = "詳細設定"; ObjectID = "541"; */
+"541.label" = "詳細設定";
+
+/* Class = "NSButtonCell"; title = "YUV を使用（正確さに劣る、メモリ使用量：少）"; ObjectID = "545"; */
+"545.title" = "YUV を使用（正確さに劣る、メモリ使用量：少）";
+
+/* Class = "NSButtonCell"; title = "RGB を使用（より正確、メモリ使用量：多）"; ObjectID = "546"; */
+"546.title" = "RGB を使用（より正確、メモリ使用量：多）";
+
+/* Class = "NSTabViewItem"; label = "キーボード"; ObjectID = "584"; */
+"584.label" = "キーボード";
+
+/* Class = "NSButtonCell"; title = "常に必要に応じてリサイズ"; ObjectID = "621"; */
+"621.title" = "常に必要に応じてリサイズ";
+
+/* Class = "NSButtonCell"; title = "ツールバー使用時はリサイズしない"; ObjectID = "622"; */
+"622.title" = "ツールバー使用時はリサイズしない";
+
+/* Class = "NSButtonCell"; title = "ウインドウをリサイズしない"; ObjectID = "623"; */
+"623.title" = "ウインドウをリサイズしない";
+
+/* Class = "NSTabViewItem"; label = "形式"; ObjectID = "633"; */
+"633.label" = "形式";
+
+/* Class = "NSTableColumn"; headerCell.title = "ファイルの形式"; ObjectID = "637"; */
+"637.headerCell.title" = "ファイルの形式";
+
+/* Class = "NSTableColumn"; headerCell.title = "拡張子"; ObjectID = "642"; */
+"642.headerCell.title" = "拡張子";
+
+/* Class = "NSTableColumn"; headerCell.title = "アクション"; ObjectID = "671"; */
+"671.headerCell.title" = "アクション";
+
+/* Class = "NSTableColumn"; headerCell.title = "ショートカット"; ObjectID = "672"; */
+"672.headerCell.title" = "ショートカット";
+
+/* Class = "NSButton"; ibShadowedToolTip = "選択されたアクションに新規ショートカットキーを割り当てます。"; ObjectID = "704"; */
+"704.ibShadowedToolTip" = "選択されたアクションに新規ショートカットキーを割り当てます。";
+
+/* Class = "NSButton"; ibShadowedToolTip = "選択したショートカットキーを削除します。"; ObjectID = "705"; */
+"705.ibShadowedToolTip" = "選択したショートカットキーを削除します。";
+
+/* Class = "NSButton"; ibShadowedToolTip = "選択されたアクションのショートカットキーを省略時設定に戻します。"; ObjectID = "706"; */
+"706.ibShadowedToolTip" = "選択されたアクションのショートカットキーを省略時設定に戻します。";
+
+/* Class = "NSButtonCell"; title = "表示方向を自動設定"; ObjectID = "847"; */
+"847.title" = "表示方向を自動設定";
+
+/* Class = "NSButtonCell"; title = "表示方向を自動設定しない"; ObjectID = "848"; */
+"848.title" = "表示方向を自動設定しない";
+
+/* Class = "NSButtonCell"; title = "イメージをブラウズ"; ObjectID = "887"; */
+"887.title" = "イメージをブラウズ";
+
+/* Class = "NSButtonCell"; title = "イメージをスクロール"; ObjectID = "888"; */
+"888.title" = "イメージをスクロール";
+
+/* Class = "NSMenu"; title = "OtherViews"; ObjectID = "964"; */
+"964.title" = "OtherViews";
+
+/* Class = "NSMenuItem"; title = "サイズ"; ObjectID = "965"; */
+"965.title" = "サイズ";
+
+/* Class = "NSMenuItem"; title = "ファイル名"; ObjectID = "966"; */
+"966.title" = "ファイル名";
+
+/* Class = "NSMenuItem"; title = "日付"; ObjectID = "967"; */
+"967.title" = "日付";
+
+/* Class = "NSMenuItem"; title = "Finder 表示に合わせる"; ObjectID = "968"; */
+"968.title" = "Finder 表示に合わせる";
+
+/* Class = "NSTextFieldCell"; title = "ウインドウの開き方："; ObjectID = "1067"; */
+"1067.title" = "ウインドウの開き方：";
+
+/* Class = "NSTextFieldCell"; title = "ウインドウのリサイズ："; ObjectID = "1068"; */
+"1068.title" = "ウインドウのリサイズ：";
+
+/* Class = "NSTextFieldCell"; title = "カラー："; ObjectID = "1069"; */
+"1069.title" = "カラー：";
+
+/* Class = "NSTextFieldCell"; title = "ウインドウのバックグラウンド"; ObjectID = "1070"; */
+"1070.title" = "ウインドウのバックグラウンド";
+
+/* Class = "NSTextFieldCell"; title = "省略時のイメージのバックグラウンド"; ObjectID = "1071"; */
+"1071.title" = "省略時のイメージのバックグラウンド";
+
+/* Class = "NSTextFieldCell"; title = "フルスクリーン時のバックグラウンド"; ObjectID = "1072"; */
+"1072.title" = "フルスクリーン時のバックグラウンド";
+
+/* Class = "NSTextFieldCell"; title = "スクロールホイール："; ObjectID = "1073"; */
+"1073.title" = "スクロールホイール：";
+
+/* Class = "NSTextFieldCell"; title = "JPEG の読み込み："; ObjectID = "1074"; */
+"1074.title" = "JPEG の読み込み：";
+
+/* Class = "NSTextFieldCell"; title = "IFF-ILBM の読み込み："; ObjectID = "1075"; */
+"1075.title" = "IFF-ILBM の読み込み：";
+
+/* Class = "NSButtonCell"; title = "透明カラーを使用"; ObjectID = "1076"; */
+"1076.title" = "透明カラーを使用";
+
+/* Class = "NSButtonCell"; title = "マスクを透明カラーに使用"; ObjectID = "1077"; */
+"1077.title" = "マスクを透明カラーに使用";
+
+/* Class = "NSTextFieldCell"; title = "PNG の読み込み："; ObjectID = "1078"; */
+"1078.title" = "PNG の読み込み：";
+
+/* Class = "NSButtonCell"; title = "16 ビットデータを削除（メモリ節約）"; ObjectID = "1079"; */
+"1079.title" = "16 ビットデータを削除（メモリ節約）";
+
+/* Class = "NSTextFieldCell"; title = "イメージの表示方向："; ObjectID = "1080"; */
+"1080.title" = "イメージの表示方向：";
+
+/* Class = "NSTextFieldCell"; title = "省略時の並び順："; ObjectID = "1081"; */
+"1081.title" = "省略時の並び順：";
+
+/* Class = "NSTextFieldCell"; title = "キーをドラッグ＆ドロップして割り当てを変更します。"; ObjectID = "1086"; */
+"1086.title" = "キーをドラッグ＆ドロップして割り当てを変更します。";
+
+/* Class = "NSTextFieldCell"; title = "下記形式のイメージを Xee で開く："; ObjectID = "1087"; */
+"1087.title" = "下記形式のイメージを Xee で開く：";
+
+/* Class = "NSButtonCell"; title = "すべてを選択"; ObjectID = "1088"; */
+"1088.title" = "すべてを選択";
+
+/* Class = "NSButtonCell"; title = "すべてを選択解除"; ObjectID = "1089"; */
+"1089.title" = "すべてを選択解除";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
+"1090.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1091"; */
+"1091.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1092"; */
+"1092.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1093"; */
+"1093.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1094"; */
+"1094.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Quit application when last window is closed"; ObjectID = "HIa-cp-Vwt"; */
+"HIa-cp-Vwt.title" = "Quit application when last window is closed";

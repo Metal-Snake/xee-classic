@@ -1,10 +1,53 @@
 #import "XeePDFSource.h"
-#import "PDFParser.h"
+#import <XADMaster/PDF/PDFParser.h>
 #import "XeeRawImage.h"
 #import "XeeIndexedRawImage.h"
 #import "XeeBitmapRawImage.h"
 #import "XeeJPEGLoader.h"
 #import "XeeImageIOLoader.h"
+
+@interface PDFStream (SimpleBools)
+@property (readonly, getter=isMask) BOOL mask;
+@property (readonly, getter=isBitmap) BOOL bitmap;
+@property (readonly, getter=isIndexed) BOOL indexed;
+@property (readonly, getter=isGrey) BOOL grey;
+@property (readonly, getter=isRGB) BOOL RGB;
+@property (readonly, getter=isCMYK) BOOL CMYK;
+@property (readonly, getter=isLab) BOOL lab;
+@end
+
+@implementation PDFStream (SimpleBools)
+
+- (BOOL)isMask {
+    return [self imageType] == PDFMaskImageType;
+}
+
+- (BOOL)isBitmap {
+    return [self isGrey] && [self imageBitsPerComponent] == 1;
+}
+
+- (BOOL)isIndexed {
+    return [self imageType] == PDFIndexedImageType;
+}
+
+- (BOOL)isGrey {
+    return [self imageType] == PDFGrayImageType;
+}
+
+- (BOOL)isRGB {
+    return [self imageType] == PDFRGBImageType;
+}
+
+- (BOOL)isCMYK {
+    return [self imageType] == PDFCMYKImageType;
+}
+
+- (BOOL)isLab {
+    return [self imageType] == PDFLabImageType;
+}
+
+@end
+
 
 static NSInteger XeePDFSortPages(id first, id second, void *context)
 {
@@ -184,14 +227,14 @@ static NSInteger XeePDFSortPages(id first, id second, void *context)
 {
 	NSDictionary *dict = [object dictionary];
 	XeeImage *newimage = nil;
-	NSArray *decode = [object decodeArray];
-	int bpc = [object bitsPerComponent];
+	NSArray *decode = [object imageDecodeArray];
+	int bpc = [object imageBitsPerComponent];
 
-	if ([object isJPEG]) {
+	if ([object isJPEGImage]) {
 		CSHandle *subhandle = [object JPEGHandle];
 		if (subhandle)
 			newimage = [[[XeeJPEGImage alloc] initWithHandle:subhandle] autorelease];
-	} else if ([object isJPEG2000]) {
+	} else if ([object isJPEG2000Image]) {
 		CSHandle *subhandle = [object JPEGHandle];
 		if (subhandle)
 			newimage = [[[XeeImageIOImage alloc] initWithHandle:subhandle] autorelease];
@@ -280,11 +323,11 @@ static NSInteger XeePDFSortPages(id first, id second, void *context)
 		}
 
 		[newimage setDepthLab:bpc alpha:NO];
-	} else if ([object isIndexed]) {
-		NSString *subcolourspace = [object subColourSpaceOrAlternate];
+	} else if ([object imageType] == PDFIndexedImageType) {
+		NSString *subcolourspace = [object imagePaletteColourSpaceName];
 		if ([subcolourspace isEqual:@"DeviceRGB"] || [subcolourspace isEqual:@"CalRGB"]) {
-			int colours = [object numberOfColours];
-			NSData *palettedata = [object paletteData];
+			NSInteger colours = [object numberOfImagePaletteColours];
+			NSData *palettedata = [object imagePaletteData];
 
 			if (palettedata) {
 				const uint8_t *palettebytes = [palettedata bytes];

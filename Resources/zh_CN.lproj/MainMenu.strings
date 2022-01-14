@@ -1,0 +1,351 @@
+
+/* Class = "NSMenuItem"; title = "全部调到前面"; ObjectID = "5"; */
+"5.title" = "全部调到前面";
+
+/* Class = "NSMenuItem"; title = "窗口"; ObjectID = "19"; */
+"19.title" = "窗口";
+
+/* Class = "NSMenuItem"; title = "最小化窗口"; ObjectID = "23"; */
+"23.title" = "最小化窗口";
+
+/* Class = "NSMenu"; title = "窗口"; ObjectID = "24"; */
+"24.title" = "窗口";
+
+/* Class = "NSMenu"; title = "主菜单"; ObjectID = "29"; */
+"29.title" = "主菜单";
+
+/* Class = "NSMenuItem"; title = "Xee"; ObjectID = "56"; */
+"56.title" = "Xee";
+
+/* Class = "NSMenu"; title = "Xee"; ObjectID = "57"; */
+"57.title" = "Xee";
+
+/* Class = "NSMenuItem"; title = "关于 Xee"; ObjectID = "58"; */
+"58.title" = "关于 Xee";
+
+/* Class = "NSMenuItem"; title = "打开…"; ObjectID = "72"; */
+"72.title" = "打开…";
+
+/* Class = "NSMenuItem"; title = "关闭"; ObjectID = "73"; */
+"73.title" = "关闭";
+
+/* Class = "NSMenuItem"; title = "存储为…"; ObjectID = "80"; */
+"80.title" = "存储为…";
+
+/* Class = "NSMenu"; title = "文件"; ObjectID = "81"; */
+"81.title" = "文件";
+
+/* Class = "NSMenuItem"; title = "文件"; ObjectID = "83"; */
+"83.title" = "文件";
+
+/* Class = "NSMenuItem"; title = "帮助"; ObjectID = "103"; */
+"103.title" = "帮助";
+
+/* Class = "NSMenu"; title = "帮助"; ObjectID = "106"; */
+"106.title" = "帮助";
+
+/* Class = "NSMenuItem"; title = "预置…"; ObjectID = "129"; */
+"129.title" = "预置…";
+
+/* Class = "NSMenu"; title = "服务"; ObjectID = "130"; */
+"130.title" = "服务";
+
+/* Class = "NSMenuItem"; title = "服务"; ObjectID = "131"; */
+"131.title" = "服务";
+
+/* Class = "NSMenuItem"; title = "隐藏 Xee"; ObjectID = "134"; */
+"134.title" = "隐藏 Xee";
+
+/* Class = "NSMenuItem"; title = "退出 Xee"; ObjectID = "136"; */
+"136.title" = "退出 Xee";
+
+/* Class = "NSMenuItem"; title = "隐藏其他"; ObjectID = "145"; */
+"145.title" = "隐藏其他";
+
+/* Class = "NSMenuItem"; title = "显示全部"; ObjectID = "150"; */
+"150.title" = "显示全部";
+
+/* Class = "NSMenuItem"; title = "缩放"; ObjectID = "203"; */
+"203.title" = "缩放";
+
+/* Class = "NSMenuItem"; title = "显示"; ObjectID = "231"; */
+"231.title" = "显示";
+
+/* Class = "NSMenu"; title = "显示"; ObjectID = "232"; */
+"232.title" = "显示";
+
+/* Class = "NSMenuItem"; title = "缩小"; ObjectID = "233"; */
+"233.title" = "缩小";
+
+/* Class = "NSMenuItem"; title = "放大"; ObjectID = "234"; */
+"234.title" = "放大";
+
+/* Class = "NSMenuItem"; title = "自动缩放"; ObjectID = "235"; */
+"235.title" = "自动缩放";
+
+/* Class = "NSMenu"; title = "自动缩放"; ObjectID = "236"; */
+"236.title" = "自动缩放";
+
+/* Class = "NSMenuItem"; title = "缩小以适应"; ObjectID = "237"; */
+"237.title" = "缩小以适应";
+
+/* Class = "NSMenuItem"; title = "放大以适应"; ObjectID = "238"; */
+"238.title" = "放大以适应";
+
+/* Class = "NSMenuItem"; title = "浏览"; ObjectID = "241"; */
+"241.title" = "浏览";
+
+/* Class = "NSMenu"; title = "浏览"; ObjectID = "242"; */
+"242.title" = "浏览";
+
+/* Class = "NSMenuItem"; title = "最后一张"; ObjectID = "243"; */
+"243.title" = "最后一张";
+
+/* Class = "NSMenuItem"; title = "第一张"; ObjectID = "244"; */
+"244.title" = "第一张";
+
+/* Class = "NSMenuItem"; title = "下一张图像"; ObjectID = "245"; */
+"245.title" = "下一张图像";
+
+/* Class = "NSMenuItem"; title = "上一张图像"; ObjectID = "246"; */
+"246.title" = "上一张图像";
+
+/* Class = "NSMenuItem"; title = "适应屏幕"; ObjectID = "251"; */
+"251.title" = "适应屏幕";
+
+/* Class = "NSMenuItem"; title = "实际大小"; ObjectID = "252"; */
+"252.title" = "实际大小";
+
+/* Class = "NSMenuItem"; title = "删除文件"; ObjectID = "294"; */
+"294.title" = "删除文件";
+
+/* Class = "NSMenuItem"; title = "在编辑器中打开"; ObjectID = "340"; */
+"340.title" = "在编辑器中打开";
+
+/* Class = "NSMenu"; title = "在编辑器中打开"; ObjectID = "341"; */
+"341.title" = "在编辑器中打开";
+
+/* Class = "NSMenuItem"; title = "在 Finder 中显示"; ObjectID = "367"; */
+"367.title" = "在 Finder 中显示";
+
+/* Class = "NSMenuItem"; title = "默认编辑器"; ObjectID = "371"; */
+"371.title" = "默认编辑器";
+
+/* Class = "NSMenuItem"; title = "拷贝文件"; ObjectID = "381"; */
+"381.title" = "拷贝文件";
+
+/* Class = "NSMenuItem"; title = "移动文件"; ObjectID = "385"; */
+"385.title" = "移动文件";
+
+/* Class = "NSMenuItem"; title = "重命名文件"; ObjectID = "421"; */
+"421.title" = "重命名文件";
+
+/* Class = "NSMenuItem"; title = "向前随机浏览"; ObjectID = "423"; */
+"423.title" = "向前随机浏览";
+
+/* Class = "NSMenuItem"; title = "随机浏览"; ObjectID = "425"; */
+"425.title" = "随机浏览";
+
+/* Class = "NSMenuItem"; title = "编辑"; ObjectID = "485"; */
+"485.title" = "编辑";
+
+/* Class = "NSMenu"; title = "编辑"; ObjectID = "486"; */
+"486.title" = "编辑";
+
+/* Class = "NSMenuItem"; title = "剪切"; ObjectID = "487"; */
+"487.title" = "剪切";
+
+/* Class = "NSMenuItem"; title = "拷贝"; ObjectID = "488"; */
+"488.title" = "拷贝";
+
+/* Class = "NSMenuItem"; title = "粘贴"; ObjectID = "493"; */
+"493.title" = "粘贴";
+
+/* Class = "NSMenuItem"; title = "论坛支持…"; ObjectID = "561"; */
+"561.title" = "论坛支持…";
+
+/* Class = "NSMenuItem"; title = "主页…"; ObjectID = "562"; */
+"562.title" = "主页…";
+
+/* Class = "NSMenuItem"; title = "隐藏工具栏"; ObjectID = "565"; */
+"565.title" = "隐藏工具栏";
+
+/* Class = "NSMenuItem"; title = "配置工具条…"; ObjectID = "566"; */
+"566.title" = "配置工具条…";
+
+/* Class = "NSMenuItem"; title = "隐藏状态栏"; ObjectID = "567"; */
+"567.title" = "隐藏状态栏";
+
+/* Class = "NSMenuItem"; title = "键盘迅捷…"; ObjectID = "579"; */
+"579.title" = "键盘迅捷…";
+
+/* Class = "NSMenuItem"; title = "跳过"; ObjectID = "652"; */
+"652.title" = "跳过";
+
+/* Class = "NSMenu"; title = "跳过"; ObjectID = "653"; */
+"653.title" = "跳过";
+
+/* Class = "NSMenuItem"; title = "向后退10张"; ObjectID = "654"; */
+"654.title" = "向后退10张";
+
+/* Class = "NSMenuItem"; title = "向后退100张"; ObjectID = "655"; */
+"655.title" = "向后退100张";
+
+/* Class = "NSMenuItem"; title = "向前进10张"; ObjectID = "656"; */
+"656.title" = "向前进10张";
+
+/* Class = "NSMenuItem"; title = "向前进100张"; ObjectID = "657"; */
+"657.title" = "向前进100张";
+
+/* Class = "NSMenuItem"; title = "全屏幕"; ObjectID = "719"; */
+"719.title" = "全屏幕";
+
+/* Class = "NSMenuItem"; title = "抗锯齿水平"; ObjectID = "762"; */
+"762.title" = "抗锯齿水平";
+
+/* Class = "NSMenu"; title = "抗锯齿水平"; ObjectID = "763"; */
+"763.title" = "抗锯齿水平";
+
+/* Class = "NSMenuItem"; title = "平滑, 低"; ObjectID = "764"; */
+"764.title" = "平滑, 低";
+
+/* Class = "NSMenuItem"; title = "平滑, 高"; ObjectID = "766"; */
+"766.title" = "平滑, 高";
+
+/* Class = "NSMenuItem"; title = "平滑, 中"; ObjectID = "767"; */
+"767.title" = "平滑, 中";
+
+/* Class = "NSMenuItem"; title = "无抗锯齿"; ObjectID = "769"; */
+"769.title" = "无抗锯齿";
+
+/* Class = "NSMenuItem"; title = "锐化, 低"; ObjectID = "775"; */
+"775.title" = "锐化, 低";
+
+/* Class = "NSMenuItem"; title = "锐化, 中"; ObjectID = "778"; */
+"778.title" = "锐化, 中";
+
+/* Class = "NSMenuItem"; title = "锐化, 高"; ObjectID = "780"; */
+"780.title" = "锐化, 高";
+
+/* Class = "NSMenuItem"; title = "(过高数值可能会"; ObjectID = "797"; */
+"797.title" = "(过高数值可能会";
+
+/* Class = "NSMenuItem"; title = "导致色彩不正)"; ObjectID = "798"; */
+"798.title" = "导致色彩不正)";
+
+/* Class = "NSMenuItem"; title = "显示简介"; ObjectID = "807"; */
+"807.title" = "显示简介";
+
+/* Class = "NSMenuItem"; title = "自动对焦"; ObjectID = "810"; */
+"810.title" = "自动对焦";
+
+/* Class = "NSMenuItem"; title = "顺时针旋转"; ObjectID = "812"; */
+"812.title" = "顺时针旋转";
+
+/* Class = "NSMenuItem"; title = "逆时针旋转"; ObjectID = "813"; */
+"813.title" = "逆时针旋转";
+
+/* Class = "NSMenuItem"; title = "旋转 180°"; ObjectID = "814"; */
+"814.title" = "旋转 180°";
+
+/* Class = "NSMenuItem"; title = "水平镜面对称"; ObjectID = "816"; */
+"816.title" = "水平镜面对称";
+
+/* Class = "NSMenuItem"; title = "垂直镜面对称"; ObjectID = "817"; */
+"817.title" = "垂直镜面对称";
+
+/* Class = "NSMenuItem"; title = "还原"; ObjectID = "825"; */
+"825.title" = "还原";
+
+/* Class = "NSMenuItem"; title = "重做"; ObjectID = "826"; */
+"826.title" = "重做";
+
+/* Class = "NSMenuItem"; title = "实际尺寸"; ObjectID = "829"; */
+"829.title" = "实际尺寸";
+
+/* Class = "NSMenuItem"; title = "存储"; ObjectID = "837"; */
+"837.title" = "存储";
+
+/* Class = "NSMenuItem"; title = "裁剪"; ObjectID = "842"; */
+"842.title" = "裁剪";
+
+/* Class = "NSMenuItem"; title = "记住缩放等级"; ObjectID = "852"; */
+"852.title" = "记住缩放等级";
+
+/* Class = "NSMenuItem"; title = "循环浏览"; ObjectID = "897"; */
+"897.title" = "循环浏览";
+
+/* Class = "NSMenuItem"; title = "下一帧"; ObjectID = "900"; */
+"900.title" = "下一帧";
+
+/* Class = "NSMenuItem"; title = "前一帧"; ObjectID = "901"; */
+"901.title" = "前一帧";
+
+/* Class = "NSMenuItem"; title = "定格动画"; ObjectID = "902"; */
+"902.title" = "定格动画";
+
+/* Class = "NSMenuItem"; title = "总是以全屏幕打开"; ObjectID = "918"; */
+"918.title" = "总是以全屏幕打开";
+
+/* Class = "NSMenuItem"; title = "幻灯片显示"; ObjectID = "922"; */
+"922.title" = "幻灯片显示";
+
+/* Class = "NSMenu"; title = "幻灯片显示"; ObjectID = "923"; */
+"923.title" = "幻灯片显示";
+
+/* Class = "NSMenuItem"; title = "2 秒钟"; ObjectID = "924"; */
+"924.title" = "2 秒钟";
+
+/* Class = "NSMenuItem"; title = "1 秒钟"; ObjectID = "925"; */
+"925.title" = "1 秒钟";
+
+/* Class = "NSMenuItem"; title = "运行"; ObjectID = "926"; */
+"926.title" = "运行";
+
+/* Class = "NSMenuItem"; title = "5 秒钟"; ObjectID = "928"; */
+"928.title" = "5 秒钟";
+
+/* Class = "NSMenuItem"; title = "20 秒"; ObjectID = "929"; */
+"929.title" = "20 秒";
+
+/* Class = "NSMenuItem"; title = "10 秒钟"; ObjectID = "930"; */
+"930.title" = "10 秒钟";
+
+/* Class = "NSMenuItem"; title = "30 秒钟"; ObjectID = "931"; */
+"931.title" = "30 秒钟";
+
+/* Class = "NSMenuItem"; title = "1 分钟"; ObjectID = "933"; */
+"933.title" = "1 分钟";
+
+/* Class = "NSMenuItem"; title = "其它…"; ObjectID = "934"; */
+"934.title" = "其它…";
+
+/* Class = "NSMenuItem"; title = "随机顺序"; ObjectID = "936"; */
+"936.title" = "随机顺序";
+
+/* Class = "NSMenuItem"; title = "排序"; ObjectID = "1046"; */
+"1046.title" = "排序";
+
+/* Class = "NSMenu"; title = "排序"; ObjectID = "1047"; */
+"1047.title" = "排序";
+
+/* Class = "NSMenuItem"; title = "按名称"; ObjectID = "1048"; */
+"1048.title" = "按名称";
+
+/* Class = "NSMenuItem"; title = "按日期"; ObjectID = "1049"; */
+"1049.title" = "按日期";
+
+/* Class = "NSMenuItem"; title = "按大小"; ObjectID = "1050"; */
+"1050.title" = "按大小";
+
+/* Class = "NSMenuItem"; title = "报告错误..."; ObjectID = "1060"; */
+"1060.title" = "报告错误...";
+
+/* Class = "NSMenuItem"; title = "光滑扩大范围图像"; ObjectID = "1071"; */
+"1071.title" = "光滑扩大范围图像";
+
+/* Class = "NSMenuItem"; title = "记住变焦位置"; ObjectID = "1082"; */
+"1082.title" = "记住变焦位置";
+
+/* Class = "NSMenuItem"; title = "打印…"; ObjectID = "4fx-B3-de2"; */
+"4fx-B3-de2.title" = "打印…";

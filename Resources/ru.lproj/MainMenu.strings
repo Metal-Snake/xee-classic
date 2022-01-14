@@ -1,0 +1,351 @@
+
+/* Class = "NSMenuItem"; title = "Все окна — на передний план"; ObjectID = "5"; */
+"5.title" = "Все окна — на передний план";
+
+/* Class = "NSMenuItem"; title = "Окно"; ObjectID = "19"; */
+"19.title" = "Окно";
+
+/* Class = "NSMenuItem"; title = "Убрать в Dock"; ObjectID = "23"; */
+"23.title" = "Убрать в Dock";
+
+/* Class = "NSMenu"; title = "Окно"; ObjectID = "24"; */
+"24.title" = "Окно";
+
+/* Class = "NSMenu"; title = "MainMenu"; ObjectID = "29"; */
+"29.title" = "MainMenu";
+
+/* Class = "NSMenuItem"; title = "Xee"; ObjectID = "56"; */
+"56.title" = "Xee";
+
+/* Class = "NSMenu"; title = "Xee"; ObjectID = "57"; */
+"57.title" = "Xee";
+
+/* Class = "NSMenuItem"; title = "О программе Xee"; ObjectID = "58"; */
+"58.title" = "О программе Xee";
+
+/* Class = "NSMenuItem"; title = "Открыть..."; ObjectID = "72"; */
+"72.title" = "Открыть...";
+
+/* Class = "NSMenuItem"; title = "Закрыть"; ObjectID = "73"; */
+"73.title" = "Закрыть";
+
+/* Class = "NSMenuItem"; title = "Сохранить как…"; ObjectID = "80"; */
+"80.title" = "Сохранить как…";
+
+/* Class = "NSMenu"; title = "Файл"; ObjectID = "81"; */
+"81.title" = "Файл";
+
+/* Class = "NSMenuItem"; title = "Файл"; ObjectID = "83"; */
+"83.title" = "Файл";
+
+/* Class = "NSMenuItem"; title = "Справка"; ObjectID = "103"; */
+"103.title" = "Справка";
+
+/* Class = "NSMenu"; title = "Справка"; ObjectID = "106"; */
+"106.title" = "Справка";
+
+/* Class = "NSMenuItem"; title = "Настройки…"; ObjectID = "129"; */
+"129.title" = "Настройки…";
+
+/* Class = "NSMenu"; title = "Сервисы"; ObjectID = "130"; */
+"130.title" = "Сервисы";
+
+/* Class = "NSMenuItem"; title = "Сервисы"; ObjectID = "131"; */
+"131.title" = "Сервисы";
+
+/* Class = "NSMenuItem"; title = "Скрыть Xee"; ObjectID = "134"; */
+"134.title" = "Скрыть Xee";
+
+/* Class = "NSMenuItem"; title = "Завершить Xee"; ObjectID = "136"; */
+"136.title" = "Завершить Xee";
+
+/* Class = "NSMenuItem"; title = "Скрыть остальные"; ObjectID = "145"; */
+"145.title" = "Скрыть остальные";
+
+/* Class = "NSMenuItem"; title = "Показать все"; ObjectID = "150"; */
+"150.title" = "Показать все";
+
+/* Class = "NSMenuItem"; title = "Изменить масштаб"; ObjectID = "203"; */
+"203.title" = "Изменить масштаб";
+
+/* Class = "NSMenuItem"; title = "Вид"; ObjectID = "231"; */
+"231.title" = "Вид";
+
+/* Class = "NSMenu"; title = "Вид"; ObjectID = "232"; */
+"232.title" = "Вид";
+
+/* Class = "NSMenuItem"; title = "Уменьшить"; ObjectID = "233"; */
+"233.title" = "Уменьшить";
+
+/* Class = "NSMenuItem"; title = "Увеличить"; ObjectID = "234"; */
+"234.title" = "Увеличить";
+
+/* Class = "NSMenuItem"; title = "Автоматическое увеличение"; ObjectID = "235"; */
+"235.title" = "Автоматическое увеличение";
+
+/* Class = "NSMenu"; title = "Автоматическое увеличение"; ObjectID = "236"; */
+"236.title" = "Автоматическое увеличение";
+
+/* Class = "NSMenuItem"; title = "Сжимать чтобы вписать в размер"; ObjectID = "237"; */
+"237.title" = "Сжимать чтобы вписать в размер";
+
+/* Class = "NSMenuItem"; title = "Увеличивать чтобы вписать в размер"; ObjectID = "238"; */
+"238.title" = "Увеличивать чтобы вписать в размер";
+
+/* Class = "NSMenuItem"; title = "Просмотр"; ObjectID = "241"; */
+"241.title" = "Просмотр";
+
+/* Class = "NSMenu"; title = "Просмотр"; ObjectID = "242"; */
+"242.title" = "Просмотр";
+
+/* Class = "NSMenuItem"; title = "Последнее изображение"; ObjectID = "243"; */
+"243.title" = "Последнее изображение";
+
+/* Class = "NSMenuItem"; title = "Первое изображение"; ObjectID = "244"; */
+"244.title" = "Первое изображение";
+
+/* Class = "NSMenuItem"; title = "Следующее изображение"; ObjectID = "245"; */
+"245.title" = "Следующее изображение";
+
+/* Class = "NSMenuItem"; title = "Предыдущее изображение"; ObjectID = "246"; */
+"246.title" = "Предыдущее изображение";
+
+/* Class = "NSMenuItem"; title = "Вписать в экран"; ObjectID = "251"; */
+"251.title" = "Вписать в экран";
+
+/* Class = "NSMenuItem"; title = "Реальный размер"; ObjectID = "252"; */
+"252.title" = "Реальный размер";
+
+/* Class = "NSMenuItem"; title = "Удалить файл"; ObjectID = "294"; */
+"294.title" = "Удалить файл";
+
+/* Class = "NSMenuItem"; title = "Открыть в редакторе"; ObjectID = "340"; */
+"340.title" = "Открыть в редакторе";
+
+/* Class = "NSMenu"; title = "Открыть в редакторе"; ObjectID = "341"; */
+"341.title" = "Открыть в редакторе";
+
+/* Class = "NSMenuItem"; title = "Показать в Finder"; ObjectID = "367"; */
+"367.title" = "Показать в Finder";
+
+/* Class = "NSMenuItem"; title = "Редактор по умолчанию"; ObjectID = "371"; */
+"371.title" = "Редактор по умолчанию";
+
+/* Class = "NSMenuItem"; title = "Копировать файл"; ObjectID = "381"; */
+"381.title" = "Копировать файл";
+
+/* Class = "NSMenuItem"; title = "Переместить файл"; ObjectID = "385"; */
+"385.title" = "Переместить файл";
+
+/* Class = "NSMenuItem"; title = "Переименовать файл"; ObjectID = "421"; */
+"421.title" = "Переименовать файл";
+
+/* Class = "NSMenuItem"; title = "Предыдущее случайное изображение"; ObjectID = "423"; */
+"423.title" = "Предыдущее случайное изображение";
+
+/* Class = "NSMenuItem"; title = "Случайное изображение"; ObjectID = "425"; */
+"425.title" = "Случайное изображение";
+
+/* Class = "NSMenuItem"; title = "Правка"; ObjectID = "485"; */
+"485.title" = "Правка";
+
+/* Class = "NSMenu"; title = "Правка"; ObjectID = "486"; */
+"486.title" = "Правка";
+
+/* Class = "NSMenuItem"; title = "Вырезать"; ObjectID = "487"; */
+"487.title" = "Вырезать";
+
+/* Class = "NSMenuItem"; title = "Копировать"; ObjectID = "488"; */
+"488.title" = "Копировать";
+
+/* Class = "NSMenuItem"; title = "Вставить"; ObjectID = "493"; */
+"493.title" = "Вставить";
+
+/* Class = "NSMenuItem"; title = "Поддержка BBS…"; ObjectID = "561"; */
+"561.title" = "Поддержка BBS…";
+
+/* Class = "NSMenuItem"; title = "Домашняя страничка..."; ObjectID = "562"; */
+"562.title" = "Домашняя страничка...";
+
+/* Class = "NSMenuItem"; title = "Спрятать Toolbar"; ObjectID = "565"; */
+"565.title" = "Спрятать Toolbar";
+
+/* Class = "NSMenuItem"; title = "Настроить Toolbar…"; ObjectID = "566"; */
+"566.title" = "Настроить Toolbar…";
+
+/* Class = "NSMenuItem"; title = "Спрятать строку состояния"; ObjectID = "567"; */
+"567.title" = "Спрятать строку состояния";
+
+/* Class = "NSMenuItem"; title = "Клавиатурные сокращения..."; ObjectID = "579"; */
+"579.title" = "Клавиатурные сокращения...";
+
+/* Class = "NSMenuItem"; title = "Пропустить"; ObjectID = "652"; */
+"652.title" = "Пропустить";
+
+/* Class = "NSMenu"; title = "Пропустить"; ObjectID = "653"; */
+"653.title" = "Пропустить";
+
+/* Class = "NSMenuItem"; title = "10 изображений вперёд"; ObjectID = "654"; */
+"654.title" = "10 изображений вперёд";
+
+/* Class = "NSMenuItem"; title = "100 изображений вперёд"; ObjectID = "655"; */
+"655.title" = "100 изображений вперёд";
+
+/* Class = "NSMenuItem"; title = "10 изображений назад"; ObjectID = "656"; */
+"656.title" = "10 изображений назад";
+
+/* Class = "NSMenuItem"; title = "100 изображений назад"; ObjectID = "657"; */
+"657.title" = "100 изображений назад";
+
+/* Class = "NSMenuItem"; title = "На весь экран"; ObjectID = "719"; */
+"719.title" = "На весь экран";
+
+/* Class = "NSMenuItem"; title = "Качество сглаживания"; ObjectID = "762"; */
+"762.title" = "Качество сглаживания";
+
+/* Class = "NSMenu"; title = "Качество сглаживания"; ObjectID = "763"; */
+"763.title" = "Качество сглаживания";
+
+/* Class = "NSMenuItem"; title = "Плавно, низкое"; ObjectID = "764"; */
+"764.title" = "Плавно, низкое";
+
+/* Class = "NSMenuItem"; title = "Плавно, высокое"; ObjectID = "766"; */
+"766.title" = "Плавно, высокое";
+
+/* Class = "NSMenuItem"; title = "Плавно, среднее"; ObjectID = "767"; */
+"767.title" = "Плавно, среднее";
+
+/* Class = "NSMenuItem"; title = "Без сглаживания"; ObjectID = "769"; */
+"769.title" = "Без сглаживания";
+
+/* Class = "NSMenuItem"; title = "Резко, низкое"; ObjectID = "775"; */
+"775.title" = "Резко, низкое";
+
+/* Class = "NSMenuItem"; title = "Резко, среднее"; ObjectID = "778"; */
+"778.title" = "Резко, среднее";
+
+/* Class = "NSMenuItem"; title = "Резко, высокое"; ObjectID = "780"; */
+"780.title" = "Резко, высокое";
+
+/* Class = "NSMenuItem"; title = "(Высокие параметры могут"; ObjectID = "797"; */
+"797.title" = "(Высокие параметры могут";
+
+/* Class = "NSMenuItem"; title = " искажать цвета)"; ObjectID = "798"; */
+"798.title" = " искажать цвета)";
+
+/* Class = "NSMenuItem"; title = "Показать информацию"; ObjectID = "807"; */
+"807.title" = "Показать информацию";
+
+/* Class = "NSMenuItem"; title = "Автоматическая ориентация"; ObjectID = "810"; */
+"810.title" = "Автоматическая ориентация";
+
+/* Class = "NSMenuItem"; title = "Повернуть по часовой стрелке"; ObjectID = "812"; */
+"812.title" = "Повернуть по часовой стрелке";
+
+/* Class = "NSMenuItem"; title = "Повернуть против часовой стрелки"; ObjectID = "813"; */
+"813.title" = "Повернуть против часовой стрелки";
+
+/* Class = "NSMenuItem"; title = "Повернуть на 180°"; ObjectID = "814"; */
+"814.title" = "Повернуть на 180°";
+
+/* Class = "NSMenuItem"; title = "Отразить по горизонтали"; ObjectID = "816"; */
+"816.title" = "Отразить по горизонтали";
+
+/* Class = "NSMenuItem"; title = "Отразить по вертикали"; ObjectID = "817"; */
+"817.title" = "Отразить по вертикали";
+
+/* Class = "NSMenuItem"; title = "Отменить"; ObjectID = "825"; */
+"825.title" = "Отменить";
+
+/* Class = "NSMenuItem"; title = "Повторить"; ObjectID = "826"; */
+"826.title" = "Повторить";
+
+/* Class = "NSMenuItem"; title = "Актуальная ориентация"; ObjectID = "829"; */
+"829.title" = "Актуальная ориентация";
+
+/* Class = "NSMenuItem"; title = "Сохранить без потерь"; ObjectID = "837"; */
+"837.title" = "Сохранить без потерь";
+
+/* Class = "NSMenuItem"; title = "Обрезка"; ObjectID = "842"; */
+"842.title" = "Обрезка";
+
+/* Class = "NSMenuItem"; title = "Запомнить уровень увеличения"; ObjectID = "852"; */
+"852.title" = "Запомнить уровень увеличения";
+
+/* Class = "NSMenuItem"; title = "Зациклить просмотр изображений"; ObjectID = "897"; */
+"897.title" = "Зациклить просмотр изображений";
+
+/* Class = "NSMenuItem"; title = "Следующий кадр"; ObjectID = "900"; */
+"900.title" = "Следующий кадр";
+
+/* Class = "NSMenuItem"; title = "Предыдущий кадр"; ObjectID = "901"; */
+"901.title" = "Предыдущий кадр";
+
+/* Class = "NSMenuItem"; title = "Включить анимацию"; ObjectID = "902"; */
+"902.title" = "Включить анимацию";
+
+/* Class = "NSMenuItem"; title = "Всегда открывать на весь экран"; ObjectID = "918"; */
+"918.title" = "Всегда открывать на весь экран";
+
+/* Class = "NSMenuItem"; title = "Слайдшоу"; ObjectID = "922"; */
+"922.title" = "Слайдшоу";
+
+/* Class = "NSMenu"; title = "Слайдшоу"; ObjectID = "923"; */
+"923.title" = "Слайдшоу";
+
+/* Class = "NSMenuItem"; title = "2 секунды"; ObjectID = "924"; */
+"924.title" = "2 секунды";
+
+/* Class = "NSMenuItem"; title = "1 секунда"; ObjectID = "925"; */
+"925.title" = "1 секунда";
+
+/* Class = "NSMenuItem"; title = "Начать"; ObjectID = "926"; */
+"926.title" = "Начать";
+
+/* Class = "NSMenuItem"; title = "5 секунд"; ObjectID = "928"; */
+"928.title" = "5 секунд";
+
+/* Class = "NSMenuItem"; title = "20 секунд"; ObjectID = "929"; */
+"929.title" = "20 секунд";
+
+/* Class = "NSMenuItem"; title = "10 секунд"; ObjectID = "930"; */
+"930.title" = "10 секунд";
+
+/* Class = "NSMenuItem"; title = "30 секунд"; ObjectID = "931"; */
+"931.title" = "30 секунд";
+
+/* Class = "NSMenuItem"; title = "1 минута"; ObjectID = "933"; */
+"933.title" = "1 минута";
+
+/* Class = "NSMenuItem"; title = "Другая..."; ObjectID = "934"; */
+"934.title" = "Другая...";
+
+/* Class = "NSMenuItem"; title = "В случайном порядке"; ObjectID = "936"; */
+"936.title" = "В случайном порядке";
+
+/* Class = "NSMenuItem"; title = "Сортировать"; ObjectID = "1046"; */
+"1046.title" = "Сортировать";
+
+/* Class = "NSMenu"; title = "Сортировать"; ObjectID = "1047"; */
+"1047.title" = "Сортировать";
+
+/* Class = "NSMenuItem"; title = "По имени файла"; ObjectID = "1048"; */
+"1048.title" = "По имени файла";
+
+/* Class = "NSMenuItem"; title = "По дате"; ObjectID = "1049"; */
+"1049.title" = "По дате";
+
+/* Class = "NSMenuItem"; title = "По размеру"; ObjectID = "1050"; */
+"1050.title" = "По размеру";
+
+/* Class = "NSMenuItem"; title = "Сообщить об ошибке..."; ObjectID = "1060"; */
+"1060.title" = "Сообщить об ошибке...";
+
+/* Class = "NSMenuItem"; title = "Сглаживать увеличенные изображения"; ObjectID = "1071"; */
+"1071.title" = "Сглаживать увеличенные изображения";
+
+/* Class = "NSMenuItem"; title = "Запомнить позицию увеличения"; ObjectID = "1082"; */
+"1082.title" = "Запомнить позицию увеличения";
+
+/* Class = "NSMenuItem"; title = "Напечатать…"; ObjectID = "KIp-Hc-coZ"; */
+"KIp-Hc-coZ.title" = "Напечатать…";

@@ -1,0 +1,12 @@
+
+/* Class = "NSWindow"; title = "Panel"; ObjectID = "5"; */
+"5.title" = "Panel";
+
+/* Class = "NSTextFieldCell"; title = "Intervalo:"; ObjectID = "22"; */
+"22.title" = "Intervalo:";
+
+/* Class = "NSButtonCell"; title = "OK"; ObjectID = "25"; */
+"25.title" = "OK";
+
+/* Class = "NSButtonCell"; title = "Cancelar"; ObjectID = "26"; */
+"26.title" = "Cancelar";

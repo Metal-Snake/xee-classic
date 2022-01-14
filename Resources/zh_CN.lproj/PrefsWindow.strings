@@ -1,0 +1,162 @@
+
+/* Class = "NSWindow"; title = "Xee 偏好设置"; ObjectID = "388"; */
+"388.title" = "Xee 偏好设置";
+
+/* Class = "NSTabViewItem"; label = "通用"; ObjectID = "393"; */
+"393.label" = "通用";
+
+/* Class = "NSButtonCell"; title = "使用单一窗口"; ObjectID = "399"; */
+"399.title" = "使用单一窗口";
+
+/* Class = "NSButtonCell"; title = "每一个文件夹使用一个窗口"; ObjectID = "400"; */
+"400.title" = "每一个文件夹使用一个窗口";
+
+/* Class = "NSButtonCell"; title = "总是打开现窗口"; ObjectID = "401"; */
+"401.title" = "总是打开现窗口";
+
+/* Class = "NSTabViewItem"; label = "高级"; ObjectID = "541"; */
+"541.label" = "高级";
+
+/* Class = "NSButtonCell"; title = "使用 YUV (精确度较差，使用较少内存)"; ObjectID = "545"; */
+"545.title" = "使用 YUV (精确度较差，使用较少内存)";
+
+/* Class = "NSButtonCell"; title = "使用 RGB (精确度更好，使用更多内存)"; ObjectID = "546"; */
+"546.title" = "使用 RGB (精确度更好，使用更多内存)";
+
+/* Class = "NSTabViewItem"; label = "键盘"; ObjectID = "584"; */
+"584.label" = "键盘";
+
+/* Class = "NSButtonCell"; title = "总是按需要调整窗口大小"; ObjectID = "621"; */
+"621.title" = "总是按需要调整窗口大小";
+
+/* Class = "NSButtonCell"; title = "当使用工具条时不调整"; ObjectID = "622"; */
+"622.title" = "当使用工具条时不调整";
+
+/* Class = "NSButtonCell"; title = "从不调整窗口大小"; ObjectID = "623"; */
+"623.title" = "从不调整窗口大小";
+
+/* Class = "NSTabViewItem"; label = "格式"; ObjectID = "633"; */
+"633.label" = "格式";
+
+/* Class = "NSTableColumn"; headerCell.title = "文件格式"; ObjectID = "637"; */
+"637.headerCell.title" = "文件格式";
+
+/* Class = "NSTableColumn"; headerCell.title = "功能扩展"; ObjectID = "642"; */
+"642.headerCell.title" = "功能扩展";
+
+/* Class = "NSTableColumn"; headerCell.title = "操作"; ObjectID = "671"; */
+"671.headerCell.title" = "操作";
+
+/* Class = "NSTableColumn"; headerCell.title = "快捷方式"; ObjectID = "672"; */
+"672.headerCell.title" = "快捷方式";
+
+/* Class = "NSButton"; ibShadowedToolTip = "为所选操作添加一个新的操作快捷键."; ObjectID = "704"; */
+"704.ibShadowedToolTip" = "为所选操作添加一个新的操作快捷键.";
+
+/* Class = "NSButton"; ibShadowedToolTip = "删除所选操作的快捷键."; ObjectID = "705"; */
+"705.ibShadowedToolTip" = "删除所选操作的快捷键.";
+
+/* Class = "NSButton"; ibShadowedToolTip = "还原所有所选操作快捷键到默认值."; ObjectID = "706"; */
+"706.ibShadowedToolTip" = "还原所有所选操作快捷键到默认值.";
+
+/* Class = "NSButtonCell"; title = "自动适应图像"; ObjectID = "847"; */
+"847.title" = "自动适应图像";
+
+/* Class = "NSButtonCell"; title = "不自动适应图像"; ObjectID = "848"; */
+"848.title" = "不自动适应图像";
+
+/* Class = "NSButtonCell"; title = "浏览图片"; ObjectID = "887"; */
+"887.title" = "浏览图片";
+
+/* Class = "NSButtonCell"; title = "滚动图像"; ObjectID = "888"; */
+"888.title" = "滚动图像";
+
+/* Class = "NSMenu"; title = "OtherViews"; ObjectID = "964"; */
+"964.title" = "OtherViews";
+
+/* Class = "NSMenuItem"; title = "按大小"; ObjectID = "965"; */
+"965.title" = "按大小";
+
+/* Class = "NSMenuItem"; title = "按名称"; ObjectID = "966"; */
+"966.title" = "按名称";
+
+/* Class = "NSMenuItem"; title = "按日期"; ObjectID = "967"; */
+"967.title" = "按日期";
+
+/* Class = "NSMenuItem"; title = "于在 Finder 中的相同"; ObjectID = "968"; */
+"968.title" = "于在 Finder 中的相同";
+
+/* Class = "NSTextFieldCell"; title = "打开窗口方式"; ObjectID = "1067"; */
+"1067.title" = "打开窗口方式";
+
+/* Class = "NSTextFieldCell"; title = "窗口大小调整"; ObjectID = "1068"; */
+"1068.title" = "窗口大小调整";
+
+/* Class = "NSTextFieldCell"; title = "颜色"; ObjectID = "1069"; */
+"1069.title" = "颜色";
+
+/* Class = "NSTextFieldCell"; title = "窗口背景"; ObjectID = "1070"; */
+"1070.title" = "窗口背景";
+
+/* Class = "NSTextFieldCell"; title = "默认图片背景"; ObjectID = "1071"; */
+"1071.title" = "默认图片背景";
+
+/* Class = "NSTextFieldCell"; title = "全屏幕背景"; ObjectID = "1072"; */
+"1072.title" = "全屏幕背景";
+
+/* Class = "NSTextFieldCell"; title = "滚轮设置"; ObjectID = "1073"; */
+"1073.title" = "滚轮设置";
+
+/* Class = "NSTextFieldCell"; title = "JPEG 加载方式    "; ObjectID = "1074"; */
+"1074.title" = "JPEG 加载方式    ";
+
+/* Class = "NSTextFieldCell"; title = "IFF-ILBM 加载方式"; ObjectID = "1075"; */
+"1075.title" = "IFF-ILBM 加载方式";
+
+/* Class = "NSButtonCell"; title = "使用透明色"; ObjectID = "1076"; */
+"1076.title" = "使用透明色";
+
+/* Class = "NSButtonCell"; title = "使用透明蒙板"; ObjectID = "1077"; */
+"1077.title" = "使用透明蒙板";
+
+/* Class = "NSTextFieldCell"; title = "PNG 加载方式"; ObjectID = "1078"; */
+"1078.title" = "PNG 加载方式";
+
+/* Class = "NSButtonCell"; title = "拆散16位数据 (节省内存)"; ObjectID = "1079"; */
+"1079.title" = "拆散16位数据 (节省内存)";
+
+/* Class = "NSTextFieldCell"; title = "图像适应"; ObjectID = "1080"; */
+"1080.title" = "图像适应";
+
+/* Class = "NSTextFieldCell"; title = "默认排序方式"; ObjectID = "1081"; */
+"1081.title" = "默认排序方式";
+
+/* Class = "NSTextFieldCell"; title = "拖动再松开按键以重新指定。"; ObjectID = "1086"; */
+"1086.title" = "拖动再松开按键以重新指定。";
+
+/* Class = "NSTextFieldCell"; title = "使用 Xee 打开下列格式的图片："; ObjectID = "1087"; */
+"1087.title" = "使用 Xee 打开下列格式的图片：";
+
+/* Class = "NSButtonCell"; title = "全选"; ObjectID = "1088"; */
+"1088.title" = "全选";
+
+/* Class = "NSButtonCell"; title = "反选"; ObjectID = "1089"; */
+"1089.title" = "反选";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
+"1090.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1091"; */
+"1091.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1092"; */
+"1092.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1093"; */
+"1093.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1094"; */
+"1094.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Quit application when last window is closed"; ObjectID = "4NS-E1-1S2"; */
+"4NS-E1-1S2.title" = "Quit application when last window is closed";

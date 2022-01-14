@@ -1,0 +1,162 @@
+
+/* Class = "NSWindow"; title = "Preferencias de Xee"; ObjectID = "388"; */
+"388.title" = "Preferencias de Xee";
+
+/* Class = "NSTabViewItem"; label = "General"; ObjectID = "393"; */
+"393.label" = "General";
+
+/* Class = "NSButtonCell"; title = "Sólo una ventana"; ObjectID = "399"; */
+"399.title" = "Sólo una ventana";
+
+/* Class = "NSButtonCell"; title = "Una ventana por carpeta"; ObjectID = "400"; */
+"400.title" = "Una ventana por carpeta";
+
+/* Class = "NSButtonCell"; title = "Siempre nueva ventana"; ObjectID = "401"; */
+"401.title" = "Siempre nueva ventana";
+
+/* Class = "NSTabViewItem"; label = "Avanzado"; ObjectID = "541"; */
+"541.label" = "Avanzado";
+
+/* Class = "NSButtonCell"; title = "Usar YUV (menos calidad y memoria)"; ObjectID = "545"; */
+"545.title" = "Usar YUV (menos calidad y memoria)";
+
+/* Class = "NSButtonCell"; title = "Usar RGB (más calidad y memoria)"; ObjectID = "546"; */
+"546.title" = "Usar RGB (más calidad y memoria)";
+
+/* Class = "NSTabViewItem"; label = "Teclado"; ObjectID = "584"; */
+"584.label" = "Teclado";
+
+/* Class = "NSButtonCell"; title = "Redimensionar en cada caso"; ObjectID = "621"; */
+"621.title" = "Redimensionar en cada caso";
+
+/* Class = "NSButtonCell"; title = "No cambiar tam. con barra de herramientas"; ObjectID = "622"; */
+"622.title" = "No cambiar tam. con barra de herramientas";
+
+/* Class = "NSButtonCell"; title = "Nunca redimensionar"; ObjectID = "623"; */
+"623.title" = "Nunca redimensionar";
+
+/* Class = "NSTabViewItem"; label = "Formatos"; ObjectID = "633"; */
+"633.label" = "Formatos";
+
+/* Class = "NSTableColumn"; headerCell.title = "Formato"; ObjectID = "637"; */
+"637.headerCell.title" = "Formato";
+
+/* Class = "NSTableColumn"; headerCell.title = "Extensiones"; ObjectID = "642"; */
+"642.headerCell.title" = "Extensiones";
+
+/* Class = "NSTableColumn"; headerCell.title = "Acción"; ObjectID = "671"; */
+"671.headerCell.title" = "Acción";
+
+/* Class = "NSTableColumn"; headerCell.title = "Atajos"; ObjectID = "672"; */
+"672.headerCell.title" = "Atajos";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Añadir atajo para la acción seleccionada."; ObjectID = "704"; */
+"704.ibShadowedToolTip" = "Añadir atajo para la acción seleccionada.";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Quitar el atajo seleccionado."; ObjectID = "705"; */
+"705.ibShadowedToolTip" = "Quitar el atajo seleccionado.";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Revertir el atajo de la acción seleccionada."; ObjectID = "706"; */
+"706.ibShadowedToolTip" = "Revertir el atajo de la acción seleccionada.";
+
+/* Class = "NSButtonCell"; title = "Orientación automática sí"; ObjectID = "847"; */
+"847.title" = "Orientación automática sí";
+
+/* Class = "NSButtonCell"; title = "Orientación automática no"; ObjectID = "848"; */
+"848.title" = "Orientación automática no";
+
+/* Class = "NSButtonCell"; title = "Explorar"; ObjectID = "887"; */
+"887.title" = "Explorar";
+
+/* Class = "NSButtonCell"; title = "Desplaza la imagen"; ObjectID = "888"; */
+"888.title" = "Desplaza la imagen";
+
+/* Class = "NSMenu"; title = "OtherViews"; ObjectID = "964"; */
+"964.title" = "OtherViews";
+
+/* Class = "NSMenuItem"; title = "Por Tamaño"; ObjectID = "965"; */
+"965.title" = "Por Tamaño";
+
+/* Class = "NSMenuItem"; title = "Por Nombre"; ObjectID = "966"; */
+"966.title" = "Por Nombre";
+
+/* Class = "NSMenuItem"; title = "Por Fecha"; ObjectID = "967"; */
+"967.title" = "Por Fecha";
+
+/* Class = "NSMenuItem"; title = "Igual que en el Finder"; ObjectID = "968"; */
+"968.title" = "Igual que en el Finder";
+
+/* Class = "NSTextFieldCell"; title = "Abrir ventana:"; ObjectID = "1067"; */
+"1067.title" = "Abrir ventana:";
+
+/* Class = "NSTextFieldCell"; title = "Tam. ventana:"; ObjectID = "1068"; */
+"1068.title" = "Tam. ventana:";
+
+/* Class = "NSTextFieldCell"; title = "Colores:"; ObjectID = "1069"; */
+"1069.title" = "Colores:";
+
+/* Class = "NSTextFieldCell"; title = "Fondo de la ventana"; ObjectID = "1070"; */
+"1070.title" = "Fondo de la ventana";
+
+/* Class = "NSTextFieldCell"; title = "Imagen de fondo"; ObjectID = "1071"; */
+"1071.title" = "Imagen de fondo";
+
+/* Class = "NSTextFieldCell"; title = "Fondo en pantalla completa"; ObjectID = "1072"; */
+"1072.title" = "Fondo en pantalla completa";
+
+/* Class = "NSTextFieldCell"; title = "Rueda:"; ObjectID = "1073"; */
+"1073.title" = "Rueda:";
+
+/* Class = "NSTextFieldCell"; title = "Cargando JPEG:"; ObjectID = "1074"; */
+"1074.title" = "Cargando JPEG:";
+
+/* Class = "NSTextFieldCell"; title = "Cargando IFF-ILBM:"; ObjectID = "1075"; */
+"1075.title" = "Cargando IFF-ILBM:";
+
+/* Class = "NSButtonCell"; title = "Usar color transparente"; ObjectID = "1076"; */
+"1076.title" = "Usar color transparente";
+
+/* Class = "NSButtonCell"; title = "Máscara como transparencia"; ObjectID = "1077"; */
+"1077.title" = "Máscara como transparencia";
+
+/* Class = "NSTextFieldCell"; title = "Cargando PNG:"; ObjectID = "1078"; */
+"1078.title" = "Cargando PNG:";
+
+/* Class = "NSButtonCell"; title = "Quitar datos de 16-bit (menos memoria)"; ObjectID = "1079"; */
+"1079.title" = "Quitar datos de 16-bit (menos memoria)";
+
+/* Class = "NSTextFieldCell"; title = "Orientación:"; ObjectID = "1080"; */
+"1080.title" = "Orientación:";
+
+/* Class = "NSTextFieldCell"; title = "Ordenación:"; ObjectID = "1081"; */
+"1081.title" = "Ordenación:";
+
+/* Class = "NSTextFieldCell"; title = "Arrastrar claves para reordenarlas."; ObjectID = "1086"; */
+"1086.title" = "Arrastrar claves para reordenarlas.";
+
+/* Class = "NSTextFieldCell"; title = "Usar Xee para abrir estos formatos de imágenes:"; ObjectID = "1087"; */
+"1087.title" = "Usar Xee para abrir estos formatos de imágenes:";
+
+/* Class = "NSButtonCell"; title = "Todo"; ObjectID = "1088"; */
+"1088.title" = "Todo";
+
+/* Class = "NSButtonCell"; title = "Nada"; ObjectID = "1089"; */
+"1089.title" = "Nada";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
+"1090.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1091"; */
+"1091.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1092"; */
+"1092.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1093"; */
+"1093.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1094"; */
+"1094.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Quit application when last window is closed"; ObjectID = "i2X-C6-Vav"; */
+"i2X-C6-Vav.title" = "Quit application when last window is closed";

@@ -1,0 +1,162 @@
+
+/* Class = "NSWindow"; title = "Настройки Xee"; ObjectID = "388"; */
+"388.title" = "Настройки Xee";
+
+/* Class = "NSTabViewItem"; label = "Основные"; ObjectID = "393"; */
+"393.label" = "Основные";
+
+/* Class = "NSButtonCell"; title = "Использовать одно окно"; ObjectID = "399"; */
+"399.title" = "Использовать одно окно";
+
+/* Class = "NSButtonCell"; title = "Использовать одно окно на папку"; ObjectID = "400"; */
+"400.title" = "Использовать одно окно на папку";
+
+/* Class = "NSButtonCell"; title = "Всегда открывать новое окно"; ObjectID = "401"; */
+"401.title" = "Всегда открывать новое окно";
+
+/* Class = "NSTabViewItem"; label = "Дополнительные"; ObjectID = "541"; */
+"541.label" = "Дополнительные";
+
+/* Class = "NSButtonCell"; title = "YUV (Быстрее, используется меньше памяти)"; ObjectID = "545"; */
+"545.title" = "YUV (Быстрее, используется меньше памяти)";
+
+/* Class = "NSButtonCell"; title = "RGB (Точнее, используется больше памяти)"; ObjectID = "546"; */
+"546.title" = "RGB (Точнее, используется больше памяти)";
+
+/* Class = "NSTabViewItem"; label = "Клавиатура"; ObjectID = "584"; */
+"584.label" = "Клавиатура";
+
+/* Class = "NSButtonCell"; title = "Всегда изменять размер, если требуется"; ObjectID = "621"; */
+"621.title" = "Всегда изменять размер, если требуется";
+
+/* Class = "NSButtonCell"; title = "Не изменять, если используется Toolbar"; ObjectID = "622"; */
+"622.title" = "Не изменять, если используется Toolbar";
+
+/* Class = "NSButtonCell"; title = "Никогда не изменять размеры окон"; ObjectID = "623"; */
+"623.title" = "Никогда не изменять размеры окон";
+
+/* Class = "NSTabViewItem"; label = "Форматы"; ObjectID = "633"; */
+"633.label" = "Форматы";
+
+/* Class = "NSTableColumn"; headerCell.title = "Формат файлов"; ObjectID = "637"; */
+"637.headerCell.title" = "Формат файлов";
+
+/* Class = "NSTableColumn"; headerCell.title = "Расширения"; ObjectID = "642"; */
+"642.headerCell.title" = "Расширения";
+
+/* Class = "NSTableColumn"; headerCell.title = "Действие"; ObjectID = "671"; */
+"671.headerCell.title" = "Действие";
+
+/* Class = "NSTableColumn"; headerCell.title = "Клавиатурное сокращение"; ObjectID = "672"; */
+"672.headerCell.title" = "Клавиатурное сокращение";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Add a new shortcut key for the currectly selected action."; ObjectID = "704"; */
+"704.ibShadowedToolTip" = "Add a new shortcut key for the currectly selected action.";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Remove the currently selected shortcut key."; ObjectID = "705"; */
+"705.ibShadowedToolTip" = "Remove the currently selected shortcut key.";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Reset the shortcut keys of the currently selected action to the defaults."; ObjectID = "706"; */
+"706.ibShadowedToolTip" = "Reset the shortcut keys of the currently selected action to the defaults.";
+
+/* Class = "NSButtonCell"; title = "Автоматически ориентировать изображение"; ObjectID = "847"; */
+"847.title" = "Автоматически ориентировать изображение";
+
+/* Class = "NSButtonCell"; title = "Не ориентировать изображение автоматически"; ObjectID = "848"; */
+"848.title" = "Не ориентировать изображение автоматически";
+
+/* Class = "NSButtonCell"; title = "Обзор изображений"; ObjectID = "887"; */
+"887.title" = "Обзор изображений";
+
+/* Class = "NSButtonCell"; title = "Позиция изображения"; ObjectID = "888"; */
+"888.title" = "Позиция изображения";
+
+/* Class = "NSMenu"; title = "OtherViews"; ObjectID = "964"; */
+"964.title" = "OtherViews";
+
+/* Class = "NSMenuItem"; title = "По размеру"; ObjectID = "965"; */
+"965.title" = "По размеру";
+
+/* Class = "NSMenuItem"; title = "По имени файла"; ObjectID = "966"; */
+"966.title" = "По имени файла";
+
+/* Class = "NSMenuItem"; title = "По дате"; ObjectID = "967"; */
+"967.title" = "По дате";
+
+/* Class = "NSMenuItem"; title = "Как в Finder"; ObjectID = "968"; */
+"968.title" = "Как в Finder";
+
+/* Class = "NSTextFieldCell"; title = "Открытие окон:"; ObjectID = "1067"; */
+"1067.title" = "Открытие окон:";
+
+/* Class = "NSTextFieldCell"; title = "Размеры окон:"; ObjectID = "1068"; */
+"1068.title" = "Размеры окон:";
+
+/* Class = "NSTextFieldCell"; title = "Цвета:"; ObjectID = "1069"; */
+"1069.title" = "Цвета:";
+
+/* Class = "NSTextFieldCell"; title = "Фон окна"; ObjectID = "1070"; */
+"1070.title" = "Фон окна";
+
+/* Class = "NSTextFieldCell"; title = "Фон изображения по умолчанию"; ObjectID = "1071"; */
+"1071.title" = "Фон изображения по умолчанию";
+
+/* Class = "NSTextFieldCell"; title = "Фон при просмотре на весь экран"; ObjectID = "1072"; */
+"1072.title" = "Фон при просмотре на весь экран";
+
+/* Class = "NSTextFieldCell"; title = "Прокрутка:"; ObjectID = "1073"; */
+"1073.title" = "Прокрутка:";
+
+/* Class = "NSTextFieldCell"; title = "Загрузка JPEG:"; ObjectID = "1074"; */
+"1074.title" = "Загрузка JPEG:";
+
+/* Class = "NSTextFieldCell"; title = "Загрузка IFF-ILBM:"; ObjectID = "1075"; */
+"1075.title" = "Загрузка IFF-ILBM:";
+
+/* Class = "NSButtonCell"; title = "Использовать прозрачный цвет"; ObjectID = "1076"; */
+"1076.title" = "Использовать прозрачный цвет";
+
+/* Class = "NSButtonCell"; title = "Использовать маску в качестве прозрачности"; ObjectID = "1077"; */
+"1077.title" = "Использовать маску в качестве прозрачности";
+
+/* Class = "NSTextFieldCell"; title = "Загрузка PNG:"; ObjectID = "1078"; */
+"1078.title" = "Загрузка PNG:";
+
+/* Class = "NSButtonCell"; title = "Пропускать 16-бит. данные (Экономит память)"; ObjectID = "1079"; */
+"1079.title" = "Пропускать 16-бит. данные (Экономит память)";
+
+/* Class = "NSTextFieldCell"; title = "Ориентация:"; ObjectID = "1080"; */
+"1080.title" = "Ориентация:";
+
+/* Class = "NSTextFieldCell"; title = "Сортировка:"; ObjectID = "1081"; */
+"1081.title" = "Сортировка:";
+
+/* Class = "NSTextFieldCell"; title = "Перетащите клавиши, чтобы переназначить их."; ObjectID = "1086"; */
+"1086.title" = "Перетащите клавиши, чтобы переназначить их.";
+
+/* Class = "NSTextFieldCell"; title = "Использовать Xee для просмотра следующих типов изображений:"; ObjectID = "1087"; */
+"1087.title" = "Использовать Xee для просмотра следующих типов изображений:";
+
+/* Class = "NSButtonCell"; title = "Выбрать все"; ObjectID = "1088"; */
+"1088.title" = "Выбрать все";
+
+/* Class = "NSButtonCell"; title = "Убрать все"; ObjectID = "1089"; */
+"1089.title" = "Убрать все";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
+"1090.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1091"; */
+"1091.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1092"; */
+"1092.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1093"; */
+"1093.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1094"; */
+"1094.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Закрывать приложение по закрытии всех окон"; ObjectID = "2Lj-hv-FeN"; */
+"2Lj-hv-FeN.title" = "Закрывать приложение по закрытии всех окон";

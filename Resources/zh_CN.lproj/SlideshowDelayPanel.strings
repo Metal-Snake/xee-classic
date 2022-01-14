@@ -1,0 +1,12 @@
+
+/* Class = "NSWindow"; title = "面板"; ObjectID = "5"; */
+"5.title" = "面板";
+
+/* Class = "NSTextFieldCell"; title = "幻灯延迟时间"; ObjectID = "22"; */
+"22.title" = "幻灯延迟时间";
+
+/* Class = "NSButtonCell"; title = "好"; ObjectID = "25"; */
+"25.title" = "好";
+
+/* Class = "NSButtonCell"; title = "取消"; ObjectID = "26"; */
+"26.title" = "取消";

@@ -1,0 +1,9 @@
+
+/* Class = "NSTextFieldCell"; title = "Zadejte nové jméno aktuálního obrázku:"; ObjectID = "19"; */
+"19.title" = "Zadejte nové jméno aktuálního obrázku:";
+
+/* Class = "NSButtonCell"; title = "Přejmenovat"; ObjectID = "20"; */
+"20.title" = "Přejmenovat";
+
+/* Class = "NSButtonCell"; title = "Zrušit"; ObjectID = "21"; */
+"21.title" = "Zrušit";

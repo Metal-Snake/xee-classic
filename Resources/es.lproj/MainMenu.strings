@@ -1,0 +1,351 @@
+
+/* Class = "NSMenuItem"; title = "Traer Todo al Frente"; ObjectID = "5"; */
+"5.title" = "Traer Todo al Frente";
+
+/* Class = "NSMenuItem"; title = "Ventana"; ObjectID = "19"; */
+"19.title" = "Ventana";
+
+/* Class = "NSMenuItem"; title = "Minimizar"; ObjectID = "23"; */
+"23.title" = "Minimizar";
+
+/* Class = "NSMenu"; title = "Ventana"; ObjectID = "24"; */
+"24.title" = "Ventana";
+
+/* Class = "NSMenu"; title = "MainMenu"; ObjectID = "29"; */
+"29.title" = "MainMenu";
+
+/* Class = "NSMenuItem"; title = "Xee"; ObjectID = "56"; */
+"56.title" = "Xee";
+
+/* Class = "NSMenu"; title = "Xee"; ObjectID = "57"; */
+"57.title" = "Xee";
+
+/* Class = "NSMenuItem"; title = "Acerca de Xee"; ObjectID = "58"; */
+"58.title" = "Acerca de Xee";
+
+/* Class = "NSMenuItem"; title = "Abrir"; ObjectID = "72"; */
+"72.title" = "Abrir";
+
+/* Class = "NSMenuItem"; title = "Cerrar"; ObjectID = "73"; */
+"73.title" = "Cerrar";
+
+/* Class = "NSMenuItem"; title = "Guardar Como..."; ObjectID = "80"; */
+"80.title" = "Guardar Como...";
+
+/* Class = "NSMenu"; title = "Archivo"; ObjectID = "81"; */
+"81.title" = "Archivo";
+
+/* Class = "NSMenuItem"; title = "Archivo"; ObjectID = "83"; */
+"83.title" = "Archivo";
+
+/* Class = "NSMenuItem"; title = "Ayuda"; ObjectID = "103"; */
+"103.title" = "Ayuda";
+
+/* Class = "NSMenu"; title = "Ayuda"; ObjectID = "106"; */
+"106.title" = "Ayuda";
+
+/* Class = "NSMenuItem"; title = "Preferencias…"; ObjectID = "129"; */
+"129.title" = "Preferencias…";
+
+/* Class = "NSMenu"; title = "Servicios"; ObjectID = "130"; */
+"130.title" = "Servicios";
+
+/* Class = "NSMenuItem"; title = "Servicios"; ObjectID = "131"; */
+"131.title" = "Servicios";
+
+/* Class = "NSMenuItem"; title = "Ocultar Xee"; ObjectID = "134"; */
+"134.title" = "Ocultar Xee";
+
+/* Class = "NSMenuItem"; title = "Salir de Xee"; ObjectID = "136"; */
+"136.title" = "Salir de Xee";
+
+/* Class = "NSMenuItem"; title = "Ocultar Todos"; ObjectID = "145"; */
+"145.title" = "Ocultar Todos";
+
+/* Class = "NSMenuItem"; title = "Mostrar Todos"; ObjectID = "150"; */
+"150.title" = "Mostrar Todos";
+
+/* Class = "NSMenuItem"; title = "Zoom"; ObjectID = "203"; */
+"203.title" = "Zoom";
+
+/* Class = "NSMenuItem"; title = "Ver"; ObjectID = "231"; */
+"231.title" = "Ver";
+
+/* Class = "NSMenu"; title = "Ver"; ObjectID = "232"; */
+"232.title" = "Ver";
+
+/* Class = "NSMenuItem"; title = "Reducir"; ObjectID = "233"; */
+"233.title" = "Reducir";
+
+/* Class = "NSMenuItem"; title = "Aumentar"; ObjectID = "234"; */
+"234.title" = "Aumentar";
+
+/* Class = "NSMenuItem"; title = "Zoom Automático"; ObjectID = "235"; */
+"235.title" = "Zoom Automático";
+
+/* Class = "NSMenu"; title = "Zoom Automático"; ObjectID = "236"; */
+"236.title" = "Zoom Automático";
+
+/* Class = "NSMenuItem"; title = "Reducir para Ajustar"; ObjectID = "237"; */
+"237.title" = "Reducir para Ajustar";
+
+/* Class = "NSMenuItem"; title = "Aumentar para Ajustar"; ObjectID = "238"; */
+"238.title" = "Aumentar para Ajustar";
+
+/* Class = "NSMenuItem"; title = "Explorar"; ObjectID = "241"; */
+"241.title" = "Explorar";
+
+/* Class = "NSMenu"; title = "Explorar"; ObjectID = "242"; */
+"242.title" = "Explorar";
+
+/* Class = "NSMenuItem"; title = "Última"; ObjectID = "243"; */
+"243.title" = "Última";
+
+/* Class = "NSMenuItem"; title = "Primera"; ObjectID = "244"; */
+"244.title" = "Primera";
+
+/* Class = "NSMenuItem"; title = "Siguiente"; ObjectID = "245"; */
+"245.title" = "Siguiente";
+
+/* Class = "NSMenuItem"; title = "Anterior"; ObjectID = "246"; */
+"246.title" = "Anterior";
+
+/* Class = "NSMenuItem"; title = "Ajustar a Pantalla"; ObjectID = "251"; */
+"251.title" = "Ajustar a Pantalla";
+
+/* Class = "NSMenuItem"; title = "Tamaño actual"; ObjectID = "252"; */
+"252.title" = "Tamaño actual";
+
+/* Class = "NSMenuItem"; title = "Borrar Archivo"; ObjectID = "294"; */
+"294.title" = "Borrar Archivo";
+
+/* Class = "NSMenuItem"; title = "Abrir en Editor"; ObjectID = "340"; */
+"340.title" = "Abrir en Editor";
+
+/* Class = "NSMenu"; title = "Abrir en Editor"; ObjectID = "341"; */
+"341.title" = "Abrir en Editor";
+
+/* Class = "NSMenuItem"; title = "Mostrar en el Finder"; ObjectID = "367"; */
+"367.title" = "Mostrar en el Finder";
+
+/* Class = "NSMenuItem"; title = "Editor Preconfigurado"; ObjectID = "371"; */
+"371.title" = "Editor Preconfigurado";
+
+/* Class = "NSMenuItem"; title = "Copiar archivo"; ObjectID = "381"; */
+"381.title" = "Copiar archivo";
+
+/* Class = "NSMenuItem"; title = "Mover Archivo"; ObjectID = "385"; */
+"385.title" = "Mover Archivo";
+
+/* Class = "NSMenuItem"; title = "Renombrar Archivo"; ObjectID = "421"; */
+"421.title" = "Renombrar Archivo";
+
+/* Class = "NSMenuItem"; title = "Imagen al Azar Anterior"; ObjectID = "423"; */
+"423.title" = "Imagen al Azar Anterior";
+
+/* Class = "NSMenuItem"; title = "Imagen al Azar"; ObjectID = "425"; */
+"425.title" = "Imagen al Azar";
+
+/* Class = "NSMenuItem"; title = "Editar"; ObjectID = "485"; */
+"485.title" = "Editar";
+
+/* Class = "NSMenu"; title = "Editar"; ObjectID = "486"; */
+"486.title" = "Editar";
+
+/* Class = "NSMenuItem"; title = "Cortar"; ObjectID = "487"; */
+"487.title" = "Cortar";
+
+/* Class = "NSMenuItem"; title = "Copiar"; ObjectID = "488"; */
+"488.title" = "Copiar";
+
+/* Class = "NSMenuItem"; title = "Pegar"; ObjectID = "493"; */
+"493.title" = "Pegar";
+
+/* Class = "NSMenuItem"; title = "Apoyar BBS…"; ObjectID = "561"; */
+"561.title" = "Apoyar BBS…";
+
+/* Class = "NSMenuItem"; title = "Sitio Web…"; ObjectID = "562"; */
+"562.title" = "Sitio Web…";
+
+/* Class = "NSMenuItem"; title = "Ocultar Barra de Herramientas"; ObjectID = "565"; */
+"565.title" = "Ocultar Barra de Herramientas";
+
+/* Class = "NSMenuItem"; title = "Configurar Barra de Herramientas..."; ObjectID = "566"; */
+"566.title" = "Configurar Barra de Herramientas...";
+
+/* Class = "NSMenuItem"; title = "Ocultar Barra de Estado"; ObjectID = "567"; */
+"567.title" = "Ocultar Barra de Estado";
+
+/* Class = "NSMenuItem"; title = "Atajos de Teclado..."; ObjectID = "579"; */
+"579.title" = "Atajos de Teclado...";
+
+/* Class = "NSMenuItem"; title = "Saltar"; ObjectID = "652"; */
+"652.title" = "Saltar";
+
+/* Class = "NSMenu"; title = "Saltar"; ObjectID = "653"; */
+"653.title" = "Saltar";
+
+/* Class = "NSMenuItem"; title = "10 Adelante"; ObjectID = "654"; */
+"654.title" = "10 Adelante";
+
+/* Class = "NSMenuItem"; title = "100 Adelante"; ObjectID = "655"; */
+"655.title" = "100 Adelante";
+
+/* Class = "NSMenuItem"; title = "10 Atrás"; ObjectID = "656"; */
+"656.title" = "10 Atrás";
+
+/* Class = "NSMenuItem"; title = "100 Atrás"; ObjectID = "657"; */
+"657.title" = "100 Atrás";
+
+/* Class = "NSMenuItem"; title = "Pantalla Completa"; ObjectID = "719"; */
+"719.title" = "Pantalla Completa";
+
+/* Class = "NSMenuItem"; title = "Calidad de Antialiasing"; ObjectID = "762"; */
+"762.title" = "Calidad de Antialiasing";
+
+/* Class = "NSMenu"; title = "Calidad de Antialiasing"; ObjectID = "763"; */
+"763.title" = "Calidad de Antialiasing";
+
+/* Class = "NSMenuItem"; title = "Suave, Bajo"; ObjectID = "764"; */
+"764.title" = "Suave, Bajo";
+
+/* Class = "NSMenuItem"; title = "Suave, Alto"; ObjectID = "766"; */
+"766.title" = "Suave, Alto";
+
+/* Class = "NSMenuItem"; title = "Suave, Medio"; ObjectID = "767"; */
+"767.title" = "Suave, Medio";
+
+/* Class = "NSMenuItem"; title = "Sin Antialiasing"; ObjectID = "769"; */
+"769.title" = "Sin Antialiasing";
+
+/* Class = "NSMenuItem"; title = "Fuerte, Bajo"; ObjectID = "775"; */
+"775.title" = "Fuerte, Bajo";
+
+/* Class = "NSMenuItem"; title = "Fuerte, Medio"; ObjectID = "778"; */
+"778.title" = "Fuerte, Medio";
+
+/* Class = "NSMenuItem"; title = "Fuerte, Alto"; ObjectID = "780"; */
+"780.title" = "Fuerte, Alto";
+
+/* Class = "NSMenuItem"; title = "(Valores altos pueden"; ObjectID = "797"; */
+"797.title" = "(Valores altos pueden";
+
+/* Class = "NSMenuItem"; title = "distorsionar los colores)"; ObjectID = "798"; */
+"798.title" = "distorsionar los colores)";
+
+/* Class = "NSMenuItem"; title = "Información"; ObjectID = "807"; */
+"807.title" = "Información";
+
+/* Class = "NSMenuItem"; title = "Orientación Automática"; ObjectID = "810"; */
+"810.title" = "Orientación Automática";
+
+/* Class = "NSMenuItem"; title = "Girar a la Derecha"; ObjectID = "812"; */
+"812.title" = "Girar a la Derecha";
+
+/* Class = "NSMenuItem"; title = "Girar a la Izquierda"; ObjectID = "813"; */
+"813.title" = "Girar a la Izquierda";
+
+/* Class = "NSMenuItem"; title = "Girar 180º"; ObjectID = "814"; */
+"814.title" = "Girar 180º";
+
+/* Class = "NSMenuItem"; title = "Volteo Horizontal"; ObjectID = "816"; */
+"816.title" = "Volteo Horizontal";
+
+/* Class = "NSMenuItem"; title = "Volteo Vertical"; ObjectID = "817"; */
+"817.title" = "Volteo Vertical";
+
+/* Class = "NSMenuItem"; title = "Deshacer"; ObjectID = "825"; */
+"825.title" = "Deshacer";
+
+/* Class = "NSMenuItem"; title = "Rehacer"; ObjectID = "826"; */
+"826.title" = "Rehacer";
+
+/* Class = "NSMenuItem"; title = "Orientación Actual"; ObjectID = "829"; */
+"829.title" = "Orientación Actual";
+
+/* Class = "NSMenuItem"; title = "Guardar sin Pérdida"; ObjectID = "837"; */
+"837.title" = "Guardar sin Pérdida";
+
+/* Class = "NSMenuItem"; title = "Recorte"; ObjectID = "842"; */
+"842.title" = "Recorte";
+
+/* Class = "NSMenuItem"; title = "Recordar Nivel de Zoom"; ObjectID = "852"; */
+"852.title" = "Recordar Nivel de Zoom";
+
+/* Class = "NSMenuItem"; title = "Repetir Imágenes al Explorar"; ObjectID = "897"; */
+"897.title" = "Repetir Imágenes al Explorar";
+
+/* Class = "NSMenuItem"; title = "Cuadro Siguiente"; ObjectID = "900"; */
+"900.title" = "Cuadro Siguiente";
+
+/* Class = "NSMenuItem"; title = "Cuadro Anterior"; ObjectID = "901"; */
+"901.title" = "Cuadro Anterior";
+
+/* Class = "NSMenuItem"; title = "Herramienta Animación"; ObjectID = "902"; */
+"902.title" = "Herramienta Animación";
+
+/* Class = "NSMenuItem"; title = "Abrir Siempre en Pantalla Completa"; ObjectID = "918"; */
+"918.title" = "Abrir Siempre en Pantalla Completa";
+
+/* Class = "NSMenuItem"; title = "Presentación"; ObjectID = "922"; */
+"922.title" = "Presentación";
+
+/* Class = "NSMenu"; title = "Presentación"; ObjectID = "923"; */
+"923.title" = "Presentación";
+
+/* Class = "NSMenuItem"; title = "2 Segundos"; ObjectID = "924"; */
+"924.title" = "2 Segundos";
+
+/* Class = "NSMenuItem"; title = "1 Segundo"; ObjectID = "925"; */
+"925.title" = "1 Segundo";
+
+/* Class = "NSMenuItem"; title = "Lanzar"; ObjectID = "926"; */
+"926.title" = "Lanzar";
+
+/* Class = "NSMenuItem"; title = "5 Segundos"; ObjectID = "928"; */
+"928.title" = "5 Segundos";
+
+/* Class = "NSMenuItem"; title = "20 Segundos"; ObjectID = "929"; */
+"929.title" = "20 Segundos";
+
+/* Class = "NSMenuItem"; title = "10 Segundos"; ObjectID = "930"; */
+"930.title" = "10 Segundos";
+
+/* Class = "NSMenuItem"; title = "30 Segundos"; ObjectID = "931"; */
+"931.title" = "30 Segundos";
+
+/* Class = "NSMenuItem"; title = "1 Minuto"; ObjectID = "933"; */
+"933.title" = "1 Minuto";
+
+/* Class = "NSMenuItem"; title = "Otras..."; ObjectID = "934"; */
+"934.title" = "Otras...";
+
+/* Class = "NSMenuItem"; title = "Aleatoria"; ObjectID = "936"; */
+"936.title" = "Aleatoria";
+
+/* Class = "NSMenuItem"; title = "Ordenar"; ObjectID = "1046"; */
+"1046.title" = "Ordenar";
+
+/* Class = "NSMenu"; title = "Ordenar"; ObjectID = "1047"; */
+"1047.title" = "Ordenar";
+
+/* Class = "NSMenuItem"; title = "Por Nombre"; ObjectID = "1048"; */
+"1048.title" = "Por Nombre";
+
+/* Class = "NSMenuItem"; title = "Por Fecha"; ObjectID = "1049"; */
+"1049.title" = "Por Fecha";
+
+/* Class = "NSMenuItem"; title = "Por Tamaño"; ObjectID = "1050"; */
+"1050.title" = "Por Tamaño";
+
+/* Class = "NSMenuItem"; title = "Informar de un Error..."; ObjectID = "1060"; */
+"1060.title" = "Informar de un Error...";
+
+/* Class = "NSMenuItem"; title = "Suavizar Imágenes Magnificadas"; ObjectID = "1071"; */
+"1071.title" = "Suavizar Imágenes Magnificadas";
+
+/* Class = "NSMenuItem"; title = "Recordar Posición del Zoom"; ObjectID = "1082"; */
+"1082.title" = "Recordar Posición del Zoom";
+
+/* Class = "NSMenuItem"; title = "Imprimir…"; ObjectID = "XWG-rI-c6X"; */
+"XWG-rI-c6X.title" = "Imprimir…";
