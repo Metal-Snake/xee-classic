@@ -191,7 +191,16 @@
 			}
 			NSTimeZone *tz = [NSTimeZone timeZoneForSecondsFromGMT:timeoffs * 60];
 
-			return [NSCalendarDate dateWithYear:year month:month day:day hour:hour minute:minute second:second timeZone:tz];
+			NSDateComponents *components = [[[NSDateComponents alloc] init] autorelease];
+			[components setYear:year];
+			[components setMonth:month];
+			[components setDay:day];
+			[components setHour:hour];
+			[components setMinute:minute];
+			[components setSecond:second];
+			[components setTimeZone:tz];
+			NSCalendar *calendar = [[[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian] autorelease];
+			return [calendar dateFromComponents:components];
 		}
 
 		return text;

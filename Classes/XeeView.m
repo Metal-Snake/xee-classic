@@ -60,7 +60,7 @@ static GLuint make_resize_texture(void);
 		GLint val = 1;
 		[[self openGLContext] setValues:&val forParameter:NSOpenGLCPSwapInterval];
 
-		[self registerForDraggedTypes:[NSArray arrayWithObject:NSFilenamesPboardType]];
+		[self registerForDraggedTypes:[NSArray arrayWithObject:NSPasteboardTypeFileURL]];
 
 		// Retina Support
 		if ([self respondsToSelector:@selector(setWantsBestResolutionOpenGLSurface:)]) {
@@ -144,7 +144,7 @@ static GLuint make_resize_texture(void);
 		else
 			key = XeeWindowBackgroundKey;
 
-		NSColor *clear = [NSUnarchiver unarchiveObjectWithData:[[NSUserDefaults standardUserDefaults] dataForKey:key]];
+		NSColor *clear = XeeColorFromDefaults(key);
 		[clear glSetForClear];
 
 		glClear(GL_COLOR_BUFFER_BIT);
@@ -629,7 +629,7 @@ static const void *XeeCopyGLGetBytePointer(void *bitmap)
 	CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
 	CGImageRef cgimage = CGImageCreate(width, height, 8, 32, bytesperrow, cs, (CGBitmapInfo)kCGImageAlphaNoneSkipFirst, provider, NULL, NO, kCGRenderingIntentDefault);
 
-	CGContextRef gc = [[NSGraphicsContext currentContext] graphicsPort];
+	CGContextRef gc = [[NSGraphicsContext currentContext] CGContext];
 	CGContextDrawImage(gc, CGRectMake(0, 0, width, height), cgimage);
 
 	CGImageRelease(cgimage);
@@ -651,7 +651,7 @@ static const void *XeeCopyGLGetBytePointer(void *bitmap)
 -(BOOL)performDragOperation:(id <NSDraggingInfo>)sender
 {
 	NSPasteboard *pboard=[sender draggingPasteboard];
-	NSArray *files=[pboard propertyListForType:NSFilenamesPboardType];
+	NSArray *files=XeeFilePathsFromPasteboard(pboard);
 
 	[controller loadImage:[files objectAtIndex:0]];
 
@@ -699,7 +699,7 @@ static const uint32_t resize_data[256] =
 		C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0,
 };
 
-GLuint make_resize_texture()
+GLuint make_resize_texture(void)
 {
 	GLuint tex;
 	glGenTextures(1, &tex);

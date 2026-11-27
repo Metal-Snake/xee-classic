@@ -214,7 +214,7 @@ struct XeeTileImageProviderInfo {
 	glPopMatrix();
 
 	if (transparent) {
-		NSColor *rgbback = [[self backgroundColor] colorUsingColorSpaceName:NSDeviceRGBColorSpace];
+		NSColor *rgbback = [[self backgroundColor] colorUsingColorSpace:[NSColorSpace deviceRGBColorSpace]];
 		float r = [rgbback redComponent], g = [rgbback greenComponent], b = [rgbback blueComponent];
 		GLuint tex = XeeMakeGridTexture(r, g, b);
 

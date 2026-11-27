@@ -155,12 +155,7 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	if ([ref isRemote]) {
 		res = [[NSFileManager defaultManager] removeItemAtURL:urlPath error:&inErr];
 	} else {
-		res = [[NSWorkspace sharedWorkspace]
-			performFileOperation:NSWorkspaceRecycleOperation
-						  source:[path stringByDeletingLastPathComponent]
-					 destination:@""
-						   files:[NSArray arrayWithObject:[path lastPathComponent]]
-							 tag:nil];
+		res = [[NSFileManager defaultManager] trashItemAtURL:urlPath resultingItemURL:NULL error:&inErr];
 	}
 
 	if (!res) {
@@ -253,28 +248,44 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 {
 	NSString *currpath = [(XeeFileEntry *)currentry path];
 
-	// TODO: handle errors
-	//- (nullable NSRunningApplication *)openURLs:(NSArray<NSURL *> *)urls withApplicationAtURL:(NSURL *)applicationURL options:(NSWorkspaceLaunchOptions)options configuration:(NSDictionary<NSString *, id> *)configuration error:(NSError **)error NS_AVAILABLE_MAC(10_10);
-
-	if ([NSWorkspace instancesRespondToSelector:@selector(openURLs:withApplicationAtURL:options:configuration:error:)]) {
-		NSString *appPath = [[NSWorkspace sharedWorkspace] fullPathForApplication:app];
-		if (!appPath) {
-			if (error) {
-				*error = [NSError errorWithDomain:NSCocoaErrorDomain
-											 code:NSFileNoSuchFileError
-										 userInfo:
-											 @{ NSLocalizedFailureReasonErrorKey : [NSString stringWithFormat:NSLocalizedString(@"Unable to locate an application named \"%@\"", @"could not locate app to open document with"), app]
-											 }];
-			}
-			return NO;
-		}
-		id success = [[NSWorkspace sharedWorkspace] openURLs:@[ [NSURL fileURLWithPath:currpath] ] withApplicationAtURL:[NSURL fileURLWithPath:appPath] options:(NSWorkspaceLaunchWithErrorPresentation)configuration:@{} error:error];
-		if (!success) {
-			return NO;
-		}
+	NSURL *appurl = nil;
+	if ([app isAbsolutePath]) {
+		appurl = [NSURL fileURLWithPath:app];
 	} else {
-		[[NSWorkspace sharedWorkspace] openFile:currpath withApplication:app];
+		// Look up an application by name in the standard application folders.
+		NSString *appname = [[app pathExtension] length] ? app : [app stringByAppendingPathExtension:@"app"];
+		for (NSString *dir in NSSearchPathForDirectoriesInDomains(NSApplicationDirectory, NSAllDomainsMask, YES)) {
+			NSString *candidate = [dir stringByAppendingPathComponent:appname];
+			if ([[NSFileManager defaultManager] fileExistsAtPath:candidate]) {
+				appurl = [NSURL fileURLWithPath:candidate];
+				break;
+			}
+		}
 	}
+
+	if (!appurl || ![[NSFileManager defaultManager] fileExistsAtPath:[appurl path]]) {
+		if (error) {
+			*error = [NSError errorWithDomain:NSCocoaErrorDomain
+										 code:NSFileNoSuchFileError
+									 userInfo:
+										 @{ NSLocalizedFailureReasonErrorKey : [NSString stringWithFormat:NSLocalizedString(@"Unable to locate an application named \"%@\"", @"could not locate app to open document with"), app]
+										 }];
+		}
+		return NO;
+	}
+
+	NSWorkspaceOpenConfiguration *config = [NSWorkspaceOpenConfiguration configuration];
+	config.promptsUserIfNeeded = YES;
+	[[NSWorkspace sharedWorkspace] openURLs:@[ [NSURL fileURLWithPath:currpath] ]
+					   withApplicationAtURL:appurl
+							  configuration:config
+						  completionHandler:^(NSRunningApplication *runningapp, NSError *launcherror) {
+							  if (launcherror) {
+								  dispatch_async(dispatch_get_main_queue(), ^{
+									  [NSApp presentError:launcherror];
+								  });
+							  }
+						  }];
 
 	return YES;
 }

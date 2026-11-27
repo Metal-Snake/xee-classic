@@ -35,8 +35,8 @@ CGShadingRef XeeMakeGradient(NSColor *startcol, NSColor *endcol, NSPoint start, 
 	if (colorspace) {
 		struct XeeGradientInfo *info = malloc(sizeof(struct XeeGradientInfo));
 		if (info) {
-			NSColor *devstart = [startcol colorUsingColorSpaceName:NSDeviceRGBColorSpace];
-			NSColor *devend = [endcol colorUsingColorSpaceName:NSDeviceRGBColorSpace];
+			NSColor *devstart = [startcol colorUsingColorSpace:[NSColorSpace deviceRGBColorSpace]];
+			NSColor *devend = [endcol colorUsingColorSpace:[NSColorSpace deviceRGBColorSpace]];
 
 			info->start_r = [devstart redComponent];
 			info->start_g = [devstart greenComponent];
@@ -65,7 +65,7 @@ CGShadingRef XeeMakeGradient(NSColor *startcol, NSColor *endcol, NSPoint start, 
 void XeeDrawRoundedBar(NSRect rect)
 {
 	NSBezierPath *path = [NSBezierPath bezierPath];
-	[path setLineCapStyle:NSRoundLineCapStyle];
+	[path setLineCapStyle:NSLineCapStyleRound];
 	[path setLineWidth:rect.size.height - 3];
 	CGFloat offs = rect.size.height / 2.0;
 	CGFloat x = rect.origin.x + offs + 2;
@@ -79,20 +79,83 @@ void XeeDrawRoundedBar(NSRect rect)
 
 - (void)glSet
 {
-	NSColor *rgb = [self colorUsingColorSpaceName:NSDeviceRGBColorSpace];
+	NSColor *rgb = [self colorUsingColorSpace:[NSColorSpace deviceRGBColorSpace]];
 	glColor4f([rgb redComponent], [rgb greenComponent], [rgb blueComponent], [rgb alphaComponent]);
 }
 
 - (void)glSetWithAlpha:(float)alpha
 {
-	NSColor *rgb = [self colorUsingColorSpaceName:NSDeviceRGBColorSpace];
+	NSColor *rgb = [self colorUsingColorSpace:[NSColorSpace deviceRGBColorSpace]];
 	glColor4f([rgb redComponent], [rgb greenComponent], [rgb blueComponent], alpha);
 }
 
 - (void)glSetForClear
 {
-	NSColor *rgb = [self colorUsingColorSpaceName:NSDeviceRGBColorSpace];
+	NSColor *rgb = [self colorUsingColorSpace:[NSColorSpace deviceRGBColorSpace]];
 	glClearColor([rgb redComponent], [rgb greenComponent], [rgb blueComponent], [rgb alphaComponent]);
 }
 
 @end
+
+@interface XeeColorTransformer : NSSecureUnarchiveFromDataTransformer
+@end
+
+@implementation XeeColorTransformer
+
++ (NSArray<Class> *)allowedTopLevelClasses
+{
+	return @[ [NSColor class] ];
+}
+
+@end
+
+NSData *XeeArchivedColor(NSColor *colour)
+{
+	return [NSKeyedArchiver archivedDataWithRootObject:colour requiringSecureCoding:YES error:NULL];
+}
+
+NSColor *XeeColorFromDefaults(NSString *key)
+{
+	NSData *data = [[NSUserDefaults standardUserDefaults] dataForKey:key];
+	if (!data)
+		return nil;
+	return [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:data error:NULL];
+}
+
+void XeeSetUpColorDefaults(NSArray<NSString *> *keys)
+{
+	[NSValueTransformer setValueTransformer:[[XeeColorTransformer new] autorelease]
+									forName:@"XeeColorTransformer"];
+
+	NSUserDefaults *defs = [NSUserDefaults standardUserDefaults];
+	for (NSString *key in keys) {
+		id value = [defs objectForKey:key];
+		if (value && !([value isKindOfClass:[NSData class]] &&
+					   [NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:value error:NULL])) {
+			[defs removeObjectForKey:key];
+		}
+	}
+}
+
+@implementation NSNib (XeeAdditions)
+
+- (BOOL)xeeInstantiateWithOwner:(id)owner
+{
+	NSArray *toplevel = nil;
+	BOOL res = [self instantiateWithOwner:owner topLevelObjects:&toplevel];
+	[toplevel retain]; // intentionally never released
+	return res;
+}
+
+@end
+
+NSArray<NSString *> *XeeFilePathsFromPasteboard(NSPasteboard *pboard)
+{
+	NSArray<NSURL *> *urls = [pboard readObjectsForClasses:@[ [NSURL class] ]
+												   options:@{NSPasteboardURLReadingFileURLsOnlyKey : @YES}];
+	NSMutableArray<NSString *> *paths = [NSMutableArray arrayWithCapacity:[urls count]];
+	for (NSURL *url in urls) {
+		[paths addObject:[url path]];
+	}
+	return paths;
+}

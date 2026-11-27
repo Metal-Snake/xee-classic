@@ -43,10 +43,10 @@ static void XeeImageIOReleaseInfo(void *info)
 															nil];
 
 	if (ref) {
-		NSString *type = CFBridgingRelease(UTTypeCreatePreferredIdentifierForTag(kUTTagClassFilenameExtension,
-																				 (CFStringRef)[[self filename] pathExtension], kUTTypeData));
+		NSString *type = [UTType typeWithFilenameExtension:[[self filename] pathExtension] conformingToType:UTTypeData].identifier;
 		//if([type isEqual:(NSString *)kUTTypePICT]) return NULL;
-		[options setObject:type forKey:(NSString *)kCGImageSourceTypeIdentifierHint];
+		if (type)
+			[options setObject:type forKey:(NSString *)kCGImageSourceTypeIdentifierHint];
 	}
 
 	CGDataProviderSequentialCallbacks callbacks =

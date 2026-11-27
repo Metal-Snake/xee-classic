@@ -58,27 +58,27 @@
 		return NO;
 
 	if ([imagerep hasAlpha]) {
-		if (bitmapformat & NSAlphaNonpremultipliedBitmapFormat) {
-			if (bitmapformat & NSAlphaFirstBitmapFormat)
+		if (bitmapformat & NSBitmapFormatAlphaNonpremultiplied) {
+			if (bitmapformat & NSBitmapFormatAlphaFirst)
 				alpha = XeeAlphaFirst;
 			else
 				alpha = XeeAlphaLast;
 		} else {
-			if (bitmapformat & NSAlphaFirstBitmapFormat)
+			if (bitmapformat & NSBitmapFormatAlphaFirst)
 				alpha = XeeAlphaPremultipliedFirst;
 			else
 				alpha = XeeAlphaPremultipliedLast;
 		}
 	} else {
 		if (bppixel == (components + 1) * bpcomponent) {
-			if (bitmapformat & NSAlphaFirstBitmapFormat)
+			if (bitmapformat & NSBitmapFormatAlphaFirst)
 				alpha = XeeAlphaNoneSkipFirst;
 			else
 				alpha = XeeAlphaNoneSkipLast;
 		} else
 			alpha = XeeAlphaNone;
 	}
-	if (bitmapformat & NSFloatingPointSamplesBitmapFormat)
+	if (bitmapformat & NSBitmapFormatFloatingPointSamples)
 		flags |= XeeBitmapFloatingPointFlag;
 
 	if (![self setData:pixeldata
@@ -104,7 +104,7 @@
 
 @end
 
-/*		if(hasalpha&&!premultiplied) bitmapformat|=NSAlphaNonpremultipliedBitmapFormat;
+/*		if(hasalpha&&!premultiplied) bitmapformat|=NSBitmapFormatAlphaNonpremultiplied;
 
 		if([NSBitmapImageRep instancesRespondToSelector:@selector(initWithBitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bitmapFormat:bytesPerRow:bitsPerPixel:)])
 		{
@@ -144,7 +144,7 @@
 				break;
 
 				case 32:
-					if(bitmapformat&NSAlphaFirstBitmapFormat) pixeltype=XeeBitmapTypeARGB8;
+					if(bitmapformat&NSBitmapFormatAlphaFirst) pixeltype=XeeBitmapTypeARGB8;
 					else pixeltype=XeeBitmapTypeRGBA8;
 					if([rep samplesPerPixel]==4) [self setDepthRGBA:32];
 					else [self setDepthRGB:24];
@@ -156,7 +156,7 @@
 				break;
 
 				case 96:
-					if(bitmapformat&NSFloatingPointSamplesBitmapFormat)
+					if(bitmapformat&NSBitmapFormatFloatingPointSamples)
 					{
 						pixeltype=XeeBitmapTypeRGBFloat;
 						[self setDepthFloat:32];
@@ -177,7 +177,7 @@
 
 				if([rep samplesPerPixel]==4) [self setTransparent:YES];
 
-				if(!(bitmapformat&NSAlphaNonpremultipliedBitmapFormat)) [self setPremultiplied:YES];
+				if(!(bitmapformat&NSBitmapFormatAlphaNonpremultiplied)) [self setPremultiplied:YES];
 
 				imagerep=[rep retain];
 

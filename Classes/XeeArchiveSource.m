@@ -20,17 +20,10 @@
 		[toAdd addObject:NSFileTypeForHFSTypeCode('SITD')];
 		[toAdd addObject:NSFileTypeForHFSTypeCode('SIT5')];
 
-		if (&kUTTypeGNUZipArchive) {
-			[toAdd addObject:(NSString *)kUTTypeGNUZipArchive];
-		}
-		if (&kUTTypeBzip2Archive) {
-			[toAdd addObject:(NSString *)kUTTypeBzip2Archive];
-		}
-		if (&kUTTypeZipArchive) {
-			[toAdd addObject:(NSString *)kUTTypeZipArchive];
-		} else {
-			[toAdd addObjectsFromArray:@[ @"com.pkware.zip-archive", @"public.zip-archive" ]];
-		}
+		[toAdd addObject:UTTypeGZIP.identifier];
+		[toAdd addObject:UTTypeBZ2.identifier];
+		[toAdd addObject:UTTypeZIP.identifier];
+		[toAdd addObjectsFromArray:@[ @"com.pkware.zip-archive", @"public.zip-archive" ]];
 
 		// other UTIs
 		[toAdd addObject:@"org.7-zip.7-zip-archive"];

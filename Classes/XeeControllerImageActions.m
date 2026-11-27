@@ -21,7 +21,7 @@ NSInteger XeeNumberOfZoomLevels = 21;
 		CGImageRef cgimage = [currimage createCGImage];
 
 		if (cgimage) {
-			[[NSPasteboard generalPasteboard] declareTypes:@[ NSTIFFPboardType
+			[[NSPasteboard generalPasteboard] declareTypes:@[ NSPasteboardTypeTIFF
 #if !__LP64__
 															  ,
 															  NSPICTPboardType
@@ -45,9 +45,9 @@ NSInteger XeeNumberOfZoomLevels = 21;
 		return;
 	}
 
-	if ([type isEqual:NSTIFFPboardType]) {
+	if ([type isEqual:NSPasteboardTypeTIFF]) {
 		NSMutableData *data = [NSMutableData data];
-		CGImageDestinationRef dest = CGImageDestinationCreateWithData((CFMutableDataRef)data, kUTTypeTIFF, 1, NULL);
+		CGImageDestinationRef dest = CGImageDestinationCreateWithData((CFMutableDataRef)data, (CFStringRef)UTTypeTIFF.identifier, 1, NULL);
 		if (!dest) {
 			NSBeep();
 			return;

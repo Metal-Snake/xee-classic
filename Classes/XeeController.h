@@ -1,6 +1,7 @@
 #import <Cocoa/Cocoa.h>
 
 #import "XeeFSRef.h"
+#import "XeeDrawer.h"
 #import "XeeImageSource.h"
 
 typedef NS_ENUM(int, XeeDrawerMode) {
@@ -50,7 +51,7 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 	IBOutlet NSWindow *window;
 	IBOutlet XeeView *imageview;
 	IBOutlet XeeStatusBar *statusbar;
-	IBOutlet NSDrawer *drawer;
+	IBOutlet XeeDrawer *drawer;
 	IBOutlet NSSegmentedControl *drawerseg;
 	IBOutlet XeeDestinationView *destinationtable;
 	IBOutlet NSButton *closebutton;
@@ -92,7 +93,7 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 - (XeeFullScreenWindow *)fullScreenWindow;
 - (XeeImageSource *)imageSource;
 - (XeeImage *)image;
-- (NSDrawer *)drawer;
+- (XeeDrawer *)drawer;
 - (XeeFSRef *)currentRef;
 - (NSString *)currentFilename;
 - (NSArray *)currentProperties;

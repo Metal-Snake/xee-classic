@@ -1,5 +1,6 @@
 #import "XeeImage.h"
 #import "XeeMultiImage.h"
+#import "XeeGraphicsStuff.h"
 #import "XeeStringAdditions.h"
 #import "XeePrefKeys.h"
 
@@ -417,12 +418,9 @@
 - (NSColor *)backgroundColor
 {
 	if (!back) {
-        NSData *tmpDat = [[NSUserDefaults standardUserDefaults] dataForKey:XeeDefaultImageBackgroundKey];
-        back = [[NSKeyedUnarchiver unarchivedObjectOfClass:[NSColor class] fromData:tmpDat error:NULL] retain];
-        if (!back) {
-            back = [[NSUnarchiver unarchiveObjectWithData:tmpDat] retain];
-
-        }
+		back = [XeeColorFromDefaults(XeeDefaultImageBackgroundKey) retain];
+		if (!back)
+			back = [[NSColor whiteColor] retain];
 	}
 
 	return back;

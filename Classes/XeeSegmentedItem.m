@@ -105,8 +105,6 @@
 {
 	[control sizeToFit];
 	[self setView:control];
-	[self setMinSize:[control frame].size];
-	[self setMaxSize:[control frame].size];
 }
 
 - (void)clicked:(id)sender
@@ -163,7 +161,7 @@
 	BOOL active = target && (BOOL)(int)[target performSelector:sel];
 
 	[control setSelected:active forSegment:0];
-	//	[[self menuFormRepresentation] setState:active?NSOnState:NSOffState]; // doesn't work?
+	//	[[self menuFormRepresentation] setState:active?NSControlStateValueOn:NSControlStateValueOff]; // doesn't work?
 }
 
 @end

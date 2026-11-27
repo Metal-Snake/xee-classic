@@ -472,11 +472,10 @@
 			break;
 
 		default: {
-			HFSUniStr255 name;
-			FSGetCatalogInfo([ref FSRef], kFSCatInfoNone, NULL, &name, NULL, NULL);
-			pathbuf = malloc(name.length * sizeof(UniChar));
-			memcpy(pathbuf, name.unicode, name.length * sizeof(UniChar));
-			pathlen = name.length;
+			NSString *name = [ref name] ?: @"";
+			pathlen = [name length];
+			pathbuf = malloc(MAX(pathlen, 1) * sizeof(UniChar));
+			[name getCharacters:pathbuf range:NSMakeRange(0, pathlen)];
 		} break;
 	}
 }

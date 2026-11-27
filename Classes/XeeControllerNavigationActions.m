@@ -1,4 +1,6 @@
 #import "XeeControllerNavigationActions.h"
+#import "XeeGraphicsStuff.h"
+#import <IOKit/pwr_mgt/IOPMLib.h>
 #import "XeeImageSource.h"
 #import "XeePrefKeys.h"
 
@@ -109,7 +111,7 @@
 {
 	if (!delaypanel) {
 		NSNib *nib = [[[NSNib alloc] initWithNibNamed:@"SlideshowDelayPanel" bundle:nil] autorelease];
-		[nib instantiateNibWithOwner:self topLevelObjects:nil];
+		[nib xeeInstantiateWithOwner:self];
 	}
 
 	NSInteger delay = [[NSUserDefaults standardUserDefaults] integerForKey:XeeSlideshowCustomDelayKey];
@@ -121,7 +123,7 @@
 		[delaypanel makeKeyAndOrderFront:nil];
 		delaysheet = NO;
 	} else {
-		[NSApp beginSheet:delaypanel modalForWindow:window modalDelegate:nil didEndSelector:nil contextInfo:nil];
+		[window beginSheet:delaypanel completionHandler:nil];
 		delaysheet = YES;
 	}
 }
@@ -132,22 +134,22 @@
 	[[NSUserDefaults standardUserDefaults] setInteger:[delayfield intValue] forKey:XeeSlideshowDelayKey];
 
 	if (delaysheet)
-		[NSApp endSheet:delaypanel];
+		[window endSheet:delaypanel];
 	[delaypanel orderOut:nil];
 }
 
 - (IBAction)delayPanelCancel:(id)sender
 {
 	if (delaysheet)
-		[NSApp endSheet:delaypanel];
+		[window endSheet:delaypanel];
 	[delaypanel orderOut:nil];
 }
 
 - (void)slideshowStep:(NSTimer *)timer
 {
-	// Prevent sleeping
-	// TODO: IOPMAssertionCreateWithName
-	UpdateSystemActivity(UsrActivity);
+	// Prevent sleeping and the screen saver while the slideshow runs
+	static IOPMAssertionID activityassertion = kIOPMNullAssertionID;
+	IOPMAssertionDeclareUserActivity(CFSTR("Xee slideshow"), kIOPMUserActiveLocal, &activityassertion);
 
 	NSInteger slideshowdelay = [[NSUserDefaults standardUserDefaults] integerForKey:XeeSlideshowDelayKey];
 	if (++slideshowcount >= slideshowdelay) {

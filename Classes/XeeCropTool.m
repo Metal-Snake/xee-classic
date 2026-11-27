@@ -371,7 +371,7 @@ static void XeeGLRect(CGFloat x1, CGFloat y1, CGFloat x2, CGFloat y2);
 	CGFloat width = size.width;
 	CGFloat height = size.height;
 
-	NSColor *selcol = [NSColor alternateSelectedControlColor];
+	NSColor *selcol = [NSColor selectedContentBackgroundColor];
 	NSColor *selframecol = [selcol blendedColorWithFraction:0.5 ofColor:[NSColor colorWithDeviceWhite:0.33 alpha:1]];
 
 	glDisable(GL_TEXTURE_RECTANGLE_EXT);
@@ -614,7 +614,7 @@ static void XeeGLRect(CGFloat x1, CGFloat y1, CGFloat x2, CGFloat y2);
 		// Draw highlight
 		if(cornerarea==area)
 		{
-			[[NSColor alternateSelectedControlColor] glSetWithAlpha:0.5];
+			[[NSColor selectedContentBackgroundColor] glSetWithAlpha:0.5];
 			XeeGLRect(-o+2,-o+2,-1,i-2);
 			XeeGLRect(-1,-o+2,i-2,-1);
 		}

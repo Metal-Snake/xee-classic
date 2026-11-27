@@ -169,7 +169,7 @@
 	[handlers addObjectsFromArray:CFBridgingRelease(LSCopyAllRoleHandlersForContentType((CFStringRef)type, kLSRolesViewer))];
 	[handlers addObjectsFromArray:CFBridgingRelease(LSCopyAllRoleHandlersForContentType((CFStringRef)type, kLSRolesViewer))];
 
-	NSString *ext = CFBridgingRelease(UTTypeCopyPreferredTagWithClass((CFStringRef)type, kUTTagClassFilenameExtension));
+	NSString *ext = [UTType typeWithIdentifier:type].preferredFilenameExtension;
 	NSString *filename = [NSString stringWithFormat:@"/tmp/CSFileTypeList%04x.%@", rand() & 0xffff, ext];
 
 	[[NSFileManager defaultManager] createFileAtPath:filename contents:nil attributes:nil];

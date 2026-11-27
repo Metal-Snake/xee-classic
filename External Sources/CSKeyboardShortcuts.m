@@ -343,12 +343,12 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 			item.keyEquivalent = @"\020";
 			item.keyEquivalentModifierMask = CSCmd | CSShift | CSAlt | CSCtrl;
 
-			NSEvent *keyevent = [NSEvent keyEventWithType:NSKeyDown
+			NSEvent *keyevent = [NSEvent keyEventWithType:NSEventTypeKeyDown
 												 location:[event locationInWindow]
 											modifierFlags:CSCmd | CSShift | CSAlt | CSCtrl
 												timestamp:[event timestamp]
 											 windowNumber:[event windowNumber]
-												  context:[event context]
+												  context:nil
 											   characters:@"\020"
 							  charactersIgnoringModifiers:@"\020"
 												isARepeat:[event isARepeat]
@@ -425,7 +425,7 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 
 		[[key image] drawAtPoint:point
 						fromRect:NSZeroRect
-					   operation:NSCompositeSourceOver
+					   operation:NSCompositingOperationSourceOver
 						fraction:1];
 
 		if (key == selected) {
@@ -621,11 +621,11 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 
 		[left drawAtPoint:NSMakePoint(0, 0)
 				 fromRect:NSZeroRect
-				operation:NSCompositeSourceOver
+				operation:NSCompositingOperationSourceOver
 				 fraction:1];
 		[right drawAtPoint:NSMakePoint(imgsize.width - [right size].width, 0)
 				  fromRect:NSZeroRect
-				 operation:NSCompositeSourceOver
+				 operation:NSCompositingOperationSourceOver
 				  fraction:1];
 
 		int x = [left size].width;
@@ -635,7 +635,7 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 		while (totalwidth >= midwidth) {
 			[mid drawAtPoint:NSMakePoint(x, 0)
 					fromRect:NSZeroRect
-				   operation:NSCompositeSourceOver
+				   operation:NSCompositingOperationSourceOver
 					fraction:1];
 			x += midwidth;
 			totalwidth -= midwidth;
@@ -644,7 +644,7 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 		if (totalwidth) {
 			[mid drawAtPoint:NSMakePoint(x, 0)
 					fromRect:NSMakeRect(0, 0, totalwidth, [mid size].height)
-				   operation:NSCompositeSourceOver
+				   operation:NSCompositingOperationSourceOver
 					fraction:1];
 		}
 
@@ -952,17 +952,15 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 		[self updateButtons];
 
 		if (clicked) {
-			NSEvent *newevent = [[self window] nextEventMatchingMask:(NSLeftMouseDraggedMask | NSLeftMouseUpMask)
+			NSEvent *newevent = [[self window] nextEventMatchingMask:(NSEventMaskLeftMouseDragged | NSEventMaskLeftMouseUp)
 														   untilDate:[NSDate distantFuture]
 															  inMode:NSEventTrackingRunLoopMode
 															 dequeue:YES];
 
-			if (newevent && [newevent type] == NSLeftMouseDragged) {
-				NSPasteboard *pboard = [NSPasteboard pasteboardWithName:NSDragPboard];
-				[pboard declareTypes:@[ @"CSKeyStroke" ] owner:self];
-				[pboard setData:[NSArchiver archivedDataWithRootObject:[clicked dictionary]] forType:@"CSKeyStroke"];
+			if (newevent && [newevent type] == NSEventTypeLeftMouseDragged) {
+				NSPasteboardItem *pbitem = [[[NSPasteboardItem alloc] init] autorelease];
+				[pbitem setPropertyList:[clicked dictionary] forType:@"CSKeyStroke"];
 
-				NSPoint newpoint = [self convertPoint:[newevent locationInWindow] fromView:nil];
 				NSPoint imgpoint = [action findLocationOfKey:clicked offset:cellframe.origin];
 
 				NSMutableArray *newshortcuts = [[action shortcuts] mutableCopy];
@@ -977,28 +975,20 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 				[dragimage lockFocus];
 				[keyimage drawAtPoint:NSMakePoint(0, 0)
 							 fromRect:NSMakeRect(0, 0, keysize.width, keysize.height)
-							operation:NSCompositeSourceOver
+							operation:NSCompositingOperationSourceOver
 							 fraction:0.66];
 				[dragimage unlockFocus];
-
-				imgpoint.y += keysize.height;
 
 				selected = nil;
 				[self updateButtons];
 
-				[[NSCursor arrowCursor] push];
+				[[NSCursor arrowCursor] push]; // popped in draggingSession:endedAtPoint:operation:
 
-				//TODO: [self beginDraggingSessionWithItems:(nonnull NSArray<NSDraggingItem *> *) event:event source:self];
-				[self dragImage:dragimage
-							 at:imgpoint
-						 offset:NSMakeSize(newpoint.x - clickpoint.x, newpoint.y - clickpoint.y)
-						  event:event
-					 pasteboard:pboard
-						 source:self
-					  slideBack:NO];
+				NSDraggingItem *dragitem = [[[NSDraggingItem alloc] initWithPasteboardWriter:pbitem] autorelease];
+				[dragitem setDraggingFrame:NSMakeRect(imgpoint.x, imgpoint.y, keysize.width, keysize.height) contents:dragimage];
+				NSDraggingSession *session = [self beginDraggingSessionWithItems:@[ dragitem ] event:event source:self];
+				[session setAnimatesToStartingPositionsOnCancelOrFail:NO];
 				[dragimage release];
-
-				[NSCursor pop];
 			}
 			return;
 		}
@@ -1014,6 +1004,8 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 
 - (void)draggingSession:(NSDraggingSession *)session endedAtPoint:(NSPoint)screenPoint operation:(NSDragOperation)operation
 {
+	[NSCursor pop];
+
 	if (operation != NSDragOperationMove) {
 		NSRect ourRect;
 		ourRect.origin = [[self window] mouseLocationOutsideOfEventStream];
@@ -1035,7 +1027,10 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 	dropaction = [self getActionForLocation:[self convertPoint:[sender draggingLocation] fromView:nil] hasFrame:&cellframe];
 
 	if (dropaction) {
-		dropsize = [[sender draggedImage] size];
+		if (NSEqualSizes(dropsize, NSZeroSize)) {
+			CSKeyStroke *stroke = [CSKeyStroke keyFromDictionary:[[sender draggingPasteboard] propertyListForType:@"CSKeyStroke"]];
+			dropsize = [[stroke image] size];
+		}
 		dropbefore = [dropaction findKeyAfterDropPoint:[self convertPoint:[sender draggedImageLocation] fromView:nil] offset:cellframe.origin];
 
 		[[NSCursor arrowCursor] set];
@@ -1066,7 +1061,7 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 {
 	NSPasteboard *pboard = [sender draggingPasteboard];
 	if (dropaction && [[pboard types] containsObject:@"CSKeyStroke"]) {
-		CSKeyStroke *stroke = [CSKeyStroke keyFromDictionary:[NSUnarchiver unarchiveObjectWithData:[pboard dataForType:@"CSKeyStroke"]]];
+		CSKeyStroke *stroke = [CSKeyStroke keyFromDictionary:[pboard propertyListForType:@"CSKeyStroke"]];
 		NSMutableArray *newshortcuts = [NSMutableArray arrayWithArray:[dropaction shortcuts]];
 
 		if (dropbefore) {
@@ -1142,12 +1137,12 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 
 	[infoTextField setStringValue:NSLocalizedString(@"Press the keys you want as a shortcut for this action.", @"Text asking the user to press keys when assigning a new keyboard shortcut")];
 
-	NSEvent *event = [[self window] nextEventMatchingMask:(NSKeyDownMask | NSLeftMouseDownMask)
+	NSEvent *event = [[self window] nextEventMatchingMask:(NSEventMaskKeyDown | NSEventMaskLeftMouseDown)
 												untilDate:[NSDate dateWithTimeIntervalSinceNow:10]
 												   inMode:NSEventTrackingRunLoopMode
 												  dequeue:YES];
 
-	if (event && [event type] == NSKeyDown) {
+	if (event && [event type] == NSEventTypeKeyDown) {
 		NSInteger otherrow;
 		CSKeyStroke *other = [keyboardShortcuts findKeyStrokeForEvent:event index:&otherrow];
 
@@ -1167,11 +1162,11 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 		[self reloadData];
 		[self updateButtons];
 
-		NSEvent *upevent = [[self window] nextEventMatchingMask:NSKeyUpMask
+		NSEvent *upevent = [[self window] nextEventMatchingMask:NSEventMaskKeyUp
 													  untilDate:[NSDate distantFuture]
 														 inMode:NSEventTrackingRunLoopMode
 														dequeue:YES];
-		[[self window] discardEventsMatchingMask:NSAnyEventMask beforeEvent:upevent];
+		[[self window] discardEventsMatchingMask:NSEventMaskAny beforeEvent:upevent];
 	} else {
 		[infoTextField setStringValue:@""];
 	}
@@ -1242,7 +1237,7 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 - (BOOL)performKeyEquivalent:(NSEvent *)event
 {
 	if (![self isKindOfClass:[NSPanel class]]) {
-		if ([event type] == NSKeyDown) { // maybe I should just use keyDown?
+		if ([event type] == NSEventTypeKeyDown) { // maybe I should just use keyDown?
 			if ([defaultshortcuts handleKeyEvent:event]) {
 				return YES;
 			}

@@ -29,6 +29,13 @@ static inline int64_t CSGetInt64(const uint8_t *b)
 
 #define USEUTCDATETIMESTRUCT
 
+// Four-character code as a string (replacement for the obsolete UTCreateStringForOSType).
+static NSString *CSStringForOSType(OSType type)
+{
+	char chars[4] = {(char)(type >> 24), (char)(type >> 16), (char)(type >> 8), (char)type};
+	return [[[NSString alloc] initWithBytes:chars length:4 encoding:NSMacOSRomanStringEncoding] autorelease];
+}
+
 #ifdef USEUTCDATETIMESTRUCT
 
 static inline UTCDateTime CSGetUTCTime(const uint8_t *b)
@@ -182,7 +189,7 @@ NSDictionary *CSParseDSStore(NSString *filename)
 					// Hmm, integer or string...
 					// Let's go string.
 					OSType type2 = CSGetUInt32(bytes + chunk);
-					value = CFBridgingRelease(UTCreateStringForOSType(type2));
+					value = CSStringForOSType(type2);
 				}
 					chunk += 4;
 					break;

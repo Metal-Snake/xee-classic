@@ -349,10 +349,10 @@
 {
 	if (self = [super initWithTitle:title]) {
 		check = [[NSButton alloc] initWithFrame:NSZeroRect];
-		[check setButtonType:NSSwitchButton];
+		[check setButtonType:NSButtonTypeSwitch];
 		[check setTitle:label];
 		if (def)
-			[check setState:NSOnState];
+			[check setState:NSControlStateValueOn];
 		[check sizeToFit];
 	}
 	return self;
@@ -401,7 +401,7 @@
 
 - (BOOL)value
 {
-	return [check state] == NSOnState;
+	return [check state] == NSControlStateValueOn;
 }
 
 + (XeeSLSwitch *)switchWithTitle:(NSString *)title label:(NSString *)label defaultValue:(BOOL)def
@@ -436,7 +436,7 @@
 		[maxfield setEditable:NO];
 		[maxfield setBezeled:NO];
 		[maxfield setDrawsBackground:NO];
-		[maxfield setAlignment:NSRightTextAlignment];
+		[maxfield setAlignment:NSTextAlignmentRight];
 		[maxfield setFont:[NSFont labelFontOfSize:9]];
 		[maxfield sizeToFit];
 	}

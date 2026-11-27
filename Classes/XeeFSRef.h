@@ -2,22 +2,22 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-//__OSX_AVAILABLE_BUT_DEPRECATED(__MAC_10_0, __MAC_10_8, __IPHONE_NA, __IPHONE_NA)
+// A reference to a file system object. It used to wrap the Carbon FSRef;
+// it now wraps a file reference URL, which likewise keeps pointing at the
+// same file when it is renamed or moved on the same volume.
 @interface XeeFSRef : NSObject <NSCopying> {
-	FSRef ref;
-	FSIterator iterator;
-	int hash;
+	NSURL *url;
+	NSDirectoryEnumerator<NSURL *> *enumerator;
+	id fileid; // NSURLFileResourceIdentifierKey, used for equality
+	NSUInteger hash;
 }
 
 + (nullable instancetype)refForPath:(NSString *)path NS_SWIFT_UNAVAILABLE("Use `init(path:)` instead");
 + (nullable instancetype)refWithFileURL:(NSURL *)path;
 
 - (nullable instancetype)initWithPath:(NSString *)path;
-- (nullable instancetype)initWithFileURL:(NSURL *)path;
-- (instancetype)initWithFSRef:(FSRef *)fsref NS_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithFileURL:(NSURL *)path NS_DESIGNATED_INITIALIZER;
 - (instancetype)init UNAVAILABLE_ATTRIBUTE;
-
-@property (readonly) FSRef *FSRef NS_RETURNS_INNER_POINTER __OSX_AVAILABLE_BUT_DEPRECATED(__MAC_10_0, __MAC_10_8, __IPHONE_NA, __IPHONE_NA);
 
 @property (readonly, getter=isValid) BOOL valid;
 @property (readonly, getter=isDirectory) BOOL directory;
@@ -40,6 +40,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (readonly) CFAbsoluteTime accessTime;
 @property (readonly) CFAbsoluteTime backupTime;
 
+// HFS type and creator codes in the format of NSFileTypeForHFSTypeCode(),
+// or nil if the file has none.
 @property (readonly, nullable) NSString *HFSTypeCode;
 @property (readonly, nullable) NSString *HFSCreatorCode;
 
@@ -51,9 +53,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (NSComparisonResult)compare:(XeeFSRef *)other;
 - (NSComparisonResult)compare:(XeeFSRef *)other options:(NSStringCompareOptions)options;
-//-(NSUInteger)hash;
-
-//-(NSString *)description;
 
 @end
 

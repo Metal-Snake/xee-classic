@@ -57,16 +57,13 @@
                 <outlet property="window" destination="5" id="30"/>
             </connections>
         </customObject>
-        <drawer trailingOffset="15" id="78" userLabel="DestinationDrawer">
-            <size key="contentSize" width="200" height="480"/>
-            <size key="minContentSize" width="156" height="100"/>
-            <size key="maxContentSize" width="600" height="480"/>
+        <customObject id="78" userLabel="DestinationDrawer" customClass="XeeDrawer">
             <connections>
                 <outlet property="contentView" destination="89" id="92"/>
                 <outlet property="delegate" destination="11" id="120"/>
                 <outlet property="parentWindow" destination="5" id="79"/>
             </connections>
-        </drawer>
+        </customObject>
         <customView id="89" userLabel="DrawContentView">
             <rect key="frame" x="0.0" y="0.0" width="475" height="430"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

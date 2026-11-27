@@ -9,7 +9,7 @@
 		@"gif",
 		NSFileTypeForHFSTypeCode('GIFf'),
 		NSFileTypeForHFSTypeCode('GIF '),
-		(NSString *)kUTTypeGIF,
+		UTTypeGIF.identifier,
 	];
 }
 

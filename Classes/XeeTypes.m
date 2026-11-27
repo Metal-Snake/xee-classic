@@ -173,7 +173,7 @@ XeeMatrix XeeMatrixForTransformation(XeeTransformation trans, float w, float h)
 // Time
 //
 
-double XeeGetTime()
+double XeeGetTime(void)
 {
 	struct timeval tv;
 	gettimeofday(&tv, 0);

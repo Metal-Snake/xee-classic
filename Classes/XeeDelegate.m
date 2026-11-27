@@ -1,4 +1,5 @@
 #import "XeeDelegate.h"
+#import "XeeGraphicsStuff.h"
 #import "XeeController.h"
 #import "XeeControllerImageActions.h"
 #import "XeeControllerNavigationActions.h"
@@ -102,7 +103,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 	[XeeImageSaver registerSaverClass:[XeeSGISaver class]];
 	[XeeImageSaver registerSaverClass:[XeeExperimentalImage1Saver class]];
 
-	[[antialiasmenu itemWithTag:[[NSUserDefaults standardUserDefaults] integerForKey:XeeAntialiasQualityKey]] setState:NSOnState];
+	[[antialiasmenu itemWithTag:[[NSUserDefaults standardUserDefaults] integerForKey:XeeAntialiasQualityKey]] setState:NSControlStateValueOn];
 
 	CSKeyboardShortcuts *shortcuts = [CSKeyboardShortcuts defaultShortcuts];
 
@@ -420,13 +421,27 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 	[types addObjectsFromArray:[XeeArchiveSource fileTypes]];
 
 	NSOpenPanel *panel = [NSOpenPanel openPanel];
-	panel.allowedFileTypes = types;
+	// The type list mixes filename extensions, HFS type codes and UTIs.
+	NSMutableSet<UTType *> *contenttypes = [NSMutableSet set];
+	for (NSString *type in types) {
+		UTType *uttype = nil;
+		if ([type hasPrefix:@"'"]) {
+			continue; // HFS type codes are obsolete; the extensions cover these files
+		} else if ([type rangeOfString:@"."].location != NSNotFound) {
+			uttype = [UTType typeWithIdentifier:type];
+		}
+		if (!uttype)
+			uttype = [UTType typeWithFilenameExtension:type];
+		if (uttype)
+			[contenttypes addObject:uttype];
+	}
+	panel.allowedContentTypes = [contenttypes allObjects];
 
 	[panel setCanChooseDirectories:YES];
 
 	NSInteger res = [panel runModal];
 
-	if (res == NSFileHandlingPanelOKButton) {
+	if (res == NSModalResponseOK) {
 		[self application:[NSApplication sharedApplication] openFile:[[[panel URLs] objectAtIndex:0] path]];
 	}
 }
@@ -494,7 +509,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 		[defitem setImage:image];
 		[defitem setRepresentedObject:app];
 		if ([app isEqual:defeditor])
-			[defitem setState:NSOnState];
+			[defitem setState:NSControlStateValueOn];
 		[defmenu addItem:defitem];
 	}
 
@@ -531,7 +546,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 {
 	NSString *defeditorid = [[NSUserDefaults standardUserDefaults] stringForKey:@"defaultEditor"];
 	if (defeditorid)
-		return [[NSWorkspace sharedWorkspace] absolutePathForAppBundleWithIdentifier:defeditorid];
+		return [[[NSWorkspace sharedWorkspace] URLForApplicationWithBundleIdentifier:defeditorid] path];
 	return nil;
 }
 
@@ -557,9 +572,9 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 
 	XeeController *focus = [self focusedController];
 	if ([focus isCropping])
-		[cropitem setState:NSOnState];
+		[cropitem setState:NSControlStateValueOn];
 	else
-		[cropitem setState:NSOffState];
+		[cropitem setState:NSControlStateValueOff];
 }
 
 - (void)updateViewMenu:(NSMenu *)menu
@@ -584,9 +599,9 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 	for (int i = 0; i < num; i++) {
 		NSMenuItem *item = [sortmenu itemAtIndex:i];
 		if ([item tag] == sortorder)
-			[item setState:NSOnState];
+			[item setState:NSControlStateValueOn];
 		else
-			[item setState:NSOffState];
+			[item setState:NSControlStateValueOff];
 	}
 }
 
@@ -601,19 +616,19 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 		NSMenuItem *item = [slideshowmenu itemAtIndex:i];
 		if ([item action] == @selector(setSlideshowDelay:)) {
 			if ([item tag] == slidedelay) {
-				[item setState:NSOnState];
+				[item setState:NSControlStateValueOn];
 				found = YES;
 			} else {
-				[item setState:NSOffState];
+				[item setState:NSControlStateValueOff];
 			}
 		}
 	}
 
 	if (found) {
-		[otherdelayitem setState:NSOffState];
+		[otherdelayitem setState:NSControlStateValueOff];
 		[otherdelayitem setTitle:NSLocalizedString(@"Other...", "Menu item for other delay in slideshow menu when not selected")];
 	} else {
-		[otherdelayitem setState:NSOnState];
+		[otherdelayitem setState:NSControlStateValueOn];
 		[otherdelayitem setTitle:[NSString stringWithFormat:
 											   NSLocalizedString(@"Other (%d Seconds)...", "Menu item for other delay in slideshow menu when selected"),
 											   slidedelay]];
@@ -621,9 +636,9 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 
 	XeeController *focus = [self focusedController];
 	if (focus && [focus isSlideshowRunning])
-		[runslidesitem setState:NSOnState];
+		[runslidesitem setState:NSControlStateValueOn];
 	else
-		[runslidesitem setState:NSOffState];
+		[runslidesitem setState:NSControlStateValueOff];
 }
 
 - (BOOL)validateMenuItem:(NSMenuItem *)item
@@ -639,7 +654,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 {
 	if (!prefswindow) {
 		NSNib *nib = [[[NSNib alloc] initWithNibNamed:@"PrefsWindow" bundle:nil] autorelease];
-		[nib instantiateNibWithOwner:self topLevelObjects:nil];
+		[nib xeeInstantiateWithOwner:self];
 	}
 	[prefswindow makeKeyAndOrderFront:nil];
 }
@@ -657,7 +672,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 {
 	if (!properties) {
 		NSNib *nib = [[[NSNib alloc] initWithNibNamed:@"PropertyPanel" bundle:nil] autorelease];
-		[nib instantiateNibWithOwner:self topLevelObjects:nil];
+		[nib xeeInstantiateWithOwner:self];
 	}
 	[properties toggleVisibility];
 }
@@ -666,7 +681,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 {
 	if (!prefswindow) {
 		NSNib *nib = [[[NSNib alloc] initWithNibNamed:@"PrefsWindow" bundle:nil] autorelease];
-		[nib instantiateNibWithOwner:self topLevelObjects:nil];
+		[nib xeeInstantiateWithOwner:self];
 	}
 	[prefstabs selectTabViewItemAtIndex:1];
 	[prefswindow makeKeyAndOrderFront:self];
@@ -727,7 +742,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 	NSInteger num = [menu numberOfItems];
 	for (NSInteger i = 0; i < num; i++) {
 		NSMenuItem *item = [menu itemAtIndex:i];
-		[item setState:item == sender ? NSOnState : NSOffState];
+		[item setState:item == sender ? NSControlStateValueOn : NSControlStateValueOff];
 	}
 
 	[[NSNotificationCenter defaultCenter] postNotificationName:XeeRefreshImageNotification object:nil];
@@ -735,7 +750,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 
 - (IBAction)setUpscaling:(id)sender
 {
-	//[[NSUserDefaults standardUserDefaults] setBoolean:[sender state]==NSOnState forKey:@XeeUpsampleImageKey];
+	//[[NSUserDefaults standardUserDefaults] setBoolean:[sender state]==NSControlStateValueOn forKey:@XeeUpsampleImageKey];
 	[[NSNotificationCenter defaultCenter] postNotificationName:XeeRefreshImageNotification object:nil];
 }
 - (IBAction)alwaysFullscreenStub:(id)sender
@@ -788,7 +803,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 			browsernib = [[NSNib alloc] initWithNibNamed:@"BrowserWindow" bundle:nil];
 
 		windowcontroller = nil;
-		[browsernib instantiateNibWithOwner:self topLevelObjects:nil];
+		[browsernib xeeInstantiateWithOwner:self];
 		controller = windowcontroller;
 
 		if (directory)
@@ -874,13 +889,13 @@ BOOL IsHoveredViewOfClass(NSEvent *event, Class class);
 - (void)sendEvent:(NSEvent *)event
 {
 	int type = [event type];
-	if (type == NSScrollWheel || type == NSEventTypeBeginGesture || type == NSEventTypeEndGesture ||
+	if (type == NSEventTypeScrollWheel || type == NSEventTypeBeginGesture || type == NSEventTypeEndGesture ||
 		type == NSEventTypeMagnify || type == NSEventTypeRotate || type == NSEventTypeSwipe) {
 		id keydelegate = [[NSApp keyWindow] delegate];
 		if (keydelegate && [keydelegate isKindOfClass:[XeeController class]]) {
 			XeeController *controller = keydelegate;
 
-			if (type == NSScrollWheel) {
+			if (type == NSEventTypeScrollWheel) {
 				if (!IsHoveredViewOfClass(event, [NSTableView class]))
 					[controller scrollWheel:event];
 			} else if (type == NSEventTypeBeginGesture) {

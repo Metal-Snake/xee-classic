@@ -20,7 +20,13 @@
 
 NSString *XeeDescribeDate(NSDate *date)
 {
-	return [date descriptionWithCalendarFormat:@"%Y-%m-%d %H:%M" timeZone:nil locale:nil];
+	static NSDateFormatter *formatter = nil;
+	if (!formatter) {
+		formatter = [[NSDateFormatter alloc] init];
+		[formatter setLocale:[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"]];
+		[formatter setDateFormat:@"yyyy-MM-dd HH:mm"];
+	}
+	return [formatter stringFromDate:date];
 }
 
 NSString *XeeDescribeSize(uint64_t size)

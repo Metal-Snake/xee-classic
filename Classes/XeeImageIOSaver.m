@@ -55,7 +55,7 @@
 {
 	NSMutableDictionary *properties = [NSMutableDictionary dictionary];
 
-	NSColor *back = [[image backgroundColor] colorUsingColorSpaceName:NSCalibratedRGBColorSpace];
+	NSColor *back = [[image backgroundColor] colorUsingColorSpace:[NSColorSpace genericRGBColorSpace]];
 	CGColorSpaceRef colorspace = CGColorSpaceCreateWithName(kCGColorSpaceGenericRGB);
 
 	if (colorspace && back) {
@@ -138,7 +138,7 @@
 
 - (NSString *)type
 {
-	return (NSString *)kUTTypePNG;
+	return UTTypePNG.identifier;
 }
 
 - (NSMutableDictionary *)properties
@@ -183,7 +183,7 @@
 
 - (NSString *)type
 {
-	return (NSString *)kUTTypeJPEG;
+	return UTTypeJPEG.identifier;
 }
 
 - (NSMutableDictionary *)properties
@@ -225,7 +225,7 @@
 
 - (NSString *)type
 {
-	return (NSString *)kUTTypeJPEG2000;
+	return @"public.jpeg-2000";
 }
 
 - (NSMutableDictionary *)properties
@@ -273,7 +273,7 @@
 
 - (NSString *)type
 {
-	return (NSString *)kUTTypeTIFF;
+	return UTTypeTIFF.identifier;
 }
 
 - (NSMutableDictionary *)properties
@@ -352,7 +352,7 @@
 }
 - (NSString *)type
 {
-	return (NSString *)kUTTypeGIF;
+	return UTTypeGIF.identifier;
 }
 @end
 
@@ -367,7 +367,7 @@
 }
 - (NSString *)type
 {
-	return (NSString *)kUTTypePICT;
+	return @"com.apple.pict";
 }
 @end
 
@@ -382,7 +382,7 @@
 }
 - (NSString *)type
 {
-	return (NSString *)kUTTypeBMP;
+	return UTTypeBMP.identifier;
 }
 
 - (NSMutableDictionary *)properties

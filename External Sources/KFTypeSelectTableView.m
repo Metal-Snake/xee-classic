@@ -239,7 +239,7 @@ static BOOL KFKeyEventIsCancelEvent(NSEvent *keyEvent);
 - (void)moveDown:(id)sender
 {
 	NSEvent *currentEvent = [NSApp currentEvent];
-	if ([currentEvent type] == NSKeyDown && KFKeyEventIsFindNextEvent(currentEvent)) {
+	if ([currentEvent type] == NSEventTypeKeyDown && KFKeyEventIsFindNextEvent(currentEvent)) {
 		[self findNext:self];
 	}
 }
@@ -247,7 +247,7 @@ static BOOL KFKeyEventIsCancelEvent(NSEvent *keyEvent);
 - (void)moveUp:(id)sender
 {
 	NSEvent *currentEvent = [NSApp currentEvent];
-	if ([currentEvent type] == NSKeyDown && KFKeyEventIsFindPreviousEvent(currentEvent)) {
+	if ([currentEvent type] == NSEventTypeKeyDown && KFKeyEventIsFindPreviousEvent(currentEvent)) {
 		[self findPrevious:self];
 	}
 }
@@ -497,7 +497,7 @@ static BOOL KFKeyEventIsCancelEvent(NSEvent *keyEvent)
 
 		if (!finished) {
 			NSEvent *keyEvent;
-			while ((keyEvent = [NSApp nextEventMatchingMask:NSKeyDownMask
+			while ((keyEvent = [NSApp nextEventMatchingMask:NSEventMaskKeyDown
 												  untilDate:distantPast // means grab events that have already occurred
 													 inMode:NSEventTrackingRunLoopMode
 													dequeue:YES]) != nil) {
@@ -1137,7 +1137,9 @@ static KFTypeSelectMatchAlgorithm defaultMatchAlgorith = KFPrefixMatchAlgorithm;
 // Written with reference to <http://developer.apple.com/qa/qa2004/qa1398.html>.
 static uint64_t SecondsToMachAbsolute(double seconds)
 {
-	double nanoseconds_d = seconds * 1000000000;
-	Nanoseconds nanoseconds_n = UInt64ToUnsignedWide((uint64_t)nanoseconds_d);
-	return UnsignedWideToUInt64(NanosecondsToAbsolute(nanoseconds_n));
+	static mach_timebase_info_data_t timebase;
+	if (timebase.denom == 0)
+		mach_timebase_info(&timebase);
+	double nanoseconds = seconds * 1000000000.0;
+	return (uint64_t)(nanoseconds * timebase.denom / timebase.numer);
 }

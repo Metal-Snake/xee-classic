@@ -15,7 +15,7 @@
 	dateFormatter.dateFormat = @"Y-MM-dd HH:mm";
 
 	NSMutableParagraphStyle *sectpara = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
-	[sectpara setAlignment:NSRightTextAlignment];
+	[sectpara setAlignment:NSTextAlignmentRight];
 	[sectpara setLineBreakMode:NSLineBreakByTruncatingTail];
 
 	sectionattributes = [[NSDictionary dictionaryWithObjectsAndKeys:
@@ -257,8 +257,8 @@
 										  [NSColor controlTextColor], NSForegroundColorAttributeName,
 										  nil] retain];
 
-		top_selected = [[[NSColor alternateSelectedControlColor] blendedColorWithFraction:0.2 ofColor:[NSColor whiteColor]] retain];
-		bottom_selected = [[[NSColor alternateSelectedControlColor] blendedColorWithFraction:0.2 ofColor:[NSColor blackColor]] retain];
+		top_selected = [[[NSColor selectedContentBackgroundColor] blendedColorWithFraction:0.2 ofColor:[NSColor whiteColor]] retain];
+		bottom_selected = [[[NSColor selectedContentBackgroundColor] blendedColorWithFraction:0.2 ofColor:[NSColor blackColor]] retain];
 		attrs_selected = [[NSDictionary dictionaryWithObjectsAndKeys:
 											[NSFont boldSystemFontOfSize:14], NSFontAttributeName,
 											[NSColor alternateSelectedControlTextColor], NSForegroundColorAttributeName,
@@ -305,9 +305,9 @@
 		NSGraphicsContext *context = [NSGraphicsContext currentContext];
 		[context saveGraphicsState];
 
-		[context setCompositingOperation:NSCompositeCopy];
+		[context setCompositingOperation:NSCompositingOperationCopy];
 		[[NSBezierPath bezierPathWithRect:rect] addClip];
-		CGContextDrawShading((CGContextRef)[context graphicsPort], shading);
+		CGContextDrawShading([context CGContext], shading);
 
 		[context restoreGraphicsState];
 
@@ -369,9 +369,9 @@
 	}
 
 	NSPasteboard *pboard = [NSPasteboard generalPasteboard];
-	[pboard declareTypes:[NSArray arrayWithObjects:NSStringPboardType, nil] owner:nil];
+	[pboard declareTypes:[NSArray arrayWithObjects:NSPasteboardTypeString, nil] owner:nil];
 	[pboard setString:[NSString stringWithFormat:@"%@ %@", [item label], [item value]]
-			  forType:NSStringPboardType];
+			  forType:NSPasteboardTypeString];
 }
 
 @end

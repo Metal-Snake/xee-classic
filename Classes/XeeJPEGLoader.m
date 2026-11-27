@@ -17,7 +17,7 @@
 
 + (NSArray *)fileTypes
 {
-	return @[ @"jpg", @"jpeg", @"jpe", NSFileTypeForHFSTypeCode('JPEG'), (NSString *)kUTTypeJPEG ];
+	return @[ @"jpg", @"jpeg", @"jpe", NSFileTypeForHFSTypeCode('JPEG'), UTTypeJPEG.identifier ];
 }
 
 + (BOOL)canOpenFile:(NSString *)name firstBlock:(NSData *)block attributes:(NSDictionary *)attributes;

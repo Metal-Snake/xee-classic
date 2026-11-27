@@ -1,5 +1,6 @@
 #include <tgmath.h>
 #import "XeeController.h"
+#import "XeeGraphicsStuff.h"
 #import "XeeControllerImageActions.h"
 #import "XeeControllerNavigationActions.h"
 #import "XeeDelegate.h"
@@ -334,7 +335,7 @@ static NSMutableArray *controllers = nil;
 {
 	if (!passwordpanel) {
 		NSNib *nib = [[[NSNib alloc] initWithNibNamed:@"PasswordPanel" bundle:nil] autorelease];
-		[nib instantiateNibWithOwner:self topLevelObjects:nil];
+		[nib xeeInstantiateWithOwner:self];
 	}
 
 	//[source setActionsBlocked:YES];
@@ -392,7 +393,7 @@ static NSMutableArray *controllers = nil;
 	return fullscreenwindow;
 }
 
-- (NSDrawer *)drawer
+- (XeeDrawer *)drawer
 {
 	return drawer;
 }
@@ -785,7 +786,7 @@ static NSMutableArray *controllers = nil;
 {
 	NSSize size = NSMakeSize(256, 128);
 
-	if ([drawer state] == NSDrawerOpenState) {
+	if ([drawer state] == XeeDrawerOpenState) {
 		NSInteger drawerheight = [destinationtable numberOfRows] * 19;
 		drawerheight += [drawer leadingOffset];
 		drawerheight += [drawer trailingOffset];
@@ -800,7 +801,7 @@ static NSMutableArray *controllers = nil;
 - (NSRect)availableScreenSpace
 {
 	NSRect rect = [[window screen] visibleFrame];
-	if ([drawer state] == NSDrawerOpenState)
+	if ([drawer state] == XeeDrawerOpenState)
 		rect.size.width -= [drawer contentSize].width + XeeDrawerEdgeWidth;
 	return rect;
 }
@@ -811,7 +812,7 @@ static NSMutableArray *controllers = nil;
 
 	[alert setMessageText:title];
 	[alert setInformativeText:text];
-	[alert setAlertStyle:NSCriticalAlertStyle];
+	[alert setAlertStyle:NSAlertStyleCritical];
 	[alert addButtonWithTitle:NSLocalizedString(@"OK", "OK button")];
 
 	[self performSelector:@selector(displayAlert:) withObject:alert afterDelay:0];
@@ -821,7 +822,7 @@ static NSMutableArray *controllers = nil;
 {
 	if (error) {
 		NSAlert *alert = [NSAlert alertWithError:error];
-		[alert setAlertStyle:NSCriticalAlertStyle];
+		[alert setAlertStyle:NSAlertStyleCritical];
 
 		[self performSelector:@selector(displayAlert:) withObject:alert afterDelay:0];
 	}
@@ -914,7 +915,6 @@ static NSMutableArray *controllers = nil;
 	enumerator = [items objectEnumerator];
 	while (item = [enumerator nextObject])
 		[array addObject:[item itemIdentifier]];
-	[array addObject:NSToolbarSeparatorItemIdentifier];
 	[array addObject:NSToolbarSpaceItemIdentifier];
 	[array addObject:NSToolbarFlexibleSpaceItemIdentifier];
 	toolbaridentifiers = [[NSArray arrayWithArray:array] retain];
@@ -1275,7 +1275,7 @@ static NSMutableArray *controllers = nil;
 {
 	if (!fullscreenwindow) {
 		fullscreenwindow = [[XeeFullScreenWindow alloc] initWithContentRect:[[window screen] frame]
-																  styleMask:NSBorderlessWindowMask
+																  styleMask:NSWindowStyleMaskBorderless
 																	backing:NSBackingStoreBuffered
 																	  defer:YES];
 		[fullscreenwindow setDelegate:self];
@@ -1358,7 +1358,7 @@ static NSMutableArray *controllers = nil;
 		}
 	} else if ([[maindelegate propertiesController] closeIfOpen]) {
 		return;
-	} else if (state == NSDrawerOpenState || state == NSDrawerOpeningState) {
+	} else if (state == XeeDrawerOpenState) {
 		[closebutton performClick:nil];
 	} else {
 		[[[NSApplication sharedApplication] keyWindow] performClose:nil];

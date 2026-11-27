@@ -31,7 +31,7 @@
 
 	if ([[self window] isMainWindow]) {
 		NSGraphicsContext *context = [NSGraphicsContext currentContext];
-		CGContextDrawShading((CGContextRef)[context graphicsPort], shading);
+		CGContextDrawShading([context CGContext], shading);
 	}
 
 	int borderleft = 4;
@@ -153,7 +153,7 @@ static NSDictionary *attributes;
 	if (image) {
 		[image drawAtPoint:NSMakePoint(frame.origin.x, frame.origin.y + (frame.size.height - imagesize.height) / 2)
 				  fromRect:NSZeroRect
-				 operation:NSCompositeSourceOver
+				 operation:NSCompositingOperationSourceOver
 				  fraction:1];
 		[title drawAtPoint:NSMakePoint(frame.origin.x + imagesize.width + spacing, frame.origin.y + (frame.size.height - textsize.height) / 2) withAttributes:attributes];
 	} else {

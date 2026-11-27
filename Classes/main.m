@@ -1,5 +1,6 @@
 #import <Cocoa/Cocoa.h>
 #import "XeePrefKeys.h"
+#import "XeeGraphicsStuff.h"
 
 extern BOOL finderlaunch;
 
@@ -33,10 +34,12 @@ int main(int argc, char *argv[])
 										   @YES, XeeOpenFilePanelOnLaunchKey,
 										   @NO, XeeUpsampleImageKey,
 										   @NO, XeeQuitOnCloseKey,
-										   [NSKeyedArchiver archivedDataWithRootObject:[NSColor whiteColor]], XeeDefaultImageBackgroundKey,
-										   [NSKeyedArchiver archivedDataWithRootObject:[NSColor grayColor]], XeeWindowBackgroundKey,
-										   [NSKeyedArchiver archivedDataWithRootObject:[NSColor grayColor]], XeeFullScreenBackgroundKey,
+										   XeeArchivedColor([NSColor whiteColor]), XeeDefaultImageBackgroundKey,
+										   XeeArchivedColor([NSColor grayColor]), XeeWindowBackgroundKey,
+										   XeeArchivedColor([NSColor grayColor]), XeeFullScreenBackgroundKey,
 										   nil]];
+
+	XeeSetUpColorDefaults(@[ XeeDefaultImageBackgroundKey, XeeWindowBackgroundKey, XeeFullScreenBackgroundKey ]);
 
 	// Include the system sound prefs on Leopard
 	if (floor(NSAppKitVersionNumber) > 824)

@@ -1,4 +1,5 @@
 #import "XeeControllerFileActions.h"
+#import "XeeGraphicsStuff.h"
 #import "XeeImage.h"
 #import "XeeImageSource.h"
 #import "XeeDestinationList.h"
@@ -33,7 +34,7 @@
 
 	if (!renamepanel) {
 		NSNib *nib = [[[NSNib alloc] initWithNibNamed:@"RenamePanel" bundle:nil] autorelease];
-		[nib instantiateNibWithOwner:self topLevelObjects:nil];
+		[nib xeeInstantiateWithOwner:self];
 	}
 
 	[source setActionsBlocked:YES];
@@ -153,7 +154,7 @@
 	} else {
 		[alert setInformativeText:[NSString stringWithFormat:NSLocalizedString(@"Do you want to delete the image file \"%@\"?", @"Content of the delete confirmation dialog"),
 															 [source descriptiveNameOfCurrentImage]]];
-		[alert setIcon:[[NSWorkspace sharedWorkspace] iconForFileType:NSFileTypeForHFSTypeCode(kFullTrashIcon)]];
+		[alert setIcon:[NSImage imageNamed:NSImageNameTrashFull]];
 	}
 
 	[alert setMessageText:NSLocalizedString(@"Delete File", @"Title of the delete confirmation dialog")];
@@ -291,9 +292,7 @@
 	else
 		newseg = 1;
 
-	NSInteger state = [drawer state];
-
-	if (state == NSDrawerClosedState || state == NSDrawerClosingState) {
+	if ([drawer state] == XeeDrawerClosedState) {
 		[drawer openOnEdge:NSMaxXEdge];
 
 		NSRect frame = [window frame];
@@ -321,7 +320,12 @@
 
 - (void)drawerWillOpen:(NSNotification *)notification
 {
-	[window makeFirstResponder:destinationtable];
+	// The drawer lives in a child panel; the parent window keeps handling
+	// shortcuts through the responder chain set up below.
+	dispatch_async(dispatch_get_main_queue(), ^{
+		[[destinationtable window] makeKeyWindow];
+		[[destinationtable window] makeFirstResponder:destinationtable];
+	});
 	[imageview setNextKeyView:destinationtable];
 	[[drawer contentView] setNextResponder:window];
 }
@@ -404,11 +408,11 @@
 		return;
 	}
 
-	NSDictionary *destinfo = [[NSFileManager defaultManager] fileAttributesAtPath:destination traverseLink:YES];
+	NSDictionary *destinfo = [[NSFileManager defaultManager] attributesOfItemAtPath:[destination stringByResolvingSymlinksInPath] error:NULL];
 	if (destinfo) {
 		if (!collisionpanel) {
 			NSNib *nib = [[[NSNib alloc] initWithNibNamed:@"CollisionPanel" bundle:nil] autorelease];
-			[nib instantiateNibWithOwner:self topLevelObjects:nil];
+			[nib xeeInstantiateWithOwner:self];
 		}
 
 		[source setActionsBlocked:YES];

@@ -65,6 +65,7 @@
 		1BB984070B18C479000B4425 /* CSFileTypeList.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB984060B18C479000B4425 /* CSFileTypeList.m */; };
 		1BB98D6B0B1CBCCB000B4425 /* XeeKQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB98D6A0B1CBCCB000B4425 /* XeeKQueue.m */; };
 		1BB98F170B1E1E5A000B4425 /* XeeFSRef.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB98F160B1E1E5A000B4425 /* XeeFSRef.m */; };
+		A1D7E2000000000000000003 /* XeeDrawer.m in Sources */ = {isa = PBXBuildFile; fileRef = A1D7E2000000000000000002 /* XeeDrawer.m */; };
 		1BCA06980E9C3CDD0016D207 /* XeeListSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BCA06970E9C3CDD0016D207 /* XeeListSource.m */; };
 		1BCA08E50E9D75BF0016D207 /* XeeSWFSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B0707840C9F3BC500FA8EBD /* XeeSWFSource.m */; };
 		1BDBF90E08EC663100C83392 /* XeeStatusBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BDBF90D08EC663100C83392 /* XeeStatusBar.m */; };
@@ -381,6 +382,8 @@
 		1BB98D6A0B1CBCCB000B4425 /* XeeKQueue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeKQueue.m; sourceTree = "<group>"; };
 		1BB98F150B1E1E5A000B4425 /* XeeFSRef.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeFSRef.h; sourceTree = "<group>"; };
 		1BB98F160B1E1E5A000B4425 /* XeeFSRef.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeFSRef.m; sourceTree = "<group>"; };
+		A1D7E2000000000000000001 /* XeeDrawer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeDrawer.h; sourceTree = "<group>"; };
+		A1D7E2000000000000000002 /* XeeDrawer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeDrawer.m; sourceTree = "<group>"; };
 		1BBC3F0A10B3598F00A05E29 /* zh_CN */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = zh_CN; path = zh_CN.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1BBC3F0B10B3599500A05E29 /* zh_CN */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = zh_CN; path = zh_CN.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		1BCA06960E9C3CDD0016D207 /* XeeListSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeListSource.h; sourceTree = "<group>"; };
@@ -720,6 +723,8 @@
 				1BE5E9040A86CA0300967AD2 /* XeeTypes.m */,
 				1BB98F150B1E1E5A000B4425 /* XeeFSRef.h */,
 				1BB98F160B1E1E5A000B4425 /* XeeFSRef.m */,
+				A1D7E2000000000000000001 /* XeeDrawer.h */,
+				A1D7E2000000000000000002 /* XeeDrawer.m */,
 				1BB98D690B1CBCCB000B4425 /* XeeKQueue.h */,
 				1BB98D6A0B1CBCCB000B4425 /* XeeKQueue.m */,
 				1BFB09C90B0FE2C90088CDB4 /* XeeJPEGUtilities.h */,
@@ -1640,6 +1645,7 @@
 				1BB984070B18C479000B4425 /* CSFileTypeList.m in Sources */,
 				1BB98D6B0B1CBCCB000B4425 /* XeeKQueue.m in Sources */,
 				1BB98F170B1E1E5A000B4425 /* XeeFSRef.m in Sources */,
+				A1D7E2000000000000000003 /* XeeDrawer.m in Sources */,
 				1B5552040B278EEB00DC7FF3 /* XeeGraphicsStuff.m in Sources */,
 				1B5553EA0B28DCF800DC7FF3 /* CSDesktopServices.m in Sources */,
 				1BE7D7BE0B2E4739009166F5 /* XeeTool.m in Sources */,

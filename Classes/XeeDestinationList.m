@@ -27,7 +27,7 @@ void XeePlayPoof(NSWindow *somewindow);
 
 	[self setDataSource:self];
 	[self setDelegate:self];
-	[self registerForDraggedTypes:[NSArray arrayWithObjects:@"XeeDestinationPath", NSFilenamesPboardType, nil]];
+	[self registerForDraggedTypes:[NSArray arrayWithObjects:@"XeeDestinationPath", NSPasteboardTypeFileURL, nil]];
 
 	[self setDoubleAction:@selector(destinationListClick:)];
 
@@ -169,11 +169,9 @@ void XeePlayPoof(NSWindow *somewindow);
 
         if (newevent && [newevent type] == NSEventTypeLeftMouseDragged) {
 			NSMutableDictionary *dict = [[destinations objectAtIndex:index] retain];
-            NSPasteboard *pboard = [NSPasteboard pasteboardWithName:NSPasteboardNameDrag];
-			[pboard declareTypes:[NSArray arrayWithObject:@"XeeDestinationPath"] owner:self];
-			[pboard setString:[dict objectForKey:@"path"] forType:@"XeeDestinationPath"];
+			NSPasteboardItem *pbitem = [[[NSPasteboardItem alloc] init] autorelease];
+			[pbitem setString:[dict objectForKey:@"path"] forType:@"XeeDestinationPath"];
 
-			NSPoint newpoint = [self convertPoint:[newevent locationInWindow] fromView:nil];
 			NSRect rowrect = [self rectOfRow:row];
 
 			if ([self selectedRow] == row)
@@ -191,24 +189,17 @@ void XeePlayPoof(NSWindow *somewindow);
 			surpressshortcut = NO;
 			[dragimage unlockFocus];
 
-			NSPoint imgpoint = rowrect.origin;
-			imgpoint.y += rowrect.size.height;
-
 			[destinations removeObjectAtIndex:index];
 			droprow = row;
 			dropnum = 1;
 
-			[[NSCursor arrowCursor] push];
+			[[NSCursor arrowCursor] push]; // popped in draggingSession:endedAtPoint:operation:
 
-			[self dragImage:dragimage
-						 at:imgpoint
-					 offset:NSMakeSize(newpoint.x - clickpoint.x, newpoint.y - clickpoint.y)
-					  event:event
-				 pasteboard:pboard
-					 source:self
-				  slideBack:NO];
+			NSDraggingItem *dragitem = [[[NSDraggingItem alloc] initWithPasteboardWriter:pbitem] autorelease];
+			[dragitem setDraggingFrame:rowrect contents:dragimage];
+			NSDraggingSession *session = [self beginDraggingSessionWithItems:@[ dragitem ] event:event source:self];
+			[session setAnimatesToStartingPositionsOnCancelOrFail:NO];
 
-			[NSCursor pop];
 			[dict release];
 
 			return;
@@ -224,6 +215,8 @@ void XeePlayPoof(NSWindow *somewindow);
 
 - (void)draggingSession:(NSDraggingSession *)session endedAtPoint:(NSPoint)screenPoint operation:(NSDragOperation)operation
 {
+	[NSCursor pop];
+
 	if (operation != NSDragOperationMove)
 		XeePlayPoof([self window]);
 
@@ -235,8 +228,8 @@ void XeePlayPoof(NSWindow *somewindow);
 	NSPasteboard *pboard = [sender draggingPasteboard];
 	NSInteger row = [self rowForDropPoint:[self convertPoint:[sender draggingLocation] fromView:nil]];
 
-	if ([[pboard types] containsObject:NSFilenamesPboardType]) {
-		NSArray *files = [pboard propertyListForType:NSFilenamesPboardType];
+	if ([[pboard types] containsObject:NSPasteboardTypeFileURL]) {
+		NSArray *files = XeeFilePathsFromPasteboard(pboard);
 
 #ifdef __LP64__
 		for (NSString *file in files) {
@@ -315,8 +308,8 @@ void XeePlayPoof(NSWindow *somewindow);
 	NSInteger insindex = row - 1;
 
 	NSArray *files;
-	if ([[pboard types] containsObject:NSFilenamesPboardType]) {
-		files = [pboard propertyListForType:NSFilenamesPboardType];
+	if ([[pboard types] containsObject:NSPasteboardTypeFileURL]) {
+		files = XeeFilePathsFromPasteboard(pboard);
 	} else {
 		files = [NSArray arrayWithObject:[pboard stringForType:@"XeeDestinationPath"]];
 	}
@@ -411,7 +404,7 @@ void XeePlayPoof(NSWindow *somewindow);
 	}
 
 	NSString *filename = [[destinations objectAtIndex:index] objectForKey:@"path"];
-	[[NSWorkspace sharedWorkspace] openFile:filename];
+	[[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:filename]];
 }
 
 - (IBAction)removeFromList:(id)sender

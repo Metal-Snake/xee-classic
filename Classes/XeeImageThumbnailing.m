@@ -52,7 +52,7 @@
 		NSMutableData *data = [[NSMutableData alloc] initWithCapacity:maxbytes];
 		if (data) {
 			CGImageDestinationRef dest = CGImageDestinationCreateWithData((CFMutableDataRef)data,
-																		  kUTTypeJPEG, 1, NULL);
+																		  (CFStringRef)UTTypeJPEG.identifier, 1, NULL);
 			if (dest) {
 				NSDictionary *options = @{(NSString *)kCGImageDestinationLossyCompressionQuality :
 											  @((float)quality / 100.0) };

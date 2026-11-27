@@ -11,7 +11,7 @@ static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 
 + (NSArray *)fileTypes
 {
-	return @[ @"png", NSFileTypeForHFSTypeCode('PNG '), NSFileTypeForHFSTypeCode('PNGf'), (NSString *)kUTTypePNG ];
+	return @[ @"png", NSFileTypeForHFSTypeCode('PNG '), NSFileTypeForHFSTypeCode('PNGf'), UTTypePNG.identifier ];
 }
 
 + (BOOL)canOpenFile:(NSString *)name firstBlock:(NSData *)block attributes:(NSDictionary *)attributes;
