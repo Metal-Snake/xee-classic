@@ -60,5 +60,5 @@ By CocoaBob.
 - Changed the default background colour from black to grey.
 - Optimised the drawing of status bar icons.
 
-[Unreleased]: https://github.com/Metal-Snake/xee/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Metal-Snake/xee/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Metal-Snake/xee-classic/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Metal-Snake/xee-classic/releases/tag/v0.1.0

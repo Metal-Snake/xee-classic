@@ -23,7 +23,7 @@ brew install --cask xee-classic
 ```
 
 Or download `Xee-<version>.zip` from the
-[releases](https://github.com/Metal-Snake/xee/releases), unpack it and move `Xee.app` to
+[releases](https://github.com/Metal-Snake/xee-classic/releases), unpack it and move `Xee.app` to
 your Applications folder.
 
 Xee is not notarized by Apple. The Homebrew cask removes the quarantine flag so macOS
