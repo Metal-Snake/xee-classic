@@ -1,6 +1,7 @@
 #import <Cocoa/Cocoa.h>
 
 #import "XeeTypes.h"
+#import "XeeRenderer.h"
 // TODO: port to GCD/libdispatch or NSOperation?
 #import "CSCoroutine.h"
 #import "XeeFSRef.h"
@@ -90,10 +91,12 @@ typedef NS_OPTIONS(unsigned int, XeeSaveFormatFlags) {
 
 - (NSRect)updatedAreaInRect:(NSRect)rect;
 
-- (void)drawInRect:(NSRect)rect bounds:(NSRect)bounds;
+// Draws the image scaled into rect (view pixels). Only the part inside
+// bounds needs to be drawn.
 - (void)drawInRect:(NSRect)rect
 			bounds:(NSRect)bounds
-		lowQuality:(BOOL)lowquality;
+		lowQuality:(BOOL)lowquality
+		  renderer:(XeeRenderer *)renderer;
 
 - (CGImageRef)createCGImage CF_RETURNS_RETAINED;
 

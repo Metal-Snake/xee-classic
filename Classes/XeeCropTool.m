@@ -5,12 +5,12 @@
 #import "XeeGraphicsStuff.h"
 #import "XeeController.h"
 
-#include <OpenGL/GL.h>
+#import "XeeRenderer.h"
 
-static void XeeGLPoint(CGFloat x1, CGFloat y1);
-static void XeeGLHLine(CGFloat x1, CGFloat y1, CGFloat x2);
-static void XeeGLVLine(CGFloat x1, CGFloat y1, CGFloat y2);
-static void XeeGLRect(CGFloat x1, CGFloat y1, CGFloat x2, CGFloat y2);
+static void XeeFillRect(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFloat x2, CGFloat y2, XeeRenderColor colour);
+static void XeePoint(XeeRenderer *renderer, CGFloat x1, CGFloat y1, XeeRenderColor colour);
+static void XeeHorizontalLine(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFloat x2, XeeRenderColor colour);
+static void XeeVerticalLine(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFloat y2, XeeRenderColor colour);
 
 @implementation XeeCropTool
 
@@ -279,6 +279,7 @@ static void XeeGLRect(CGFloat x1, CGFloat y1, CGFloat x2, CGFloat y2);
 
 - (void)findAreaForPosition:(NSPoint)position
 {
+	[self updateHandleSize];
 	if (!crop_width) {
 		area = XeeAreaOutside;
 		return;
@@ -353,10 +354,23 @@ static void XeeGLRect(CGFloat x1, CGFloat y1, CGFloat x2, CGFloat y2);
 	}
 }
 
-- (void)draw
+// Colours of the cropping frame
+#define BACK_COL XeeMakeRenderColor(0, 0, 0, 0.5)
+#define DARK_COL XeeMakeRenderColor(0.33, 0.33, 0.33, 1)
+#define LIGHT_COL XeeMakeRenderColor(0.67, 0.67, 0.67, 1)
+#define HIGHLIGHT_COL XeeMakeRenderColor(0.9, 0.9, 0.9, 1)
+
+// Handles are 8 points wide, i.e. 16 pixels on a Retina screen.
+- (void)updateHandleSize
+{
+	o = i = 8 * [view pixelsPerPoint];
+}
+
+- (void)drawWithRenderer:(XeeRenderer *)renderer
 {
 	if (!crop_width)
 		return;
+	[self updateHandleSize];
 
 	NSRect crop = XeeTransformRect(
 		[view imageToViewTransformMatrix],
@@ -367,263 +381,98 @@ static void XeeGLRect(CGFloat x1, CGFloat y1, CGFloat x2, CGFloat y2);
 	CGFloat x2 = x1 + crop.size.width;
 	CGFloat y2 = y1 + crop.size.height;
 
-	NSSize size = [view bounds].size;
-	CGFloat width = size.width;
-	CGFloat height = size.height;
+	CGFloat width = renderer.viewportSize.width;
+	CGFloat height = renderer.viewportSize.height;
 
 	NSColor *selcol = [NSColor selectedContentBackgroundColor];
 	NSColor *selframecol = [selcol blendedColorWithFraction:0.5 ofColor:[NSColor colorWithDeviceWhite:0.33 alpha:1]];
 
-	glDisable(GL_TEXTURE_RECTANGLE_EXT);
-	glDisable(GL_TEXTURE_2D);
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-#define BACK_COL 0, 0, 0, 0.5
-#define DARK_COL 0.33, 0.33, 0.33, 1
-#define LIGHT_COL 0.67, 0.67, 0.67, 1
-#define HIGHLIGHT_COL 0.9, 0.9, 0.9, 1
-	//	#define LIGHT_COL 0,1,0,0.3
-	//	#define DARK_COL 1,0,0,0.3
-
-	glBegin(GL_QUADS);
-
-	glColor4f(BACK_COL);
-
 	// Darken area around crop
-	XeeGLRect(0, 0, x1 - o, height);
-	XeeGLRect(x2 + o, 0, width, height);
-	XeeGLRect(x1 - o, 0, x2 + o, y1 - o);
-	XeeGLRect(x1 - o, y2 + o, x2 + o, height);
+	XeeFillRect(renderer, 0, 0, x1 - o, height, BACK_COL);
+	XeeFillRect(renderer, x2 + o, 0, width, height, BACK_COL);
+	XeeFillRect(renderer, x1 - o, 0, x2 + o, y1 - o, BACK_COL);
+	XeeFillRect(renderer, x1 - o, y2 + o, x2 + o, height, BACK_COL);
 
 	// Darken area between handles
 	if (x1 + i < x2 - i) {
-		XeeGLRect(x1 + i, y1 - o, x2 - i, y1 - 2);
-		XeeGLRect(x1 + i, y2 + 2, x2 - i, y2 + o);
+		XeeFillRect(renderer, x1 + i, y1 - o, x2 - i, y1 - 2, BACK_COL);
+		XeeFillRect(renderer, x1 + i, y2 + 2, x2 - i, y2 + o, BACK_COL);
 	}
 	if (y1 + i < y2 - i) {
-		XeeGLRect(x1 - o, y1 + i, x1 - 2, y2 - i);
-		XeeGLRect(x2 + 2, y1 + i, x2 + o, y2 - i);
+		XeeFillRect(renderer, x1 - o, y1 + i, x1 - 2, y2 - i, BACK_COL);
+		XeeFillRect(renderer, x2 + 2, y1 + i, x2 + o, y2 - i, BACK_COL);
 	}
 
 	// Draw inner edges
-	glColor4f(DARK_COL);
-	XeeGLHLine(x1 - 1, y1 - 1, x2 + 1);
-	XeeGLHLine(x1 - 1, y2, x2 + 1);
-	XeeGLVLine(x1 - 1, y1, y2);
-	XeeGLVLine(x2, y1, y2);
+	XeeHorizontalLine(renderer, x1 - 1, y1 - 1, x2 + 1, DARK_COL);
+	XeeHorizontalLine(renderer, x1 - 1, y2, x2 + 1, DARK_COL);
+	XeeVerticalLine(renderer, x1 - 1, y1, y2, DARK_COL);
+	XeeVerticalLine(renderer, x2, y1, y2, DARK_COL);
 
 	// Draw outer edges
-	glColor4f(LIGHT_COL);
-	XeeGLHLine(x1 - 2, y1 - 2, x2 + 2);
-	XeeGLHLine(x1 - 2, y2 + 1, x2 + 2);
-	XeeGLVLine(x1 - 2, y1 - 1, y2 + 1);
-	XeeGLVLine(x2 + 1, y1 - 1, y2 + 1);
+	XeeHorizontalLine(renderer, x1 - 2, y1 - 2, x2 + 2, LIGHT_COL);
+	XeeHorizontalLine(renderer, x1 - 2, y2 + 1, x2 + 2, LIGHT_COL);
+	XeeVerticalLine(renderer, x1 - 2, y1 - 1, y2 + 1, LIGHT_COL);
+	XeeVerticalLine(renderer, x2 + 1, y1 - 1, y2 + 1, LIGHT_COL);
 
-	glEnd();
-
+	// The four corner handles are the same shape, rotated in steps of 90 degrees.
+	XeeMatrix oldtransform = renderer.transform;
 	for (int n = 0; n < 4; n++) {
-		glPushMatrix();
-
+		XeeMatrix corner;
 		int cornerarea = 0;
 		switch (n) {
 			case 0:
-				glTranslatef(x1, y1, 0);
+				corner = XeeMakeMatrix(1, 0, x1, 0, 1, y1);
 				cornerarea = XeeAreaTopLeft;
 				break;
 			case 1:
-				glTranslatef(x2, y1, 0);
-				glRotatef(90, 0, 0, 1);
+				corner = XeeMakeMatrix(0, -1, x2, 1, 0, y1);
 				cornerarea = XeeAreaTopRight;
 				break;
 			case 2:
-				glTranslatef(x2, y2, 0);
-				glRotatef(180, 0, 0, 1);
+				corner = XeeMakeMatrix(-1, 0, x2, 0, -1, y2);
 				cornerarea = XeeAreaBottomRight;
 				break;
-			case 3:
-				glTranslatef(x1, y2, 0);
-				glRotatef(270, 0, 0, 1);
+			default:
+				corner = XeeMakeMatrix(0, 1, x1, -1, 0, y2);
 				cornerarea = XeeAreaBottomLeft;
 				break;
 		}
-
-		glBegin(GL_QUADS);
+		renderer.transform = XeeMultiplyMatrices(oldtransform, corner);
 
 		// Draw outer edges of handle
-		glColor4f(LIGHT_COL);
-		XeeGLVLine(-o, -o, i);
-		XeeGLHLine(-o + 1, i - 1, -2);
-		XeeGLHLine(-o + 1, -o, i);
-		XeeGLVLine(i - 1, -o + 1, -2);
+		XeeVerticalLine(renderer, -o, -o, i, LIGHT_COL);
+		XeeHorizontalLine(renderer, -o + 1, i - 1, -2, LIGHT_COL);
+		XeeHorizontalLine(renderer, -o + 1, -o, i, LIGHT_COL);
+		XeeVerticalLine(renderer, i - 1, -o + 1, -2, LIGHT_COL);
 
 		// Draw handle highlights
-		glColor4f(HIGHLIGHT_COL);
-		XeeGLPoint(-o, -o);
-		XeeGLPoint(-o, i - 1);
-		XeeGLPoint(i - 1, -o);
-		XeeGLPoint(-2, i - 1);
-		XeeGLPoint(-2, -2);
-		XeeGLPoint(i - 1, -2);
+		XeePoint(renderer, -o, -o, HIGHLIGHT_COL);
+		XeePoint(renderer, -o, i - 1, HIGHLIGHT_COL);
+		XeePoint(renderer, i - 1, -o, HIGHLIGHT_COL);
+		XeePoint(renderer, -2, i - 1, HIGHLIGHT_COL);
+		XeePoint(renderer, -2, -2, HIGHLIGHT_COL);
+		XeePoint(renderer, i - 1, -2, HIGHLIGHT_COL);
 
 		// Draw inner edges of handle
-		if (cornerarea == area) {
-			[selframecol glSet];
-		} else {
-			glColor4f(DARK_COL);
-		}
-		XeeGLVLine(-o + 1, -o + 1, i - 1);
-		XeeGLVLine(-3, -3, i - 1);
-		XeeGLHLine(-o + 2, i - 2, -3);
+		XeeRenderColor inner = (cornerarea == area) ? XeeRenderColorFromNSColor(selframecol, -1) : DARK_COL;
+		XeeVerticalLine(renderer, -o + 1, -o + 1, i - 1, inner);
+		XeeVerticalLine(renderer, -3, -3, i - 1, inner);
+		XeeHorizontalLine(renderer, -o + 2, i - 2, -3, inner);
 
-		XeeGLHLine(-o + 2, -o + 1, i - 1);
-		XeeGLHLine(-2, -3, i - 1);
-		XeeGLVLine(i - 2, -o + 2, -3);
+		XeeHorizontalLine(renderer, -o + 2, -o + 1, i - 1, inner);
+		XeeHorizontalLine(renderer, -2, -3, i - 1, inner);
+		XeeVerticalLine(renderer, i - 2, -o + 2, -3, inner);
 
 		// Draw highlight
 		if (cornerarea == area) {
-			[selcol glSetWithAlpha:0.5];
-			XeeGLRect(-o + 2, -o + 2, -3, i - 2);
-			XeeGLRect(-3, -o + 2, i - 2, -3);
+			XeeRenderColor highlight = XeeRenderColorFromNSColor(selcol, 0.5);
+			XeeFillRect(renderer, -o + 2, -o + 2, -3, i - 2, highlight);
+			XeeFillRect(renderer, -3, -o + 2, i - 2, -3, highlight);
 		}
-
-		glEnd();
-
-		glPopMatrix();
 	}
+	renderer.transform = oldtransform;
 }
-
-/*-(void)draw
-{
-	if(!crop_width) return;
-
-	NSRect crop=XeeTransformRect(
-		[view imageToViewTransformMatrix],
-		NSMakeRect(crop_x,crop_y,crop_width,crop_height)
-	);
-
-	float x1=crop.origin.x;
-	float y1=crop.origin.y;
-	float x2=x1+crop.size.width;
-	float y2=y1+crop.size.height;
-
-	NSSize size=[view bounds].size;
-	float width=size.width;
-	float height=size.height;
-
-	glDisable(GL_TEXTURE_RECTANGLE_EXT);
-	glDisable(GL_TEXTURE_2D);
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
-
-	#define BACK_COL 0,0,0,0.5
-	#define DARK_COL 0.67,0.67,0.67,1
-	#define LIGHT_COL 0.33,0.33,0.33,1
-	#define HIGHLIGHT_COL 0.85,0.85,0.85,1
-	//#define LIGHT_COL 0,1,0,0.3
-	//#define DARK_COL 1,0,0,0.3
-
-	glBegin(GL_QUADS);
-
-	glColor4f(BACK_COL);
-
-	// Darken area around crop
-	XeeGLRect(   0,   0, x1-o,height);
-	XeeGLRect(x2+o,   0,width,height);
-	XeeGLRect(x1-o,   0, x2+o, y1-o);
-	XeeGLRect(x1-o,y2+o, x2+o,height);
-
-	// Darken area between handles
-	if(x1+i<x2-i)
-	{
-		XeeGLRect(x1+i,y1-o,x2-i,y1-2);
-		XeeGLRect(x1+i,y2+2,x2-i,y2+o);
-	}
-	if(y1+i<y2-i)
-	{
-		XeeGLRect(x1-o,y1+i,x1-2,y2-i);
-		XeeGLRect(x2+2,y1+i,x2+o,y2-i);
-	}
-
-	// Draw inner edges
-	glColor4f(LIGHT_COL);
-	XeeGLHLine(x1-1,y1-1,x2+1);
-	XeeGLHLine(x1-1,y2,x2+1);
-	XeeGLVLine(x1-1,y1,y2);
-	XeeGLVLine(x2,y1,y2);
-
-	// Draw outer edges
-	glColor4f(DARK_COL);
-	if(x1+i<x2-i)
-	{
-		XeeGLHLine(x1+i,y1-2,x2-i);
-		XeeGLHLine(x1+i,y2+1,x2-i);
-	}
-	if(y1+i<y2-i)
-	{
-		XeeGLVLine(x1-2,y1+i,y2-i);
-		XeeGLVLine(x2+1,y1+i,y2-i);
-	}
-
-	glEnd();
-
-	for(int n=0;n<4;n++)
-	{
-		glPushMatrix();
-
-		int cornerarea;
-		switch(n)
-		{
-			case 0: glTranslatef(x1,y1,0); cornerarea=XeeAreaTopLeft; break;
-			case 1: glTranslatef(x2,y1,0); glRotatef(90,0,0,1); cornerarea=XeeAreaTopRight; break;
-			case 2: glTranslatef(x2,y2,0); glRotatef(180,0,0,1); cornerarea=XeeAreaBottomRight; break;
-			case 3: glTranslatef(x1,y2,0); glRotatef(270,0,0,1); cornerarea=XeeAreaBottomLeft; break;
-		}
-
-		glBegin(GL_QUADS);
-
-		// Draw inner edges of handle
-		glColor4f(LIGHT_COL);
-		XeeGLHLine(-1,i-2,-o+1);
-		XeeGLVLine(-o+1,i-2,-o+2);
-		XeeGLHLine(-o+1,-o+1,i-2);
-		XeeGLVLine(i-2,-o+1,-1);
-
-		// Draw handle highlights
-		glColor4f(HIGHLIGHT_COL);
-		XeeGLPoint(-o+1,i-2);
-		XeeGLPoint(-o+1,-o+1);
-		XeeGLPoint(i-2,-o+1);
-		XeeGLPoint(-1,i-2);
-		XeeGLPoint(-1,-1);
-		XeeGLPoint(i-2,-1);
-
-		// Draw outer edges of handle
-		glColor4f(DARK_COL);
-		XeeGLHLine(-1,i-1,-o+1);
-		XeeGLVLine(-o,i-1,-o+1);
-		XeeGLHLine(-o+1,-o,i-1);
-		XeeGLVLine(i-1,-o+1,-1);
-
-		// Darken remaining pixels
-		glColor4f(BACK_COL);
-		XeeGLPoint(-o,i-1);
-		XeeGLPoint(-o,-o);
-		XeeGLPoint(i-1,-o);
-
-		// Draw highlight
-		if(cornerarea==area)
-		{
-			[[NSColor selectedContentBackgroundColor] glSetWithAlpha:0.5];
-			XeeGLRect(-o+2,-o+2,-1,i-2);
-			XeeGLRect(-1,-o+2,i-2,-1);
-		}
-
-		glEnd();
-
-		glPopMatrix();
-	}
-}*/
 
 - (NSRect)croppingRect
 {
@@ -632,40 +481,27 @@ static void XeeGLRect(CGFloat x1, CGFloat y1, CGFloat x2, CGFloat y2);
 
 @end
 
-static void XeeGLPoint(CGFloat x1, CGFloat y1)
-{
-	glVertex2f(x1, y1);
-	glVertex2f(x1 + 1, y1);
-	glVertex2f(x1 + 1, y1 + 1);
-	glVertex2f(x1, y1 + 1);
-}
+// Drawing helpers for the cropping frame. Coordinates are corners of
+// one-pixel-wide shapes, as in the original OpenGL code.
 
-static void XeeGLHLine(CGFloat x1, CGFloat y1, CGFloat x2)
-{
-	if (x1 >= x2)
-		return;
-	glVertex2f(x1, y1);
-	glVertex2f(x2, y1);
-	glVertex2f(x2, y1 + 1);
-	glVertex2f(x1, y1 + 1);
-}
-
-static void XeeGLVLine(CGFloat x1, CGFloat y1, CGFloat y2)
-{
-	if (y1 >= y2)
-		return;
-	glVertex2f(x1, y1);
-	glVertex2f(x1 + 1, y1);
-	glVertex2f(x1 + 1, y2);
-	glVertex2f(x1, y2);
-}
-
-static void XeeGLRect(CGFloat x1, CGFloat y1, CGFloat x2, CGFloat y2)
+static void XeeFillRect(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFloat x2, CGFloat y2, XeeRenderColor colour)
 {
 	if (x1 >= x2 || y1 >= y2)
 		return;
-	glVertex2f(x1, y1);
-	glVertex2f(x2, y1);
-	glVertex2f(x2, y2);
-	glVertex2f(x1, y2);
+	[renderer fillRect:NSMakeRect(x1, y1, x2 - x1, y2 - y1) color:colour];
+}
+
+static void XeePoint(XeeRenderer *renderer, CGFloat x1, CGFloat y1, XeeRenderColor colour)
+{
+	XeeFillRect(renderer, x1, y1, x1 + 1, y1 + 1, colour);
+}
+
+static void XeeHorizontalLine(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFloat x2, XeeRenderColor colour)
+{
+	XeeFillRect(renderer, x1, y1, x2, y1 + 1, colour);
+}
+
+static void XeeVerticalLine(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFloat y2, XeeRenderColor colour)
+{
+	XeeFillRect(renderer, x1, y1, x1 + 1, y2, colour);
 }

@@ -5,13 +5,6 @@ CGShadingRef XeeMakeGradient(NSColor *startcol, NSColor *endcol, NSPoint start,
 
 void XeeDrawRoundedBar(NSRect rect);
 
-@interface NSColor (XeeGLAdditions)
-
-- (void)glSet;
-- (void)glSetWithAlpha:(float)alpha;
-- (void)glSetForClear;
-
-@end
 
 // Colours stored in the user defaults are keyed archives of NSColor.
 NSData *XeeArchivedColor(NSColor *colour);

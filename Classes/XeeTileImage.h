@@ -2,26 +2,23 @@
 #import "XeeBitmapTile.h"
 #import "XeeSampleSet.h"
 
-#include <OpenGL/gl.h>
-#include <OpenGL/glu.h>
-
 typedef void (*XeeReadPixelFunction)(uint8_t *row, NSInteger x,
 									 NSInteger pixelsize, uint8_t *dest);
 
+// An image whose pixels live in a memory buffer. For display, the pixels
+// are converted to premultiplied sRGB BGRA and uploaded into GPU textures,
+// one per tile, as soon as rows finish loading.
 @interface XeeTileImage : XeeImage {
   @public
 	uint8_t *data;
 	NSInteger bytesperpixel, bytesperrow;
   @protected
 	BOOL freedata, premultiplied;
-	GLuint texintformat, texformat, textype;
 
 	XeeSpan completed, uploaded, drawn;
 
-	GLuint textarget;
-	NSMutableArray *tiles;
+	NSMutableArray<XeeBitmapTile *> *tiles;
 	BOOL needsupdate;
-	NSOpenGLContext *context;
 }
 
 - (instancetype)init;
@@ -32,10 +29,7 @@ typedef void (*XeeReadPixelFunction)(uint8_t *row, NSInteger x,
 		 height:(NSInteger)pixelheight
   bytesPerPixel:(NSInteger)bppixel
 	bytesPerRow:(NSInteger)bprow
-  premultiplied:(BOOL)premult
-glInternalFormat:(int)intformat
-	   glFormat:(int)format
-		 glType:(int)type;
+  premultiplied:(BOOL)premult;
 
 - (void)setCompleted;
 - (void)setCompletedRowCount:(NSInteger)count;
@@ -46,28 +40,8 @@ glInternalFormat:(int)intformat
 
 - (void)drawInRect:(NSRect)rect
 			bounds:(NSRect)bounds
-		lowQuality:(BOOL)lowquality;
-
-- (void)allocTexturesRect;
-- (void)allocTextures2D;
-- (void)uploadTextures;
-
-- (void)drawNormalWithBounds:(NSRect)transbounds;
-- (void)drawSampleSet:(XeeSampleSet *)set
-			   xScale:(float)x_scale
-			   yScale:(float)y_scale
-			   bounds:(NSRect)transbounds;
-- (void)drawSingleSample:(XeeSamplePoint)sample
-				  xScale:(float)xscale
-				  yScale:(float)yscale
-				  bounds:(NSRect)transbounds;
-- (void)drawSamplesOnTextureUnits:(XeeSamplePoint *)samples
-							  num:(int)num
-						   xScale:(float)xscale
-						   yScale:(float)yscale
-						   bounds:(NSRect)transbounds;
-
-@property (readonly) GLuint magFilter;
+		lowQuality:(BOOL)lowquality
+		  renderer:(XeeRenderer *)renderer;
 
 @property (readonly) NSInteger bytesPerRow;
 @property (readonly) uint8_t *data NS_RETURNS_INNER_POINTER;
@@ -78,6 +52,10 @@ glInternalFormat:(int)intformat
 - (CGColorSpaceRef)createColorSpaceForCGImage CF_RETURNS_RETAINED;
 @property (readonly) CGBitmapInfo bitmapInfoForCGImage;
 - (XeeReadPixelFunction)readPixelFunctionForCGImage;
+// YES if the pixel data can be handed to CoreGraphics as it is, described by
+// the ...ForCGImage properties. Otherwise every pixel is converted with the
+// read pixel function first.
+@property (readonly) BOOL hasCGCompatibleData;
 
 @end
 

@@ -6,12 +6,12 @@
 #import "CSKeyboardShortcuts.h"
 #import "XeePrefKeys.h"
 
-#include <OpenGL/gl.h>
-#include <OpenGL/glu.h>
+#import "XeeRenderer.h"
+
 #include <Carbon/Carbon.h>
 #include <ApplicationServices/ApplicationServices.h>
 
-static GLuint make_resize_texture(void);
+static id<MTLTexture> XeeResizeHandleTexture(void);
 
 @implementation XeeView
 @synthesize delegate;
@@ -20,21 +20,9 @@ static GLuint make_resize_texture(void);
 
 - (id)initWithFrame:(NSRect)frameRect
 {
-	/*NSOpenGLPixelFormatAttribute attrs[]={ 
-		NSOpenGLPFANoRecovery,
-		NSOpenGLPFADoubleBuffer,
-		//NSOpenGLPFAFullScreen,
-		NSOpenGLPFAAccelerated,
-//		NSOpenGLPFASampleBuffers,1,
-//		NSOpenGLPFASamples,1,
-		(NSOpenGLPixelFormatAttribute)0};
-	NSOpenGLPixelFormat *format=[[[NSOpenGLPixelFormat alloc] initWithAttributes:attrs] autorelease];
-*/
-	if (self = [super initWithFrame:frameRect /* pixelFormat:format*/]) {
+	if (self = [super initWithFrame:frameRect]) {
 		image = nil;
 		tool = nil;
-
-		invalidated = NO;
 
 		drawresize = NO;
 		lowquality = NO;
@@ -42,40 +30,30 @@ static GLuint make_resize_texture(void);
 		clicking = NO;
 
 		scrolltimer = nil;
+		renderscheduled = NO;
 		up = down = left = right = NO;
 
 		delegate = nil;
 
-		NSRect bounds = [self bounds];
-		// Retina Support
-		if ([self respondsToSelector:@selector(convertRectToBacking:)]) {
-			bounds = [self convertRectToBacking:bounds];
-		}
-		width = bounds.size.width;
-		height = bounds.size.height;
+		commandqueue = [[XeeRenderer sharedDevice] newCommandQueue];
 
-		[[self openGLContext] makeCurrentContext];
-		resizetex = make_resize_texture();
-
-		GLint val = 1;
-		[[self openGLContext] setValues:&val forParameter:NSOpenGLCPSwapInterval];
+		// Layer-backed view; frames are rendered by -renderFrame
+		[self setWantsLayer:YES];
+		[self setLayerContentsRedrawPolicy:NSViewLayerContentsRedrawDuringViewResize];
+		[self updateDrawableSize];
 
 		[self registerForDraggedTypes:[NSArray arrayWithObject:NSPasteboardTypeFileURL]];
-
-		// Retina Support
-		if ([self respondsToSelector:@selector(setWantsBestResolutionOpenGLSurface:)]) {
-			self.wantsBestResolutionOpenGLSurface = YES;
-		}
 	}
 	return self;
 }
 
 - (void)dealloc
 {
-	[[self openGLContext] makeCurrentContext];
-	glDeleteTextures(1, &resizetex);
+	[commandqueue release];
 
 	[tool release];
+
+	[NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(renderScheduledFrame) object:nil];
 
 	[image setAnimating:NO];
 	[image setDelegate:nil];
@@ -83,6 +61,45 @@ static GLuint make_resize_texture(void);
 	[scrolltimer release];
 
 	[super dealloc];
+}
+
+- (CALayer *)makeBackingLayer
+{
+	CAMetalLayer *layer = [CAMetalLayer layer];
+	layer.device = [XeeRenderer sharedDevice];
+	layer.pixelFormat = XeeRendererTexturePixelFormat;
+	layer.framebufferOnly = YES;
+	layer.opaque = YES;
+	// Present in sync with Core Animation so live resizing does not flicker.
+	layer.presentsWithTransaction = YES;
+
+	CGColorSpaceRef srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+	layer.colorspace = srgb;
+	CGColorSpaceRelease(srgb);
+
+	return layer;
+}
+
+// A CAMetalLayer never asks its view to draw, so redraws requested with
+// setNeedsDisplay: are scheduled here instead. Several requests in one run
+// loop pass are combined into a single frame; the common modes keep the view
+// updating while the mouse is dragged or a menu is open.
+- (void)setNeedsDisplay:(BOOL)flag
+{
+	[super setNeedsDisplay:flag];
+	if (flag && !renderscheduled) {
+		renderscheduled = YES;
+		[self performSelector:@selector(renderScheduledFrame)
+				   withObject:nil
+				   afterDelay:0
+					  inModes:@[ NSRunLoopCommonModes ]];
+	}
+}
+
+- (void)renderScheduledFrame
+{
+	renderscheduled = NO;
+	[self renderFrame];
 }
 
 - (void)awakeFromNib
@@ -105,108 +122,102 @@ static GLuint make_resize_texture(void);
 	return YES;
 }
 
-- (void)reshape
+- (void)setFrameSize:(NSSize)newsize
 {
-	[[self openGLContext] makeCurrentContext];
-	[[self openGLContext] update];
+	[super setFrameSize:newsize];
+	[self updateDrawableSize];
+	if ([self inLiveResize])
+		[self renderFrame]; // keep up with the window instead of waiting a run loop pass
+}
 
+- (void)viewDidChangeBackingProperties
+{
+	[super viewDidChangeBackingProperties];
+	[self updateDrawableSize];
+}
+
+- (void)viewDidMoveToWindow
+{
+	[super viewDidMoveToWindow];
+	[self updateDrawableSize];
+}
+
+// Recomputes the size in pixels after the view was resized or moved to a
+// screen with a different resolution, keeping the same part of the image
+// in the centre.
+- (void)updateDrawableSize
+{
 	NSPoint focus = [self focus];
 
-	NSRect bounds = [self bounds];
-
-	// Retina Support
-	if ([self respondsToSelector:@selector(convertRectToBacking:)]) {
-		bounds = [self convertRectToBacking:bounds];
-	}
+	NSRect bounds = [self convertRectToBacking:[self bounds]];
 	width = bounds.size.width;
 	height = bounds.size.height;
 
-	invalidated = YES;
-
-	[self setFocus:focus];
-}
-
-- (void)drawRect:(NSRect)rect
-{
-	[[self openGLContext] makeCurrentContext];
-
-	NSRect imgrect = [self imageRect];
-	NSRect bounds;
-
-	if (invalidated || !image) // do a full update
-	{
-		invalidated = NO;
-		bounds = imgrect;
-
-		NSString *key;
-		if ([[self window] isKindOfClass:[XeeFullScreenWindow class]])
-			key = XeeFullScreenBackgroundKey;
-		else
-			key = XeeWindowBackgroundKey;
-
-		NSColor *clear = XeeColorFromDefaults(key);
-		[clear glSetForClear];
-
-		glClear(GL_COLOR_BUFFER_BIT);
-	} else // do a partial update while loading an image
-	{
-		bounds = [image updatedAreaInRect:imgrect];
+	CAMetalLayer *layer = (CAMetalLayer *)[self layer];
+	if ([layer isKindOfClass:[CAMetalLayer class]]) {
+		CGFloat scale = [[self window] backingScaleFactor];
+		if (scale > 0)
+			layer.contentsScale = scale;
+		if (width > 0 && height > 0)
+			layer.drawableSize = CGSizeMake(width, height);
 	}
 
-	// clip bounds to view
-	bounds = NSIntersectionRect(bounds, NSMakeRect(0, 0, width, height));
-
-	// setup partial view
-	glViewport(bounds.origin.x, height - bounds.origin.y - bounds.size.height, bounds.size.width, bounds.size.height);
-	glMatrixMode(GL_PROJECTION);
-	glLoadIdentity();
-	gluOrtho2D(bounds.origin.x, bounds.origin.x + bounds.size.width, bounds.origin.y + bounds.size.height, bounds.origin.y);
-	glMatrixMode(GL_MODELVIEW);
-
-	if (image)
-		[image drawInRect:imgrect bounds:bounds lowQuality:lowquality];
-
-	[tool draw];
-
-	if (drawresize)
-		[self drawResizeHandle];
-
-	//[[self openGLContext] flushBuffer];
-	glFlush();
+	[self setFocus:focus];
+	[self setNeedsDisplay:YES];
 }
 
-- (void)drawResizeHandle
+- (void)renderFrame
 {
-	// setup a full view
-	glViewport(0, 0, width, height);
-	glMatrixMode(GL_PROJECTION);
-	glLoadIdentity();
-	gluOrtho2D(0, width, height, 0);
-	glMatrixMode(GL_MODELVIEW);
+	CAMetalLayer *layer = (CAMetalLayer *)[self layer];
+	if (![layer isKindOfClass:[CAMetalLayer class]] || width <= 0 || height <= 0 || !commandqueue)
+		return;
 
-	// draw resize handle
-	glBindTexture(GL_TEXTURE_2D, resizetex);
+	id<CAMetalDrawable> drawable = [layer nextDrawable];
+	if (!drawable)
+		return;
 
-	glEnable(GL_BLEND);
-	glDisable(GL_TEXTURE_RECTANGLE_EXT);
-	glEnable(GL_TEXTURE_2D);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	NSString *key;
+	if ([[self window] isKindOfClass:[XeeFullScreenWindow class]])
+		key = XeeFullScreenBackgroundKey;
+	else
+		key = XeeWindowBackgroundKey;
+	NSColor *backgroundcolour = XeeColorFromDefaults(key);
+	XeeRenderColor clear = XeeRenderColorFromNSColor(backgroundcolour ? backgroundcolour : [NSColor grayColor], 1);
 
-	float x1 = width - 16;
-	float y1 = height - 16;
-	float x2 = width;
-	float y2 = height;
+	MTLRenderPassDescriptor *pass = [MTLRenderPassDescriptor renderPassDescriptor];
+	pass.colorAttachments[0].texture = drawable.texture;
+	pass.colorAttachments[0].loadAction = MTLLoadActionClear;
+	pass.colorAttachments[0].storeAction = MTLStoreActionStore;
+	pass.colorAttachments[0].clearColor = MTLClearColorMake(clear.red, clear.green, clear.blue, 1);
 
-	glBegin(GL_QUADS);
-	glTexCoord2f(0, 0);
-	glVertex2f(x1, y1);
-	glTexCoord2f(1, 0);
-	glVertex2f(x2, y1);
-	glTexCoord2f(1, 1);
-	glVertex2f(x2, y2);
-	glTexCoord2f(0, 1);
-	glVertex2f(x1, y2);
-	glEnd();
+	id<MTLCommandBuffer> commandbuffer = [commandqueue commandBuffer];
+	id<MTLRenderCommandEncoder> encoder = [commandbuffer renderCommandEncoderWithDescriptor:pass];
+	XeeRenderer *renderer = [[XeeRenderer alloc] initWithEncoder:encoder viewportSize:NSMakeSize(width, height)];
+
+	NSRect imgrect = [self imageRect];
+	NSRect visible = NSIntersectionRect(imgrect, NSMakeRect(0, 0, width, height));
+
+	if (image)
+		[image drawInRect:imgrect bounds:visible lowQuality:lowquality renderer:renderer];
+
+	[tool drawWithRenderer:renderer];
+
+	if (drawresize)
+		[self drawResizeHandleWithRenderer:renderer];
+
+	[renderer release];
+	[encoder endEncoding];
+
+	[commandbuffer commit];
+	[commandbuffer waitUntilScheduled];
+	[drawable present];
+}
+
+- (void)drawResizeHandleWithRenderer:(XeeRenderer *)renderer
+{
+	[renderer drawTexture:XeeResizeHandleTexture()
+				   inRect:NSMakeRect(width - 16, height - 16, 16, 16)
+	  linearMagnification:NO];
 }
 
 - (void)keyDown:(NSEvent *)event
@@ -253,12 +264,37 @@ static GLuint make_resize_texture(void);
 		[self stopScrolling];
 }
 
+// The view works in drawable pixels, but events arrive in points; on a
+// Retina screen there are two pixels per point.
+- (CGFloat)pixelsPerPoint
+{
+	CGFloat pointwidth = [self bounds].size.width;
+	return pointwidth > 0 && width > 0 ? width / pointwidth : 1;
+}
+
+- (NSPoint)pixelPositionForWindowPoint:(NSPoint)windowpoint
+{
+	NSPoint point = [self convertPoint:windowpoint fromView:nil];
+	CGFloat scale = [self pixelsPerPoint];
+	return NSMakePoint(point.x * scale, point.y * scale);
+}
+
+// Movement since the previous mouse event, from the positions themselves so
+// the image follows the pointer exactly.
+- (NSPoint)pixelDeltaToPosition:(NSPoint)pos
+{
+	NSPoint delta = NSMakePoint(pos.x - lastmouseposition.x, pos.y - lastmouseposition.y);
+	lastmouseposition = pos;
+	return delta;
+}
+
 - (void)mouseDown:(NSEvent *)event
 {
-	NSPoint pos = [self convertPoint:[event locationInWindow] fromView:nil];
+	NSPoint pos = [self pixelPositionForWindowPoint:[event locationInWindow]];
 
 	clicking = YES;
 	lowquality = YES;
+	lastmouseposition = pos;
 
 	if ([event clickCount] == 2)
 		[tool mouseDoubleClickedAt:pos];
@@ -269,7 +305,7 @@ static GLuint make_resize_texture(void);
 
 - (void)mouseUp:(NSEvent *)event
 {
-	NSPoint pos = [self convertPoint:[event locationInWindow] fromView:nil];
+	NSPoint pos = [self pixelPositionForWindowPoint:[event locationInWindow]];
 
 	clicking = NO;
 	lowquality = NO;
@@ -282,9 +318,9 @@ static GLuint make_resize_texture(void);
 
 - (void)mouseMoved:(NSEvent *)event
 {
-	NSPoint pos = [self convertPoint:[event locationInWindow] fromView:nil];
+	NSPoint pos = [self pixelPositionForWindowPoint:[event locationInWindow]];
 
-	[tool mouseMovedTo:pos relative:NSMakePoint([event deltaX], [event deltaY])];
+	[tool mouseMovedTo:pos relative:[self pixelDeltaToPosition:pos]];
 	[self updateCursorForMousePosition:pos];
 
 	if (hidecursor) {
@@ -295,9 +331,9 @@ static GLuint make_resize_texture(void);
 
 - (void)mouseDragged:(NSEvent *)event
 {
-	NSPoint pos = [self convertPoint:[event locationInWindow] fromView:nil];
+	NSPoint pos = [self pixelPositionForWindowPoint:[event locationInWindow]];
 
-	[tool mouseDraggedTo:pos relative:NSMakePoint([event deltaX], [event deltaY])];
+	[tool mouseDraggedTo:pos relative:[self pixelDeltaToPosition:pos]];
 	[self updateCursorForMousePosition:pos];
 }
 
@@ -312,6 +348,8 @@ static GLuint make_resize_texture(void);
 			dx = [event deltaX] * 24;
 			dy = [event deltaY] * 24;
 		}
+		dx *= [self pixelsPerPoint];
+		dy *= [self pixelsPerPoint];
 
 		//NSLog(@"scrollwheel: scrollEvent is %i, %f dx, %f dy, %f dx, %f dy", scrollEvent, dx, dy);
 
@@ -348,13 +386,12 @@ static GLuint make_resize_texture(void);
 
 - (void)invalidate
 {
-	invalidated = YES;
 	[self setNeedsDisplay:YES];
 }
 
 - (void)invalidateTool
 {
-	NSPoint position = [self convertPoint:[[self window] mouseLocationOutsideOfEventStream] fromView:nil];
+	NSPoint position = [self pixelPositionForWindowPoint:[[self window] mouseLocationOutsideOfEventStream]];
 	if (clicking)
 		[tool mouseDraggedTo:position relative:NSMakePoint(0, 0)];
 	else
@@ -376,14 +413,13 @@ static GLuint make_resize_texture(void);
 	if (clicking) {
 		inside = YES;
 	} else if (drawresize) {
-		NSRect rect1 = [self bounds];
-		NSRect rect2 = [self bounds];
-		rect1.size.width -= 15;
-		rect2.size.height -= 15;
+		CGFloat handlesize = 15 * [self pixelsPerPoint];
+		NSRect rect1 = NSMakeRect(0, 0, width - handlesize, height);
+		NSRect rect2 = NSMakeRect(0, 0, width, height - handlesize);
 
 		inside = NSPointInRect(pos, rect1) || NSPointInRect(pos, rect2);
 	} else {
-		inside = NSPointInRect(pos, [self bounds]);
+		inside = NSPointInRect(pos, NSMakeRect(0, 0, width, height));
 	}
 
 	if (inside)
@@ -408,6 +444,7 @@ static GLuint make_resize_texture(void);
 		[scrolltimer invalidate];
 		[scrolltimer release];
 		scrolltimer = nil;
+		renderscheduled = NO;
 
 		lowquality = NO;
 		[self invalidate];
@@ -585,64 +622,6 @@ static GLuint make_resize_texture(void);
 	[NSCursor setHiddenUntilMouseMoves:YES];
 }
 
-static const void *XeeCopyGLGetBytePointer(void *bitmap)
-{
-	return bitmap;
-}
-
-- (void *)readPixels:(int)bytesperrow
-{
-	void *bitmap = malloc(bytesperrow * height);
-
-	[[self openGLContext] makeCurrentContext];
-
-	glFinish(); // finish any pending OpenGL commands
-	glPushAttrib(GL_ALL_ATTRIB_BITS);
-
-	//glPixelStorei(GL_PACK_SWAP_BYTES, 0);
-	//glPixelStorei(GL_PACK_LSB_FIRST, 0);
-	//glPixelStorei(GL_PACK_IMAGE_HEIGHT, 0);
-	glPixelStorei(GL_PACK_ALIGNMENT, 4); // force 4-byte alignment from RGBA framebuffer
-	glPixelStorei(GL_PACK_ROW_LENGTH, 0);
-	glPixelStorei(GL_PACK_SKIP_PIXELS, 0);
-	glPixelStorei(GL_PACK_SKIP_ROWS, 0);
-
-#ifdef __BIG_ENDIAN__
-	glReadPixels(0, 0, width, height, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, bitmap);
-#else
-	glReadPixels(0, 0, width, height, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8, bitmap);
-#endif
-	glPopAttrib();
-
-	return bitmap;
-}
-
-- (void)copyGLtoQuartz
-{
-	int bytesperrow = width * 4;
-	void *bitmap = [self readPixels:bytesperrow];
-
-	[self lockFocus];
-
-	CGDataProviderDirectCallbacks callbacks = {0, XeeCopyGLGetBytePointer, NULL, NULL, NULL};
-	CGDataProviderRef provider = CGDataProviderCreateDirect(bitmap, bytesperrow * height, &callbacks);
-	CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
-	CGImageRef cgimage = CGImageCreate(width, height, 8, 32, bytesperrow, cs, (CGBitmapInfo)kCGImageAlphaNoneSkipFirst, provider, NULL, NO, kCGRenderingIntentDefault);
-
-	CGContextRef gc = [[NSGraphicsContext currentContext] CGContext];
-	CGContextDrawImage(gc, CGRectMake(0, 0, width, height), cgimage);
-
-	CGImageRelease(cgimage);
-	CGDataProviderRelease(provider);
-	CGColorSpaceRelease(cs);
-
-	free(bitmap);
-
-	[self unlockFocus];
-
-	[[self window] flushWindow];
-}
-
 /*-(NSDragOperation)draggingEntered:(id <NSDraggingInfo>)sender
 {
 	return NSDragOperationGeneric;
@@ -699,24 +678,23 @@ static const uint32_t resize_data[256] =
 		C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0, C0,
 };
 
-GLuint make_resize_texture(void)
+// The resize handle as a premultiplied BGRA texture, created on first use.
+static id<MTLTexture> XeeResizeHandleTexture(void)
 {
-	GLuint tex;
-	glGenTextures(1, &tex);
-		glBindTexture(GL_TEXTURE_2D, tex);
-
-	glPixelStorei(GL_UNPACK_ROW_LENGTH, 16);
-	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-	glPixelStorei(GL_UNPACK_CLIENT_STORAGE_APPLE, GL_TRUE);
-	glPixelStorei(GL_UNPACK_SKIP_PIXELS, 0);
-	glPixelStorei(GL_UNPACK_SKIP_ROWS, 0);
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 16, 16, 0, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, resize_data);
-
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
-	glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-
-	return tex;
+	static id<MTLTexture> texture = nil;
+	if (!texture) {
+		texture = [[XeeRenderer textureWithWidth:16 height:16] retain]; // kept for the lifetime of the app
+		uint32_t premultiplied[256];
+		for (int i = 0; i < 256; i++) {
+			// resize_data holds straight ARGB words, i.e. BGRA bytes in memory
+			uint32_t pixel = resize_data[i];
+			uint32_t alpha = pixel >> 24;
+			uint32_t red = ((pixel >> 16) & 0xff) * alpha / 255;
+			uint32_t green = ((pixel >> 8) & 0xff) * alpha / 255;
+			uint32_t blue = (pixel & 0xff) * alpha / 255;
+			premultiplied[i] = (alpha << 24) | (red << 16) | (green << 8) | blue;
+		}
+		[texture replaceRegion:MTLRegionMake2D(0, 0, 16, 16) mipmapLevel:0 withBytes:premultiplied bytesPerRow:16 * 4];
+	}
+	return texture;
 }

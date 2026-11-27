@@ -1,7 +1,6 @@
 #import "XeeTypes.h"
 
 #include <Carbon/Carbon.h>
-#include <OpenGL/gl.h>
 #include <sys/time.h>
 #include <tgmath.h>
 
@@ -82,30 +81,6 @@ NSRect XeeTransformRect(XeeMatrix m, NSRect r)
 	CGFloat x2 = m.a00 * (r.origin.x + r.size.width) + m.a01 * (r.origin.y + r.size.height) + m.a02;
 	CGFloat y2 = m.a10 * (r.origin.x + r.size.width) + m.a11 * (r.origin.y + r.size.height) + m.a12;
 	return NSMakeRect(fmin(x1, x2), fmin(y1, y2), fabs(x2 - x1), fabs(y2 - y1));
-}
-
-void XeeGLLoadMatrix(XeeMatrix m)
-{
-	float a[16] =
-		{
-			m.a00, m.a10, 0, 0,
-			m.a01, m.a11, 0, 0,
-			0, 0, 1, 0,
-			m.a02, m.a12, 0, 1,
-		};
-	glLoadMatrixf(a);
-}
-
-void XeeGLMultMatrix(XeeMatrix m)
-{
-	float a[16] =
-		{
-			m.a00, m.a10, 0, 0,
-			m.a01, m.a11, 0, 0,
-			0, 0, 1, 0,
-			m.a02, m.a12, 0, 1,
-		};
-	glMultMatrixf(a);
 }
 
 //

@@ -19,29 +19,15 @@ static void XeeBuildYUVConversionTables(void);
 
 - (void)setData:(uint8_t *)pixeldata freeData:(BOOL)willfree width:(NSInteger)pixelwidth height:(NSInteger)pixelheight bytesPerRow:(NSInteger)bprow
 {
-#ifdef __BIG_ENDIAN__
+	// Pixels are packed 4:2:2 as Cb Y Cr Y; they are converted to RGB with
+	// readPixelFunctionForCGImage for display and saving.
 	[super setData:pixeldata
-				freeData:willfree
-				   width:pixelwidth
-				  height:pixelheight
-		   bytesPerPixel:2
-			 bytesPerRow:bprow
-		   premultiplied:NO
-		glInternalFormat:GL_RGB8
-				glFormat:GL_YCBCR_422_APPLE
-				  glType:GL_UNSIGNED_SHORT_8_8_REV_APPLE];
-#else
-	[super setData:pixeldata
-				freeData:willfree
-				   width:pixelwidth
-				  height:pixelheight
-		   bytesPerPixel:2
-			 bytesPerRow:bprow
-		   premultiplied:NO
-		glInternalFormat:GL_RGB8
-				glFormat:GL_YCBCR_422_APPLE
-				  glType:GL_UNSIGNED_SHORT_8_8_APPLE];
-#endif
+		  freeData:willfree
+			 width:pixelwidth
+			height:pixelheight
+	 bytesPerPixel:2
+	   bytesPerRow:bprow
+	 premultiplied:NO];
 }
 
 - (BOOL)allocWithWidth:(NSInteger)pixelwidth height:(NSInteger)pixelheight

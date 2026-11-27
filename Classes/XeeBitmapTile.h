@@ -1,40 +1,33 @@
 #include "XeeTypes.h"
 
-#import <OpenGL/GL.h>
-#import <OpenGL/GLu.h>
+#import <Metal/Metal.h>
+#import "XeeSampleSet.h"
 
+@class XeeRenderer;
+
+// One texture-sized piece of an XeeTileImage. Large images are split into
+// tiles because GPU textures have a maximum size.
 @interface XeeBitmapTile : NSObject {
 	NSInteger x, y, width, height;
-
-	GLuint tex, textarget, texintformat, textype, texformat;
-	int realwidth;
-	void *data;
-
-	BOOL created;
-	XeeSpan uploaded;
-
-	GLuint lists;
+	id<MTLTexture> texture;
 }
 
-- (instancetype)initWithTarget:(GLuint)tt
-				internalFormat:(GLuint)tif
-							 x:(NSInteger)x
-							 y:(NSInteger)y
-						 width:(NSInteger)width
-						height:(NSInteger)height
-						format:(GLuint)tf
-						  type:(GLuint)tt
-						  data:(void *)d;
+- (instancetype)initWithX:(NSInteger)x
+						y:(NSInteger)y
+					width:(NSInteger)width
+				   height:(NSInteger)height;
 
-- (void)uploadWithCompletedSpan:(XeeSpan)global_completed;
-- (void)invalidate;
+@property (readonly) NSRect frame; // in image pixels
 
-- (void)drawWithBounds:(NSRect)bounds
-			 minFilter:(GLuint)minfilter
-			 magFilter:(GLuint)magfilter;
-- (void)drawMultipleWithBounds:(NSRect)bounds
-					 minFilter:(GLuint)minfilter
-					 magFilter:(GLuint)magfilter
-						   num:(int)num;
+// Copies converted pixels into the tile. pixels holds the image rows given by
+// rows, as premultiplied BGRA covering the full image width.
+- (void)uploadRows:(XeeSpan)rows pixels:(const uint8_t *)pixels bytesPerRow:(NSInteger)bytesperrow;
+
+- (void)drawWithRenderer:(XeeRenderer *)renderer bounds:(NSRect)bounds linearMagnification:(BOOL)linear;
+- (void)drawWithRenderer:(XeeRenderer *)renderer
+				  bounds:(NSRect)bounds
+				 samples:(const XeeSamplePoint *)samples
+				   count:(NSInteger)count
+				   scale:(NSSize)scale;
 
 @end

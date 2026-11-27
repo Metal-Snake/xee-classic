@@ -1,6 +1,6 @@
 #import <Cocoa/Cocoa.h>
 
-@class XeeView;
+@class XeeView, XeeRenderer;
 
 @interface XeeTool : NSObject {
 	XeeView *view;
@@ -21,6 +21,6 @@
 - (void)mouseDraggedTo:(NSPoint)position relative:(NSPoint)relative;
 
 - (NSCursor *)cursor;
-- (void)draw;
+- (void)drawWithRenderer:(XeeRenderer *)renderer;
 
 @end

@@ -53,7 +53,6 @@
 		1B5D4905086DF3F8004480AB /* XeeController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B5D4903086DF3F8004480AB /* XeeController.m */; };
 		1B5D4919086DFD7F004480AB /* XeeDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B5D4918086DFD7F004480AB /* XeeDelegate.m */; };
 		1B5E0A420C8A37DA00F22867 /* CSCoroutine.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B5E0A410C8A37DA00F22867 /* CSCoroutine.m */; };
-		1B68CEC80885F4B1001971C8 /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B68CE2C0885F42A001971C8 /* OpenGL.framework */; };
 		1B9094D90C7525F8009E5ACE /* XeePhotoshopLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BE5DEB40A7E9B6900967AD2 /* XeePhotoshopLoader.m */; };
 		1B9099D10C91BE1A009E5ACE /* XeeInterleavingHandle.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B9099D00C91BE1A009E5ACE /* XeeInterleavingHandle.m */; };
 		1BA51C770E980F7000554F95 /* XeePDFSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB9863E0B19FBC0000B4425 /* XeePDFSource.m */; };
@@ -66,6 +65,7 @@
 		1BB98D6B0B1CBCCB000B4425 /* XeeKQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB98D6A0B1CBCCB000B4425 /* XeeKQueue.m */; };
 		1BB98F170B1E1E5A000B4425 /* XeeFSRef.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB98F160B1E1E5A000B4425 /* XeeFSRef.m */; };
 		A1D7E2000000000000000003 /* XeeDrawer.m in Sources */ = {isa = PBXBuildFile; fileRef = A1D7E2000000000000000002 /* XeeDrawer.m */; };
+		A1D7E2000000000000000006 /* XeeRenderer.m in Sources */ = {isa = PBXBuildFile; fileRef = A1D7E2000000000000000005 /* XeeRenderer.m */; };
 		1BCA06980E9C3CDD0016D207 /* XeeListSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BCA06970E9C3CDD0016D207 /* XeeListSource.m */; };
 		1BCA08E50E9D75BF0016D207 /* XeeSWFSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B0707840C9F3BC500FA8EBD /* XeeSWFSource.m */; };
 		1BDBF90E08EC663100C83392 /* XeeStatusBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BDBF90D08EC663100C83392 /* XeeStatusBar.m */; };
@@ -360,7 +360,6 @@
 		1B5D4918086DFD7F004480AB /* XeeDelegate.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = XeeDelegate.m; sourceTree = "<group>"; };
 		1B5E0A400C8A37DA00F22867 /* CSCoroutine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CSCoroutine.h; sourceTree = "<group>"; };
 		1B5E0A410C8A37DA00F22867 /* CSCoroutine.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CSCoroutine.m; sourceTree = "<group>"; };
-		1B68CE2C0885F42A001971C8 /* OpenGL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGL.framework; path = System/Library/Frameworks/OpenGL.framework; sourceTree = SDKROOT; };
 		1B68CED90885F5D7001971C8 /* QuickTime.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuickTime.framework; path = System/Library/Frameworks/QuickTime.framework; sourceTree = SDKROOT; };
 		1B9099CF0C91BE1A009E5ACE /* XeeInterleavingHandle.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = XeeInterleavingHandle.h; sourceTree = "<group>"; };
 		1B9099D00C91BE1A009E5ACE /* XeeInterleavingHandle.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = XeeInterleavingHandle.m; sourceTree = "<group>"; };
@@ -384,6 +383,8 @@
 		1BB98F160B1E1E5A000B4425 /* XeeFSRef.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeFSRef.m; sourceTree = "<group>"; };
 		A1D7E2000000000000000001 /* XeeDrawer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeDrawer.h; sourceTree = "<group>"; };
 		A1D7E2000000000000000002 /* XeeDrawer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeDrawer.m; sourceTree = "<group>"; };
+		A1D7E2000000000000000004 /* XeeRenderer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeRenderer.h; sourceTree = "<group>"; };
+		A1D7E2000000000000000005 /* XeeRenderer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeRenderer.m; sourceTree = "<group>"; };
 		1BBC3F0A10B3598F00A05E29 /* zh_CN */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = zh_CN; path = zh_CN.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1BBC3F0B10B3599500A05E29 /* zh_CN */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = zh_CN; path = zh_CN.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		1BCA06960E9C3CDD0016D207 /* XeeListSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeListSource.h; sourceTree = "<group>"; };
@@ -687,7 +688,6 @@
 			files = (
 				5571AAA91E70A3DF00697829 /* Security.framework in Frameworks */,
 				8D15AC340486D014006FF6A4 /* Cocoa.framework in Frameworks */,
-				1B68CEC80885F4B1001971C8 /* OpenGL.framework in Frameworks */,
 				1B3D30D909351D7A00345FD0 /* Carbon.framework in Frameworks */,
 				1BFF73290B6AF5C500E0900B /* IOKit.framework in Frameworks */,
 				7FC411DE17DC0A8600626F23 /* libz.tbd in Frameworks */,
@@ -725,6 +725,8 @@
 				1BB98F160B1E1E5A000B4425 /* XeeFSRef.m */,
 				A1D7E2000000000000000001 /* XeeDrawer.h */,
 				A1D7E2000000000000000002 /* XeeDrawer.m */,
+				A1D7E2000000000000000004 /* XeeRenderer.h */,
+				A1D7E2000000000000000005 /* XeeRenderer.m */,
 				1BB98D690B1CBCCB000B4425 /* XeeKQueue.h */,
 				1BB98D6A0B1CBCCB000B4425 /* XeeKQueue.m */,
 				1BFB09C90B0FE2C90088CDB4 /* XeeJPEGUtilities.h */,
@@ -1141,7 +1143,6 @@
 				1058C7A7FEA54F5311CA2CBB /* Cocoa.framework */,
 				1B3D30D809351D7A00345FD0 /* Carbon.framework */,
 				1B68CED90885F5D7001971C8 /* QuickTime.framework */,
-				1B68CE2C0885F42A001971C8 /* OpenGL.framework */,
 				1BFF73280B6AF5C500E0900B /* IOKit.framework */,
 				5571AAB01E70A40600697829 /* Additional frameworks */,
 			);
@@ -1646,6 +1647,7 @@
 				1BB98D6B0B1CBCCB000B4425 /* XeeKQueue.m in Sources */,
 				1BB98F170B1E1E5A000B4425 /* XeeFSRef.m in Sources */,
 				A1D7E2000000000000000003 /* XeeDrawer.m in Sources */,
+				A1D7E2000000000000000006 /* XeeRenderer.m in Sources */,
 				1B5552040B278EEB00DC7FF3 /* XeeGraphicsStuff.m in Sources */,
 				1B5553EA0B28DCF800DC7FF3 /* CSDesktopServices.m in Sources */,
 				1BE7D7BE0B2E4739009166F5 /* XeeTool.m in Sources */,

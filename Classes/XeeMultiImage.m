@@ -183,9 +183,9 @@
 		return [super updatedAreaInRect:rect];
 }
 
-- (void)drawInRect:(NSRect)rect bounds:(NSRect)bounds lowQuality:(BOOL)lowquality
+- (void)drawInRect:(NSRect)rect bounds:(NSRect)bounds lowQuality:(BOOL)lowquality renderer:(XeeRenderer *)renderer
 {
-	[[self currentSubImage] drawInRect:rect bounds:bounds lowQuality:lowquality];
+	[[self currentSubImage] drawInRect:rect bounds:bounds lowQuality:lowquality renderer:renderer];
 }
 
 - (CGImageRef)createCGImage

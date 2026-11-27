@@ -41,7 +41,7 @@ typedef NS_ENUM(int, XeeCropMode) {
 - (void)findAreaForPosition:(NSPoint)position;
 
 - (NSCursor *)cursor;
-- (void)draw;
+- (void)drawWithRenderer:(XeeRenderer *)renderer;
 
 @property (readonly) NSRect croppingRect;
 

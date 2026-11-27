@@ -189,21 +189,6 @@ static NSMutableArray *controllers = nil;
 	[self updateWindowPosition];
 }
 
-- (void)windowWillMiniaturize:(NSNotification *)notification
-{
-	if ([notification object] != window)
-		return;
-	[imageview copyGLtoQuartz];
-	[window setOpaque:NO]; // required to make the Quartz underlay and the window shadow appear correctly
-}
-
-- (void)windowDidMiniaturize:(NSNotification *)notification
-{
-	if ([notification object] != window)
-		return;
-	[window setOpaque:YES];
-}
-
 - (NSUndoManager *)windowWillReturnUndoManager:(NSNotification *)notification
 {
 	return undo;
@@ -1300,7 +1285,7 @@ static NSMutableArray *controllers = nil;
 		SetSystemUIMode(kUIModeAllHidden, kUIOptionAutoShowMenuBar);
 
 		[self setStandardImageSize];
-		[imageview update];
+		[imageview updateDrawableSize];
 		[fullscreenwindow makeKeyAndOrderFront:nil];
 
 		[imageview setCursorShouldHide:YES];

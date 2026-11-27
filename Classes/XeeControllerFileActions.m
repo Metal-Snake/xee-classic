@@ -73,31 +73,17 @@
 
 - (IBAction)printFileFromMenu:(id)sender
 {
-	int src_w = [imageview bounds].size.width;
-	int src_h = [imageview bounds].size.height;
-	int src_x = [imageview imageRect].origin.x;
-	int src_y = [imageview imageRect].origin.y;
-	uint32_t *src_bitmap = [imageview readPixels:src_w * sizeof(uint32_t)];
-
-	int w = [imageview imageRect].size.width;
-	int h = [imageview imageRect].size.height;
-	int bytesperrow = w * sizeof(uint32_t);
-	uint32_t *bitmap = malloc(bytesperrow * h);
-
-	for (int y = 0; y < h; y++) {
-		for (int x = 0; x < w; x++) {
-			bitmap[y * w + x] = src_bitmap[(src_h - (src_y + y) - 1) * src_w + x + src_x];
-		}
+	// Print the image itself at full resolution, with the current rotation
+	// and mirroring applied.
+	CGImageRef cgimage = [[imageview image] createCGImage];
+	if (!cgimage) {
+		NSBeep();
+		return;
 	}
 
-	free(src_bitmap);
-
-	CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
-	CGDataProviderRef provider = CGDataProviderCreateWithData(NULL, bitmap, h * bytesperrow, NULL);
-	CGImageRef cgimage = CGImageCreate(w, h, 8, sizeof(uint32_t) * 8, bytesperrow, cs,
-									   (CGBitmapInfo)kCGImageAlphaNoneSkipFirst | kCGBitmapByteOrder32Host, provider, NULL, NO, kCGRenderingIntentDefault);
-
-	NSImage *image = [[NSImage alloc] initWithCGImage:cgimage size:[imageview imageRect].size];
+	size_t w = CGImageGetWidth(cgimage);
+	size_t h = CGImageGetHeight(cgimage);
+	NSImage *image = [[NSImage alloc] initWithCGImage:cgimage size:NSMakeSize(w, h)];
 
 	NSPrintInfo *pi = [NSPrintInfo sharedPrintInfo];
 	//[pi setHorizontalPagination:NSAutoPagination];
@@ -130,10 +116,6 @@
 	[image release];
 
 	CGImageRelease(cgimage);
-	CGDataProviderRelease(provider);
-	CGColorSpaceRelease(cs);
-
-	free(bitmap);
 }
 
 - (IBAction)askAndDelete:(id)sender

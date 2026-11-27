@@ -1,6 +1,5 @@
 #import "XeeGraphicsStuff.h"
 
-#import <OpenGL/gl.h>
 
 struct XeeGradientInfo {
 	CGFloat start_r, start_g, start_b, start_a;
@@ -74,28 +73,6 @@ void XeeDrawRoundedBar(NSRect rect)
 	[path lineToPoint:NSMakePoint(x + rect.size.width - 2 * offs - 4, y)];
 	[path stroke];
 }
-
-@implementation NSColor (XeeGLAdditions)
-
-- (void)glSet
-{
-	NSColor *rgb = [self colorUsingColorSpace:[NSColorSpace deviceRGBColorSpace]];
-	glColor4f([rgb redComponent], [rgb greenComponent], [rgb blueComponent], [rgb alphaComponent]);
-}
-
-- (void)glSetWithAlpha:(float)alpha
-{
-	NSColor *rgb = [self colorUsingColorSpace:[NSColorSpace deviceRGBColorSpace]];
-	glColor4f([rgb redComponent], [rgb greenComponent], [rgb blueComponent], alpha);
-}
-
-- (void)glSetForClear
-{
-	NSColor *rgb = [self colorUsingColorSpace:[NSColorSpace deviceRGBColorSpace]];
-	glClearColor([rgb redComponent], [rgb greenComponent], [rgb blueComponent], [rgb alphaComponent]);
-}
-
-@end
 
 @interface XeeColorTransformer : NSSecureUnarchiveFromDataTransformer
 @end

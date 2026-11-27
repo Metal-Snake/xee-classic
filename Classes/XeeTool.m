@@ -66,7 +66,7 @@
 	return nil;
 }
 
-- (void)draw
+- (void)drawWithRenderer:(XeeRenderer *)renderer
 {
 }
 

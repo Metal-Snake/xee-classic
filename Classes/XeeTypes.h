@@ -228,8 +228,6 @@ XeeMatrix XeeInverseMatrix(XeeMatrix m);
 XeeMatrix XeeTransformRectToRectMatrix(NSRect r1, NSRect r2);
 NSPoint XeeTransformPoint(XeeMatrix m, NSPoint p);
 NSRect XeeTransformRect(XeeMatrix m, NSRect r);
-void XeeGLLoadMatrix(XeeMatrix m);
-void XeeGLMultMatrix(XeeMatrix m);
 
 //
 // Transformations

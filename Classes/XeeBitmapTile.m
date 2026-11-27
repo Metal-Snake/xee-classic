@@ -1,17 +1,9 @@
 #import "XeeBitmapTile.h"
-
-#define glVertex2l(__x, __y) glVertex2i((int)(__x), (int)(__y))
+#import "XeeRenderer.h"
 
 @implementation XeeBitmapTile
 
-- (id)initWithTarget:(GLuint)target internalFormat:(GLuint)intformat
-				   x:(NSInteger)x0
-				   y:(NSInteger)y0
-			   width:(NSInteger)w
-			  height:(NSInteger)h
-			  format:(GLuint)format
-				type:(GLuint)type
-				data:(void *)d
+- (id)initWithX:(NSInteger)x0 y:(NSInteger)y0 width:(NSInteger)w height:(NSInteger)h
 {
 	if (self = [super init]) {
 		x = x0;
@@ -19,159 +11,56 @@
 		width = w;
 		height = h;
 
-		textarget = target;
-		texintformat = intformat;
-		texformat = format;
-		textype = type;
-
-		data = d;
-
-		float texwidth, texheight;
-		if (textarget == GL_TEXTURE_RECTANGLE_EXT) {
-			texwidth = w;
-			texheight = h;
-		} else {
-			texwidth = 1;
-			texheight = 1;
+		texture = [[XeeRenderer textureWithWidth:width height:height] retain];
+		if (!texture) {
+			[self release];
+			return nil;
 		}
-
-		if (texformat == GL_YCBCR_422_APPLE) // fudge odd-width YUV textures
-		{
-			realwidth = (width + 1) & ~1;
-			if (textarget == GL_TEXTURE_2D && width == 1)
-				texwidth = 0.5;
-		} else
-			realwidth = (int)width;
-
-		created = NO;
-		uploaded = XeeEmptySpan;
-
-		GLint textureunits;
-		glGetIntegerv(GL_MAX_TEXTURE_UNITS_ARB, &textureunits);
-
-		lists = glGenLists(2);
-
-		glNewList(lists, GL_COMPILE);
-		glBegin(GL_QUADS);
-		glTexCoord2f(0, texheight);
-		glVertex2l(x, y + height);
-		glTexCoord2f(texwidth, texheight);
-		glVertex2l(x + width, y + height);
-		glTexCoord2f(texwidth, 0);
-		glVertex2l(x + width, y);
-		glTexCoord2f(0, 0);
-		glVertex2l(x, y);
-		glEnd();
-		glEndList();
-
-		glNewList(lists + 1, GL_COMPILE);
-		glBegin(GL_QUADS);
-		for (int i = 0; i < textureunits; i++)
-			glMultiTexCoord2f(GL_TEXTURE0 + i, 0, texheight);
-		glVertex2l(x, y + height);
-		for (int i = 0; i < textureunits; i++)
-			glMultiTexCoord2f(GL_TEXTURE0 + i, texwidth, texheight);
-		glVertex2l(x + width, y + height);
-		for (int i = 0; i < textureunits; i++)
-			glMultiTexCoord2f(GL_TEXTURE0 + i, texwidth, 0);
-		glVertex2l(x + width, y);
-		for (int i = 0; i < textureunits; i++)
-			glMultiTexCoord2f(GL_TEXTURE0 + i, 0, 0);
-		glVertex2l(x, y);
-		glEnd();
-		glEndList();
-
-		glGenTextures(1, &tex);
-		if (tex) {
-			glBindTexture(textarget, tex);
-
-			glTexParameteri(textarget, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-			glTexParameteri(textarget, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-			glTexParameteri(textarget, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-			glTexParameteri(textarget, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-
-			return self;
-		}
-
-		[self release];
 	}
-
-	return nil;
+	return self;
 }
 
 - (void)dealloc
 {
-	glDeleteTextures(1, &tex);
-	glDeleteLists(lists, 2);
-
+	[texture release];
 	[super dealloc];
 }
 
-- (void)uploadWithCompletedSpan:(XeeSpan)global_completed
+- (NSRect)frame
 {
-	if (XeeSpanLength(uploaded) == height)
-		return; // fully loaded
-
-	XeeSpan completed = XeeSpanIntersection(XeeSpanShifted(global_completed, (int)(-y)), XeeMakeSpan(0, (int)height));
-	if (XeeSpanEmpty(completed))
-		return; // nothing to load
-
-	XeeSpan upload = XeeSpanDifference(uploaded, completed);
-
-	glBindTexture(textarget, tex);
-	glPixelStorei(GL_UNPACK_SKIP_PIXELS, (int)x);
-	glPixelStorei(GL_UNPACK_SKIP_ROWS, (int)y);
-
-	//	if(XeeSpanLength(completed)==height) glTexParameteri(textarget,GL_TEXTURE_STORAGE_HINT_APPLE,GL_STORAGE_CACHED_APPLE);
-	//	else glTexParameteri(textarget,GL_TEXTURE_STORAGE_HINT_APPLE,GL_STORAGE_SHARED_APPLE);
-
-	//	glTexParameteri(textarget,GL_TEXTURE_STORAGE_HINT_APPLE,GL_STORAGE_SHARED_APPLE); // slow
-	glTexParameteri(textarget, GL_TEXTURE_STORAGE_HINT_APPLE, GL_STORAGE_CACHED_APPLE);
-
-	if (!created) {
-		glTexImage2D(textarget, 0, texintformat, realwidth, (int)height, 0, texformat, textype, data);
-		created = YES;
-	} else if (!XeeSpanEmpty(upload)) {
-		glTexSubImage2D(textarget, 0, 0, 0, realwidth, XeeSpanStart(upload) + XeeSpanLength(upload), texformat, textype, data);
-	}
-
-	uploaded = completed;
+	return NSMakeRect(x, y, width, height);
 }
 
-- (void)invalidate
+- (void)uploadRows:(XeeSpan)rows pixels:(const uint8_t *)pixels bytesPerRow:(NSInteger)bytesperrow
 {
-	uploaded = XeeEmptySpan;
+	// The part of the given rows that lies inside this tile
+	XeeSpan tilerows = XeeSpanIntersection(rows, XeeMakeSpan((int)y, (int)height));
+	if (XeeSpanEmpty(tilerows))
+		return;
+
+	NSInteger firstrow = XeeSpanStart(tilerows);
+	const uint8_t *source = pixels + (firstrow - XeeSpanStart(rows)) * bytesperrow + x * 4;
+
+	MTLRegion region = MTLRegionMake2D(0, firstrow - y, width, XeeSpanLength(tilerows));
+	[texture replaceRegion:region mipmapLevel:0 withBytes:source bytesPerRow:bytesperrow];
 }
 
-- (void)drawWithBounds:(NSRect)bounds minFilter:(GLuint)minfilter magFilter:(GLuint)magfilter
+- (void)drawWithRenderer:(XeeRenderer *)renderer bounds:(NSRect)bounds linearMagnification:(BOOL)linear
 {
-	if (!tex || !created)
+	if (!NSIntersectsRect([self frame], bounds))
 		return;
-	if (!NSIntersectsRect(NSMakeRect(x, y, width, height), bounds))
-		return;
-
-	glBindTexture(textarget, tex);
-	glTexParameteri(textarget, GL_TEXTURE_MIN_FILTER, minfilter);
-	glTexParameteri(textarget, GL_TEXTURE_MAG_FILTER, magfilter);
-
-	glCallList(lists);
+	[renderer drawTexture:texture inRect:[self frame] linearMagnification:linear];
 }
 
-- (void)drawMultipleWithBounds:(NSRect)bounds minFilter:(GLuint)minfilter magFilter:(GLuint)magfilter num:(int)num
+- (void)drawWithRenderer:(XeeRenderer *)renderer
+				  bounds:(NSRect)bounds
+				 samples:(const XeeSamplePoint *)samples
+				   count:(NSInteger)count
+				   scale:(NSSize)scale
 {
-	if (!tex || !created)
+	if (!NSIntersectsRect([self frame], bounds))
 		return;
-	if (!NSIntersectsRect(NSMakeRect(x, y, width, height), bounds))
-		return;
-
-	for (int i = 0; i < num; i++) {
-		glActiveTexture(GL_TEXTURE0 + i);
-		glBindTexture(textarget, tex);
-		glTexParameteri(textarget, GL_TEXTURE_MIN_FILTER, minfilter);
-		glTexParameteri(textarget, GL_TEXTURE_MAG_FILTER, magfilter);
-	}
-
-	glCallList(lists + 1);
+	[renderer drawTexture:texture inRect:[self frame] samples:samples count:count scale:scale];
 }
 
 @end

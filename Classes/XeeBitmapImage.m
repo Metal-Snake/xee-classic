@@ -1,6 +1,5 @@
 #import "XeeBitmapImage.h"
 
-static GLuint XeePickTexType(NSInteger bitspercomponent, int flags);
 static void XeeBitmapImageReadPixel(uint8_t *row, NSInteger x, NSInteger pixelsize, uint8_t *dest);
 
 @implementation XeeBitmapImage
@@ -79,78 +78,29 @@ bppixel,bpcomponent,bprow,mode,alpha,flags); */
 	if (alpha != XeeAlphaNone && alpha != XeeAlphaNoneSkipFirst && alpha != XeeAlphaNoneSkipLast)
 		trans = YES;
 
-	int glintformat, glformat, gltype;
-	if (mode == XeeRGBBitmap) {
-		switch (alpha) {
-			case XeeAlphaNone:
-				glintformat = GL_RGB;
-				glformat = GL_RGB;
-				gltype = XeePickTexType(bpcomponent, flags);
-				break;
-
-			case XeeAlphaPremultipliedFirst: // native glformat
-			case XeeAlphaFirst:
-			case XeeAlphaNoneSkipFirst:
-				if (bpcomponent != 8)
-					return NO;
-				glintformat = GL_RGBA8;
-				glformat = GL_BGRA;
-#ifdef __BIG_ENDIAN__
-				gltype = GL_UNSIGNED_INT_8_8_8_8_REV;
-#else
-				gltype = GL_UNSIGNED_INT_8_8_8_8;
-#endif
-				break;
-
-			case XeeAlphaPremultipliedLast:
-			case XeeAlphaLast:
-			case XeeAlphaNoneSkipLast:
-				glintformat = GL_RGBA8;
-				glformat = GL_RGBA;
-				gltype = XeePickTexType(bpcomponent, flags);
-				break;
-
-			default:
-				return NO;
-		}
-	} else if (mode == XeeGreyBitmap) {
-		switch (alpha) {
-			case XeeAlphaNone:
-				glintformat = GL_LUMINANCE8;
-				glformat = GL_LUMINANCE;
-				gltype = XeePickTexType(bpcomponent, flags);
-				break;
-
-			case XeeAlphaPremultipliedFirst: // native glformat
-			case XeeAlphaFirst:
-			case XeeAlphaNoneSkipFirst:
-				if (bpcomponent != 8)
-					return NO;
-				glintformat = GL_LUMINANCE8_ALPHA8;
-				glformat = GL_LUMINANCE_ALPHA;
-#ifdef __BIG_ENDIAN__
-				gltype = GL_UNSIGNED_SHORT_8_8_REV_APPLE;
-#else
-				gltype = GL_UNSIGNED_SHORT_8_8_APPLE;
-#endif
-				break;
-
-			case XeeAlphaPremultipliedLast:
-			case XeeAlphaLast:
-			case XeeAlphaNoneSkipLast:
-				glintformat = GL_LUMINANCE8_ALPHA8;
-				glformat = GL_LUMINANCE_ALPHA;
-				gltype = XeePickTexType(bpcomponent, flags);
-				break;
-
-			default:
-				return NO;
-		}
-	} else
+	// Formats that can be displayed. Alpha-first layouts exist only with
+	// 8-bit components (packed into a host-endian word).
+	if (mode != XeeRGBBitmap && mode != XeeGreyBitmap)
 		return NO;
-
-	if (!gltype)
+	if (bpcomponent != 8 && bpcomponent != 16 && bpcomponent != 32)
 		return NO;
+	if (bpcomponent == 32 && !(flags & XeeBitmapFloatingPointFlag))
+		return NO;
+	switch (alpha) {
+		case XeeAlphaNone:
+		case XeeAlphaPremultipliedLast:
+		case XeeAlphaLast:
+		case XeeAlphaNoneSkipLast:
+			break;
+		case XeeAlphaPremultipliedFirst:
+		case XeeAlphaFirst:
+		case XeeAlphaNoneSkipFirst:
+			if (bpcomponent != 8)
+				return NO;
+			break;
+		default:
+			return NO;
+	}
 
 	[super setData:pixeldata
 				freeData:willfree
@@ -158,10 +108,7 @@ bppixel,bpcomponent,bprow,mode,alpha,flags); */
 				  height:pixelheight
 		   bytesPerPixel:pixelsize
 			 bytesPerRow:bprow
-		   premultiplied:premult
-		glInternalFormat:glintformat
-				glFormat:glformat
-				  glType:gltype];
+		   premultiplied:premult];
 
 	transparent = trans;
 
@@ -277,25 +224,12 @@ bppixel,bpcomponent,bprow,mode,alpha,flags); */
 	return XeeBitmapImageReadPixel;
 }
 
-@end
-
-static GLuint XeePickTexType(NSInteger bitspercomponent, int flags)
+- (BOOL)hasCGCompatibleData
 {
-	switch (bitspercomponent) {
-		case 8:
-			return GL_UNSIGNED_BYTE;
-		case 16:
-			return GL_UNSIGNED_SHORT;
-		case 32:
-			if (flags & XeeBitmapFloatingPointFlag)
-				return GL_FLOAT;
-			else
-				return GL_UNSIGNED_INT;
-			break;
-		default:
-			return 0;
-	}
+	return YES; // XeeBitmapImageReadPixel only copies pixels
 }
+
+@end
 
 static void XeeBitmapImageReadPixel(uint8_t *row, NSInteger x, NSInteger pixelsize, uint8_t *dest)
 {

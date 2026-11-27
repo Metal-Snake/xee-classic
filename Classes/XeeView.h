@@ -1,29 +1,31 @@
 #import "XeeTypes.h"
 #import "XeeImage.h"
 
-#include <OpenGL/gl.h>
-#include <OpenGL/glu.h>
+#import <QuartzCore/CAMetalLayer.h>
 
 @class XeeImage, XeeController, XeeTool;
 @protocol XeeViewDelegate;
 @protocol XeeImageDelegate;
 
-@interface XeeView : NSOpenGLView <XeeImageDelegate> {
+// Shows an image, rendered with Metal into a CAMetalLayer. Internally all
+// coordinates are in drawable pixels, not points.
+@interface XeeView : NSView <XeeImageDelegate> {
 	XeeImage *image;
 	XeeTool *tool;
 
 	int x, y;
 	int width, height;
 	int imgwidth, imgheight;
-	BOOL invalidated;
 
 	BOOL drawresize, hidecursor, lowquality, inside, clicking;
+	BOOL renderscheduled;
+	NSPoint lastmouseposition; // in pixels, for relative mouse movement
 
 	NSTimer *scrolltimer;
 	BOOL up, down, left, right;
 	double prevtime;
 
-	GLuint resizetex;
+	id<MTLCommandQueue> commandqueue;
 
 	__unsafe_unretained id<XeeViewDelegate> delegate;
 }
@@ -34,10 +36,11 @@
 - (BOOL)isOpaque;
 - (BOOL)isFlipped;
 
-- (void)reshape;
+- (void)updateDrawableSize;
 
-- (void)drawRect:(NSRect)rect;
-- (void)drawResizeHandle;
+// Drawable pixels per point: 2 on Retina screens. All coordinates the view
+// hands to tools and images are in pixels.
+@property (readonly) CGFloat pixelsPerPoint;
 
 - (void)keyDown:(NSEvent *)event;
 - (void)keyUp:(NSEvent *)event;
@@ -75,8 +78,6 @@
 - (void)setCursorShouldHide:(BOOL)shouldhide;
 
 - (void)hideCursor;
-- (void *)readPixels:(int)bytesperrow;
-- (void)copyGLtoQuartz;
 
 @end
 

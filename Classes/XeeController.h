@@ -69,8 +69,6 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 - (void)windowDidResignMain:(NSNotification *)notification;
 - (void)windowDidMove:(NSNotification *)notification;
 - (void)windowDidResize:(NSNotification *)notification;
-- (void)windowWillMiniaturize:(NSNotification *)notification;
-- (void)windowDidMiniaturize:(NSNotification *)notification;
 - (NSUndoManager *)windowWillReturnUndoManager:(NSNotification *)notification;
 - (void)setStatusBarHiddenNotification:(NSNotification *)notification;
 - (void)refreshImageNotification:(NSNotification *)notification;

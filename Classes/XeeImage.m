@@ -340,12 +340,7 @@
 	return NSMakeRect(0, 0, 0, 0);
 }
 
-- (void)drawInRect:(NSRect)rect bounds:(NSRect)bounds
-{
-	[self drawInRect:rect bounds:bounds lowQuality:NO];
-}
-
-- (void)drawInRect:(NSRect)rect bounds:(NSRect)bounds lowQuality:(BOOL)lowquality
+- (void)drawInRect:(NSRect)rect bounds:(NSRect)bounds lowQuality:(BOOL)lowquality renderer:(XeeRenderer *)renderer
 {
 }
 

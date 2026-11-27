@@ -31,7 +31,8 @@
 - (NSRect)updatedAreaInRect:(NSRect)rect;
 - (void)drawInRect:(NSRect)rect
 			bounds:(NSRect)bounds
-		lowQuality:(BOOL)lowquality;
+		lowQuality:(BOOL)lowquality
+		  renderer:(XeeRenderer *)renderer;
 
 - (CGImageRef)createCGImage CF_RETURNS_RETAINED;
 @property (readonly) XeeSaveFormatFlags losslessSaveFlags;

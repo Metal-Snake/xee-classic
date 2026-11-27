@@ -1,7 +1,7 @@
 #import "XeeTileImage.h"
 #import "XeePrefKeys.h"
+#import "XeeRenderer.h"
 
-GLuint XeeMakeGridTexture(float r, float b, float g);
 size_t XeeTileImageGetBytes(void *infoptr, void *buffer, size_t count);
 off_t XeeTileImageSkipBytes(void *infoptr, off_t count);
 void XeeTileImageRewind(void *infoptr);
@@ -31,14 +31,10 @@ struct XeeTileImageProviderInfo {
 		bytesperpixel = bytesperrow = 0;
 		freedata = NO;
 		premultiplied = NO;
-		texintformat = texformat = textype = 0;
-
 		completed = uploaded = drawn = XeeEmptySpan;
 
-		textarget = 0;
 		tiles = nil;
 		needsupdate = NO;
-		context = nil;
 	}
 
 	return self;
@@ -49,9 +45,7 @@ struct XeeTileImageProviderInfo {
 	if (freedata)
 		free(data);
 
-	[context makeCurrentContext];
 	[tiles release];
-	[context release];
 
 	[super dealloc];
 }
@@ -60,9 +54,6 @@ struct XeeTileImageProviderInfo {
 	   bytesPerPixel:(NSInteger)bppixel
 		 bytesPerRow:(NSInteger)bprow
 	   premultiplied:(BOOL)premult
-	glInternalFormat:(int)glintformat
-			glFormat:(int)glformat
-			  glType:(int)gltype
 {
 	// Free old data
 	if (freedata)
@@ -76,9 +67,6 @@ struct XeeTileImageProviderInfo {
 	height = pixelheight;
 	bytesperpixel = bppixel;
 	bytesperrow = bprow;
-	texintformat = glintformat;
-	texformat = glformat;
-	textype = gltype;
 
 	// Reset everything
 	completed = uploaded = drawn = XeeEmptySpan;
@@ -118,13 +106,7 @@ struct XeeTileImageProviderInfo {
 
 - (void)invalidate
 {
-	needsupdate = YES;
-
-	NSEnumerator *enumerator = [tiles objectEnumerator];
-	XeeBitmapTile *tile;
-	while (tile = [enumerator nextObject])
-		[tile invalidate];
-
+	needsupdate = YES; // re-upload all pixels on the next draw
 	[self triggerChangeAction];
 }
 
@@ -147,369 +129,235 @@ struct XeeTileImageProviderInfo {
 	}
 }
 
-- (void)drawInRect:(NSRect)rect bounds:(NSRect)bounds lowQuality:(BOOL)lowquality
+// Maximum edge length of a tile texture. Larger tiles mean fewer draw calls;
+// every Mac that runs Metal supports at least this size.
+#define XeeMaximumTileSize 4096
+
+// Rows converted per step while uploading, to bound the temporary buffer.
+#define XeeUploadChunkRows 256
+
+- (void)drawInRect:(NSRect)rect bounds:(NSRect)bounds lowQuality:(BOOL)lowquality renderer:(XeeRenderer *)renderer
 {
 	if (!data)
 		return;
 
 	if (!tiles) {
-		context = [[NSOpenGLContext currentContext] retain];
-
-		if (![[NSUserDefaults standardUserDefaults] boolForKey:XeeForce2DKey] &&
-			gluCheckExtension((unsigned char *)"GL_EXT_texture_rectangle", glGetString(GL_EXTENSIONS)))
-			[self allocTexturesRect];
-		else
-			[self allocTextures2D];
-
+		[self allocTiles];
 		needsupdate = YES;
 	}
 
-	if (needsupdate || !XeeSpansIdentical(completed, uploaded)) {
+	if (needsupdate) {
 		needsupdate = NO;
-		[self uploadTextures];
+		uploaded = XeeEmptySpan;
+	}
+
+	// The loader runs on another thread and keeps extending completed, so
+	// take a snapshot and upload exactly the rows it covers.
+	XeeSpan completedsnapshot = completed;
+	XeeSpan newrows = XeeSpanDifference(uploaded, completedsnapshot);
+	if (!XeeSpanEmpty(newrows))
+		[self uploadRows:newrows];
+	uploaded = completedsnapshot;
+
+	if (transparent) {
+		// The checkerboard goes underneath; the image is blended over it.
+		NSRect backrect = NSIntersectionRect(rect, NSMakeRect(0, 0, renderer.viewportSize.width, renderer.viewportSize.height));
+		NSPoint origin = NSMakePoint(MAX(rect.origin.x, 0), MAX(rect.origin.y, 0));
+		[renderer drawCheckerboardInRect:backrect
+								  origin:origin
+							  background:XeeRenderColorFromNSColor([self backgroundColor], 1)];
 	}
 
 	XeeMatrix m = [self transformationMatrixInRect:rect];
-	XeeMatrix inv = XeeInverseMatrix(m);
-
-	NSRect transbounds = XeeTransformRect(inv, bounds);
-
-	glPushMatrix();
-	XeeGLMultMatrix(m);
+	NSRect transbounds = XeeTransformRect(XeeInverseMatrix(m), bounds);
+	XeeMatrix oldtransform = renderer.transform;
+	renderer.transform = XeeMultiplyMatrices(oldtransform, m);
 
 	float x_scale = rect.size.width / (float)[self width];
 	float y_scale = rect.size.height / (float)[self height];
 
-	if ((x_scale < 1 || y_scale < 1) && textarget == GL_TEXTURE_RECTANGLE_EXT && XeeSpanLength(uploaded) == height && !lowquality) {
-		XeeSampleSet *set = nil;
-		switch ([[NSUserDefaults standardUserDefaults] integerForKey:XeeAntialiasQualityKey]) {
-			case 1:
-				set = [XeeSampleSet sampleSetWithCount:4 distribution:@"bestCandidate" filter:@"box"];
-				break;
-			case 2:
-				set = [XeeSampleSet sampleSetWithCount:12 distribution:@"bestCandidate" filter:@"box"];
-				break;
-			case 3:
-				set = [XeeSampleSet sampleSetWithCount:32 distribution:@"bestCandidate" filter:@"box"];
-				break;
-			case 4:
-				set = [XeeSampleSet sampleSetWithCount:4 distribution:@"bestCandidate" filter:@"sinc"];
-				break;
-			case 5:
-				set = [XeeSampleSet sampleSetWithCount:12 distribution:@"bestCandidate" filter:@"sinc"];
-				break;
-			case 6:
-				set = [XeeSampleSet sampleSetWithCount:32 distribution:@"bestCandidate" filter:@"sinc"];
-				break;
-		}
+	XeeSampleSet *set = nil;
+	if ((x_scale < 1 || y_scale < 1) && XeeSpanLength(uploaded) == height && !lowquality)
+		set = [self antialiasingSampleSet];
 
-		if (set)
-			[self drawSampleSet:set xScale:x_scale yScale:y_scale bounds:transbounds];
-		else
-			[self drawNormalWithBounds:transbounds];
-	} else {
-		[self drawNormalWithBounds:transbounds];
+	BOOL linear = [[NSUserDefaults standardUserDefaults] boolForKey:XeeUpsampleImageKey];
+	for (XeeBitmapTile *tile in tiles) {
+		if (set) {
+			[tile drawWithRenderer:renderer
+							bounds:transbounds
+						   samples:[set samples]
+							 count:[set count]
+							 scale:NSMakeSize(x_scale, y_scale)];
+		} else {
+			[tile drawWithRenderer:renderer bounds:transbounds linearMagnification:linear];
+		}
 	}
 
-	glPopMatrix();
+	renderer.transform = oldtransform;
+}
 
-	if (transparent) {
-		NSColor *rgbback = [[self backgroundColor] colorUsingColorSpace:[NSColorSpace deviceRGBColorSpace]];
-		float r = [rgbback redComponent], g = [rgbback greenComponent], b = [rgbback blueComponent];
-		GLuint tex = XeeMakeGridTexture(r, g, b);
-
-		int back_x = rect.origin.x > 0 ? rect.origin.x : 0;
-		int back_y = rect.origin.y > 0 ? rect.origin.y : 0;
-		int back_w = rect.size.width;
-		int back_h = rect.size.height;
-		//int back_w=MIN(bounds.size.width,rect.size.width);
-		//int back_h=MIN(bounds.size.height,rect.size.height);
-
-		if (premultiplied)
-			glBlendFunc(GL_ONE_MINUS_DST_ALPHA, GL_ONE);
-		else
-			glBlendFunc(GL_ONE_MINUS_DST_ALPHA, GL_DST_ALPHA);
-		glEnable(GL_BLEND);
-
-		glEnable(GL_TEXTURE_2D);
-
-		glPushMatrix();
-		glTranslatef(back_x, back_y, 0);
-
-		glMatrixMode(GL_TEXTURE);
-		glPushMatrix();
-		GLfloat rot[] = {1, 1, 0, 0, 1, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
-		glLoadMatrixf(rot);
-		glScalef(1.0 / 31.0, 1.0 / 31.0, 1.0 / 31.0);
-
-		glBegin(GL_QUADS);
-		glTexCoord2f(0, 0);
-		glVertex2f(0, 0);
-		glTexCoord2f(back_w, 0);
-		glVertex2f(back_w, 0);
-		glTexCoord2f(back_w, back_h);
-		glVertex2f(back_w, +back_h);
-		glTexCoord2f(0, back_h);
-		glVertex2f(0, back_h);
-		glEnd();
-
-		glPopMatrix();
-
-		glMatrixMode(GL_MODELVIEW);
-		glPopMatrix();
-
-		glDisable(GL_TEXTURE_2D);
-
-		glDeleteTextures(1, &tex);
+// The sample pattern used to scale the image down smoothly, as chosen in
+// the antialiasing preference, or nil for plain linear filtering.
+- (XeeSampleSet *)antialiasingSampleSet
+{
+	switch ([[NSUserDefaults standardUserDefaults] integerForKey:XeeAntialiasQualityKey]) {
+		case 1:
+			return [XeeSampleSet sampleSetWithCount:4 distribution:@"bestCandidate" filter:@"box"];
+		case 2:
+			return [XeeSampleSet sampleSetWithCount:12 distribution:@"bestCandidate" filter:@"box"];
+		case 3:
+			return [XeeSampleSet sampleSetWithCount:32 distribution:@"bestCandidate" filter:@"box"];
+		case 4:
+			return [XeeSampleSet sampleSetWithCount:4 distribution:@"bestCandidate" filter:@"sinc"];
+		case 5:
+			return [XeeSampleSet sampleSetWithCount:12 distribution:@"bestCandidate" filter:@"sinc"];
+		case 6:
+			return [XeeSampleSet sampleSetWithCount:32 distribution:@"bestCandidate" filter:@"sinc"];
+		default:
+			return nil;
 	}
 }
 
-- (void)allocTexturesRect
+- (void)allocTiles
 {
-	textarget = GL_TEXTURE_RECTANGLE_EXT;
-
-	GLint maxtilesize;
-	glGetIntegerv(GL_MAX_RECTANGLE_TEXTURE_SIZE_EXT, &maxtilesize);
-	if (maxtilesize > 512)
-		maxtilesize = 512;
-
-	NSInteger cols = (width + maxtilesize - 1) / maxtilesize;
-	NSInteger rows = (height + maxtilesize - 1) / maxtilesize;
+	NSInteger cols = (width + XeeMaximumTileSize - 1) / XeeMaximumTileSize;
+	NSInteger rows = (height + XeeMaximumTileSize - 1) / XeeMaximumTileSize;
 
 	tiles = [[NSMutableArray alloc] initWithCapacity:rows * cols];
 
-	if (tiles) {
-		for (NSInteger row = 0; row < rows; row++) {
-			NSInteger tile_h = (row == rows - 1) ? (height - (rows - 1) * maxtilesize) : maxtilesize;
+	for (NSInteger row = 0; row < rows; row++) {
+		NSInteger tile_h = (row == rows - 1) ? (height - (rows - 1) * XeeMaximumTileSize) : XeeMaximumTileSize;
 
-			for (NSInteger col = 0; col < cols; col++) {
-				NSInteger tile_w = (col == cols - 1) ? (width - (cols - 1) * maxtilesize) : maxtilesize;
+		for (NSInteger col = 0; col < cols; col++) {
+			NSInteger tile_w = (col == cols - 1) ? (width - (cols - 1) * XeeMaximumTileSize) : XeeMaximumTileSize;
 
-				XeeBitmapTile *tile = [[[XeeBitmapTile alloc] initWithTarget:textarget
-															  internalFormat:texintformat
-																		   x:col * maxtilesize
-																		   y:row * maxtilesize
-																	   width:tile_w
-																	  height:tile_h
-																	  format:texformat
-																		type:textype
-																		data:data] autorelease];
-				if (tile)
-					[tiles addObject:tile];
-			}
+			XeeBitmapTile *tile = [[[XeeBitmapTile alloc] initWithX:col * XeeMaximumTileSize
+																   y:row * XeeMaximumTileSize
+															   width:tile_w
+															  height:tile_h] autorelease];
+			if (tile)
+				[tiles addObject:tile];
 		}
 	}
 }
 
-- (void)allocTextures2D
+// Converts the given rows to premultiplied BGRA and copies them into the tiles.
+- (void)uploadRows:(XeeSpan)rows
 {
-	textarget = GL_TEXTURE_2D;
+	rows = XeeSpanIntersection(rows, XeeMakeSpan(0, (int)height));
+	if (XeeSpanEmpty(rows) || !width)
+		return;
 
-	GLint maxtilesize;
-	glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxtilesize);
-	if (maxtilesize > 512)
-		maxtilesize = 512;
+	NSInteger destbytesperrow = width * 4;
+	NSInteger chunkrows = MIN(XeeUploadChunkRows, XeeSpanLength(rows));
+	uint8_t *pixels = malloc(destbytesperrow * chunkrows);
+	if (!pixels)
+		return;
 
-	int colsize, rowsize;
-	int x, y;
-
-	tiles = [[NSMutableArray alloc] initWithCapacity:32];
-
-	if (tiles) {
-		rowsize = maxtilesize;
-		y = 0;
-		while (y < height) {
-			while (y + rowsize > height)
-				rowsize /= 2;
-
-			colsize = maxtilesize;
-			x = 0;
-			while (x < width) {
-				while (x + colsize > width)
-					colsize /= 2;
-
-				XeeBitmapTile *tile = [[[XeeBitmapTile alloc] initWithTarget:textarget
-															  internalFormat:texintformat
-																		   x:x
-																		   y:y
-																	   width:colsize
-																	  height:rowsize
-																	  format:texformat
-																		type:textype
-																		data:data] autorelease];
-				if (tile)
-					[tiles addObject:tile];
-
-				x += colsize;
-			}
-
-			y += rowsize;
-		}
+	for (int row = XeeSpanStart(rows); row < XeeSpanPastEnd(rows); row += chunkrows) {
+		XeeSpan chunk = XeeSpanIntersection(XeeMakeSpan(row, (int)chunkrows), rows);
+		if (![self convertRows:chunk toBGRA:pixels bytesPerRow:destbytesperrow])
+			break;
+		for (XeeBitmapTile *tile in tiles)
+			[tile uploadRows:chunk pixels:pixels bytesPerRow:destbytesperrow];
 	}
+
+	free(pixels);
 }
 
-- (void)uploadTextures
+// CoreGraphics treats device colour spaces as unmanaged; images without a
+// profile are shown as sRGB (or gamma 2.2 grey) instead, like other viewers.
+static CGColorSpaceRef XeeCreateDisplayableColorSpace(CGColorSpaceRef colorspace)
 {
-	int align;
-	if ((bytesperrow & 7) == 0)
-		align = 8;
-	else if ((bytesperrow & 3) == 0)
-		align = 4;
-	else if ((bytesperrow & 1) == 0)
-		align = 2;
+	CGColorSpaceRef devicergb = CGColorSpaceCreateDeviceRGB();
+	CGColorSpaceRef devicegray = CGColorSpaceCreateDeviceGray();
+	CGColorSpaceRef result;
+	if (CFEqual(colorspace, devicergb))
+		result = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+	else if (CFEqual(colorspace, devicegray))
+		result = CGColorSpaceCreateWithName(kCGColorSpaceGenericGrayGamma2_2);
 	else
-		align = 1;
-
-	glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint)(bytesperrow / bytesperpixel));
-	glPixelStorei(GL_UNPACK_ALIGNMENT, align);
-
-	if (textarget == GL_TEXTURE_2D && (texformat == GL_LUMINANCE || texformat == GL_YCBCR_422_APPLE)) // workaround for buggy Rage128 drivers
-		glPixelStorei(GL_UNPACK_CLIENT_STORAGE_APPLE, GL_FALSE);
-	else
-		glPixelStorei(GL_UNPACK_CLIENT_STORAGE_APPLE, GL_TRUE);
-
-	uploaded = completed; // sync issues with bottom-loading images, but should not cause any problems
-
-	NSEnumerator *enumerator = [tiles objectEnumerator];
-	XeeBitmapTile *tile;
-	while (tile = [enumerator nextObject])
-		[tile uploadWithCompletedSpan:uploaded];
+		result = CGColorSpaceRetain(colorspace);
+	CGColorSpaceRelease(devicergb);
+	CGColorSpaceRelease(devicegray);
+	return result;
 }
 
-- (void)drawNormalWithBounds:(NSRect)transbounds
+- (BOOL)convertRows:(XeeSpan)rows toBGRA:(uint8_t *)dest bytesPerRow:(NSInteger)destbytesperrow
 {
-	glDisable(GL_BLEND);
-	glEnable(textarget);
-	glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+	NSInteger numrows = XeeSpanLength(rows);
+	NSInteger bitspercomponent = [self bitsPerComponentForCGImage];
+	NSInteger pixelsize = [self bytesPerPixelForCGImage];
+	CGBitmapInfo bitmapinfo = [self bitmapInfoForCGImage];
 
-	NSEnumerator *enumerator = [tiles objectEnumerator];
-	XeeBitmapTile *tile;
-	while (tile = [enumerator nextObject])
-		[tile drawWithBounds:transbounds minFilter:GL_LINEAR magFilter:[self magFilter]];
+	// Wide components are stored in host byte order (they used to be
+	// uploaded to OpenGL as GL_UNSIGNED_SHORT or GL_FLOAT).
+	if ((bitmapinfo & kCGBitmapByteOrderMask) == 0) {
+		if (bitspercomponent == 16)
+			bitmapinfo |= kCGBitmapByteOrder16Host;
+		else if (bitspercomponent == 32)
+			bitmapinfo |= kCGBitmapByteOrder32Host;
+	}
 
-	glDisable(textarget);
-}
-
-- (void)drawSampleSet:(XeeSampleSet *)set xScale:(float)x_scale yScale:(float)y_scale bounds:(NSRect)transbounds
-{
-	NSInteger num = [set count];
-	XeeSamplePoint *samples = [set samples];
-
-	GLint textureunits;
-	glGetIntegerv(GL_MAX_TEXTURE_UNITS_ARB, &textureunits);
-
-	// This is the worst line of code in the entire world.
-	if (textureunits == 8 && !strcmp((char *)glGetString(GL_RENDERER), "Intel GMA 950 OpenGL Engine"))
-		textureunits = 7;
-
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_CONSTANT_ALPHA, GL_ONE_MINUS_CONSTANT_ALPHA);
-
-	if (textureunits == 1) {
-		float totalweight = 0;
-		for (int i = 0; i < num; i++) {
-			totalweight += samples[i].weight;
-			glBlendColor(0, 0, 0, samples[i].weight / totalweight);
-
-			[self drawSingleSample:samples[i] xScale:x_scale yScale:y_scale bounds:transbounds];
-		}
+	// Source pixels: either the image data itself or a converted copy
+	uint8_t *source;
+	NSInteger sourcebytesperrow;
+	uint8_t *convertedsource = NULL;
+	if ([self hasCGCompatibleData]) {
+		source = data + XeeSpanStart(rows) * bytesperrow;
+		sourcebytesperrow = bytesperrow;
 	} else {
-		float totalweight = 0;
-		for (int i = 0; i < num; i += textureunits) {
-			NSInteger curr_num = num - i > textureunits ? textureunits : num - i;
-			float currweight = 0;
-			for (int j = 0; j < curr_num; j++)
-				currweight += samples[i + j].weight;
-
-			totalweight += currweight;
-			glBlendColor(0, 0, 0, currweight / totalweight);
-
-			[self drawSamplesOnTextureUnits:samples + i num:curr_num xScale:x_scale yScale:y_scale bounds:transbounds];
+		XeeReadPixelFunction readpixel = [self readPixelFunctionForCGImage];
+		if (!readpixel || !pixelsize)
+			return NO;
+		sourcebytesperrow = width * pixelsize;
+		convertedsource = malloc(sourcebytesperrow * numrows);
+		if (!convertedsource)
+			return NO;
+		for (NSInteger row = 0; row < numrows; row++) {
+			uint8_t *sourcerow = data + (XeeSpanStart(rows) + row) * bytesperrow;
+			uint8_t *destrow = convertedsource + row * sourcebytesperrow;
+			for (NSInteger x = 0; x < width; x++)
+				readpixel(sourcerow, x, pixelsize, destrow + x * pixelsize);
 		}
-	}
-}
-
-- (void)drawSingleSample:(XeeSamplePoint)sample xScale:(float)x_scale yScale:(float)y_scale bounds:(NSRect)transbounds
-{
-	glMatrixMode(GL_TEXTURE);
-	glLoadIdentity();
-	glTranslatef(sample.u / x_scale, sample.v / y_scale, 0);
-	glEnable(textarget);
-	glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-	glMatrixMode(GL_MODELVIEW);
-
-	NSEnumerator *enumerator = [tiles objectEnumerator];
-	XeeBitmapTile *tile;
-	while (tile = [enumerator nextObject])
-		[tile drawWithBounds:transbounds minFilter:GL_NEAREST magFilter:[self magFilter]];
-
-	glMatrixMode(GL_TEXTURE);
-	glLoadIdentity();
-	glDisable(textarget);
-	glMatrixMode(GL_MODELVIEW);
-}
-
-- (void)drawSamplesOnTextureUnits:(XeeSamplePoint *)samples num:(int)num xScale:(float)x_scale yScale:(float)y_scale bounds:(NSRect)transbounds
-{
-	glMatrixMode(GL_TEXTURE);
-
-	float totalweight = 0;
-
-	for (int i = 0; i < num; i++) {
-		glActiveTexture(GL_TEXTURE0 + i);
-		glLoadIdentity();
-		glTranslatef(samples[i].u / x_scale, samples[i].v / y_scale, 0);
-		glEnable(textarget);
-
-		totalweight += samples[i].weight;
-		GLfloat constcol[4] = {1, 1, 1, samples[i].weight / totalweight};
-		glTexEnvfv(GL_TEXTURE_ENV, GL_TEXTURE_ENV_COLOR, constcol);
-
-		glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, i == 0 ? GL_REPLACE : GL_COMBINE); // REPLACE is implicit anyway, but maybe this give a speedup?
-
-		glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, GL_INTERPOLATE);
-		glTexEnvi(GL_TEXTURE_ENV, GL_SOURCE0_RGB, GL_TEXTURE);
-		glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND0_RGB, GL_SRC_COLOR);
-		glTexEnvi(GL_TEXTURE_ENV, GL_SOURCE1_RGB, GL_PREVIOUS);
-		glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND1_RGB, GL_SRC_COLOR);
-		glTexEnvi(GL_TEXTURE_ENV, GL_SOURCE2_RGB, GL_CONSTANT);
-		glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND2_RGB, GL_SRC_ALPHA);
-
-		glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, GL_INTERPOLATE);
-		glTexEnvi(GL_TEXTURE_ENV, GL_SOURCE0_ALPHA, GL_TEXTURE);
-		glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND0_ALPHA, GL_SRC_ALPHA);
-		glTexEnvi(GL_TEXTURE_ENV, GL_SOURCE1_ALPHA, GL_PREVIOUS);
-		glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND1_ALPHA, GL_SRC_ALPHA);
-		glTexEnvi(GL_TEXTURE_ENV, GL_SOURCE2_ALPHA, GL_CONSTANT);
-		glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND2_ALPHA, GL_SRC_ALPHA);
+		source = convertedsource;
 	}
 
-	glMatrixMode(GL_MODELVIEW);
+	BOOL success = NO;
+	CGColorSpaceRef imagecolorspace = [self createColorSpaceForCGImage];
+	CGColorSpaceRef sourcecolorspace = imagecolorspace ? XeeCreateDisplayableColorSpace(imagecolorspace) : NULL;
+	CGColorSpaceRef destcolorspace = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+	CGDataProviderRef provider = CGDataProviderCreateWithData(NULL, source, sourcebytesperrow * numrows, NULL);
 
-	NSEnumerator *enumerator = [tiles objectEnumerator];
-	XeeBitmapTile *tile;
-	while (tile = [enumerator nextObject])
-		[tile drawMultipleWithBounds:transbounds minFilter:GL_NEAREST magFilter:[self magFilter] num:num];
-
-	glMatrixMode(GL_TEXTURE);
-
-	for (int i = 0; i < num; i++) {
-		glActiveTexture(GL_TEXTURE0 + i);
-		glDisable(textarget);
-		glLoadIdentity();
+	CGImageRef cgimage = NULL;
+	if (sourcecolorspace && provider) {
+		cgimage = CGImageCreate(width, numrows, bitspercomponent, pixelsize * 8, sourcebytesperrow,
+								sourcecolorspace, bitmapinfo, provider, NULL, false, kCGRenderingIntentDefault);
 	}
 
-	glMatrixMode(GL_MODELVIEW);
+	if (cgimage) {
+		CGContextRef context = CGBitmapContextCreate(dest, width, numrows, 8, destbytesperrow, destcolorspace,
+													 (CGBitmapInfo)kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little);
+		if (context) {
+			CGContextSetBlendMode(context, kCGBlendModeCopy);
+			CGContextSetInterpolationQuality(context, kCGInterpolationNone);
+			CGContextDrawImage(context, CGRectMake(0, 0, width, numrows), cgimage);
+			CGContextRelease(context);
+			success = YES;
+		}
+		CGImageRelease(cgimage);
+	} else {
+		NSLog(@"Unsupported pixel format for display: %ld bits per component, %ld bytes per pixel, bitmap info %x",
+			  (long)bitspercomponent, (long)pixelsize, (unsigned)bitmapinfo);
+	}
 
-	glActiveTexture(GL_TEXTURE0);
-}
+	CGDataProviderRelease(provider);
+	CGColorSpaceRelease(destcolorspace);
+	CGColorSpaceRelease(sourcecolorspace);
+	CGColorSpaceRelease(imagecolorspace);
+	free(convertedsource);
 
-- (GLuint)magFilter
-{
-	if (![[NSUserDefaults standardUserDefaults] boolForKey:XeeUpsampleImageKey])
-		return GL_NEAREST;
-	else
-		return GL_LINEAR;
+	return success;
 }
 
 @synthesize data;
@@ -586,6 +434,10 @@ struct XeeTileImageProviderInfo {
 {
 	return NULL;
 }
+- (BOOL)hasCGCompatibleData
+{
+	return NO;
+}
 
 @end
 
@@ -651,34 +503,4 @@ void XeeTileImageReleaseInfo(void *infoptr)
 	struct XeeTileImageProviderInfo *info = (struct XeeTileImageProviderInfo *)infoptr;
 	[info->image release];
 	free(info);
-}
-
-GLuint XeeMakeGridTexture(float r, float g, float b)
-{
-	float r_low = r * 0.9, g_low = g * 0.9, b_low = b * 0.9;
-	float r_high = r_low + 0.1, g_high = g_low + 0.1, b_high = b_low + 0.1;
-	int r1 = (int)(255.0 * r_low), g1 = (int)(255.0 * g_low), b1 = (int)(255.0 * b_low);
-	int r2 = (int)(255.0 * r_high), g2 = (int)(255.0 * g_high), b2 = (int)(255.0 * b_high);
-	uint32_t col1 = 0xff000000 | (r1 << 16) | (g1 << 8) | b1;
-	uint32_t col2 = 0xff000000 | (r2 << 16) | (g2 << 8) | b2;
-	uint32_t data[] = {col1, col2, col2, col1};
-
-	GLuint tex;
-	glGenTextures(1, &tex);
-		glBindTexture(GL_TEXTURE_2D, tex);
-
-	glPixelStorei(GL_UNPACK_ROW_LENGTH, 2);
-	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-	glPixelStorei(GL_UNPACK_CLIENT_STORAGE_APPLE, GL_FALSE);
-	glPixelStorei(GL_UNPACK_SKIP_PIXELS, 0);
-	glPixelStorei(GL_UNPACK_SKIP_ROWS, 0);
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, 2, 2, 0, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, data);
-
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-	glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
-
-	return tex;
 }
