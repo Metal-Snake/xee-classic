@@ -5,7 +5,8 @@ but it lets you step through every image in a folder or archive, move and copy i
 files quickly, and reads many more image formats.
 
 This is a maintained version of the open source Xee 2 for current macOS. It is not
-Xee³, the commercial successor by Dag Ågren.
+Xee³, the commercial successor by Dag Ågren. Its version numbers start again at 0.1;
+version 0.1.0 builds on Xee 2.3.
 
 ## Requirements
 
