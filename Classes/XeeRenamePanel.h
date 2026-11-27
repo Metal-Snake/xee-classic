@@ -18,6 +18,6 @@
 
 - (IBAction)cancelClick:(id)sender;
 - (IBAction)renameClick:(id)sender;
-- (void)endWithReturnCode:(int)res filename:(NSString *)newname;
+- (void)endWithReturnCode:(NSInteger)res filename:(NSString *)newname;
 
 @end

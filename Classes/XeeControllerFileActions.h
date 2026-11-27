@@ -6,7 +6,7 @@
 
 - (IBAction)renameFileFromMenu:(id)sender;
 - (void)renamePanelEnd:(XeeRenamePanel *)panel
-			returnCode:(int)res
+			returnCode:(NSInteger)res
 			  filename:(NSString *)newname;
 
 - (IBAction)deleteFileFromMenu:(id)sender;

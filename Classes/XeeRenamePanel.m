@@ -36,7 +36,7 @@
 	[self endWithReturnCode:1 filename:[namefield stringValue]];
 }
 
-- (void)endWithReturnCode:(int)res filename:(NSString *)newname
+- (void)endWithReturnCode:(NSInteger)res filename:(NSString *)newname
 {
 	if (sheet)
 		[[self sheetParent] endSheet:self];

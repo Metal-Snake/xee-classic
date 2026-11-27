@@ -42,7 +42,7 @@
 - (IBAction)cancelClick:(id)sender;
 - (IBAction)renameClick:(id)sender;
 - (IBAction)replaceClick:(id)sender;
-- (void)endWithReturnCode:(int)res path:(NSString *)destination;
+- (void)endWithReturnCode:(NSInteger)res path:(NSString *)destination;
 
 - (void)controlTextDidChange:(NSNotification *)notification;
 

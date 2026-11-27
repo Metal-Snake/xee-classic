@@ -45,7 +45,7 @@
 		didEndSelector:@selector(renamePanelEnd:returnCode:filename:)];
 }
 
-- (void)renamePanelEnd:(XeeRenamePanel *)panel returnCode:(int)res filename:(NSString *)newname
+- (void)renamePanelEnd:(XeeRenamePanel *)panel returnCode:(NSInteger)res filename:(NSString *)newname
 {
 	if (res) {
 		[self displayPossibleError:[source renameCurrentImageTo:[newname stringByMappingSlashToColon]]];

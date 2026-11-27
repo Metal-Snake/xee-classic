@@ -121,7 +121,7 @@
 	[self endWithReturnCode:1 path:destinationpath];
 }
 
-- (void)endWithReturnCode:(int)res path:(NSString *)destination
+- (void)endWithReturnCode:(NSInteger)res path:(NSString *)destination
 {
 	if (sheet)
 		[[self sheetParent] endSheet:self];
