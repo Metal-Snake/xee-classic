@@ -1,4 +1,53 @@
-xee
-===
+# Xee
 
-image viewer for mac, based on xee
+Xee is a streamlined image viewer and browser for macOS. Like Preview it shows images,
+but it lets you step through every image in a folder or archive, move and copy image
+files quickly, and reads many more image formats.
+
+This is a maintained version of the open source Xee 2 for current macOS. It is not
+Xee³, the commercial successor by Dag Ågren.
+
+## Requirements
+
+macOS 12 Monterey or later, on Apple silicon or Intel.
+
+## Installation
+
+With [Homebrew](https://brew.sh):
+
+```
+brew tap metal-snake/tap
+brew trust metal-snake/tap      # Homebrew 7 or later asks for this once
+brew install --cask xee-classic
+```
+
+Or download `Xee-<version>.zip` from the
+[releases](https://github.com/Metal-Snake/xee/releases), unpack it and move `Xee.app` to
+your Applications folder.
+
+Xee is not notarized by Apple. The Homebrew cask removes the quarantine flag so macOS
+opens it. If you download the zip yourself, run this once after moving the app:
+
+```
+xattr -dr com.apple.quarantine /Applications/Xee.app
+```
+
+Xee keeps its settings under the same name as earlier versions of Xee 2
+(`cx.c3.xee`), so your preferences and keyboard shortcuts carry over.
+
+## Building
+
+Open `Xee.xcodeproj` in Xcode and build the `Xee` scheme, or on the command line:
+
+```
+xcodebuild -scheme Xee -configuration Release -derivedDataPath build
+```
+
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## Credits
+
+Xee was written by Dag Ågren from 2005 to 2010 and released into the public domain.
+Later versions came from CocoaBob (Retina support), vit9696 and MaddTheSane.
