@@ -1,5 +1,4 @@
 #import <Foundation/Foundation.h>
-#include <setjmp.h>
 #include <objc/runtime.h>
 #include <objc/message.h>
 
@@ -10,7 +9,8 @@
 	BOOL fired;
 
 	CSCoroutine *caller;
-	jmp_buf env;
+	void *savedsp;      // saved stack pointer while this coroutine is suspended
+	id pendingexception; // exception thrown inside the coroutine, rethrown in the caller
 
 	NSInvocation *inv;
 }
