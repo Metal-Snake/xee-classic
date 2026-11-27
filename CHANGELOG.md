@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The print panel lets you choose between printing the whole image and only the part
+  visible in the window. Both print from the image at full resolution, and Xee remembers
+  the choice.
+
 ## [2.4.0] - 2026-11-27
 
 ### Added

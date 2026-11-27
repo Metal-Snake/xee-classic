@@ -1,5 +1,6 @@
 #import "XeeControllerFileActions.h"
 #import "XeeGraphicsStuff.h"
+#import "XeePrinting.h"
 #import "XeeImage.h"
 #import "XeeImageSource.h"
 #import "XeeDestinationList.h"
@@ -73,21 +74,16 @@
 
 - (IBAction)printFileFromMenu:(id)sender
 {
-	// Print the image itself at full resolution, with the current rotation
-	// and mirroring applied.
+	// Print from the image itself at full resolution, with the current rotation,
+	// mirroring and cropping applied. The print panel offers to print only the
+	// part visible in the window.
 	CGImageRef cgimage = [[imageview image] createCGImage];
 	if (!cgimage) {
 		NSBeep();
 		return;
 	}
 
-	size_t w = CGImageGetWidth(cgimage);
-	size_t h = CGImageGetHeight(cgimage);
-	NSImage *image = [[NSImage alloc] initWithCGImage:cgimage size:NSMakeSize(w, h)];
-
 	NSPrintInfo *pi = [NSPrintInfo sharedPrintInfo];
-	//[pi setHorizontalPagination:NSAutoPagination];
-	//[pi setVerticalPagination:NSAutoPagination];
 	[pi setHorizontallyCentered:YES];
 	[pi setVerticallyCentered:YES];
 	[pi setTopMargin:0];
@@ -95,27 +91,45 @@
 	[pi setBottomMargin:0];
 	[pi setRightMargin:0];
 
-	if (w > h)
+	if (CGImageGetWidth(cgimage) > CGImageGetHeight(cgimage))
 		[pi setOrientation:NSPaperOrientationLandscape];
 	else
 		[pi setOrientation:NSPaperOrientationPortrait];
 
-	NSImageView *view = [[NSImageView alloc] init];
-	[view setImage:image];
-	[view setFrame:[pi imageablePageBounds]];
-	[view setImageScaling:NSImageScaleProportionallyUpOrDown];
-
-	NSPrintOperation *op;
-	op = [NSPrintOperation printOperationWithView:view printInfo:pi];
-	if (op)
-		[op runOperation];
-	else
-		NSLog(@"Failed to create a print operation");
-
-	[view release];
-	[image release];
-
+	XeePrintOptionsController *options = [[[XeePrintOptionsController alloc] init] autorelease];
+	XeePrintView *view = [[[XeePrintView alloc] initWithFrame:[pi imageablePageBounds]
+														image:cgimage
+												  visibleRect:[self visibleImageRectForImage:cgimage]
+													  options:options] autorelease];
 	CGImageRelease(cgimage);
+
+	NSPrintOperation *op = [NSPrintOperation printOperationWithView:view printInfo:pi];
+	if (!op) {
+		NSLog(@"Failed to create a print operation");
+		return;
+	}
+	[[op printPanel] addAccessoryController:options];
+	[[op printPanel] setOptions:[[op printPanel] options] | NSPrintPanelShowsPreview];
+	[op runOperation];
+}
+
+// The part of the image shown in the window, in pixels of cgimage (the image
+// as displayed, i.e. rotated and cropped) with the origin in the top left.
+- (CGRect)visibleImageRectForImage:(CGImageRef)cgimage
+{
+	NSRect imagerect = [imageview imageRect]; // view pixels
+	CGFloat scale = [imageview pixelsPerPoint];
+	NSSize viewsize = [imageview bounds].size;
+	NSRect visible = NSIntersectionRect(imagerect, NSMakeRect(0, 0, viewsize.width * scale, viewsize.height * scale));
+	if (NSIsEmptyRect(visible) || imagerect.size.width <= 0 || imagerect.size.height <= 0)
+		return CGRectNull;
+
+	CGFloat xscale = CGImageGetWidth(cgimage) / imagerect.size.width;
+	CGFloat yscale = CGImageGetHeight(cgimage) / imagerect.size.height;
+	return CGRectIntegral(CGRectMake((visible.origin.x - imagerect.origin.x) * xscale,
+									 (visible.origin.y - imagerect.origin.y) * yscale,
+									 visible.size.width * xscale,
+									 visible.size.height * yscale));
 }
 
 - (IBAction)askAndDelete:(id)sender
