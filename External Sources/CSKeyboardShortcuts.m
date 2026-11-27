@@ -6,6 +6,10 @@
 
 static CSKeyboardShortcuts *defaultshortcuts = nil;
 
+// Pasteboard type for moving shortcuts by drag and drop. Dragging sessions
+// need a real UTI here.
+static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke";
+
 @implementation CSKeyboardShortcuts
 @synthesize actions;
 
@@ -869,7 +873,7 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 		keyboardShortcuts = [[CSKeyboardShortcuts defaultShortcuts] retain];
 	}
 
-	[self registerForDraggedTypes:@[ @"CSKeyStroke" ]];
+	[self registerForDraggedTypes:@[ CSKeyStrokePasteboardType ]];
 
 	[self setDelegate:self];
 	[self setDataSource:self];
@@ -959,7 +963,7 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 
 			if (newevent && [newevent type] == NSEventTypeLeftMouseDragged) {
 				NSPasteboardItem *pbitem = [[[NSPasteboardItem alloc] init] autorelease];
-				[pbitem setPropertyList:[clicked dictionary] forType:@"CSKeyStroke"];
+				[pbitem setPropertyList:[clicked dictionary] forType:CSKeyStrokePasteboardType];
 
 				NSPoint imgpoint = [action findLocationOfKey:clicked offset:cellframe.origin];
 
@@ -1028,7 +1032,7 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 
 	if (dropaction) {
 		if (NSEqualSizes(dropsize, NSZeroSize)) {
-			CSKeyStroke *stroke = [CSKeyStroke keyFromDictionary:[[sender draggingPasteboard] propertyListForType:@"CSKeyStroke"]];
+			CSKeyStroke *stroke = [CSKeyStroke keyFromDictionary:[[sender draggingPasteboard] propertyListForType:CSKeyStrokePasteboardType]];
 			dropsize = [[stroke image] size];
 		}
 		dropbefore = [dropaction findKeyAfterDropPoint:[self convertPoint:[sender draggedImageLocation] fromView:nil] offset:cellframe.origin];
@@ -1060,8 +1064,8 @@ static CSKeyboardShortcuts *defaultshortcuts = nil;
 - (BOOL)performDragOperation:(id<NSDraggingInfo>)sender
 {
 	NSPasteboard *pboard = [sender draggingPasteboard];
-	if (dropaction && [[pboard types] containsObject:@"CSKeyStroke"]) {
-		CSKeyStroke *stroke = [CSKeyStroke keyFromDictionary:[pboard propertyListForType:@"CSKeyStroke"]];
+	if (dropaction && [[pboard types] containsObject:CSKeyStrokePasteboardType]) {
+		CSKeyStroke *stroke = [CSKeyStroke keyFromDictionary:[pboard propertyListForType:CSKeyStrokePasteboardType]];
 		NSMutableArray *newshortcuts = [NSMutableArray arrayWithArray:[dropaction shortcuts]];
 
 		if (dropbefore) {

@@ -5,6 +5,10 @@
 #import "CSKeyboardShortcuts.h"
 #import "XeeControllerFileActions.h"
 
+// Pasteboard type for reordering destinations by drag and drop. Dragging
+// sessions need a real UTI here.
+static NSPasteboardType const XeeDestinationPathPasteboardType = @"cx.c3.xee.destination-path";
+
 #include <Carbon/Carbon.h>
 
 NSString *const XeeDestinationUpdateNotification = @"XeeDestinationUpdate";
@@ -27,7 +31,7 @@ void XeePlayPoof(NSWindow *somewindow);
 
 	[self setDataSource:self];
 	[self setDelegate:self];
-	[self registerForDraggedTypes:[NSArray arrayWithObjects:@"XeeDestinationPath", NSPasteboardTypeFileURL, nil]];
+	[self registerForDraggedTypes:[NSArray arrayWithObjects:XeeDestinationPathPasteboardType, NSPasteboardTypeFileURL, nil]];
 
 	[self setDoubleAction:@selector(destinationListClick:)];
 
@@ -170,7 +174,7 @@ void XeePlayPoof(NSWindow *somewindow);
         if (newevent && [newevent type] == NSEventTypeLeftMouseDragged) {
 			NSMutableDictionary *dict = [[destinations objectAtIndex:index] retain];
 			NSPasteboardItem *pbitem = [[[NSPasteboardItem alloc] init] autorelease];
-			[pbitem setString:[dict objectForKey:@"path"] forType:@"XeeDestinationPath"];
+			[pbitem setString:[dict objectForKey:@"path"] forType:XeeDestinationPathPasteboardType];
 
 			NSRect rowrect = [self rectOfRow:row];
 
@@ -265,7 +269,7 @@ void XeePlayPoof(NSWindow *somewindow);
 		[self setDropRow:row num:1];
 	}
 
-	if ([[pboard types] containsObject:@"XeeDestinationPath"])
+	if ([[pboard types] containsObject:XeeDestinationPathPasteboardType])
 		[[NSCursor arrowCursor] set];
 
 	return NSDragOperationMove;
@@ -288,7 +292,7 @@ void XeePlayPoof(NSWindow *somewindow);
 
 	[self setDropRow:0 num:0];
 
-	if ([[pboard types] containsObject:@"XeeDestinationPath"])
+	if ([[pboard types] containsObject:XeeDestinationPathPasteboardType])
 		[[NSCursor disappearingItemCursor] set];
 
 	[self reloadData];
@@ -311,7 +315,7 @@ void XeePlayPoof(NSWindow *somewindow);
 	if ([[pboard types] containsObject:NSPasteboardTypeFileURL]) {
 		files = XeeFilePathsFromPasteboard(pboard);
 	} else {
-		files = [NSArray arrayWithObject:[pboard stringForType:@"XeeDestinationPath"]];
+		files = [NSArray arrayWithObject:[pboard stringForType:XeeDestinationPathPasteboardType]];
 	}
 
 	for (NSString *file in files) {
