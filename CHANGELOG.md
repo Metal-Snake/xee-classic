@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Every keyboard shortcut of a command works, not only the first one, for example + and -
+  for zooming. So do the shortcuts of actions that are not in a menu: Escape, Return,
+  Delete and Copy/Move to Destination.
 - The toolbar icons are readable in dark mode. They now use system symbols, which follow
   light and dark mode and show clearly when a button is unavailable.
 

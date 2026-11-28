@@ -43,11 +43,6 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 	return defaultshortcuts;
 }
 
-+ (void)installWindowClass
-{
-	[CSKeyListenerWindow install];
-}
-
 - (id)init
 {
 	if (self = [super init]) {
@@ -1223,32 +1218,6 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 
 	[self reloadData];
 	[self updateButtons];
-}
-
-@end
-
-// CSKeyListenerWindow
-
-@implementation CSKeyListenerWindow
-
-+ (void)install
-{
-#if !__OBJC2__
-	[self poseAsClass:[NSWindow class]];
-#endif
-}
-
-- (BOOL)performKeyEquivalent:(NSEvent *)event
-{
-	if (![self isKindOfClass:[NSPanel class]]) {
-		if ([event type] == NSEventTypeKeyDown) { // maybe I should just use keyDown?
-			if ([defaultshortcuts handleKeyEvent:event]) {
-				return YES;
-			}
-		}
-	}
-
-	return [super performKeyEquivalent:event];
 }
 
 @end

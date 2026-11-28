@@ -21,7 +21,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (class, readonly, retain, nullable)
 	CSKeyboardShortcuts *defaultShortcuts;
-+ (void)installWindowClass;
 
 - (instancetype)init;
 
@@ -179,14 +178,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (IBAction)removeShortcut:(nullable id)sender;
 - (IBAction)resetToDefaults:(nullable id)sender;
 - (IBAction)resetAll:(nullable id)sender;
-
-@end
-
-@interface CSKeyListenerWindow : NSWindow
-
-+ (void)install;
-
-- (BOOL)performKeyEquivalent:(NSEvent *)event;
 
 @end
 

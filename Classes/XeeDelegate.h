@@ -104,6 +104,7 @@ extern NSString *XeeRefreshImageNotification;
 }
 
 - (void)sendEvent:(NSEvent *)event;
+- (BOOL)handleShortcutEvent:(NSEvent *)event;
 
 @end
 

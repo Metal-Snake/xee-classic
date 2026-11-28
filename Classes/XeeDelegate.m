@@ -341,7 +341,6 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 											  @"fullScreen:",
 											  nil]];
 
-	[CSKeyboardShortcuts installWindowClass];
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification
@@ -888,6 +887,14 @@ BOOL IsHoveredViewOfClass(NSEvent *event, Class class);
 
 - (void)sendEvent:(NSEvent *)event
 {
+	// Keyboard shortcuts of image windows. Only the first shortcut of a menu
+	// command is set as the menu item's key equivalent; this catches all the
+	// others and the actions without a menu item (Cancel, Confirm, Delete After
+	// Confirmation, Copy/Move to Destination). It used to be done by a window
+	// class installed with poseAsClass:, which does not exist on 64-bit.
+	if ([event type] == NSEventTypeKeyDown && [self handleShortcutEvent:event])
+		return;
+
 	int type = [event type];
 	if (type == NSEventTypeScrollWheel || type == NSEventTypeBeginGesture || type == NSEventTypeEndGesture ||
 		type == NSEventTypeMagnify || type == NSEventTypeRotate || type == NSEventTypeSwipe) {
@@ -913,6 +920,16 @@ BOOL IsHoveredViewOfClass(NSEvent *event, Class class);
 	}
 
 	[super sendEvent:event];
+}
+
+- (BOOL)handleShortcutEvent:(NSEvent *)event
+{
+	NSWindow *window = [self keyWindow];
+	if (![[window delegate] isKindOfClass:[XeeController class]])
+		return NO; // preferences, panels, sheets: keys go to their controls
+	if ([[window firstResponder] isKindOfClass:[NSText class]])
+		return NO; // someone is typing text
+	return [[CSKeyboardShortcuts defaultShortcuts] handleKeyEvent:event];
 }
 
 BOOL IsHoveredViewOfClass(NSEvent *event, Class class)
