@@ -1,6 +1,6 @@
 # Fork check
 
-Last check: none yet
+Last check: 2026-11-28
 
 Once a month, [CocoaBob/xee](https://github.com/CocoaBob/xee) and
 [gco/xee](https://github.com/gco/xee) with all their forks - forks of forks too - plus
@@ -53,25 +53,37 @@ first, without cloning.
 
 ## State
 
-As of 2026-11-28 (setup, nothing reviewed yet):
+As of 2026-11-28 (first check, every branch reviewed):
 
-- `scripts/fork-heads.tsv` holds the heads of 98 branches in 41 repositories.
-- The 98 branches share only 17 distinct heads; 8 of them are already in our history (the
-  `madds` line and the master branches). `ahead` lists 56 branches ahead of CocoaBob/xee
-  master, and 11 it cannot compare (wiki branches and santazhang/xee, which is not in a
-  fork network). Left for the first review:
-  - MaddTheSane/xee-1 `aniPNGs` (11 commits, 2018-04-16): APNG support via a patched
-    libpng 1.6.34.
-  - MaddTheSane/xee-1 `full64Bit` (55 commits, 2018-04-14) and d4rkie/xee `full64Bit`
-    (an older state of it): 64-bit work, file type caching, coroutine changes.
-  - MaddTheSane/xee-1 `dieFSRef` (1 commit) and `noCSCoroutine` (3 commits, 2017):
-    removing XeeFSRef and CSCoroutine.
-  - santazhang/xee `mojave` (2018-11): coroutines based on ucontext instead of jmpbuf,
-    no QuickTime.framework, x86_64 only.
-  - gco/xee and its forks: only `LostXee`, one commit of old code recovered in 2006, and
-    the wiki.
+- `scripts/fork-heads.tsv` holds the heads of 98 branches in 41 repositories. They share
+  only 17 distinct heads: almost every fork is a plain copy of MaddTheSane's branches.
+- Everything worth taking is in `TODO.md` (APNG) or already in this fork; the rest is
+  listed under "Decided". From now on only branches that move or appear need reading.
 - No pull requests or issues anywhere upstream.
 
 ## Decided
 
-Nothing yet.
+2026-11-28, first check:
+
+- Already in this fork: the `madds` line of MaddTheSane/xee-1 (base of 0.1.0) and every
+  `master` branch in the CocoaBob/xee network (Leykion/xee, oulan/xee, AntonyM55/xee-1,
+  timofonic-mac/xee-1, d4rkie/xee `madds` and the rest are ancestors of our history).
+- MaddTheSane/xee-1 `aniPNGs` (11 commits, 2018-04): idea taken, code not. The branch
+  only counts APNG frames and imports a patched libpng 1.6.34 (28,000 changed lines);
+  `TODO.md` has APNG playback via ImageIO instead.
+- MaddTheSane/xee-1 `full64Bit` (39 commits without an equivalent here, 2017-03 to
+  2018-04) and its older state d4rkie/xee `full64Bit`: not taken. Mostly a migration to
+  ARC and properties, nibs to xibs, Swift helpers and a rebuild of XADMaster from source;
+  this fork stays with manual retain/release and the prebuilt XADMaster 3.10 framework
+  from 2022, which is newer. Its two real fixes are already here: the delegate release in
+  XeeSimpleLayout (93ae219) and the data source release in CSFileTypeList (1fe0e64, the
+  same under manual retain/release). The file type caching (7121101) saves next to
+  nothing. The CSCoroutine removal (7c345ae) was unfinished; this fork has its own stack
+  switching for arm64 and x86_64 instead.
+- MaddTheSane/xee-1 `noCSCoroutine` (2017) and `dieFSRef` (2018, 1 commit): not taken,
+  experiments that this fork solved differently (own coroutines; XeeFSRef is built on
+  NSURL here instead of the Carbon FSRef).
+- santazhang/xee `mojave` (2018-11): not taken. Coroutines on ucontext (deprecated on
+  macOS, x86_64 only) and dropping QuickTime, which our loader already skips on 64-bit.
+- gco/xee and its forks: only `LostXee` (one commit of code recovered after a 2006 disk
+  crash, historical) and wiki branches. Nothing to take.
