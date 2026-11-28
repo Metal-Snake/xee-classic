@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The status bar is readable when the window is in the background. It keeps a light
+  background there, with dimmed text, instead of showing dark text on the dark window.
 - Every keyboard shortcut of a command works, not only the first one, for example + and -
   for zooming. So do the shortcuts of actions that are not in a menu: Escape, Return,
   Delete and Copy/Move to Destination.

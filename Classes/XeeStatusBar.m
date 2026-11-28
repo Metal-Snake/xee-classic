@@ -29,9 +29,15 @@
 {
 	[super drawRect:rect];
 
+	// The bar always has a light background, as its icons are dark: a gradient
+	// in the main window, a flat grey otherwise. Without a background in
+	// inactive windows the dark text was lost on a dark window in dark mode.
 	if ([[self window] isMainWindow]) {
 		NSGraphicsContext *context = [NSGraphicsContext currentContext];
 		CGContextDrawShading([context CGContext], shading);
+	} else {
+		[[NSColor colorWithCalibratedWhite:0.88 alpha:1] set];
+		NSRectFill([self bounds]);
 	}
 
 	int borderleft = 4;
@@ -150,14 +156,21 @@ static NSDictionary *attributes;
 	NSSize imagesize = [image size];
 	NSSize textsize = [title sizeWithAttributes:attributes];
 
+	// Fixed dark colours to match the bar's fixed light background, dimmer when
+	// the window is in the background, as macOS does for inactive windows.
+	BOOL active = [[view window] isMainWindow];
+	NSMutableDictionary *drawattributes = [[attributes mutableCopy] autorelease];
+	drawattributes[NSForegroundColorAttributeName] = [NSColor colorWithCalibratedWhite:active ? 0 : 0.4 alpha:1];
+	CGFloat imagefraction = active ? 1 : 0.6;
+
 	if (image) {
 		[image drawAtPoint:NSMakePoint(frame.origin.x, frame.origin.y + (frame.size.height - imagesize.height) / 2)
 				  fromRect:NSZeroRect
 				 operation:NSCompositingOperationSourceOver
-				  fraction:1];
-		[title drawAtPoint:NSMakePoint(frame.origin.x + imagesize.width + spacing, frame.origin.y + (frame.size.height - textsize.height) / 2) withAttributes:attributes];
+				  fraction:imagefraction];
+		[title drawAtPoint:NSMakePoint(frame.origin.x + imagesize.width + spacing, frame.origin.y + (frame.size.height - textsize.height) / 2) withAttributes:drawattributes];
 	} else {
-		[title drawAtPoint:NSMakePoint(frame.origin.x, frame.origin.y + (frame.size.height - textsize.height) / 2) withAttributes:attributes];
+		[title drawAtPoint:NSMakePoint(frame.origin.x, frame.origin.y + (frame.size.height - textsize.height) / 2) withAttributes:drawattributes];
 	}
 }
 
