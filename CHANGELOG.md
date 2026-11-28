@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- PNG images with a palette of 1, 2 or 4 bits and a background colour of their own
+  (bKGD chunk) showed a wrong background behind transparent areas.
+
+### Security
+
+- The bundled libpng, which reads PNG files, is updated from 1.2.56 (2015) to 1.6.59, with
+  the security fixes of the last ten years. Every image of the PngSuite test set decodes
+  exactly as before.
+
 ## [0.2.0] - 2026-11-28
 
 ### Added

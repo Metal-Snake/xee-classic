@@ -6,7 +6,7 @@ int is_png_gray_palette(png_structp png, png_infop info);
 
 static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 {
-	[(CSHandle *)png->io_ptr readBytes:len toBuffer:buf];
+	[(CSHandle *)png_get_io_ptr(png) readBytes:len toBuffer:buf];
 }
 
 + (NSArray *)fileTypes
@@ -16,7 +16,7 @@ static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 
 + (BOOL)canOpenFile:(NSString *)name firstBlock:(NSData *)block attributes:(NSDictionary *)attributes;
 {
-	if ([block length] > 8 && png_check_sig((unsigned char *)[block bytes], 8))
+	if ([block length] > 8 && png_sig_cmp((png_const_bytep)[block bytes], 0, 8) == 0)
 		return YES;
 	return NO;
 }
@@ -67,7 +67,9 @@ static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 		png_get_valid(png, info, PNG_INFO_tRNS)) {
 		if (png_get_valid(png, info, PNG_INFO_bKGD)) {
 			png_color_16p background;
-			float scaling = (1 << bit_depth) - 1;
+			// libpng gives the bKGD colour in the sample depth of the image; for palette
+			// images it copies the palette entry, which is always 8 bits per channel.
+			float scaling = color_type == PNG_COLOR_TYPE_PALETTE ? 255 : (1 << bit_depth) - 1;
 
 			png_get_bKGD(png, info, &background);
 
@@ -114,7 +116,10 @@ static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 
 		case PNG_COLOR_TYPE_PALETTE:
 			if (is_png_gray_palette(png, info)) {
-				png_set_rgb_to_gray_fixed(png, 1, -1, -1); // triggers a bug in libpng 1.2.8, needs patched libpng
+				// Expand the palette to RGB, then reduce it to one grey channel. The palette
+				// is grey already, so the weights don't matter; 1 means "no warning".
+				png_set_palette_to_rgb(png);
+				png_set_rgb_to_gray_fixed(png, 1, -1, -1);
 			} else {
 				png_set_expand(png); // expand palette images to RGB
 				hascolor = YES;
