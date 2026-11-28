@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
 ### Added
 
 - A search field above the keyboard shortcut list in the settings. It shows the actions
@@ -82,5 +84,6 @@ By CocoaBob.
 - Changed the default background colour from black to grey.
 - Optimised the drawing of status bar icons.
 
-[Unreleased]: https://github.com/Metal-Snake/xee-classic/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Metal-Snake/xee-classic/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Metal-Snake/xee-classic/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Metal-Snake/xee-classic/releases/tag/v0.1.0
