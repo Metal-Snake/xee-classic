@@ -95,10 +95,47 @@
 	[self setSegment:segment label:label image:nil longLabel:longlabel width:0 action:action];
 }
 
+// The SF Symbol shown for each toolbar image. Symbols are template images, so
+// AppKit tints them to fit light and dark mode and the enabled state; the old
+// bitmaps in the asset catalogue were dark grey and hard to see in dark mode.
+static NSString *XeeSymbolNameForToolImage(NSString *imagename)
+{
+	static NSDictionary<NSString *, NSString *> *symbols;
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{
+		symbols = [@{
+			@"tool/first" : @"backward.end.fill",
+			@"tool/prev" : @"arrowtriangle.left.fill",
+			@"tool/next" : @"arrowtriangle.right.fill",
+			@"tool/last" : @"forward.end.fill",
+			@"tool/zoomin" : @"plus.magnifyingglass",
+			@"tool/zoomout" : @"minus.magnifyingglass",
+			@"tool/zoomactual" : @"1.magnifyingglass",
+			@"tool/zoomfit" : @"arrow.up.left.and.arrow.down.right",
+			@"tool/anim" : @"playpause.fill",
+			@"tool/nextframe" : @"forward.frame.fill",
+			@"tool/prevframe" : @"backward.frame.fill",
+			@"tool/autorot" : @"camera.rotate",
+			@"tool/cw" : @"rotate.right",
+			@"tool/ccw" : @"rotate.left",
+			@"tool/flip" : @"arrow.triangle.2.circlepath",
+			@"tool/crop" : @"crop",
+		} retain];
+	});
+	return symbols[imagename];
+}
+
 - (void)setSegment:(NSInteger)segment imageName:(NSString *)imagename longLabel:(NSString *)longlabel action:(SEL)action
 {
-	NSImage *image = [NSImage imageNamed:imagename];
-	[self setSegment:segment label:nil image:image longLabel:longlabel width:[image size].width action:action];
+	NSImage *image = nil;
+	NSString *symbolname = XeeSymbolNameForToolImage(imagename);
+	if (symbolname)
+		image = [NSImage imageWithSystemSymbolName:symbolname accessibilityDescription:longlabel];
+	if (!image) // fall back to the bitmap if this macOS lacks the symbol
+		image = [NSImage imageNamed:imagename];
+
+	// Width 0 lets the segment size itself to the symbol plus the usual padding.
+	[self setSegment:segment label:nil image:image longLabel:longlabel width:0 action:action];
 }
 
 - (void)setupView
