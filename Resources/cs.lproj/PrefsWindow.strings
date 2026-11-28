@@ -160,3 +160,6 @@
 
 /* Class = "NSButtonCell"; title = "Quit application when last window is closed"; ObjectID = "2I5-fc-czJ"; */
 "2I5-fc-czJ.title" = "Quit application when last window is closed";
+
+/* Class = "NSSearchFieldCell"; placeholderString = "Search Actions and Shortcuts"; ObjectID = "kbF-lt-Cell"; */
+"kbF-lt-Cell.placeholderString" = "Hledat akce a zkratky";

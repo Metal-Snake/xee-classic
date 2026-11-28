@@ -240,8 +240,20 @@
                                     <rect key="frame" x="10" y="33" width="503" height="367"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
+                                        <searchField wantsLayer="YES" verticalHuggingPriority="750" fixedFrame="YES" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kbF-lt-Srch">
+                                            <rect key="frame" x="20" y="343" width="463" height="22"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                                            <searchFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" borderStyle="bezel" placeholderString="Search Actions and Shortcuts" usesSingleLineMode="YES" bezelStyle="round" sendsSearchStringImmediately="YES" id="kbF-lt-Cell">
+                                                <font key="font" metaFont="system"/>
+                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            </searchFieldCell>
+                                            <connections>
+                                                <action selector="filterChanged:" target="670" id="kbF-lt-Actn"/>
+                                            </connections>
+                                        </searchField>
                                         <scrollView fixedFrame="YES" autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="0.0" verticalLineScroll="19" verticalPageScroll="0.0" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="669">
-                                            <rect key="frame" x="20" y="44" width="463" height="323"/>
+                                            <rect key="frame" x="20" y="44" width="463" height="291"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <clipView key="contentView" id="zVG-CQ-QAm">
                                                 <rect key="frame" x="1" y="1" width="461" height="321"/>
@@ -280,6 +292,7 @@
                                                             <outlet property="infoTextField" destination="707" id="708"/>
                                                             <outlet property="removeButton" destination="705" id="709"/>
                                                             <outlet property="resetButton" destination="706" id="717"/>
+                                                            <outlet property="searchField" destination="kbF-lt-Srch" id="kbF-lt-Outl"/>
                                                         </connections>
                                                     </tableView>
                                                 </subviews>

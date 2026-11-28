@@ -849,7 +849,75 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 - (void)dealloc
 {
 	[keyboardShortcuts release];
+	[filterText release];
+	[filteredActions release];
 	[super dealloc];
+}
+
+- (NSArray *)visibleActions
+{
+	return filteredActions ?: [keyboardShortcuts actions];
+}
+
+// Whether the action's name or one of its shortcuts contains the text, so
+// "zoom" finds the zoom actions and "+" finds the action that uses the + key.
+static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
+{
+	NSStringCompareOptions options = NSCaseInsensitiveSearch | NSDiacriticInsensitiveSearch;
+	if ([[action title] rangeOfString:text options:options].location != NSNotFound)
+		return YES;
+	for (CSKeyStroke *key in [action shortcuts]) {
+		if ([[key description] rangeOfString:text options:options].location != NSNotFound)
+			return YES;
+	}
+	return NO;
+}
+
+- (void)updateFilteredActions
+{
+	[filteredActions release];
+	filteredActions = nil;
+
+	if ([filterText length]) {
+		NSMutableArray *matches = [NSMutableArray array];
+		for (CSAction *action in [keyboardShortcuts actions]) {
+			if (CSActionMatchesFilter(action, filterText))
+				[matches addObject:action];
+		}
+		filteredActions = [matches copy];
+	}
+}
+
+- (IBAction)filterChanged:(id)sender
+{
+	CSAction *selectedaction = [self selectedRow] >= 0 ? [self getSelectedAction] : nil;
+
+	[filterText release];
+	filterText = [[[sender stringValue] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]] copy];
+	[self updateFilteredActions];
+	[self reloadData];
+
+	// Keep the selected action selected if it is still shown.
+	NSUInteger row = selectedaction ? [[self visibleActions] indexOfObjectIdenticalTo:selectedaction] : NSNotFound;
+	if (row != NSNotFound) {
+		[self selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO];
+		[self scrollRowToVisible:row];
+	} else {
+		[self deselectAll:nil];
+		selected = nil;
+	}
+	[self updateButtons];
+}
+
+- (void)showAllActions
+{
+	if (!filteredActions)
+		return;
+	[filterText release];
+	filterText = nil;
+	[self updateFilteredActions];
+	[searchField setStringValue:@""];
+	[self reloadData];
 }
 
 - (void)awakeFromNib
@@ -880,9 +948,9 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 - (id)tableView:(NSTableView *)table objectValueForTableColumn:(NSTableColumn *)column row:(NSInteger)row
 {
 	if ([[column identifier] isEqual:@"title"]) {
-		return [[[keyboardShortcuts actions] objectAtIndex:row] title];
+		return [[[self visibleActions] objectAtIndex:row] title];
 	} else if ([[column identifier] isEqual:@"shortcuts"]) {
-		CSAction *action = [[keyboardShortcuts actions] objectAtIndex:row];
+		CSAction *action = [[self visibleActions] objectAtIndex:row];
 
 		if (action == dropaction) {
 			NSImage *image = [[NSImage alloc] initWithSize:[action imageSizeWithDropSize:dropsize]];
@@ -909,7 +977,7 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)table
 {
-	return [[keyboardShortcuts actions] count];
+	return [[self visibleActions] count];
 }
 
 - (void)tableViewSelectionDidChange:(NSNotification *)notification
@@ -1096,7 +1164,7 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 			if (frame) {
 				*frame = [self frameOfCellAtColumn:colindex row:rowindex];
 			}
-			return [[keyboardShortcuts actions] objectAtIndex:rowindex];
+			return [[self visibleActions] objectAtIndex:rowindex];
 		}
 	}
 	return nil;
@@ -1115,6 +1183,7 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 {
 	[keyboardShortcuts autorelease];
 	keyboardShortcuts = [shortcuts retain];
+	[self updateFilteredActions];
 
 	[self setDataSource:self];
 	[self reloadData];
@@ -1122,7 +1191,7 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 
 - (CSAction *)getSelectedAction
 {
-	return [[keyboardShortcuts actions] objectAtIndex:[self selectedRow]];
+	return [[self visibleActions] objectAtIndex:[self selectedRow]];
 }
 
 - (IBAction)addShortcut:(id)sender
@@ -1132,7 +1201,7 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 		return;
 	}
 
-	CSAction *action = [[keyboardShortcuts actions] objectAtIndex:rowindex];
+	CSAction *action = [[self visibleActions] objectAtIndex:rowindex];
 
 	[infoTextField setStringValue:NSLocalizedString(@"Press the keys you want as a shortcut for this action.", @"Text asking the user to press keys when assigning a new keyboard shortcut")];
 
@@ -1146,6 +1215,11 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 		CSKeyStroke *other = [keyboardShortcuts findKeyStrokeForEvent:event index:&otherrow];
 
 		if (other) {
+			// otherrow counts all actions; show them all if the filter hides that one.
+			CSAction *otheraction = [[keyboardShortcuts actions] objectAtIndex:otherrow];
+			if (![[self visibleActions] containsObject:otheraction])
+				[self showAllActions];
+			otherrow = [[self visibleActions] indexOfObjectIdenticalTo:otheraction];
 			[self selectRowIndexes:[NSIndexSet indexSetWithIndex:otherrow] byExtendingSelection:NO];
 			[self scrollRowToVisible:otherrow];
 			selected = other;
@@ -1181,7 +1255,7 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 		return;
 	}
 
-	CSAction *action = [[keyboardShortcuts actions] objectAtIndex:rowindex];
+	CSAction *action = [[self visibleActions] objectAtIndex:rowindex];
 
 	NSMutableArray *newshortcuts = [[action shortcuts] mutableCopy];
 	[newshortcuts removeObjectIdenticalTo:selected];
@@ -1201,7 +1275,7 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 		return;
 	}
 
-	CSAction *action = [[keyboardShortcuts actions] objectAtIndex:rowindex];
+	CSAction *action = [[self visibleActions] objectAtIndex:rowindex];
 
 	[action resetToDefaults];
 	selected = nil;

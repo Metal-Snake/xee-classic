@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A search field above the keyboard shortcut list in the settings. It shows the actions
+  whose name or shortcut contains the text, so "zoom" finds the zoom commands and "+" the
+  command on the + key.
+
 ### Changed
 
 - The app is now called Xee Classic (`Xee Classic.app`), so it is easy to tell apart from

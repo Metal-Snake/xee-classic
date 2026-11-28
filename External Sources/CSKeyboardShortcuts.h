@@ -159,6 +159,10 @@ NS_ASSUME_NONNULL_BEGIN
 	IBOutlet NSControl *addButton;
 	IBOutlet NSControl *removeButton;
 	IBOutlet NSControl *resetButton;
+	IBOutlet NSSearchField *searchField;
+
+	NSString *filterText;	   // what the search field above the list holds
+	NSArray *filteredActions; // the actions shown in the list, or nil for all
 }
 
 - (void)awakeFromNib;
@@ -178,6 +182,13 @@ NS_ASSUME_NONNULL_BEGIN
 - (IBAction)removeShortcut:(nullable id)sender;
 - (IBAction)resetToDefaults:(nullable id)sender;
 - (IBAction)resetAll:(nullable id)sender;
+
+// The actions shown in the list: all of them, or those matching the filter.
+@property (readonly, copy) NSArray<CSAction *> *visibleActions;
+
+// Action of the search field: shows only the actions whose name or one of
+// whose shortcuts contains the text.
+- (IBAction)filterChanged:(nullable id)sender;
 
 @end
 

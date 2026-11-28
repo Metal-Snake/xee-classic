@@ -160,3 +160,6 @@
 
 /* Class = "NSButtonCell"; title = "Закрывать приложение по закрытии всех окон"; ObjectID = "2Lj-hv-FeN"; */
 "2Lj-hv-FeN.title" = "Закрывать приложение по закрытии всех окон";
+
+/* Class = "NSSearchFieldCell"; placeholderString = "Search Actions and Shortcuts"; ObjectID = "kbF-lt-Cell"; */
+"kbF-lt-Cell.placeholderString" = "Поиск действий и сочетаний клавиш";
