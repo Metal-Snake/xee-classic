@@ -10,6 +10,7 @@ void XeeTileImageReleaseInfo(void *infoptr);
 struct XeeTileImageProviderInfo {
 	XeeReadPixelFunction readpixel;
 	size_t pos;
+	size_t size; // bytes in the whole image, as the CGImage sees them
 
 	uint8_t *data;
 	int bytesperrow;
@@ -381,6 +382,7 @@ static CGColorSpaceRef XeeCreateDisplayableColorSpace(CGColorSpaceRef colorspace
 		info->bytesperrow = bytesperrow;
 		info->pixelsize = pixelsize;
 		info->width = [self width];
+		info->size = (size_t)pixelsize * [self width] * [self height];
 		info->a00 = (int)m.a00;
 		info->a01 = (int)m.a01;
 		info->a02 = (int)(m.a02 + (m.a00 + m.a01) / 4.0);
@@ -446,6 +448,12 @@ size_t XeeTileImageGetBytes(void *infoptr, void *buffer, size_t count)
 	struct XeeTileImageProviderInfo *info = (struct XeeTileImageProviderInfo *)infoptr;
 	uint8_t pixel[info->pixelsize];
 	uint8_t *dest = buffer;
+	// Stop at the end of the image. CGDataProviderCopyData reads until this returns 0,
+	// and reading on would run past the pixel buffer.
+	if (info->pos >= info->size)
+		return 0;
+	if (count > info->size - info->pos)
+		count = info->size - info->pos;
 	size_t end = info->pos + count;
 
 	NSInteger pixelnum = info->pos / info->pixelsize;
