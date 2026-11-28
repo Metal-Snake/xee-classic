@@ -954,8 +954,8 @@ static NSMutableArray *controllers = nil;
 														 paletteLabel:NSLocalizedString(@"Animation And Frames", @"Animation toolbar segment title")
 															 segments:3];
 	[animtool setSegment:0 imageName:@"tool/anim" longLabel:NSLocalizedString(@"Toggle Animation", @"Toggle Animation toolbar button label") action:@selector(toggleAnimation:)];
-	[animtool setSegment:1 imageName:@"tool/nextframe" longLabel:NSLocalizedString(@"Next Frame", @"Next Frame toolbar button label") action:@selector(frameSkipNext:)];
-	[animtool setSegment:2 imageName:@"tool/prevframe" longLabel:NSLocalizedString(@"Previous Frame", @"Previous toolbar button label") action:@selector(frameSkipPrev:)];
+	[animtool setSegment:1 imageName:@"tool/prevframe" longLabel:NSLocalizedString(@"Previous Frame", @"Previous toolbar button label") action:@selector(frameSkipPrev:)];
+	[animtool setSegment:2 imageName:@"tool/nextframe" longLabel:NSLocalizedString(@"Next Frame", @"Next Frame toolbar button label") action:@selector(frameSkipNext:)];
 	[animtool setupView];
 	[array addObject:animtool];
 

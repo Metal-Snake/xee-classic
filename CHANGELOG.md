@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The app is now called Xee Classic (`Xee Classic.app`), so it is easy to tell apart from
   Xee³. Settings and keyboard shortcuts stay where they were.
+- The Animation toolbar group shows Previous Frame before Next Frame.
 
 ### Fixed
 
