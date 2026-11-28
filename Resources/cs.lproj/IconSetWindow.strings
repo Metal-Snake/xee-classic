@@ -3,7 +3,7 @@
 "5.title" = "Instalovat sadu ikon";
 
 /* Class = "NSTextFieldCell"; title = "Přejete si nahradit ikony aplikace Xee touto sadou ikon?"; ObjectID = "16"; */
-"16.title" = "Přejete si nahradit ikony aplikace Xee touto sadou ikon?";
+"16.title" = "Přejete si nahradit ikony aplikace Xee Classic touto sadou ikon?";
 
 /* Class = "NSButtonCell"; title = "Zrušit"; ObjectID = "17"; */
 "17.title" = "Zrušit";

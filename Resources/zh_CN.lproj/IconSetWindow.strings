@@ -3,7 +3,7 @@
 "5.title" = "安装图标组";
 
 /* Class = "NSTextFieldCell"; title = "您想用这组图标替换 Xee 的图标吗？"; ObjectID = "16"; */
-"16.title" = "您想用这组图标替换 Xee 的图标吗？";
+"16.title" = "您想用这组图标替换 Xee Classic 的图标吗？";
 
 /* Class = "NSButtonCell"; title = "取消"; ObjectID = "17"; */
 "17.title" = "取消";

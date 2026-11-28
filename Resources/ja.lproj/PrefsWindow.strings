@@ -1,6 +1,6 @@
 
 /* Class = "NSWindow"; title = "Xee 環境設定"; ObjectID = "388"; */
-"388.title" = "Xee 環境設定";
+"388.title" = "Xee Classic 環境設定";
 
 /* Class = "NSTabViewItem"; label = "一般"; ObjectID = "393"; */
 "393.label" = "一般";
@@ -135,7 +135,7 @@
 "1086.title" = "キーをドラッグ＆ドロップして割り当てを変更します。";
 
 /* Class = "NSTextFieldCell"; title = "下記形式のイメージを Xee で開く："; ObjectID = "1087"; */
-"1087.title" = "下記形式のイメージを Xee で開く：";
+"1087.title" = "下記形式のイメージを Xee Classic で開く：";
 
 /* Class = "NSButtonCell"; title = "すべてを選択"; ObjectID = "1088"; */
 "1088.title" = "すべてを選択";

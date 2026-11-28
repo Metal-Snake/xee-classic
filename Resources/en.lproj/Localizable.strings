@@ -781,7 +781,7 @@
 "Writer" = "Writer";
 
 /* Error text when failing to find an image saver module that works */
-"Xee is unable to save this image. Please run Xee on Mac OS X 10.4 or higher for full functionality." = "Xee is unable to save this image. Please run Xee on Mac OS X 10.4 or higher for full functionality.";
+"Xee is unable to save this image. Please run Xee on Mac OS X 10.4 or higher for full functionality." = "Xee Classic is unable to save this image. Please run Xee Classic on Mac OS X 10.4 or higher for full functionality.";
 
 /* XMP APP1 marker property title */
 "XMP APP1 marker" = "XMP APP1 marker";

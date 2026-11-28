@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The app is now called Xee Classic (`Xee Classic.app`), so it is easy to tell apart from
+  Xee³. Settings and keyboard shortcuts stay where they were.
+
 ## [0.1.0] - 2026-11-27
 
 The first release of this fork, based on Xee 2.3.

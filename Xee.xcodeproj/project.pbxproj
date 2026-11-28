@@ -646,7 +646,7 @@
 		55FD3CA627916290009FE74D /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/MainMenu.strings; sourceTree = "<group>"; };
 		7FC411DD17DC0A8600626F23 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		8D15AC360486D014006FF6A4 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = ../Info.plist; sourceTree = "<group>"; };
-		8D15AC370486D014006FF6A4 /* Xee.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Xee.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D15AC370486D014006FF6A4 /* Xee Classic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Xee Classic.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -709,7 +709,7 @@
 		19C28FB0FE9D524F11CA2CBB /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				8D15AC370486D014006FF6A4 /* Xee.app */,
+				8D15AC370486D014006FF6A4 /* Xee Classic.app */,
 				558A1EE01E70E62100C41ADA /* libexiftags.a */,
 				558A1EFE1E70E67F00C41ADA /* libjpeg.a */,
 				558A1F421E70E6D500C41ADA /* libpng.a */,
@@ -1378,7 +1378,7 @@
 			name = Xee;
 			productInstallPath = "$(HOME)/Applications";
 			productName = Xee;
-			productReference = 8D15AC370486D014006FF6A4 /* Xee.app */;
+			productReference = 8D15AC370486D014006FF6A4 /* Xee Classic.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -1899,7 +1899,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = cx.c3.xee;
-				PRODUCT_NAME = Xee;
+				PRODUCT_NAME = "Xee Classic";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -1929,7 +1929,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = cx.c3.xee;
-				PRODUCT_NAME = Xee;
+				PRODUCT_NAME = "Xee Classic";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
@@ -2049,7 +2049,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.github.maddthesane.XeeTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Xee.app/Contents/MacOS/Xee";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Xee Classic.app/Contents/MacOS/Xee Classic";
 			};
 			name = Debug;
 		};
@@ -2065,7 +2065,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.github.maddthesane.XeeTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Xee.app/Contents/MacOS/Xee";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Xee Classic.app/Contents/MacOS/Xee Classic";
 			};
 			name = Release;
 		};

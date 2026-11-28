@@ -1,6 +1,6 @@
 
 /* Class = "NSWindow"; title = "Xee 偏好设置"; ObjectID = "388"; */
-"388.title" = "Xee 偏好设置";
+"388.title" = "Xee Classic 偏好设置";
 
 /* Class = "NSTabViewItem"; label = "通用"; ObjectID = "393"; */
 "393.label" = "通用";
@@ -135,7 +135,7 @@
 "1086.title" = "拖动再松开按键以重新指定。";
 
 /* Class = "NSTextFieldCell"; title = "使用 Xee 打开下列格式的图片："; ObjectID = "1087"; */
-"1087.title" = "使用 Xee 打开下列格式的图片：";
+"1087.title" = "使用 Xee Classic 打开下列格式的图片：";
 
 /* Class = "NSButtonCell"; title = "全选"; ObjectID = "1088"; */
 "1088.title" = "全选";

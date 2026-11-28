@@ -3,7 +3,7 @@
 "5.title" = "Instalar iconos";
 
 /* Class = "NSTextFieldCell"; title = "¿Deseas reemplazar los iconos que usa Xee por este paquete?"; ObjectID = "16"; */
-"16.title" = "¿Deseas reemplazar los iconos que usa Xee por este paquete?";
+"16.title" = "¿Deseas reemplazar los iconos que usa Xee Classic por este paquete?";
 
 /* Class = "NSButtonCell"; title = "Cancelar"; ObjectID = "17"; */
 "17.title" = "Cancelar";

@@ -1,10 +1,10 @@
-# Xee
+# Xee Classic
 
-Xee is a streamlined image viewer and browser for macOS. Like Preview it shows images,
+Xee Classic is a streamlined image viewer and browser for macOS. Like Preview it shows images,
 but it lets you step through every image in a folder or archive, move and copy image
 files quickly, and reads many more image formats.
 
-This is a maintained version of the open source Xee 2 for current macOS. It is not
+It is a maintained version of the open source Xee 2 for current macOS, and it is not
 Xee³, the commercial successor by Dag Ågren. Its version numbers start again at 0.1;
 version 0.1.0 builds on Xee 2.3.
 
@@ -22,18 +22,18 @@ brew trust metal-snake/tap      # Homebrew 7 or later asks for this once
 brew install --cask xee-classic
 ```
 
-Or download `Xee-<version>.zip` from the
-[releases](https://github.com/Metal-Snake/xee-classic/releases), unpack it and move `Xee.app` to
+Or download `Xee-Classic-<version>.zip` from the
+[releases](https://github.com/Metal-Snake/xee-classic/releases), unpack it and move `Xee Classic.app` to
 your Applications folder.
 
-Xee is not notarized by Apple. The Homebrew cask removes the quarantine flag so macOS
+Xee Classic is not notarized by Apple. The Homebrew cask removes the quarantine flag so macOS
 opens it. If you download the zip yourself, run this once after moving the app:
 
 ```
-xattr -dr com.apple.quarantine /Applications/Xee.app
+xattr -dr com.apple.quarantine "/Applications/Xee Classic.app"
 ```
 
-Xee keeps its settings under the same name as earlier versions of Xee 2
+Xee Classic keeps its settings under the same name as earlier versions of Xee 2
 (`cx.c3.xee`), so your preferences and keyboard shortcuts carry over.
 
 ## Building

@@ -15,13 +15,13 @@
 "29.title" = "MainMenu";
 
 /* Class = "NSMenuItem"; title = "Xee"; ObjectID = "56"; */
-"56.title" = "Xee";
+"56.title" = "Xee Classic";
 
 /* Class = "NSMenu"; title = "Xee"; ObjectID = "57"; */
-"57.title" = "Xee";
+"57.title" = "Xee Classic";
 
 /* Class = "NSMenuItem"; title = "Xee について"; ObjectID = "58"; */
-"58.title" = "Xee について";
+"58.title" = "Xee Classic について";
 
 /* Class = "NSMenuItem"; title = "開く…"; ObjectID = "72"; */
 "72.title" = "開く…";
@@ -54,10 +54,10 @@
 "131.title" = "サービス";
 
 /* Class = "NSMenuItem"; title = "Xee を隠す"; ObjectID = "134"; */
-"134.title" = "Xee を隠す";
+"134.title" = "Xee Classic を隠す";
 
 /* Class = "NSMenuItem"; title = "Xee を終了"; ObjectID = "136"; */
-"136.title" = "Xee を終了";
+"136.title" = "Xee Classic を終了";
 
 /* Class = "NSMenuItem"; title = "ほかを隠す"; ObjectID = "145"; */
 "145.title" = "ほかを隠す";

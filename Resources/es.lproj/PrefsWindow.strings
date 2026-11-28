@@ -1,6 +1,6 @@
 
 /* Class = "NSWindow"; title = "Preferencias de Xee"; ObjectID = "388"; */
-"388.title" = "Preferencias de Xee";
+"388.title" = "Preferencias de Xee Classic";
 
 /* Class = "NSTabViewItem"; label = "General"; ObjectID = "393"; */
 "393.label" = "General";
@@ -135,7 +135,7 @@
 "1086.title" = "Arrastrar claves para reordenarlas.";
 
 /* Class = "NSTextFieldCell"; title = "Usar Xee para abrir estos formatos de imágenes:"; ObjectID = "1087"; */
-"1087.title" = "Usar Xee para abrir estos formatos de imágenes:";
+"1087.title" = "Usar Xee Classic para abrir estos formatos de imágenes:";
 
 /* Class = "NSButtonCell"; title = "Todo"; ObjectID = "1088"; */
 "1088.title" = "Todo";

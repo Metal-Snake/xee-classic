@@ -15,13 +15,13 @@
 "29.title" = "MainMenu";
 
 /* Class = "NSMenuItem"; title = "Xee"; ObjectID = "56"; */
-"56.title" = "Xee";
+"56.title" = "Xee Classic";
 
 /* Class = "NSMenu"; title = "Xee"; ObjectID = "57"; */
-"57.title" = "Xee";
+"57.title" = "Xee Classic";
 
 /* Class = "NSMenuItem"; title = "Acerca de Xee"; ObjectID = "58"; */
-"58.title" = "Acerca de Xee";
+"58.title" = "Acerca de Xee Classic";
 
 /* Class = "NSMenuItem"; title = "Abrir"; ObjectID = "72"; */
 "72.title" = "Abrir";
@@ -54,10 +54,10 @@
 "131.title" = "Servicios";
 
 /* Class = "NSMenuItem"; title = "Ocultar Xee"; ObjectID = "134"; */
-"134.title" = "Ocultar Xee";
+"134.title" = "Ocultar Xee Classic";
 
 /* Class = "NSMenuItem"; title = "Salir de Xee"; ObjectID = "136"; */
-"136.title" = "Salir de Xee";
+"136.title" = "Salir de Xee Classic";
 
 /* Class = "NSMenuItem"; title = "Ocultar Todos"; ObjectID = "145"; */
 "145.title" = "Ocultar Todos";
