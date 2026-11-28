@@ -7,12 +7,6 @@
 {
 	if (self = [super initWithFrame:frame]) {
 		cells = [[NSMutableArray alloc] init];
-		shading = XeeMakeGradient(
-			[NSColor colorWithCalibratedWhite:0.95
-										alpha:1],
-			[NSColor colorWithCalibratedWhite:0.7
-										alpha:1],
-			NSMakePoint(0, frame.size.height), NSMakePoint(0, 0));
 	}
 	return self;
 }
@@ -20,7 +14,6 @@
 - (void)dealloc
 {
 	[cells release];
-	CGShadingRelease(shading);
 
 	[super dealloc];
 }
@@ -29,16 +22,12 @@
 {
 	[super drawRect:rect];
 
-	// The bar always has a light background, as its icons are dark: a gradient
-	// in the main window, a flat grey otherwise. Without a background in
-	// inactive windows the dark text was lost on a dark window in dark mode.
-	if ([[self window] isMainWindow]) {
-		NSGraphicsContext *context = [NSGraphicsContext currentContext];
-		CGContextDrawShading([context CGContext], shading);
-	} else {
-		[[NSColor colorWithCalibratedWhite:0.88 alpha:1] set];
-		NSRectFill([self bounds]);
-	}
+	// System colours, so the bar follows light and dark mode like the rest of
+	// the window. They resolve against the view's appearance while drawing.
+	[[NSColor windowBackgroundColor] setFill];
+	NSRectFill([self bounds]);
+	[[NSColor separatorColor] setFill];
+	NSRectFillUsingOperation(NSMakeRect(0, NSMaxY([self bounds]) - 1, NSWidth([self bounds]), 1), NSCompositingOperationSourceOver);
 
 	int borderleft = 4;
 	int borderright = 12;
@@ -104,6 +93,50 @@
 
 @end
 
+// Draws a template image (an SF Symbol) in the given colour: the image only
+// serves as a mask that the colour is filled through.
+static void XeeDrawTintedImage(NSImage *image, NSRect rect, NSColor *color)
+{
+	NSGraphicsContext *context = [NSGraphicsContext currentContext];
+	CGImageRef mask = [image CGImageForProposedRect:&rect context:context hints:nil];
+	if (!mask)
+		return;
+	CGContextRef cgcontext = [context CGContext];
+	CGContextSaveGState(cgcontext);
+	CGContextClipToMask(cgcontext, NSRectToCGRect(rect), mask);
+	[color setFill];
+	NSRectFillUsingOperation(rect, NSCompositingOperationSourceOver);
+	CGContextRestoreGState(cgcontext);
+}
+
+// The status bar's own icons as SF Symbols. The old bitmaps are black glyphs
+// that vanish on a dark bar; symbols are drawn in the text colour instead.
+static NSImage *XeeStatusIconNamed(NSString *name)
+{
+	static NSDictionary<NSString *, NSString *> *symbols;
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{
+		symbols = [@{
+			@"zoom" : @"magnifyingglass",
+			@"size" : @"viewfinder",
+			@"filesize" : @"doc",
+			@"frames" : @"film",
+			@"message" : @"info.circle",
+			@"error" : @"exclamationmark.triangle",
+		} retain];
+	});
+
+	NSString *symbolname = symbols[name];
+	if (symbolname) {
+		NSImageSymbolConfiguration *configuration = [NSImageSymbolConfiguration configurationWithPointSize:11 weight:NSFontWeightRegular];
+		NSImage *symbol = [[NSImage imageWithSystemSymbolName:symbolname accessibilityDescription:nil]
+			imageWithSymbolConfiguration:configuration];
+		if (symbol)
+			return symbol;
+	}
+	return [NSImage imageNamed:name];
+}
+
 @implementation XeeStatusCell
 
 static NSDictionary *attributes;
@@ -156,18 +189,21 @@ static NSDictionary *attributes;
 	NSSize imagesize = [image size];
 	NSSize textsize = [title sizeWithAttributes:attributes];
 
-	// Fixed dark colours to match the bar's fixed light background, dimmer when
-	// the window is in the background, as macOS does for inactive windows.
+	// Text in the label colour, dimmer when the window is in the background, as
+	// macOS does for inactive windows.
 	BOOL active = [[view window] isMainWindow];
+	NSColor *textcolor = active ? [NSColor labelColor] : [NSColor secondaryLabelColor];
 	NSMutableDictionary *drawattributes = [[attributes mutableCopy] autorelease];
-	drawattributes[NSForegroundColorAttributeName] = [NSColor colorWithCalibratedWhite:active ? 0 : 0.4 alpha:1];
+	drawattributes[NSForegroundColorAttributeName] = textcolor;
 	CGFloat imagefraction = active ? 1 : 0.6;
 
 	if (image) {
-		[image drawAtPoint:NSMakePoint(frame.origin.x, frame.origin.y + (frame.size.height - imagesize.height) / 2)
-				  fromRect:NSZeroRect
-				 operation:NSCompositingOperationSourceOver
-				  fraction:imagefraction];
+		NSRect imagerect = NSMakeRect(frame.origin.x, frame.origin.y + (frame.size.height - imagesize.height) / 2,
+									  imagesize.width, imagesize.height);
+		if ([image isTemplate])
+			XeeDrawTintedImage(image, NSIntegralRect(imagerect), textcolor);
+		else
+			[image drawInRect:imagerect fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:imagefraction];
 		[title drawAtPoint:NSMakePoint(frame.origin.x + imagesize.width + spacing, frame.origin.y + (frame.size.height - textsize.height) / 2) withAttributes:drawattributes];
 	} else {
 		[title drawAtPoint:NSMakePoint(frame.origin.x, frame.origin.y + (frame.size.height - textsize.height) / 2) withAttributes:drawattributes];
@@ -176,7 +212,7 @@ static NSDictionary *attributes;
 
 + (XeeStatusCell *)statusWithImageNamed:(NSString *)name title:(NSString *)title
 {
-	return [[[XeeStatusCell alloc] initWithImage:[NSImage imageNamed:name] title:title] autorelease];
+	return [[[XeeStatusCell alloc] initWithImage:XeeStatusIconNamed(name) title:title] autorelease];
 }
 
 @end
