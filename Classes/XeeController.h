@@ -1,7 +1,6 @@
 #import <Cocoa/Cocoa.h>
 
 #import "XeeFSRef.h"
-#import "XeeDrawer.h"
 #import "XeeImageSource.h"
 
 typedef NS_ENUM(int, XeeDrawerMode) {
@@ -9,8 +8,6 @@ typedef NS_ENUM(int, XeeDrawerMode) {
 	XeeMoveMode = 1,
 	XeeCopyMode = 2
 };
-
-#define XeeDrawerEdgeWidth 6.0
 
 extern NSString *const XeeFrontImageDidChangeNotification;
 
@@ -51,7 +48,9 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 	IBOutlet NSWindow *window;
 	IBOutlet XeeView *imageview;
 	IBOutlet XeeStatusBar *statusbar;
-	IBOutlet XeeDrawer *drawer;
+	IBOutlet NSView *destinationpane; // the destination list, shown in the inspector pane
+	NSSplitViewController *splitcontroller;
+	NSSplitViewItem *destinationitem;
 	IBOutlet NSSegmentedControl *drawerseg;
 	IBOutlet XeeDestinationView *destinationtable;
 	IBOutlet NSButton *closebutton;
@@ -91,7 +90,6 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 - (XeeFullScreenWindow *)fullScreenWindow;
 - (XeeImageSource *)imageSource;
 - (XeeImage *)image;
-- (XeeDrawer *)drawer;
 - (XeeFSRef *)currentRef;
 - (NSString *)currentFilename;
 - (NSArray *)currentProperties;

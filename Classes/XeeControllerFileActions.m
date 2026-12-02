@@ -288,47 +288,43 @@
 	else
 		newseg = 1;
 
-	if ([drawer state] == XeeDrawerClosedState) {
-		[drawer openOnEdge:NSMaxXEdge];
-
-		NSRect frame = [window frame];
-		NSRect visible = [[window screen] visibleFrame];
-		float drawerwidth = [drawer contentSize].width + XeeDrawerEdgeWidth;
-
-		// See if the drawer fits on screen, and if not, move and resize to make it fit.
-		if (frame.origin.x + frame.size.width + drawerwidth > visible.origin.x + visible.size.width) {
-			frame.origin.x = visible.origin.x + visible.size.width - frame.size.width - drawerwidth;
-			if (frame.origin.x < visible.origin.x) {
-				frame.size.width += frame.origin.x;
-				frame.origin.x = 0;
-			}
-
-			[window setFrame:frame display:YES animate:YES];
-		}
-	} else {
-		if ([drawerseg selectedSegment] == newseg)
-			[closebutton performClick:nil];
+	// Copy or Move again with the list open in the same mode closes it.
+	if ([self isDestinationListOpen] && [drawerseg selectedSegment] == newseg) {
+		[self setDestinationListOpen:NO];
+		return;
 	}
 
 	[drawerseg setSelectedSegment:newseg];
 	[destinationtable switchMode:drawerseg];
+	[self setDestinationListOpen:YES];
 }
 
-- (void)drawerWillOpen:(NSNotification *)notification
+- (BOOL)isDestinationListOpen
 {
-	// The drawer lives in a child panel; the parent window keeps handling
-	// shortcuts through the responder chain set up below.
-	dispatch_async(dispatch_get_main_queue(), ^{
-		[[destinationtable window] makeKeyWindow];
-		[[destinationtable window] makeFirstResponder:destinationtable];
-	});
-	[imageview setNextKeyView:destinationtable];
-	[[drawer contentView] setNextResponder:window];
+	return destinationitem && ![destinationitem isCollapsed];
 }
 
-- (void)drawerDidClose:(NSNotification *)notification
+- (void)setDestinationListOpen:(BOOL)open
 {
-	[imageview setNextKeyView:nil];
+	if (!destinationitem || open == [self isDestinationListOpen])
+		return;
+
+	[[destinationitem animator] setCollapsed:!open];
+
+	// The list takes the keyboard while it is open, so the arrow keys and Return pick a
+	// destination; Tab goes back to the image.
+	if (open) {
+		[imageview setNextKeyView:destinationtable];
+		[window makeFirstResponder:destinationtable];
+	} else {
+		[imageview setNextKeyView:nil];
+		[window makeFirstResponder:imageview];
+	}
+}
+
+- (IBAction)closeDestinationList:(id)sender
+{
+	[self setDestinationListOpen:NO];
 }
 
 - (void)destinationListClick:(id)sender

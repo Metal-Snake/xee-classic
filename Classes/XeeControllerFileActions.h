@@ -40,7 +40,9 @@
 - (IBAction)moveToDestination9:(id)sender;
 - (IBAction)moveToDestination10:(id)sender;
 - (void)triggerDrawer:(XeeDrawerMode)mode;
-- (void)drawerDidClose:(NSNotification *)notification;
+- (BOOL)isDestinationListOpen;
+- (void)setDestinationListOpen:(BOOL)open;
+- (IBAction)closeDestinationList:(id)sender;
 - (void)destinationListClick:(id)sender;
 - (void)transferToDestination:(NSInteger)index mode:(XeeDrawerMode)mode;
 - (void)attemptToTransferCurrentImageTo:(NSString *)destination

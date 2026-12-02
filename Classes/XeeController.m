@@ -92,7 +92,8 @@ static NSMutableArray *controllers = nil;
 
 	[tasks release];
 
-	[drawer release];
+	[splitcontroller release];
+	[destinationitem release];
 	[renamepanel release];
 	[collisionpanel release];
 	[passwordpanel release];
@@ -133,7 +134,60 @@ static NSMutableArray *controllers = nil;
 
 	[self setStatusBarHidden:[[NSUserDefaults standardUserDefaults] boolForKey:XeeHideStatusBarKey]];
 
+	[self setupDestinationPane];
+
 	[self updateWindowPosition];
+}
+
+// The window's own content (image view and status bar) becomes the main pane of a split
+// view, and the destination list for copying and moving its inspector pane on the right,
+// collapsed until it is needed. Showing it widens the window instead of narrowing the
+// image; AppKit only takes the room from the image when the window cannot grow (at the
+// screen edge, in full screen).
+- (void)setupDestinationPane
+{
+	NSRect windowframe = [window frame];
+	NSView *content = [window contentView];
+
+	NSViewController *contentcontroller = [[[NSViewController alloc] init] autorelease];
+	NSViewController *destinationcontroller = [[[NSViewController alloc] init] autorelease];
+
+	splitcontroller = [[NSSplitViewController alloc] init];
+	[splitcontroller.view setFrame:[content frame]];
+
+	[window setContentView:[[[NSView alloc] initWithFrame:[content frame]] autorelease]];
+	[contentcontroller setView:content];
+	// The pane opens as wide as its view is; the xib's view is wider than the list needs.
+	// After the first resize by the user, the split view remembers the width (autosave).
+	[destinationpane setFrameSize:NSMakeSize(220, [destinationpane frame].size.height)];
+	[destinationcontroller setView:destinationpane];
+	// In an inspector pane, the automatic table style insets the columns, but the list
+	// places its cells from the row's edge (XeeDestinationView frameOfCellAtColumn:row:),
+	// which cut off the start of the names.
+	[destinationtable setStyle:NSTableViewStylePlain];
+
+	NSSplitViewItem *contentitem = [NSSplitViewItem splitViewItemWithViewController:contentcontroller];
+	contentitem.minimumThickness = 256;
+
+	destinationitem = [[NSSplitViewItem inspectorWithViewController:destinationcontroller] retain];
+	destinationitem.collapseBehavior = NSSplitViewItemCollapseBehaviorPreferResizingSplitViewWithFixedSiblings;
+	destinationitem.canCollapse = YES;
+	destinationitem.minimumThickness = 200;
+	destinationitem.maximumThickness = 400;
+	destinationitem.collapsed = YES;
+
+	[splitcontroller addSplitViewItem:contentitem];
+	[splitcontroller addSplitViewItem:destinationitem];
+	splitcontroller.splitView.autosaveName = @"XeeDestinationPane";
+
+	// Setting the content view controller sizes the window to the controller's view;
+	// keep the frame the window had.
+	[window setContentViewController:splitcontroller];
+
+	// The autosave name restores the pane's width, but also whether it was open; like the
+	// drawer before, every window starts with the list closed.
+	destinationitem.collapsed = YES;
+	[window setFrame:windowframe display:NO];
 }
 
 - (void)dismantle
@@ -378,10 +432,6 @@ static NSMutableArray *controllers = nil;
 	return fullscreenwindow;
 }
 
-- (XeeDrawer *)drawer
-{
-	return drawer;
-}
 
 - (XeeFSRef *)currentRef
 {
@@ -771,13 +821,11 @@ static NSMutableArray *controllers = nil;
 {
 	NSSize size = NSMakeSize(256, 128);
 
-	if ([drawer state] == XeeDrawerOpenState) {
-		NSInteger drawerheight = [destinationtable numberOfRows] * 19;
-		drawerheight += [drawer leadingOffset];
-		drawerheight += [drawer trailingOffset];
-		drawerheight += 19; // uh-huh, right...
-		if (size.height < drawerheight) {
-			size.height = drawerheight;
+	// Keep the destination list usable: its rows plus the header with the buttons.
+	if ([self isDestinationListOpen]) {
+		NSInteger listheight = [destinationtable numberOfRows] * 19 + 40;
+		if (size.height < listheight) {
+			size.height = listheight;
 		}
 	}
 	return size;
@@ -785,10 +833,9 @@ static NSMutableArray *controllers = nil;
 
 - (NSRect)availableScreenSpace
 {
-	NSRect rect = [[window screen] visibleFrame];
-	if ([drawer state] == XeeDrawerOpenState)
-		rect.size.width -= [drawer contentSize].width + XeeDrawerEdgeWidth;
-	return rect;
+	// The destination pane is part of the window, so it counts as window border when the
+	// window is sized to the image (see setImageSize:resetFocus:).
+	return [[window screen] visibleFrame];
 }
 
 - (void)displayErrorMessage:(NSString *)title text:(NSString *)text
@@ -1252,7 +1299,7 @@ static NSMutableArray *controllers = nil;
 	} else {
 		[drawerseg setEnabled:NO forSegment:0];
 		[drawerseg setEnabled:NO forSegment:1];
-		[drawer close];
+		[self setDestinationListOpen:NO];
 	}
 }
 
@@ -1331,8 +1378,6 @@ static NSMutableArray *controllers = nil;
 
 - (IBAction)cancel:(id)sender
 {
-	NSInteger state = [drawer state];
-
 	if ([self isCropping]) {
 		[imageview setTool:movetool];
 	} else if (fullscreenwindow) {
@@ -1343,8 +1388,8 @@ static NSMutableArray *controllers = nil;
 		}
 	} else if ([[maindelegate propertiesController] closeIfOpen]) {
 		return;
-	} else if (state == XeeDrawerOpenState) {
-		[closebutton performClick:nil];
+	} else if ([self isDestinationListOpen]) {
+		[self setDestinationListOpen:NO];
 	} else {
 		[[[NSApplication sharedApplication] keyWindow] performClose:nil];
 	}

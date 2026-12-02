@@ -26,25 +26,6 @@
     [sampletestfiles.com](https://www.sampletestfiles.com/formats/gif/) (CC0, up to 568
     frames; download once, their terms ask not to fetch at test time).
 
-- Replace XeeDrawer (the Copy/Move destination list, a child panel stuck to the right
-  edge of the window) with an inspector pane: `NSSplitViewController` with
-  `NSSplitViewItem inspectorWithViewController:` (macOS 11, so no change of the
-  deployment target is needed). XeeDrawer looks odd in full screen, where it floats
-  beside the image.
-  - Window size: set `collapseBehavior` to
-    `NSSplitViewItemCollapseBehaviorPreferResizingSplitViewWithFixedSiblings`; the
-    window then grows and shrinks with the pane and the image keeps its size, as with
-    the drawer. AppKit breaks this only to keep the window on screen and in full screen,
-    where the pane takes room from the image or overlays it, as in Preview or Finder.
-  - Gains: native look (Liquid Glass on macOS 26), animation, toggle menu item and
-    toolbar button, resizable and remembered width; XeeDrawer (~190 lines of window
-    juggling) goes away.
-  - Work: put the image view into the split view (BrowserWindow.xib, Auto Layout, which
-    the split view controller needs); rework the window size code that accounts for the
-    drawer (`XeeController.m`, around lines 774 and 789).
-  - Research first: how full screen is built - Xee moves the image view into a window of
-    its own (`fullscreenwindow` in `XeeController.m`), which has to fit the split view.
-
 - Colour management: Xee ignores ICC profiles and gamma in PNG and JPEG, and converts
   CMYK roughly by itself. Showing still images through ImageIO, or applying the embedded
   profile when drawing, would fix that; libjpeg-turbo stays for the lossless JPEG

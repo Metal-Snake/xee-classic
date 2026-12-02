@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The list of destinations for Copy File and Move File is a pane on the right side of
+  the window instead of a drawer. The window grows by the pane's width, so the picture
+  keeps its size; the pane can be resized, and it fits into full screen.
 - EXIF metadata in the Image Info panel is read by macOS (ImageIO) instead of exiftags
   from 2007. It now shows the lens model, time zones and other fields that cameras have
   written since 2010, GPS position, altitude and direction in a readable form, and
