@@ -62,9 +62,11 @@ static NSString *XeeGenericString(id value)
 	return nil;
 }
 
+// Labels and values are translated in EXIF.strings, a table of their own, since many of
+// them are short common words ("Normal", "Auto") that mean other things elsewhere.
 static NSString *XeeLocalized(NSString *text)
 {
-	return [[NSBundle mainBundle] localizedStringForKey:text value:text table:nil];
+	return [[NSBundle mainBundle] localizedStringForKey:text value:text table:@"EXIF"];
 }
 
 // The name for a numeric code, or the number itself for codes not in the table.

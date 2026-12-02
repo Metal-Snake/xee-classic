@@ -65,6 +65,42 @@
 	return properties;
 }
 
+// The app shows EXIF labels and values in the language it runs in (EXIF.strings). The
+// expectations are written in English; this translates a "label: value" line the way
+// XeeEXIFProperties.m does: the label, and the value or each of its comma-separated
+// parts, a trailing unit ("180 dpi") or a part in parentheses ("(true north)").
++ (NSString *)localized:(NSString *)text
+{
+	return [[NSBundle mainBundle] localizedStringForKey:text value:text table:@"EXIF"];
+}
+
++ (NSString *)localizedLine:(NSString *)line
+{
+	NSRange separator = [line rangeOfString:@": "];
+	if (separator.location == NSNotFound)
+		return line;
+	NSString *label = [line substringToIndex:separator.location];
+	NSString *value = [line substringFromIndex:NSMaxRange(separator)];
+	// Maker note fields ("Canon: Continuous Drive") keep ImageIO's names.
+	if ([value rangeOfString:@": "].location != NSNotFound)
+		return line;
+
+	NSMutableArray *parts = [NSMutableArray array];
+	for (NSString *part in [value componentsSeparatedByString:@", "]) {
+		NSString *translated = [self localized:part];
+		NSRange space = [part rangeOfString:@" " options:NSBackwardsSearch];
+		NSRange parenthesis = [part rangeOfString:@" ("];
+		if ([translated isEqualToString:part] && parenthesis.location != NSNotFound && [part hasSuffix:@")"]) {
+			NSString *inner = [part substringWithRange:NSMakeRange(NSMaxRange(parenthesis), [part length] - NSMaxRange(parenthesis) - 1)];
+			translated = [NSString stringWithFormat:@"%@ (%@)", [part substringToIndex:parenthesis.location], [self localized:inner]];
+		} else if ([translated isEqualToString:part] && space.location != NSNotFound) {
+			translated = [NSString stringWithFormat:@"%@ %@", [part substringToIndex:space.location], [self localized:[part substringFromIndex:NSMaxRange(space)]]];
+		}
+		[parts addObject:translated];
+	}
+	return [NSString stringWithFormat:@"%@: %@", [self localized:label], [parts componentsJoinedByString:@", "]];
+}
+
 // All labels and values the parser offers for the properties panel, as "label: value".
 + (NSArray<NSString *> *)shownLinesOf:(XeeEXIFParser *)parser
 {
@@ -181,8 +217,10 @@
 		NSString *path = [[[[self class] testDirectory] stringByAppendingPathComponent:@"exif"] stringByAppendingPathComponent:name];
 		XeeEXIFParser *parser = [[[XeeEXIFParser alloc] initWithData:[[self class] exifDataOf:path]] autorelease];
 		NSArray *lines = [[self class] shownLinesOf:parser];
-		for (NSString *line in expected[name])
-			XCTAssertTrue([lines containsObject:line], @"%@: missing \"%@\"", name, line);
+		for (NSString *line in expected[name]) {
+			NSString *shown = [[self class] localizedLine:line];
+			XCTAssertTrue([lines containsObject:shown], @"%@: missing \"%@\"", name, shown);
+		}
 	}
 
 	// Every camera file gives the three groups, and no label twice.
