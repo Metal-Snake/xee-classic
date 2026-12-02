@@ -5,7 +5,7 @@ specified." - http://wakaba.c3.cx/s/apps/xee.html, 2010).
 The changes made in Xee Classic are covered by the MIT License below.
 
 Xee Classic contains code by other authors under their own licences: libjpeg-turbo,
-libpng, giflib, exiftags, KFTypeSelectTableView, XADMaster and UniversalDetector. Their
+libpng, giflib, KFTypeSelectTableView, XADMaster and UniversalDetector. Their
 licence texts are in Licenses/THIRD-PARTY-LICENSES.md and Licenses/LGPL-2.1.txt.
 
 -------------------------------------------------------------------------------

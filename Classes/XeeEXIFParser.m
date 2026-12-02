@@ -1,6 +1,55 @@
 #import "XeeEXIFParser.h"
 #import "XeeProperties.h"
 
+// TIFF field types (TIFF 6.0, section 2), as used in EXIF.
+enum {
+	XeeTIFFByte = 1,
+	XeeTIFFASCII = 2,
+	XeeTIFFShort = 3,
+	XeeTIFFLong = 4,
+	XeeTIFFRational = 5,
+	XeeTIFFSignedByte = 6,
+	XeeTIFFUndefined = 7,
+	XeeTIFFSignedShort = 8,
+	XeeTIFFSignedLong = 9,
+	XeeTIFFSignedRational = 10,
+	XeeTIFFFloat = 11,
+	XeeTIFFDouble = 12,
+	XeeTIFFIFD = 13,
+};
+
+// Tags that point to further IFDs.
+enum {
+	XeeEXIFIFDPointerTag = 0x8769,
+	XeeGPSIFDPointerTag = 0x8825,
+	XeeInteroperabilityIFDPointerTag = 0xa005,
+};
+
+static size_t XeeTIFFTypeSize(uint16_t type)
+{
+	switch (type) {
+		case XeeTIFFByte:
+		case XeeTIFFASCII:
+		case XeeTIFFSignedByte:
+		case XeeTIFFUndefined:
+			return 1;
+		case XeeTIFFShort:
+		case XeeTIFFSignedShort:
+			return 2;
+		case XeeTIFFLong:
+		case XeeTIFFSignedLong:
+		case XeeTIFFFloat:
+		case XeeTIFFIFD:
+			return 4;
+		case XeeTIFFRational:
+		case XeeTIFFSignedRational:
+		case XeeTIFFDouble:
+			return 8;
+		default:
+			return 0;
+	}
+}
+
 @implementation XeeEXIFParser
 
 - (id)initWithBuffer:(const uint8_t *)exifdata length:(int)len
@@ -8,290 +57,295 @@
 	return [self initWithBuffer:(uint8_t *)exifdata length:len mutable:NO];
 }
 
-- (id)initWithBuffer:(uint8_t *)exifdata length:(int)len mutable:(BOOL) mutable
+- (id)initWithBuffer:(uint8_t *)exifdata length:(int)len mutable:(BOOL)isMutable
 {
 	if (self = [super init]) {
-		if (mutable) {
-			data = exifdata;
+		if (!exifdata || len < 8) {
+			[self release];
+			return nil;
+		}
+
+		if (isMutable) {
+			// Changes go straight into the caller's buffer, which must outlive the parser.
+			bytes = exifdata;
 		} else {
-			data = NULL;
+			dataobj = [[NSData alloc] initWithBytes:exifdata length:len];
+			bytes = (uint8_t *)[dataobj bytes];
 		}
+		length = len;
+		writable = isMutable;
 
-		dataobj = nil;
-
-		exiftags = exifparse(exifdata, len);
-		if (exiftags) {
-			return self;
+		// The TIFF header: byte order, the number 42, and the offset of IFD0.
+		if (bytes[0] == 'I' && bytes[1] == 'I')
+			bigendian = NO;
+		else if (bytes[0] == 'M' && bytes[1] == 'M')
+			bigendian = YES;
+		else {
+			[self release];
+			return nil;
 		}
-		[self release];
+		if ([self uint16At:2] != 42 || [self uint32At:4] < 8 || [self uint32At:4] >= length) {
+			[self release];
+			return nil;
+		}
 	}
-	return nil;
+	return self;
 }
 
 - (id)initWithData:(NSData *)dataobject
 {
-	dataobject = [dataobject copy];
-	if (self = [self initWithBuffer:(void *)[dataobject bytes] length:(int)[dataobject length] mutable:NO]) {
-		dataobj = [dataobject retain];
-	}
-	[dataobject release];
-	return self;
+	return [self initWithBuffer:[dataobject bytes] length:(int)MIN([dataobject length], (NSUInteger)INT_MAX)];
 }
 
 - (void)dealloc
 {
-	exiffree(exiftags);
 	[dataobj release];
 	[super dealloc];
 }
 
+#pragma mark Reading the TIFF structure
+
+// These read at an offset the caller has checked against the length.
+
+- (uint16_t)uint16At:(size_t)offset
+{
+	return bigendian ? XeeBEUInt16(bytes + offset) : XeeLEUInt16(bytes + offset);
+}
+
+- (uint32_t)uint32At:(size_t)offset
+{
+	return bigendian ? XeeBEUInt32(bytes + offset) : XeeLEUInt32(bytes + offset);
+}
+
+// The number of 12-byte entries of the IFD at an offset that lie inside the buffer.
+- (size_t)entryCountOfIFDAt:(size_t)ifd
+{
+	if (ifd < 8 || ifd + 2 > length)
+		return 0;
+	size_t count = [self uint16At:ifd];
+	size_t available = (length - ifd - 2) / 12;
+	return MIN(count, available);
+}
+
+// The offset of the entry for a tag in the IFD at an offset, or 0.
+- (size_t)entryForTag:(uint16_t)tag inIFDAt:(size_t)ifd
+{
+	size_t count = [self entryCountOfIFDAt:ifd];
+	for (size_t i = 0; i < count; i++) {
+		size_t entry = ifd + 2 + i * 12;
+		if ([self uint16At:entry] == tag)
+			return entry;
+	}
+	return 0;
+}
+
+// The offset of the IFD a pointer tag in an IFD refers to, or 0.
+- (size_t)IFDPointedToByTag:(uint16_t)tag inIFDAt:(size_t)ifd
+{
+	size_t entry = [self entryForTag:tag inIFDAt:ifd];
+	if (!entry)
+		return 0;
+	uint16_t type = [self uint16At:entry + 2];
+	if (type != XeeTIFFLong && type != XeeTIFFIFD)
+		return 0;
+	size_t pointed = [self uint32At:entry + 8];
+	return pointed < length ? pointed : 0;
+}
+
+// The IFD that follows another one in the chain: IFD1 (the thumbnail) after IFD0.
+- (size_t)IFDAfterIFDAt:(size_t)ifd
+{
+	if (ifd < 8 || ifd + 2 > length)
+		return 0;
+	size_t link = ifd + 2 + (size_t)[self uint16At:ifd] * 12;
+	if (link + 4 > length)
+		return 0;
+	size_t next = [self uint32At:link];
+	return next < length ? next : 0;
+}
+
+// The entry for a tag, searched in IFD0, the EXIF, GPS and interoperability IFDs, and
+// IFD1, or 0. Broken pointers that loop are harmless: every IFD is searched once.
+- (size_t)entryForTag:(uint16_t)tag
+{
+	size_t ifd0 = [self uint32At:4];
+	size_t exif = [self IFDPointedToByTag:XeeEXIFIFDPointerTag inIFDAt:ifd0];
+	size_t gps = [self IFDPointedToByTag:XeeGPSIFDPointerTag inIFDAt:ifd0];
+	size_t interoperability = exif ? [self IFDPointedToByTag:XeeInteroperabilityIFDPointerTag inIFDAt:exif] : 0;
+	size_t ifd1 = [self IFDAfterIFDAt:ifd0];
+
+	size_t ifds[] = {ifd0, exif, gps, interoperability, ifd1};
+	for (int i = 0; i < 5; i++) {
+		if (!ifds[i])
+			continue;
+		size_t entry = [self entryForTag:tag inIFDAt:ifds[i]];
+		if (entry)
+			return entry;
+	}
+	return 0;
+}
+
+// The offset of the first value of an entry, or 0 when it lies outside the buffer.
+// Values of up to four bytes in all are stored in the entry itself.
+- (size_t)firstValueOfEntry:(size_t)entry type:(uint16_t *)type
+{
+	*type = [self uint16At:entry + 2];
+	uint64_t count = [self uint32At:entry + 4];
+	uint64_t size = XeeTIFFTypeSize(*type);
+	if (!size || !count)
+		return 0;
+	size_t offset = size * count <= 4 ? entry + 8 : [self uint32At:entry + 8];
+	if (offset < 8 || (uint64_t)offset + size > length)
+		return 0;
+	return offset;
+}
+
+#pragma mark Tag values
+
 - (NSString *)stringForTag:(XeeEXIFTag)tag set:(XeeEXIFTagSet)set
 {
-	struct exifprop *prop = [self exifPropForTag:tag set:set];
-	if (!prop)
+	size_t entry = [self entryForTag:tag];
+	if (!entry)
+		return nil;
+	uint16_t type;
+	size_t offset = [self firstValueOfEntry:entry type:&type];
+	if (!offset)
 		return nil;
 
-	if (prop->str) {
-		return [NSString stringWithCString:prop->str encoding:NSISOLatin1StringEncoding];
-	} else {
-		return [NSString stringWithFormat:@"%d", prop->value];
+	if (type == XeeTIFFASCII) {
+		size_t count = MIN((size_t)[self uint32At:entry + 4], length - offset);
+		size_t end = offset;
+		while (end < offset + count && bytes[end])
+			end++;
+		NSString *string = [[[NSString alloc] initWithBytes:bytes + offset length:end - offset encoding:NSUTF8StringEncoding] autorelease];
+		if (!string)
+			string = [[[NSString alloc] initWithBytes:bytes + offset length:end - offset encoding:NSISOLatin1StringEncoding] autorelease];
+		return string;
 	}
+	return [NSString stringWithFormat:@"%d", [self integerForTag:tag set:set]];
 }
 
 - (int)integerForTag:(XeeEXIFTag)tag set:(XeeEXIFTagSet)set
 {
-	struct exifprop *prop = [self exifPropForTag:tag set:set];
-	if (!prop)
+	size_t entry = [self entryForTag:tag];
+	if (!entry)
+		return 0;
+	uint16_t type;
+	size_t offset = [self firstValueOfEntry:entry type:&type];
+	if (!offset)
 		return 0;
 
-	return prop->value;
+	switch (type) {
+		case XeeTIFFByte:
+		case XeeTIFFUndefined:
+			return bytes[offset];
+		case XeeTIFFSignedByte:
+			return (int8_t)bytes[offset];
+		case XeeTIFFShort:
+			return [self uint16At:offset];
+		case XeeTIFFSignedShort:
+			return (int16_t)[self uint16At:offset];
+		case XeeTIFFLong:
+		case XeeTIFFSignedLong:
+		case XeeTIFFIFD:
+			return (int)[self uint32At:offset];
+		default:
+			return 0;
+	}
 }
 
 - (XeeRational)rationalForTag:(XeeEXIFTag)tag set:(XeeEXIFTagSet)set
 {
-	struct exifprop *prop = [self exifPropForTag:tag set:set];
-	if (!prop)
+	size_t entry = [self entryForTag:tag];
+	if (!entry)
 		return XeeZeroRational;
+	uint16_t type;
+	size_t offset = [self firstValueOfEntry:entry type:&type];
+	if (!offset || (type != XeeTIFFRational && type != XeeTIFFSignedRational))
+		return XeeZeroRational;
+	return XeeMakeRational((int)[self uint32At:offset], (int)[self uint32At:offset + 4]);
+}
 
-	if (exiftags->md.order == BIG) {
-		return XeeMakeRational(XeeBEInt32(prop->valueptr), XeeBEInt32(prop->valueptr + 4));
-	} else {
-		return XeeMakeRational(XeeLEInt32(prop->valueptr), XeeLEInt32(prop->valueptr + 4));
+#pragma mark Changing values in place
+
+- (void)setUInt16:(uint16_t)value at:(size_t)offset
+{
+	if (bigendian)
+		XeeSetBEUInt16(bytes + offset, value);
+	else
+		XeeSetLEInt16(bytes + offset, (int16_t)value);
+}
+
+- (void)setUInt32:(uint32_t)value at:(size_t)offset
+{
+	if (bigendian)
+		XeeSetBEUInt32(bytes + offset, value);
+	else
+		XeeSetLEInt32(bytes + offset, (int32_t)value);
+}
+
+// Writes an integer in the type the tag already has, so a SHORT stays a SHORT.
+- (BOOL)setInteger:(int32_t)value forTag:(XeeEXIFTag)tag
+{
+	if (!writable)
+		return NO;
+	size_t entry = [self entryForTag:tag];
+	if (!entry)
+		return NO;
+	uint16_t type;
+	size_t offset = [self firstValueOfEntry:entry type:&type];
+	if (!offset)
+		return NO;
+
+	switch (type) {
+		case XeeTIFFByte:
+		case XeeTIFFSignedByte:
+			bytes[offset] = (uint8_t)value;
+			return YES;
+		case XeeTIFFShort:
+		case XeeTIFFSignedShort:
+			[self setUInt16:(uint16_t)value at:offset];
+			return YES;
+		case XeeTIFFLong:
+		case XeeTIFFSignedLong:
+			[self setUInt32:(uint32_t)value at:offset];
+			return YES;
+		default:
+			return NO;
 	}
 }
 
 - (BOOL)setShort:(int16_t)val forTag:(XeeEXIFTag)tag set:(XeeEXIFTagSet)set
 {
-	if (!data)
-		return NO;
-	struct exifprop *prop = [self exifPropForTag:tag set:set];
-	if (!prop)
-		return NO;
-
-	if (exiftags->md.order == BIG) {
-		XeeSetBEInt16(prop->valueptr, val);
-	} else {
-		XeeSetLEInt16(prop->valueptr, val);
-	}
-
-	return YES;
+	return [self setInteger:val forTag:tag];
 }
 
 - (BOOL)setLong:(int32_t)val forTag:(XeeEXIFTag)tag set:(XeeEXIFTagSet)set
 {
-	if (!data)
-		return NO;
-	struct exifprop *prop = [self exifPropForTag:tag set:set];
-	if (!prop)
-		return NO;
-
-	if (exiftags->md.order == BIG) {
-		XeeSetBEInt32(prop->valueptr, val);
-	} else {
-		XeeSetLEInt32(prop->valueptr, val);
-	}
-
-	return YES;
+	return [self setInteger:val forTag:tag];
 }
 
 - (BOOL)setRational:(XeeRational)val forTag:(XeeEXIFTag)tag set:(XeeEXIFTagSet)set
 {
-	if (!data)
+	if (!writable)
 		return NO;
-	struct exifprop *prop = [self exifPropForTag:tag set:set];
-	if (!prop)
+	size_t entry = [self entryForTag:tag];
+	if (!entry)
 		return NO;
-
-	if (exiftags->md.order == BIG) {
-		XeeSetBEInt32(prop->valueptr, XeeRationalNumerator(val));
-		XeeSetBEInt32(prop->valueptr + 4, XeeRationalDenominator(val));
-	} else {
-		XeeSetLEInt32(prop->valueptr, XeeRationalNumerator(val));
-		XeeSetLEInt32(prop->valueptr + 4, XeeRationalDenominator(val));
-	}
-
+	uint16_t type;
+	size_t offset = [self firstValueOfEntry:entry type:&type];
+	if (!offset || (type != XeeTIFFRational && type != XeeTIFFSignedRational))
+		return NO;
+	[self setUInt32:(uint32_t)XeeRationalNumerator(val) at:offset];
+	[self setUInt32:(uint32_t)XeeRationalDenominator(val) at:offset + 4];
 	return YES;
 }
 
-- (struct exifprop *)exifPropForTag:(XeeEXIFTag)tag set:(XeeEXIFTagSet)set
-{
-	struct exiftag *tagset;
-	switch (set) {
-		case XeeStandardTagSet:
-			tagset = tags;
-			break;
-		default:
-			return NULL;
-	}
-
-	for (struct exifprop *prop = exiftags->props; prop; prop = prop->next)
-		if (prop->tagset == tagset && prop->tag == tag)
-			return prop;
-
-	return NULL;
-}
+#pragma mark Properties panel
 
 - (NSArray<XeePropertyItem *> *)propertyArray
 {
-	NSMutableArray<XeePropertyItem *> *array = [NSMutableArray array];
-	NSMutableArray *cameraprops = [NSMutableArray array];
-	NSMutableArray *imageprops = [NSMutableArray array];
-	NSMutableArray *otherprops = [NSMutableArray array];
-
-	for (struct exifprop *prop = exiftags->props; prop; prop = prop->next) {
-		NSMutableArray *props;
-		switch (prop->lvl) {
-			case ED_CAM:
-			case ED_PAS:
-				props = cameraprops;
-				break;
-			case ED_IMG:
-				props = imageprops;
-				break;
-			case ED_VRB:
-			case ED_OVR:
-			case ED_BAD:
-				props = otherprops;
-				break;
-			default:
-				props = nil;
-				break;
-		}
-
-		// Could use some localizing, maybe?
-		id value;
-		if (prop->str) {
-			value = [NSString stringWithCString:prop->str encoding:NSISOLatin1StringEncoding];
-		} else {
-			value = @(prop->value);
-		}
-
-		NSString *label = [NSString stringWithCString:prop->descr ? prop->descr : prop->name encoding:NSISOLatin1StringEncoding];
-
-		[props addObject:[XeePropertyItem itemWithLabel:label value:value]];
-	}
-
-	if ([cameraprops count]) {
-		[array addObject:[XeePropertyItem itemWithLabel:
-											  NSLocalizedString(@"EXIF camera properties", @"EXIF camera properties section title")
-												  value:cameraprops
-											 identifier:@"exif.camera"]];
-	}
-
-	if ([imageprops count]) {
-		[array addObject:[XeePropertyItem itemWithLabel:
-											  NSLocalizedString(@"EXIF image properties", @"EXIF image properties section title")
-												  value:imageprops
-											 identifier:@"exif.image"]];
-	}
-
-	if ([otherprops count]) {
-		[array addObject:[XeePropertyItem itemWithLabel:
-											  NSLocalizedString(@"EXIF other properties", @"EXIF other properties section title")
-												  value:otherprops
-											 identifier:@"exif.other"]];
-	}
-
-	return array;
+	return XeeEXIFPropertyItems(bytes, length);
 }
-
-/*EXIF camera properties
-Equipment Make	Canon
-Camera Model	Canon DIGITAL IXUS 800 IS
-Maximum Lens Aperture	f/2.8
-Sensing Method	One-Chip Color Area
-Lens Size	5.80 - 23.20 mm
-Firmware Version	Firmware Version 1.00
-
-EXIF image properties
-Image Orientation	Left-Hand, Bottom
-Horizontal Resolution	180 dpi
-Vertical Resolution	180 dpi
-Image Created	2007:10:27 23:22:13
-Exposure Time	0.3 sec
-F-Number	f/2.8
-Lens Aperture	f/2.8
-Exposure Bias	0 EV
-Flash	No Flash, Compulsory
-Focal Length	5.80 mm
-Color Space Information	sRGB
-Image Width	2816
-Image Height	2112
-Rendering	Normal
-Exposure Mode	Auto
-Scene Capture Type	Standard
-Focus Type	Auto
-Metering Mode	Evaluative
-Sharpness	Normal
-Saturation	Normal
-Contrast	Normal
-Shooting Mode	Manual
-Image Size	Large
-Focus Mode	Single
-Drive Mode	Single
-Flash Mode	Off
-Compression Setting	Fine
-Macro Mode	Normal
-Subject Distance	1.880 m
-White Balance	Auto
-Exposure Compensation	3
-Sensor ISO Speed	160
-Image Number	100-1206
-
-EXIF other properties
-Resolution Unit	i
-Chrominance Comp Positioning	Centered
-Exif IFD Pointer	196
-Compression Scheme	JPEG Compression (Thumbnail)
-Horizontal Resolution	180 dpi
-Vertical Resolution	180 dpi
-Resolution Unit	i
-Offset to JPEG SOI	5108
-Bytes of JPEG Data	5870
-Exif Version	2.20
-Image Generated	2007:10:27 23:22:13
-Image Digitized	2007:10:27 23:22:13
-Meaning of Each Comp	Unknown
-Image Compression Mode	3
-Shutter Speed	1/3 sec
-Metering Mode	Pattern
-Focal Plane Horiz Resolution	12515 dpi
-Focal Plane Vert Resolution	12497 dpi
-Focal Plane Res Unit	i
-File Source	Digital Still Camera
-White Balance	Auto
-Digital Zoom Ratio	1
-Base Zoom Resolution	2816
-Zoomed Resolution	2816
-Exposure Mode	Easy Shooting
-ISO Speed Rating	Unknown
-Digital Zoom	None
-Self-Timer Length	0 sec
-Canon Tag1 Length	92
-Flash Bias	0.00 EV
-Sequence Number	0
-Canon Tag4 Length	68
-Image Type	IMG:DIGITAL IXUS 800 IS JPEG
-Owner Name	*/
 
 @end

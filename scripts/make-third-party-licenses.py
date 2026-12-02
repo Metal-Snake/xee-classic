@@ -43,9 +43,6 @@ sections = [
      + fenced(read('Vendor/libjpeg-turbo/LICENSE.md')) + '\n\n' + fenced(ijg_legal_issues())),
     ('libpng', 'Reads PNG images.', fenced(read('Vendor/libpng/LICENSE'))),
     ('giflib', 'Reads GIF images.', fenced(read('Vendor/giflib/COPYING'))),
-    ('exiftags', 'Reads EXIF metadata.',
-     'This product includes software developed by Eric M. Johnston.\n\n'
-     + fenced(comment_block('Vendor/exiftags/exif.c', 1, 31))),
     ('KFTypeSelectTableView', 'Keyboard navigation in lists.',
      fenced(comment_block('External Sources/KFTypeSelectTableView.h', 12, 40))),
     ('XADMaster', 'Opens images inside archives. Licensed under the GNU Lesser General Public '

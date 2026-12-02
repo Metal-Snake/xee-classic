@@ -15,8 +15,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A licence: the changes of Xee Classic are under the MIT License; the original Xee by
   Dag Ågren stays in the public domain.
 
+### Changed
+
+- EXIF metadata in the Image Info panel is read by macOS (ImageIO) instead of exiftags
+  from 2007. It now shows the lens model, time zones and other fields that cameras have
+  written since 2010, GPS position, altitude and direction in a readable form, and
+  clearer values (for example "1/250 s", "f/1.8", "Did not fire, forced off").
+
 ### Fixed
 
+- EXIF data that is broken or cut short could crash Xee Classic.
+- Saving a JPEG losslessly after turning it wrote orientation 0 instead of 1 when the
+  EXIF data is big-endian, as from iPhones and macOS, and never swapped the focal plane
+  resolution of turned images.
 - CMYK JPEGs with an Adobe marker but no YCCK conversion, as written by many programs
   including macOS itself, were shown as a negative.
 - Animated GIFs: areas that a frame clears when it ends ("restore to background") become
@@ -33,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- exiftags, a parser for EXIF metadata last updated in 2007, is gone.
 - JPEG files are read with libjpeg-turbo 3.2.1 instead of IJG libjpeg 9b from 2016.
   libjpeg-turbo is tested continuously against broken and malicious files and fixes
   security problems quickly. It also opens JPEGs faster, using the vector units of

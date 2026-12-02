@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CA6CF210CC8CEC8744EB7CDE /* XeeEXIFProperties.m in Sources */ = {isa = PBXBuildFile; fileRef = 13E23DEFACE68B5E9DBE5E18 /* XeeEXIFProperties.m */; };
+		6A22C2DBF7FC92F7AF8B551D /* XeeEXIFParserTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C692CB752AFBA9DB1ABB53AF /* XeeEXIFParserTests.m */; };
 		7D081AC096DC9996EE6024AC /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 0ABB760E8FD3194B3E9D1815 /* LICENSE */; };
 		5F914F2C8085D05CCEC452AE /* THIRD-PARTY-LICENSES.md in Resources */ = {isa = PBXBuildFile; fileRef = 00773E9F3A3BD9A2DF73A122 /* THIRD-PARTY-LICENSES.md */; };
 		5715EAB92E3C6FAE35642D15 /* LGPL-2.1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 052E01327A04E2C5A20382AB /* LGPL-2.1.txt */; };
@@ -122,26 +124,6 @@
 		5571AAA91E70A3DF00697829 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5571AAA81E70A3DF00697829 /* Security.framework */; };
 		5571AAB31E70AE9200697829 /* Icons.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5571AAB21E70AE9200697829 /* Icons.xcassets */; };
 		557CBAC01E8AC3D4008A96AE /* XeeCoroutineTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 557CBABF1E8AC3D4008A96AE /* XeeCoroutineTests.m */; };
-		558A1EE41E70E63300C41ADA /* asahi.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF1420F0B094080003A8D57 /* asahi.c */; };
-		558A1EE51E70E63300C41ADA /* canon.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142100B094080003A8D57 /* canon.c */; };
-		558A1EE61E70E63300C41ADA /* casio.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142110B094080003A8D57 /* casio.c */; };
-		558A1EE71E70E63300C41ADA /* exif.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142120B094080003A8D57 /* exif.c */; };
-		558A1EE81E70E63300C41ADA /* exifgps.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142140B094080003A8D57 /* exifgps.c */; };
-		558A1EE91E70E63300C41ADA /* exifutil.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF1423D0B0940DC003A8D57 /* exifutil.c */; };
-		558A1EEA1E70E63300C41ADA /* fuji.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142170B094080003A8D57 /* fuji.c */; };
-		558A1EEB1E70E63300C41ADA /* leica.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF1421B0B094080003A8D57 /* leica.c */; };
-		558A1EEC1E70E63300C41ADA /* makers.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF1421C0B094080003A8D57 /* makers.c */; };
-		558A1EED1E70E63300C41ADA /* minolta.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF1421F0B094080003A8D57 /* minolta.c */; };
-		558A1EEE1E70E63300C41ADA /* nikon.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142200B094080003A8D57 /* nikon.c */; };
-		558A1EEF1E70E63300C41ADA /* olympus.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142210B094080003A8D57 /* olympus.c */; };
-		558A1EF01E70E63300C41ADA /* panasonic.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142220B094080003A8D57 /* panasonic.c */; };
-		558A1EF11E70E63300C41ADA /* sanyo.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142230B094080003A8D57 /* sanyo.c */; };
-		558A1EF21E70E63300C41ADA /* sigma.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142240B094080003A8D57 /* sigma.c */; };
-		558A1EF31E70E63300C41ADA /* tagdefs.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BF142250B094080003A8D57 /* tagdefs.c */; };
-		558A1EF41E70E63B00C41ADA /* exif.h in Headers */ = {isa = PBXBuildFile; fileRef = 1BF142130B094080003A8D57 /* exif.h */; };
-		558A1EF51E70E63B00C41ADA /* exifint.h in Headers */ = {isa = PBXBuildFile; fileRef = 1BF142150B094080003A8D57 /* exifint.h */; };
-		558A1EF61E70E63B00C41ADA /* makers.h in Headers */ = {isa = PBXBuildFile; fileRef = 1BF1421D0B094080003A8D57 /* makers.h */; };
-		558A1EF91E70E66900C41ADA /* libexiftags.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 558A1EE01E70E62100C41ADA /* libexiftags.a */; };
 		558A1F3B1E70E6CA00C41ADA /* libjpeg-turbo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 558A1EFE1E70E67F00C41ADA /* libjpeg-turbo.a */; };
 		558A1F461E70E6E300C41ADA /* png.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C10F08E22FB500859EE2 /* png.c */; };
 		558A1F471E70E6E300C41ADA /* pngerror.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C11208E22FB500859EE2 /* pngerror.c */; };
@@ -182,13 +164,6 @@
 			remoteGlobalIDString = 8D15AC270486D014006FF6A4;
 			remoteInfo = Xee;
 		};
-		558A1EF71E70E66200C41ADA /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 558A1EDF1E70E62100C41ADA;
-			remoteInfo = exiftags;
-		};
 		558A1F581E70E6F500C41ADA /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
@@ -221,6 +196,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		13E23DEFACE68B5E9DBE5E18 /* XeeEXIFProperties.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeEXIFProperties.m; sourceTree = "<group>"; };
+		C692CB752AFBA9DB1ABB53AF /* XeeEXIFParserTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeEXIFParserTests.m; sourceTree = "<group>"; };
 		0ABB760E8FD3194B3E9D1815 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE; path = LICENSE; sourceTree = SOURCE_ROOT; };
 		00773E9F3A3BD9A2DF73A122 /* THIRD-PARTY-LICENSES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = THIRD-PARTY-LICENSES.md; path = Licenses/THIRD-PARTY-LICENSES.md; sourceTree = SOURCE_ROOT; };
 		052E01327A04E2C5A20382AB /* LGPL-2.1.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = LGPL-2.1.txt; path = Licenses/LGPL-2.1.txt; sourceTree = SOURCE_ROOT; };
@@ -422,25 +399,6 @@
 		1BE7D7D00B2F58FD009166F5 /* XeeCropTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeCropTool.m; sourceTree = "<group>"; };
 		1BECC3C61082A787000385AB /* UniversalDetector.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = UniversalDetector.framework; sourceTree = "<group>"; };
 		1BECC3C71082A788000385AB /* XADMaster.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = XADMaster.framework; sourceTree = "<group>"; };
-		1BF1420F0B094080003A8D57 /* asahi.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = asahi.c; sourceTree = "<group>"; };
-		1BF142100B094080003A8D57 /* canon.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = canon.c; sourceTree = "<group>"; };
-		1BF142110B094080003A8D57 /* casio.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = casio.c; sourceTree = "<group>"; };
-		1BF142120B094080003A8D57 /* exif.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = exif.c; sourceTree = "<group>"; };
-		1BF142130B094080003A8D57 /* exif.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = exif.h; sourceTree = "<group>"; };
-		1BF142140B094080003A8D57 /* exifgps.c */ = {isa = PBXFileReference; fileEncoding = 5; lastKnownFileType = sourcecode.c.c; path = exifgps.c; sourceTree = "<group>"; };
-		1BF142150B094080003A8D57 /* exifint.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = exifint.h; sourceTree = "<group>"; };
-		1BF142170B094080003A8D57 /* fuji.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = fuji.c; sourceTree = "<group>"; };
-		1BF1421B0B094080003A8D57 /* leica.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = leica.c; sourceTree = "<group>"; };
-		1BF1421C0B094080003A8D57 /* makers.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = makers.c; sourceTree = "<group>"; };
-		1BF1421D0B094080003A8D57 /* makers.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = makers.h; sourceTree = "<group>"; };
-		1BF1421F0B094080003A8D57 /* minolta.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = minolta.c; sourceTree = "<group>"; };
-		1BF142200B094080003A8D57 /* nikon.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = nikon.c; sourceTree = "<group>"; };
-		1BF142210B094080003A8D57 /* olympus.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = olympus.c; sourceTree = "<group>"; };
-		1BF142220B094080003A8D57 /* panasonic.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = panasonic.c; sourceTree = "<group>"; };
-		1BF142230B094080003A8D57 /* sanyo.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = sanyo.c; sourceTree = "<group>"; };
-		1BF142240B094080003A8D57 /* sigma.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = sigma.c; sourceTree = "<group>"; };
-		1BF142250B094080003A8D57 /* tagdefs.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = tagdefs.c; sourceTree = "<group>"; };
-		1BF1423D0B0940DC003A8D57 /* exifutil.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = exifutil.c; sourceTree = "<group>"; };
 		1BF142400B094403003A8D57 /* XeeEXIFParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeEXIFParser.h; sourceTree = "<group>"; };
 		1BF142410B094403003A8D57 /* XeeEXIFParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeEXIFParser.m; sourceTree = "<group>"; };
 		1BF143350B0A6364003A8D57 /* XeePropertiesController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeePropertiesController.h; sourceTree = "<group>"; };
@@ -478,7 +436,6 @@
 		557CBABD1E8AC3D4008A96AE /* XeeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XeeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		557CBABF1E8AC3D4008A96AE /* XeeCoroutineTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XeeCoroutineTests.m; sourceTree = "<group>"; };
 		557CBAC11E8AC3D4008A96AE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		558A1EE01E70E62100C41ADA /* libexiftags.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libexiftags.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		558A1EFE1E70E67F00C41ADA /* libjpeg-turbo.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = "libjpeg-turbo.a"; path = "Vendor/libjpeg-turbo/lib/libjpeg-turbo.a"; sourceTree = SOURCE_ROOT; };
 		558A1F421E70E6D500C41ADA /* libpng.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libpng.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		558A1F5F1E70E72300C41ADA /* libgiflib.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libgiflib.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -559,13 +516,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		558A1EDD1E70E62100C41ADA /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		558A1F3F1E70E6D500C41ADA /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -594,7 +544,6 @@
 				558A1F6C1E70E74900C41ADA /* libgiflib.a in Frameworks */,
 				558A1F5A1E70E6FA00C41ADA /* libpng.a in Frameworks */,
 				558A1F3B1E70E6CA00C41ADA /* libjpeg-turbo.a in Frameworks */,
-				558A1EF91E70E66900C41ADA /* libexiftags.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -615,7 +564,6 @@
 			isa = PBXGroup;
 			children = (
 				8D15AC370486D014006FF6A4 /* Xee Classic.app */,
-				558A1EE01E70E62100C41ADA /* libexiftags.a */,
 				558A1F421E70E6D500C41ADA /* libpng.a */,
 				558A1F5F1E70E72300C41ADA /* libgiflib.a */,
 				557CBABD1E8AC3D4008A96AE /* XeeTests.xctest */,
@@ -677,6 +625,7 @@
 				558DB12B1E78855E00566997 /* XeeParser.h */,
 				1BF142400B094403003A8D57 /* XeeEXIFParser.h */,
 				1BF142410B094403003A8D57 /* XeeEXIFParser.m */,
+				13E23DEFACE68B5E9DBE5E18 /* XeeEXIFProperties.m */,
 				1B2825CC0C67B90C00AA7D9C /* XeeXMPParser.h */,
 				1B2825CD0C67B90C00AA7D9C /* XeeXMPParser.m */,
 				1B28247F0C66A0F700AA7D9C /* Xee8BIMParser.h */,
@@ -873,32 +822,6 @@
 			name = "Local frameworks";
 			sourceTree = "<group>";
 		};
-		1BF1420E0B094080003A8D57 /* exiftags */ = {
-			isa = PBXGroup;
-			children = (
-				1BF1420F0B094080003A8D57 /* asahi.c */,
-				1BF142100B094080003A8D57 /* canon.c */,
-				1BF142110B094080003A8D57 /* casio.c */,
-				1BF142120B094080003A8D57 /* exif.c */,
-				1BF142130B094080003A8D57 /* exif.h */,
-				1BF142140B094080003A8D57 /* exifgps.c */,
-				1BF142150B094080003A8D57 /* exifint.h */,
-				1BF1423D0B0940DC003A8D57 /* exifutil.c */,
-				1BF142170B094080003A8D57 /* fuji.c */,
-				1BF1421B0B094080003A8D57 /* leica.c */,
-				1BF1421C0B094080003A8D57 /* makers.c */,
-				1BF1421D0B094080003A8D57 /* makers.h */,
-				1BF1421F0B094080003A8D57 /* minolta.c */,
-				1BF142200B094080003A8D57 /* nikon.c */,
-				1BF142210B094080003A8D57 /* olympus.c */,
-				1BF142220B094080003A8D57 /* panasonic.c */,
-				1BF142230B094080003A8D57 /* sanyo.c */,
-				1BF142240B094080003A8D57 /* sigma.c */,
-				1BF142250B094080003A8D57 /* tagdefs.c */,
-			);
-			path = exiftags;
-			sourceTree = "<group>";
-		};
 		1BFB0E080B126FAA0088CDB4 /* Image Sources */ = {
 			isa = PBXGroup;
 			children = (
@@ -1016,6 +939,7 @@
 		557CBABE1E8AC3D4008A96AE /* XeeTests */ = {
 			isa = PBXGroup;
 			children = (
+				C692CB752AFBA9DB1ABB53AF /* XeeEXIFParserTests.m */,
 				557CBABF1E8AC3D4008A96AE /* XeeCoroutineTests.m */,
 				F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */,
 				96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */,
@@ -1030,7 +954,6 @@
 			isa = PBXGroup;
 			children = (
 				558A1EFE1E70E67F00C41ADA /* libjpeg-turbo.a */,
-				1BF1420E0B094080003A8D57 /* exiftags */,
 				1BE4C10E08E22FB500859EE2 /* libpng */,
 				1BE4C16808E23B6C00859EE2 /* giflib */,
 			);
@@ -1076,16 +999,6 @@
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
-		558A1EDE1E70E62100C41ADA /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				558A1EF51E70E63B00C41ADA /* exifint.h in Headers */,
-				558A1EF41E70E63B00C41ADA /* exif.h in Headers */,
-				558A1EF61E70E63B00C41ADA /* makers.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		558A1F401E70E6D500C41ADA /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
@@ -1124,23 +1037,6 @@
 			productName = XeeTests;
 			productReference = 557CBABD1E8AC3D4008A96AE /* XeeTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		558A1EDF1E70E62100C41ADA /* exiftags */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 558A1EE11E70E62100C41ADA /* Build configuration list for PBXNativeTarget "exiftags" */;
-			buildPhases = (
-				558A1EDC1E70E62100C41ADA /* Sources */,
-				558A1EDD1E70E62100C41ADA /* Frameworks */,
-				558A1EDE1E70E62100C41ADA /* Headers */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = exiftags;
-			productName = exiftags;
-			productReference = 558A1EE01E70E62100C41ADA /* libexiftags.a */;
-			productType = "com.apple.product-type.library.static";
 		};
 		558A1F411E70E6D500C41ADA /* png */ = {
 			isa = PBXNativeTarget;
@@ -1190,7 +1086,6 @@
 			dependencies = (
 				558A1F6B1E70E74300C41ADA /* PBXTargetDependency */,
 				558A1F591E70E6F500C41ADA /* PBXTargetDependency */,
-				558A1EF81E70E66200C41ADA /* PBXTargetDependency */,
 			);
 			name = Xee;
 			productInstallPath = "$(HOME)/Applications";
@@ -1210,10 +1105,6 @@
 						CreatedOnToolsVersion = 8.3;
 						ProvisioningStyle = Automatic;
 						TestTargetID = 8D15AC270486D014006FF6A4;
-					};
-					558A1EDF1E70E62100C41ADA = {
-						CreatedOnToolsVersion = 8.2.1;
-						ProvisioningStyle = Automatic;
 					};
 					558A1F411E70E6D500C41ADA = {
 						CreatedOnToolsVersion = 8.2.1;
@@ -1248,7 +1139,6 @@
 			projectRoot = "";
 			targets = (
 				8D15AC270486D014006FF6A4 /* Xee */,
-				558A1EDF1E70E62100C41ADA /* exiftags */,
 				558A1F411E70E6D500C41ADA /* png */,
 				558A1F5E1E70E72300C41ADA /* giflib */,
 				557CBABC1E8AC3D4008A96AE /* XeeTests */,
@@ -1296,33 +1186,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6A22C2DBF7FC92F7AF8B551D /* XeeEXIFParserTests.m in Sources */,
 				AADCC7A2888F44EFEB49E7BC /* XeeJPEGLoaderTests.m in Sources */,
 				340E9647F8A61973C6D062D2 /* XeeGIFLoaderTests.m in Sources */,
 				03D00B38A10FA220E1B5E0EB /* XeePNGLoaderTests.m in Sources */,
 				557CBAC01E8AC3D4008A96AE /* XeeCoroutineTests.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		558A1EDC1E70E62100C41ADA /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				558A1EE61E70E63300C41ADA /* casio.c in Sources */,
-				558A1EEC1E70E63300C41ADA /* makers.c in Sources */,
-				558A1EE81E70E63300C41ADA /* exifgps.c in Sources */,
-				558A1EEA1E70E63300C41ADA /* fuji.c in Sources */,
-				558A1EEE1E70E63300C41ADA /* nikon.c in Sources */,
-				558A1EE41E70E63300C41ADA /* asahi.c in Sources */,
-				558A1EF21E70E63300C41ADA /* sigma.c in Sources */,
-				558A1EE91E70E63300C41ADA /* exifutil.c in Sources */,
-				558A1EF31E70E63300C41ADA /* tagdefs.c in Sources */,
-				558A1EEF1E70E63300C41ADA /* olympus.c in Sources */,
-				558A1EED1E70E63300C41ADA /* minolta.c in Sources */,
-				558A1EE51E70E63300C41ADA /* canon.c in Sources */,
-				558A1EEB1E70E63300C41ADA /* leica.c in Sources */,
-				558A1EF01E70E63300C41ADA /* panasonic.c in Sources */,
-				558A1EF11E70E63300C41ADA /* sanyo.c in Sources */,
-				558A1EE71E70E63300C41ADA /* exif.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1401,6 +1269,7 @@
 				1B1D53510B0405F4009AA7EB /* XeeNSImage.m in Sources */,
 				1B1B96580B06AD5B00EC8324 /* XeeBitmapTile.m in Sources */,
 				1BF142420B094404003A8D57 /* XeeEXIFParser.m in Sources */,
+				CA6CF210CC8CEC8744EB7CDE /* XeeEXIFProperties.m in Sources */,
 				1BF143370B0A6364003A8D57 /* XeePropertiesController.m in Sources */,
 				1BFB09CB0B0FE2C90088CDB4 /* XeeJPEGUtilities.m in Sources */,
 				1BFB0CD60B11EE040088CDB4 /* XeeImageThumbnailing.m in Sources */,
@@ -1461,11 +1330,6 @@
 			isa = PBXTargetDependency;
 			target = 8D15AC270486D014006FF6A4 /* Xee */;
 			targetProxy = 557CBAC21E8AC3D4008A96AE /* PBXContainerItemProxy */;
-		};
-		558A1EF81E70E66200C41ADA /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 558A1EDF1E70E62100C41ADA /* exiftags */;
-			targetProxy = 558A1EF71E70E66200C41ADA /* PBXContainerItemProxy */;
 		};
 		558A1F591E70E6F500C41ADA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1849,44 +1713,6 @@
 			};
 			name = Release;
 		};
-		558A1EE21E70E62100C41ADA /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = NO;
-				CODE_SIGN_IDENTITY = "-";
-				COPY_PHASE_STRIP = NO;
-				EXECUTABLE_PREFIX = lib;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Debug;
-		};
-		558A1EE31E70E62100C41ADA /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = NO;
-				CODE_SIGN_IDENTITY = "-";
-				COPY_PHASE_STRIP = NO;
-				ENABLE_NS_ASSERTIONS = NO;
-				EXECUTABLE_PREFIX = lib;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Release;
-		};
 		558A1F441E70E6D500C41ADA /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1990,15 +1816,6 @@
 			buildConfigurations = (
 				557CBAC41E8AC3D4008A96AE /* Debug */,
 				557CBAC51E8AC3D4008A96AE /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		558A1EE11E70E62100C41ADA /* Build configuration list for PBXNativeTarget "exiftags" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				558A1EE21E70E62100C41ADA /* Debug */,
-				558A1EE31E70E62100C41ADA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

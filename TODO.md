@@ -26,6 +26,9 @@
   - Research first: how full screen is built - Xee moves the image view into a window of
     its own (`fullscreenwindow` in `XeeController.m`), which has to fit the split view.
 
+- The Image Info panel is unreadable in dark mode: white text on a white background, in
+  every section. Found 2026-12-02 while checking the EXIF properties.
+
 ## Bundled libraries
 
 Xee parses files from anywhere, so every bundled parser should be maintained or replaced.
@@ -87,38 +90,18 @@ SIMD code for arm64 (NEON) and x86_64 (SSE2/AVX2), made by
   profiles; Xee's own CMYK conversion is rough), keeping libjpeg-turbo for lossless
   saving.
 
-### exiftags (replace with ImageIO, next)
+### EXIF (done)
 
-`Vendor/exiftags`, 2007, no longer developed. `XeeEXIFParser` uses it to show EXIF in
-the properties panel (JPEG, and EXIF inside Photoshop files), to read orientation and
-thumbnail, and to patch orientation, focal plane resolution and thumbnail length in
-place when saving a JPEG losslessly.
+exiftags was replaced on 2026-12-02: `XeeEXIFParser` reads single tags with its own
+bounds-checked IFD reader (and patches them in place for lossless saving), and
+`XeeEXIFProperties.m` shows the metadata as ImageIO reads it, with own labels and
+formatting. Tested by `XeeEXIFParserTests` with ExifTool's camera images, also under
+the Address Sanitizer with garbled data.
 
-Compared on 2026-12-02 with 17 camera files from ExifTool's test images (t/images):
-
-- exiftags misses everything since EXIF 2.3 (2010): lens make and model, time zone
-  offsets, body serial number - e.g. no lens for iPhone and Pixel photos. Some of its
-  values are wrong ("Resolution Unit: i", "Shutter Speed: 1/0 sec" for a 4 s exposure).
-  Labels are English only.
-- ImageIO reads all standard EXIF, TIFF and GPS fields, and maker notes for Apple and
-  Pentax, partly Canon and Nikon; exiftags has more maker note fields for Canon,
-  Minolta, Sigma, Sanyo, Casio, Panasonic and Fuji. ImageIO gives raw values only.
-- exiftags is under the 4-clause BSD licence (advertising clause), which is not
-  compatible with the GPL; it would block GPL libraries.
-
-Plan: read and show EXIF through ImageIO, with an own table of labels (localisable) and
-value formatting for the common ~50 fields (exposure time as a fraction, aperture, flash
-bits, metering mode, GPS in degrees and minutes ...); patch the three values in a small
-own IFD editor (~150 lines) for lossless saving; then remove exiftags and its licence
-notice. Tests against ExifTool's test images (Perl licence, may be redistributed).
-If maker notes ever matter: Exiv2 (GPL-2.0+, C++) covers them best; libexif (LGPL-2.1)
-only partly; TinyEXIF (MIT) has none.
-
-- JPEG tests: `XeeJPEGLoaderTests` checks all eight EXIF orientations and the lossless
-  rotate, flip and crop.
-- More test files: [sampletestfiles.com media edge cases](https://www.sampletestfiles.com/media-edge-cases/)
-  (CC0) has `image-exif-orientation-1.jpg` to `-8.jpg`, a CMYK, a progressive and an
-  odd-sized (333x197) JPEG.
+- The labels are English only; translations would go into the Localizable.strings files.
+- Maker notes now come from ImageIO: more for Apple and Pentax, less for some older
+  Canon, Minolta, Sigma, Sanyo, Casio and Panasonic fields. If they ever matter: Exiv2
+  (GPL-2.0+) covers them best.
 
 ### libpng (done for now)
 
