@@ -26,11 +26,30 @@
     [sampletestfiles.com](https://www.sampletestfiles.com/formats/gif/) (CC0, up to 568
     frames; download once, their terms ask not to fetch at test time).
 
-- Colour management: Xee ignores ICC profiles and gamma in PNG and JPEG, and converts
-  CMYK roughly by itself. Showing still images through ImageIO, or applying the embedded
-  profile when drawing, would fix that; libjpeg-turbo stays for the lossless JPEG
-  rotate, flip and crop. The pixel tests then need tolerances (ImageIO's output can change
-  between macOS versions).
+- Colour management with the embedded profiles. The display is colour-managed already:
+  `convertRows:toBGRA:` in `XeeTileImage.m` converts every image through CoreGraphics
+  from its colour space to sRGB when it uploads the Metal tiles. But the loaders always
+  report Device RGB (shown as sRGB), so the profiles are lost before that:
+  1. `XeeBitmapImage` gets a colour space that loaders can set; `createColorSpaceForCGImage`
+     returns it instead of Device RGB/Grey.
+  2. PNG loader: the ICC profile (`png_get_iCCP`, `CGColorSpaceCreateWithICCData`), else
+     the sRGB chunk, else gamma and chromaticities (`png_get_gAMA`, `png_get_cHRM`,
+     `CGColorSpaceCreateCalibratedRGB`/`Gray`). PngSuite's gamma images (`g03...` to
+     `g25...`) will then look different, as they should: check them by eye and make
+     `pngsuite-reference.txt` again.
+  3. JPEG loader: the ICC profile from the APP2 markers (`jpeg_read_icc_profile` of
+     libjpeg-turbo; the loader sees these markers already but only lists them).
+  4. CMYK JPEGs: let CoreGraphics convert with the embedded CMYK profile (else Generic
+     CMYK) instead of Xee's own rough formula in `XeeJPEGLoader.m`.
+  Steps 1 to 3 are small, since the conversion itself exists; step 4 is more work.
+
+- Wide colour: the display pipeline ends in sRGB, so pictures in a wider colour space,
+  such as Display P3 (every iPhone photo) or Adobe RGB, are shown clipped to sRGB even
+  on P3 screens - correct hues once the profiles are used (item above), but not their
+  full saturation. Showing them fully needs the Metal tiles and the layer in Display P3
+  or an extended colour space (texture pixel format, `CAMetalLayer colorspace`, and
+  `convertRows:toBGRA:` converting to that space instead of sRGB). Do it after the item
+  above.
 
 - Translate the EXIF labels of the Image Info panel (`XeeEXIFProperties.m`, English only)
   into the languages of the app's Localizable.strings files.
