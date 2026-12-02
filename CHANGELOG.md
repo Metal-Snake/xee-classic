@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Animated GIFs: areas that a frame clears when it ends ("restore to background") become
+  transparent, as in web browsers. Before, Xee filled them with a colour, often taken
+  from the wrong palette.
+- Animated GIFs: frames that reach past the edge of the image are drawn up to the edge
+  instead of being left out.
+- Animated GIFs whose first frame is replaced by "restore to previous" showed stray
+  pixels in later frames.
+- Going back to an earlier frame of an animated GIF could fill the image with the wrong
+  colour where the first frame is transparent.
 - PNG images with a palette of 1, 2 or 4 bits and a background colour of their own
   (bKGD chunk) showed a wrong background behind transparent areas.
 

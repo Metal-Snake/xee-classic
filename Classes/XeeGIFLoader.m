@@ -115,13 +115,13 @@ static int XeeGIFReadData(GifFileType *gif, GifByteType *buf, int len)
 					disposal = 3;
 				if (disposal == 3)
 					backupneeded = YES;
+				if (disposal == 2)
+					transparent = YES; // "restore to background" leaves transparent pixels
 
 				if (ext[1] & 0x01) {
 					transindex = ext[4];
 
 					if ([frames count] == 0)
-						transparent = YES;
-					if (disposal == 2 && transindex == background)
 						transparent = YES;
 
 					if (gif->SColorMap && transindex < gif->SColorMap->ColorCount)
@@ -223,6 +223,14 @@ static int XeeGIFReadData(GifFileType *gif, GifByteType *buf, int len)
 		}
 
 		if ([frames count] == 1) {
+			// The canvas starts transparent when the first frame has a transparent colour,
+			// else in the background colour. Fixed here, so that clearing it again later
+			// (going back to frame 0) gives the same result.
+			if (transindex >= 0)
+				clearcolour = 0x00000000;
+			else
+				clearcolour = [globalpal table][background];
+
 			[self clearImage];
 			[(XeeGIFFrame *)[frames objectAtIndex:0] draw:self];
 			[self setCompleted];
@@ -249,6 +257,14 @@ static int XeeGIFReadData(GifFileType *gif, GifByteType *buf, int len)
 		backup = malloc(4 * width * height);
 		if (!backup)
 			return NULL;
+
+		// The first frame was drawn while loading, before the backup existed. Draw it
+		// again so that the backup holds the canvas from before it, in case its disposal
+		// is "restore to previous".
+		if (currframe == 0 && [frames count]) {
+			[self clearImage];
+			[(XeeGIFFrame *)[frames objectAtIndex:0] draw:self];
+		}
 	}
 
 	if ([frames count] > 1) {
@@ -362,15 +378,9 @@ static int XeeGIFReadData(GifFileType *gif, GifByteType *buf, int len)
 {
 	uint32_t *ptr = (uint32_t *)data;
 	NSInteger n = (bytesperrow / 4) * height;
-	uint32_t val;
-
-	if (transindex >= 0)
-		val = 0x00000000;
-	else
-		val = [globalpal table][background];
 
 	while (n--)
-		*ptr++ = val;
+		*ptr++ = clearcolour;
 }
 
 - (int)background
@@ -422,28 +432,42 @@ static int XeeGIFReadData(GifFileType *gif, GifByteType *buf, int len)
 	[super dealloc];
 }
 
+// The part of the frame that lies on the canvas. Frames may reach past its edges; that
+// part is cut off, as browsers do. Returns NO when nothing of the frame is visible.
+- (BOOL)visibleRectInImage:(XeeGIFImage *)image left:(int *)visibleleft top:(int *)visibletop
+					 width:(int *)visiblewidth height:(int *)visibleheight
+{
+	*visibleleft = MAX(left, 0);
+	*visibletop = MAX(top, 0);
+	*visiblewidth = MIN(left + width, (int)[image width]) - *visibleleft;
+	*visibleheight = MIN(top + height, (int)[image height]) - *visibletop;
+	return *visiblewidth > 0 && *visibleheight > 0;
+}
+
 - (void)draw:(XeeGIFImage *)image
 {
-	if (left < 0 || top < 0 || left + width > [image width] || top + height > [image height])
+	int visibleleft, visibletop, visiblewidth, visibleheight;
+	if (![self visibleRectInImage:image left:&visibleleft top:&visibletop width:&visiblewidth height:&visibleheight])
 		return;
 
 	uint32_t *destdata = (uint32_t *)[image data];
 	uint32_t *backup = (uint32_t *)[image backup];
 	uint32_t *ptable = [palette table];
-	uint8_t *src = data;
 	NSInteger destwidth = [image bytesPerRow] / 4;
 
+	// "Restore to previous" needs the visible area as it was before this frame.
 	if (disposal == 3 && backup)
-		for (int y = 0; y < height; y++) {
-			uint32_t *orig = destdata + (top + y) * destwidth + left;
-			int n = width;
+		for (int y = visibletop; y < visibletop + visibleheight; y++) {
+			uint32_t *orig = destdata + y * destwidth + visibleleft;
+			int n = visiblewidth;
 			while (n--)
 				*backup++ = *orig++;
 		}
 
-	for (int y = 0; y < height; y++) {
-		uint32_t *dest = destdata + (top + y) * destwidth + left;
-		int n = width;
+	for (int y = visibletop; y < visibletop + visibleheight; y++) {
+		uint8_t *src = data + (y - top) * width + (visibleleft - left);
+		uint32_t *dest = destdata + y * destwidth + visibleleft;
+		int n = visiblewidth;
 		while (n--) {
 			int col = *src++;
 			if (col != transparent)
@@ -455,34 +479,30 @@ static int XeeGIFReadData(GifFileType *gif, GifByteType *buf, int len)
 
 - (void)dispose:(XeeGIFImage *)image
 {
-	if (left < 0 || top < 0 || left + width > [image width] || top + height > [image height])
+	int visibleleft, visibletop, visiblewidth, visibleheight;
+	if (![self visibleRectInImage:image left:&visibleleft top:&visibletop width:&visiblewidth height:&visibleheight])
 		return;
 
 	uint32_t *destdata = (uint32_t *)[image data];
-	NSInteger destwidth = [image width];
+	NSInteger destwidth = [image bytesPerRow] / 4;
 
 	if (disposal == 2) {
-		int background = [image background];
-		uint32_t colour;
-
-		if (background == transparent)
-			colour = 0x00000000;
-		else
-			colour = [palette table][background];
-
-		for (int y = 0; y < height; y++) {
-			uint32_t *dest = destdata + (top + y) * destwidth + left;
-			int n = width;
+		// "Restore to background": the GIF specification says to fill the area with the
+		// background colour, but browsers, ImageIO and ImageMagick all clear it to
+		// transparent, and GIFs are made to look right in browsers.
+		for (int y = visibletop; y < visibletop + visibleheight; y++) {
+			uint32_t *dest = destdata + y * destwidth + visibleleft;
+			int n = visiblewidth;
 			while (n--)
-				*dest++ = colour;
+				*dest++ = 0x00000000;
 		}
 	} else if (disposal == 3) {
 		uint32_t *backup = (uint32_t *)[image backup];
 
 		if (backup)
-			for (int y = 0; y < height; y++) {
-				uint32_t *dest = destdata + (top + y) * destwidth + left;
-				int n = width;
+			for (int y = visibletop; y < visibletop + visibleheight; y++) {
+				uint32_t *dest = destdata + y * destwidth + visibleleft;
+				int n = visiblewidth;
 				while (n--)
 					*dest++ = *backup++;
 			}

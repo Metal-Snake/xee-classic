@@ -11,6 +11,7 @@
 	NSMutableArray *comments;
 
 	int background;
+	uint32_t clearcolour; // fills the canvas before the first frame, set when it is read
 	NSInteger currframe;
 	int frametime, transindex, disposal;
 	BOOL backupneeded;
