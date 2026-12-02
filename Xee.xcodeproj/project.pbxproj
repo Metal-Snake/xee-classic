@@ -140,64 +140,7 @@
 		558A1EF51E70E63B00C41ADA /* exifint.h in Headers */ = {isa = PBXBuildFile; fileRef = 1BF142150B094080003A8D57 /* exifint.h */; };
 		558A1EF61E70E63B00C41ADA /* makers.h in Headers */ = {isa = PBXBuildFile; fileRef = 1BF1421D0B094080003A8D57 /* makers.h */; };
 		558A1EF91E70E66900C41ADA /* libexiftags.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 558A1EE01E70E62100C41ADA /* libexiftags.a */; };
-		558A1F021E70E6A100C41ADA /* jaricom.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE0B1C70CEB300200498 /* jaricom.c */; };
-		558A1F031E70E6A100C41ADA /* jcapimin.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE0C1C70CEB300200498 /* jcapimin.c */; };
-		558A1F041E70E6A100C41ADA /* jcapistd.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE0D1C70CEB300200498 /* jcapistd.c */; };
-		558A1F051E70E6A100C41ADA /* jcarith.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE0E1C70CEB300200498 /* jcarith.c */; };
-		558A1F061E70E6A100C41ADA /* jccoefct.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE0F1C70CEB300200498 /* jccoefct.c */; };
-		558A1F071E70E6A100C41ADA /* jccolor.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE101C70CEB300200498 /* jccolor.c */; };
-		558A1F081E70E6A100C41ADA /* jcdctmgr.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE111C70CEB300200498 /* jcdctmgr.c */; };
-		558A1F091E70E6A100C41ADA /* jchuff.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE121C70CEB300200498 /* jchuff.c */; };
-		558A1F0A1E70E6A100C41ADA /* jcinit.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE131C70CEB300200498 /* jcinit.c */; };
-		558A1F0B1E70E6A100C41ADA /* jcmainct.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE141C70CEB300200498 /* jcmainct.c */; };
-		558A1F0C1E70E6A100C41ADA /* jcmarker.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE151C70CEB300200498 /* jcmarker.c */; };
-		558A1F0D1E70E6A100C41ADA /* jcmaster.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE161C70CEB300200498 /* jcmaster.c */; };
-		558A1F0E1E70E6A100C41ADA /* jcomapi.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE171C70CEB300200498 /* jcomapi.c */; };
-		558A1F0F1E70E6A100C41ADA /* jcparam.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE191C70CEB300200498 /* jcparam.c */; };
-		558A1F101E70E6A100C41ADA /* jcprepct.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE1A1C70CEB300200498 /* jcprepct.c */; };
-		558A1F111E70E6A100C41ADA /* jcsample.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE1B1C70CEB300200498 /* jcsample.c */; };
-		558A1F121E70E6A100C41ADA /* jctrans.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE1C1C70CEB300200498 /* jctrans.c */; };
-		558A1F131E70E6A100C41ADA /* jdapimin.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE1D1C70CEB300200498 /* jdapimin.c */; };
-		558A1F141E70E6A100C41ADA /* jdapistd.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE1E1C70CEB300200498 /* jdapistd.c */; };
-		558A1F151E70E6A100C41ADA /* jdarith.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE1F1C70CEB300200498 /* jdarith.c */; };
-		558A1F161E70E6A100C41ADA /* jdatadst.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE201C70CEB300200498 /* jdatadst.c */; };
-		558A1F171E70E6A100C41ADA /* jdatasrc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE211C70CEB300200498 /* jdatasrc.c */; };
-		558A1F181E70E6A100C41ADA /* jdcoefct.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE221C70CEB300200498 /* jdcoefct.c */; };
-		558A1F191E70E6A100C41ADA /* jdcolor.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE231C70CEB300200498 /* jdcolor.c */; };
-		558A1F1A1E70E6A100C41ADA /* jddctmgr.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE251C70CEB300200498 /* jddctmgr.c */; };
-		558A1F1B1E70E6A100C41ADA /* jdhuff.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE261C70CEB300200498 /* jdhuff.c */; };
-		558A1F1C1E70E6A100C41ADA /* jdinput.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE271C70CEB300200498 /* jdinput.c */; };
-		558A1F1D1E70E6A100C41ADA /* jdmainct.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE281C70CEB300200498 /* jdmainct.c */; };
-		558A1F1E1E70E6A100C41ADA /* jdmarker.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE291C70CEB300200498 /* jdmarker.c */; };
-		558A1F1F1E70E6A100C41ADA /* jdmaster.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE2A1C70CEB300200498 /* jdmaster.c */; };
-		558A1F201E70E6A100C41ADA /* jdmerge.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE2B1C70CEB300200498 /* jdmerge.c */; };
-		558A1F211E70E6A100C41ADA /* jdpostct.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE2C1C70CEB300200498 /* jdpostct.c */; };
-		558A1F221E70E6A100C41ADA /* jdsample.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE2D1C70CEB300200498 /* jdsample.c */; };
-		558A1F231E70E6A100C41ADA /* jdtrans.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE2E1C70CEB300200498 /* jdtrans.c */; };
-		558A1F241E70E6A100C41ADA /* jerror.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE2F1C70CEB300200498 /* jerror.c */; };
-		558A1F251E70E6A100C41ADA /* jfdctflt.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE311C70CEB300200498 /* jfdctflt.c */; };
-		558A1F261E70E6A100C41ADA /* jfdctfst.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE321C70CEB300200498 /* jfdctfst.c */; };
-		558A1F271E70E6A100C41ADA /* jfdctint.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE331C70CEB300200498 /* jfdctint.c */; };
-		558A1F281E70E6A100C41ADA /* jidctflt.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE341C70CEB300200498 /* jidctflt.c */; };
-		558A1F291E70E6A100C41ADA /* jidctfst.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE351C70CEB300200498 /* jidctfst.c */; };
-		558A1F2A1E70E6A100C41ADA /* jidctint.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE361C70CEB300200498 /* jidctint.c */; };
-		558A1F2B1E70E6A100C41ADA /* jmemmgr.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE381C70CEB300200498 /* jmemmgr.c */; };
-		558A1F2C1E70E6A100C41ADA /* jmemnobs.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE3A1C70CEB300200498 /* jmemnobs.c */; };
-		558A1F2D1E70E6A100C41ADA /* jquant1.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE401C70CEB300200498 /* jquant1.c */; };
-		558A1F2E1E70E6A100C41ADA /* jquant2.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE411C70CEB300200498 /* jquant2.c */; };
-		558A1F2F1E70E6A100C41ADA /* jutils.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE421C70CEB300200498 /* jutils.c */; };
-		558A1F301E70E6A100C41ADA /* transupp.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C14FE441C70CEB300200498 /* transupp.c */; };
-		558A1F311E70E6AB00C41ADA /* jconfig.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C14FE181C70CEB300200498 /* jconfig.h */; };
-		558A1F321E70E6AB00C41ADA /* jdct.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C14FE241C70CEB300200498 /* jdct.h */; };
-		558A1F331E70E6AB00C41ADA /* jerror.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C14FE301C70CEB300200498 /* jerror.h */; };
-		558A1F341E70E6AB00C41ADA /* jinclude.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C14FE371C70CEB300200498 /* jinclude.h */; };
-		558A1F351E70E6AB00C41ADA /* jmemsys.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C14FE3B1C70CEB300200498 /* jmemsys.h */; };
-		558A1F361E70E6AB00C41ADA /* jmorecfg.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C14FE3C1C70CEB300200498 /* jmorecfg.h */; };
-		558A1F371E70E6AB00C41ADA /* jpegint.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C14FE3D1C70CEB300200498 /* jpegint.h */; };
-		558A1F381E70E6AB00C41ADA /* jpeglib.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C14FE3E1C70CEB300200498 /* jpeglib.h */; };
-		558A1F391E70E6AB00C41ADA /* jversion.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C14FE431C70CEB300200498 /* jversion.h */; };
-		558A1F3A1E70E6AB00C41ADA /* transupp.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C14FE451C70CEB300200498 /* transupp.h */; };
-		558A1F3B1E70E6CA00C41ADA /* libjpeg.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 558A1EFE1E70E67F00C41ADA /* libjpeg.a */; };
+		558A1F3B1E70E6CA00C41ADA /* libjpeg-turbo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 558A1EFE1E70E67F00C41ADA /* libjpeg-turbo.a */; };
 		558A1F461E70E6E300C41ADA /* png.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C10F08E22FB500859EE2 /* png.c */; };
 		558A1F471E70E6E300C41ADA /* pngerror.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C11208E22FB500859EE2 /* pngerror.c */; };
 		558A1F481E70E6E300C41ADA /* pngget.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C11308E22FB500859EE2 /* pngget.c */; };
@@ -243,13 +186,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 558A1EDF1E70E62100C41ADA;
 			remoteInfo = exiftags;
-		};
-		558A1F3C1E70E6CE00C41ADA /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 558A1EFD1E70E67F00C41ADA;
-			remoteInfo = jpeg;
 		};
 		558A1F581E70E6F500C41ADA /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -529,63 +465,6 @@
 		1BFF74E00B6C2A6900E0900B /* ja */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1C14FD9C1C70BB2C00200498 /* ru */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1C14FD9E1C70BB3C00200498 /* ru */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		1C14FE0B1C70CEB300200498 /* jaricom.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jaricom.c; sourceTree = "<group>"; };
-		1C14FE0C1C70CEB300200498 /* jcapimin.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcapimin.c; sourceTree = "<group>"; };
-		1C14FE0D1C70CEB300200498 /* jcapistd.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcapistd.c; sourceTree = "<group>"; };
-		1C14FE0E1C70CEB300200498 /* jcarith.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcarith.c; sourceTree = "<group>"; };
-		1C14FE0F1C70CEB300200498 /* jccoefct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jccoefct.c; sourceTree = "<group>"; };
-		1C14FE101C70CEB300200498 /* jccolor.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jccolor.c; sourceTree = "<group>"; };
-		1C14FE111C70CEB300200498 /* jcdctmgr.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcdctmgr.c; sourceTree = "<group>"; };
-		1C14FE121C70CEB300200498 /* jchuff.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jchuff.c; sourceTree = "<group>"; };
-		1C14FE131C70CEB300200498 /* jcinit.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcinit.c; sourceTree = "<group>"; };
-		1C14FE141C70CEB300200498 /* jcmainct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcmainct.c; sourceTree = "<group>"; };
-		1C14FE151C70CEB300200498 /* jcmarker.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcmarker.c; sourceTree = "<group>"; };
-		1C14FE161C70CEB300200498 /* jcmaster.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcmaster.c; sourceTree = "<group>"; };
-		1C14FE171C70CEB300200498 /* jcomapi.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcomapi.c; sourceTree = "<group>"; };
-		1C14FE181C70CEB300200498 /* jconfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jconfig.h; sourceTree = "<group>"; };
-		1C14FE191C70CEB300200498 /* jcparam.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcparam.c; sourceTree = "<group>"; };
-		1C14FE1A1C70CEB300200498 /* jcprepct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcprepct.c; sourceTree = "<group>"; };
-		1C14FE1B1C70CEB300200498 /* jcsample.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jcsample.c; sourceTree = "<group>"; };
-		1C14FE1C1C70CEB300200498 /* jctrans.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jctrans.c; sourceTree = "<group>"; };
-		1C14FE1D1C70CEB300200498 /* jdapimin.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdapimin.c; sourceTree = "<group>"; };
-		1C14FE1E1C70CEB300200498 /* jdapistd.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdapistd.c; sourceTree = "<group>"; };
-		1C14FE1F1C70CEB300200498 /* jdarith.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdarith.c; sourceTree = "<group>"; };
-		1C14FE201C70CEB300200498 /* jdatadst.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdatadst.c; sourceTree = "<group>"; };
-		1C14FE211C70CEB300200498 /* jdatasrc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdatasrc.c; sourceTree = "<group>"; };
-		1C14FE221C70CEB300200498 /* jdcoefct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdcoefct.c; sourceTree = "<group>"; };
-		1C14FE231C70CEB300200498 /* jdcolor.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdcolor.c; sourceTree = "<group>"; };
-		1C14FE241C70CEB300200498 /* jdct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jdct.h; sourceTree = "<group>"; };
-		1C14FE251C70CEB300200498 /* jddctmgr.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jddctmgr.c; sourceTree = "<group>"; };
-		1C14FE261C70CEB300200498 /* jdhuff.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdhuff.c; sourceTree = "<group>"; };
-		1C14FE271C70CEB300200498 /* jdinput.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdinput.c; sourceTree = "<group>"; };
-		1C14FE281C70CEB300200498 /* jdmainct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdmainct.c; sourceTree = "<group>"; };
-		1C14FE291C70CEB300200498 /* jdmarker.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdmarker.c; sourceTree = "<group>"; };
-		1C14FE2A1C70CEB300200498 /* jdmaster.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdmaster.c; sourceTree = "<group>"; };
-		1C14FE2B1C70CEB300200498 /* jdmerge.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdmerge.c; sourceTree = "<group>"; };
-		1C14FE2C1C70CEB300200498 /* jdpostct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdpostct.c; sourceTree = "<group>"; };
-		1C14FE2D1C70CEB300200498 /* jdsample.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdsample.c; sourceTree = "<group>"; };
-		1C14FE2E1C70CEB300200498 /* jdtrans.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jdtrans.c; sourceTree = "<group>"; };
-		1C14FE2F1C70CEB300200498 /* jerror.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jerror.c; sourceTree = "<group>"; };
-		1C14FE301C70CEB300200498 /* jerror.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jerror.h; sourceTree = "<group>"; };
-		1C14FE311C70CEB300200498 /* jfdctflt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jfdctflt.c; sourceTree = "<group>"; };
-		1C14FE321C70CEB300200498 /* jfdctfst.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jfdctfst.c; sourceTree = "<group>"; };
-		1C14FE331C70CEB300200498 /* jfdctint.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jfdctint.c; sourceTree = "<group>"; };
-		1C14FE341C70CEB300200498 /* jidctflt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jidctflt.c; sourceTree = "<group>"; };
-		1C14FE351C70CEB300200498 /* jidctfst.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jidctfst.c; sourceTree = "<group>"; };
-		1C14FE361C70CEB300200498 /* jidctint.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jidctint.c; sourceTree = "<group>"; };
-		1C14FE371C70CEB300200498 /* jinclude.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jinclude.h; sourceTree = "<group>"; };
-		1C14FE381C70CEB300200498 /* jmemmgr.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jmemmgr.c; sourceTree = "<group>"; };
-		1C14FE3A1C70CEB300200498 /* jmemnobs.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jmemnobs.c; sourceTree = "<group>"; };
-		1C14FE3B1C70CEB300200498 /* jmemsys.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jmemsys.h; sourceTree = "<group>"; };
-		1C14FE3C1C70CEB300200498 /* jmorecfg.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jmorecfg.h; sourceTree = "<group>"; };
-		1C14FE3D1C70CEB300200498 /* jpegint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jpegint.h; sourceTree = "<group>"; };
-		1C14FE3E1C70CEB300200498 /* jpeglib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jpeglib.h; sourceTree = "<group>"; };
-		1C14FE401C70CEB300200498 /* jquant1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jquant1.c; sourceTree = "<group>"; };
-		1C14FE411C70CEB300200498 /* jquant2.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jquant2.c; sourceTree = "<group>"; };
-		1C14FE421C70CEB300200498 /* jutils.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = jutils.c; sourceTree = "<group>"; };
-		1C14FE431C70CEB300200498 /* jversion.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jversion.h; sourceTree = "<group>"; };
-		1C14FE441C70CEB300200498 /* transupp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = transupp.c; sourceTree = "<group>"; };
-		1C14FE451C70CEB300200498 /* transupp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = transupp.h; sourceTree = "<group>"; };
 		2A37F4B0FDCFA73011CA2CEA /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = Classes/main.m; sourceTree = "<group>"; };
 		32DBCF750370BD2300C91783 /* Xee_Prefix.pch */ = {isa = PBXFileReference; explicitFileType = sourcecode.c.h; fileEncoding = 4; path = Xee_Prefix.pch; sourceTree = "<group>"; };
 		5571AAA81E70A3DF00697829 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
@@ -598,7 +477,7 @@
 		557CBABF1E8AC3D4008A96AE /* XeeCoroutineTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XeeCoroutineTests.m; sourceTree = "<group>"; };
 		557CBAC11E8AC3D4008A96AE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		558A1EE01E70E62100C41ADA /* libexiftags.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libexiftags.a; sourceTree = BUILT_PRODUCTS_DIR; };
-		558A1EFE1E70E67F00C41ADA /* libjpeg.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libjpeg.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		558A1EFE1E70E67F00C41ADA /* libjpeg-turbo.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = "libjpeg-turbo.a"; path = "Vendor/libjpeg-turbo/lib/libjpeg-turbo.a"; sourceTree = SOURCE_ROOT; };
 		558A1F421E70E6D500C41ADA /* libpng.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libpng.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		558A1F5F1E70E72300C41ADA /* libgiflib.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libgiflib.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		558DB12B1E78855E00566997 /* XeeParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeParser.h; sourceTree = "<group>"; };
@@ -685,13 +564,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		558A1EFB1E70E67F00C41ADA /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		558A1F3F1E70E6D500C41ADA /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -719,7 +591,7 @@
 				1BECC3C91082A788000385AB /* XADMaster.framework in Frameworks */,
 				558A1F6C1E70E74900C41ADA /* libgiflib.a in Frameworks */,
 				558A1F5A1E70E6FA00C41ADA /* libpng.a in Frameworks */,
-				558A1F3B1E70E6CA00C41ADA /* libjpeg.a in Frameworks */,
+				558A1F3B1E70E6CA00C41ADA /* libjpeg-turbo.a in Frameworks */,
 				558A1EF91E70E66900C41ADA /* libexiftags.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -732,7 +604,6 @@
 			children = (
 				8D15AC370486D014006FF6A4 /* Xee Classic.app */,
 				558A1EE01E70E62100C41ADA /* libexiftags.a */,
-				558A1EFE1E70E67F00C41ADA /* libjpeg.a */,
 				558A1F421E70E6D500C41ADA /* libpng.a */,
 				558A1F5F1E70E72300C41ADA /* libgiflib.a */,
 				557CBABD1E8AC3D4008A96AE /* XeeTests.xctest */,
@@ -912,70 +783,6 @@
 				55EC00E31E729BBC008A85F3 /* Unsorted */,
 			);
 			path = "External Sources";
-			sourceTree = "<group>";
-		};
-		1BE5E0680A7EE50700967AD2 /* libjpeg */ = {
-			isa = PBXGroup;
-			children = (
-				1C14FE0B1C70CEB300200498 /* jaricom.c */,
-				1C14FE0C1C70CEB300200498 /* jcapimin.c */,
-				1C14FE0D1C70CEB300200498 /* jcapistd.c */,
-				1C14FE0E1C70CEB300200498 /* jcarith.c */,
-				1C14FE0F1C70CEB300200498 /* jccoefct.c */,
-				1C14FE101C70CEB300200498 /* jccolor.c */,
-				1C14FE111C70CEB300200498 /* jcdctmgr.c */,
-				1C14FE121C70CEB300200498 /* jchuff.c */,
-				1C14FE131C70CEB300200498 /* jcinit.c */,
-				1C14FE141C70CEB300200498 /* jcmainct.c */,
-				1C14FE151C70CEB300200498 /* jcmarker.c */,
-				1C14FE161C70CEB300200498 /* jcmaster.c */,
-				1C14FE171C70CEB300200498 /* jcomapi.c */,
-				1C14FE181C70CEB300200498 /* jconfig.h */,
-				1C14FE191C70CEB300200498 /* jcparam.c */,
-				1C14FE1A1C70CEB300200498 /* jcprepct.c */,
-				1C14FE1B1C70CEB300200498 /* jcsample.c */,
-				1C14FE1C1C70CEB300200498 /* jctrans.c */,
-				1C14FE1D1C70CEB300200498 /* jdapimin.c */,
-				1C14FE1E1C70CEB300200498 /* jdapistd.c */,
-				1C14FE1F1C70CEB300200498 /* jdarith.c */,
-				1C14FE201C70CEB300200498 /* jdatadst.c */,
-				1C14FE211C70CEB300200498 /* jdatasrc.c */,
-				1C14FE221C70CEB300200498 /* jdcoefct.c */,
-				1C14FE231C70CEB300200498 /* jdcolor.c */,
-				1C14FE241C70CEB300200498 /* jdct.h */,
-				1C14FE251C70CEB300200498 /* jddctmgr.c */,
-				1C14FE261C70CEB300200498 /* jdhuff.c */,
-				1C14FE271C70CEB300200498 /* jdinput.c */,
-				1C14FE281C70CEB300200498 /* jdmainct.c */,
-				1C14FE291C70CEB300200498 /* jdmarker.c */,
-				1C14FE2A1C70CEB300200498 /* jdmaster.c */,
-				1C14FE2B1C70CEB300200498 /* jdmerge.c */,
-				1C14FE2C1C70CEB300200498 /* jdpostct.c */,
-				1C14FE2D1C70CEB300200498 /* jdsample.c */,
-				1C14FE2E1C70CEB300200498 /* jdtrans.c */,
-				1C14FE2F1C70CEB300200498 /* jerror.c */,
-				1C14FE301C70CEB300200498 /* jerror.h */,
-				1C14FE311C70CEB300200498 /* jfdctflt.c */,
-				1C14FE321C70CEB300200498 /* jfdctfst.c */,
-				1C14FE331C70CEB300200498 /* jfdctint.c */,
-				1C14FE341C70CEB300200498 /* jidctflt.c */,
-				1C14FE351C70CEB300200498 /* jidctfst.c */,
-				1C14FE361C70CEB300200498 /* jidctint.c */,
-				1C14FE371C70CEB300200498 /* jinclude.h */,
-				1C14FE381C70CEB300200498 /* jmemmgr.c */,
-				1C14FE3A1C70CEB300200498 /* jmemnobs.c */,
-				1C14FE3B1C70CEB300200498 /* jmemsys.h */,
-				1C14FE3C1C70CEB300200498 /* jmorecfg.h */,
-				1C14FE3D1C70CEB300200498 /* jpegint.h */,
-				1C14FE3E1C70CEB300200498 /* jpeglib.h */,
-				1C14FE401C70CEB300200498 /* jquant1.c */,
-				1C14FE411C70CEB300200498 /* jquant2.c */,
-				1C14FE421C70CEB300200498 /* jutils.c */,
-				1C14FE431C70CEB300200498 /* jversion.h */,
-				1C14FE441C70CEB300200498 /* transupp.c */,
-				1C14FE451C70CEB300200498 /* transupp.h */,
-			);
-			path = libjpeg;
 			sourceTree = "<group>";
 		};
 		1BE5E4B00A8249CF00967AD2 /* Other UI Elements */ = {
@@ -1212,8 +1019,8 @@
 		558EACBB1E7150A300C84199 /* Dependant libraries */ = {
 			isa = PBXGroup;
 			children = (
+				558A1EFE1E70E67F00C41ADA /* libjpeg-turbo.a */,
 				1BF1420E0B094080003A8D57 /* exiftags */,
-				1BE5E0680A7EE50700967AD2 /* libjpeg */,
 				1BE4C10E08E22FB500859EE2 /* libpng */,
 				1BE4C16808E23B6C00859EE2 /* giflib */,
 			);
@@ -1266,23 +1073,6 @@
 				558A1EF51E70E63B00C41ADA /* exifint.h in Headers */,
 				558A1EF41E70E63B00C41ADA /* exif.h in Headers */,
 				558A1EF61E70E63B00C41ADA /* makers.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		558A1EFC1E70E67F00C41ADA /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				558A1F331E70E6AB00C41ADA /* jerror.h in Headers */,
-				558A1F371E70E6AB00C41ADA /* jpegint.h in Headers */,
-				558A1F361E70E6AB00C41ADA /* jmorecfg.h in Headers */,
-				558A1F311E70E6AB00C41ADA /* jconfig.h in Headers */,
-				558A1F381E70E6AB00C41ADA /* jpeglib.h in Headers */,
-				558A1F341E70E6AB00C41ADA /* jinclude.h in Headers */,
-				558A1F391E70E6AB00C41ADA /* jversion.h in Headers */,
-				558A1F3A1E70E6AB00C41ADA /* transupp.h in Headers */,
-				558A1F351E70E6AB00C41ADA /* jmemsys.h in Headers */,
-				558A1F321E70E6AB00C41ADA /* jdct.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1342,23 +1132,6 @@
 			productReference = 558A1EE01E70E62100C41ADA /* libexiftags.a */;
 			productType = "com.apple.product-type.library.static";
 		};
-		558A1EFD1E70E67F00C41ADA /* jpeg */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 558A1EFF1E70E67F00C41ADA /* Build configuration list for PBXNativeTarget "jpeg" */;
-			buildPhases = (
-				558A1EFA1E70E67F00C41ADA /* Sources */,
-				558A1EFB1E70E67F00C41ADA /* Frameworks */,
-				558A1EFC1E70E67F00C41ADA /* Headers */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = jpeg;
-			productName = jpeg;
-			productReference = 558A1EFE1E70E67F00C41ADA /* libjpeg.a */;
-			productType = "com.apple.product-type.library.static";
-		};
 		558A1F411E70E6D500C41ADA /* png */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 558A1F431E70E6D500C41ADA /* Build configuration list for PBXNativeTarget "png" */;
@@ -1407,7 +1180,6 @@
 			dependencies = (
 				558A1F6B1E70E74300C41ADA /* PBXTargetDependency */,
 				558A1F591E70E6F500C41ADA /* PBXTargetDependency */,
-				558A1F3D1E70E6CE00C41ADA /* PBXTargetDependency */,
 				558A1EF81E70E66200C41ADA /* PBXTargetDependency */,
 			);
 			name = Xee;
@@ -1430,10 +1202,6 @@
 						TestTargetID = 8D15AC270486D014006FF6A4;
 					};
 					558A1EDF1E70E62100C41ADA = {
-						CreatedOnToolsVersion = 8.2.1;
-						ProvisioningStyle = Automatic;
-					};
-					558A1EFD1E70E67F00C41ADA = {
 						CreatedOnToolsVersion = 8.2.1;
 						ProvisioningStyle = Automatic;
 					};
@@ -1471,7 +1239,6 @@
 			targets = (
 				8D15AC270486D014006FF6A4 /* Xee */,
 				558A1EDF1E70E62100C41ADA /* exiftags */,
-				558A1EFD1E70E67F00C41ADA /* jpeg */,
 				558A1F411E70E6D500C41ADA /* png */,
 				558A1F5E1E70E72300C41ADA /* giflib */,
 				557CBABC1E8AC3D4008A96AE /* XeeTests */,
@@ -1543,60 +1310,6 @@
 				558A1EF01E70E63300C41ADA /* panasonic.c in Sources */,
 				558A1EF11E70E63300C41ADA /* sanyo.c in Sources */,
 				558A1EE71E70E63300C41ADA /* exif.c in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		558A1EFA1E70E67F00C41ADA /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				558A1F0A1E70E6A100C41ADA /* jcinit.c in Sources */,
-				558A1F071E70E6A100C41ADA /* jccolor.c in Sources */,
-				558A1F231E70E6A100C41ADA /* jdtrans.c in Sources */,
-				558A1F301E70E6A100C41ADA /* transupp.c in Sources */,
-				558A1F1B1E70E6A100C41ADA /* jdhuff.c in Sources */,
-				558A1F0E1E70E6A100C41ADA /* jcomapi.c in Sources */,
-				558A1F171E70E6A100C41ADA /* jdatasrc.c in Sources */,
-				558A1F291E70E6A100C41ADA /* jidctfst.c in Sources */,
-				558A1F081E70E6A100C41ADA /* jcdctmgr.c in Sources */,
-				558A1F2F1E70E6A100C41ADA /* jutils.c in Sources */,
-				558A1F211E70E6A100C41ADA /* jdpostct.c in Sources */,
-				558A1F1C1E70E6A100C41ADA /* jdinput.c in Sources */,
-				558A1F141E70E6A100C41ADA /* jdapistd.c in Sources */,
-				558A1F061E70E6A100C41ADA /* jccoefct.c in Sources */,
-				558A1F0B1E70E6A100C41ADA /* jcmainct.c in Sources */,
-				558A1F251E70E6A100C41ADA /* jfdctflt.c in Sources */,
-				558A1F271E70E6A100C41ADA /* jfdctint.c in Sources */,
-				558A1F031E70E6A100C41ADA /* jcapimin.c in Sources */,
-				558A1F241E70E6A100C41ADA /* jerror.c in Sources */,
-				558A1F2C1E70E6A100C41ADA /* jmemnobs.c in Sources */,
-				558A1F021E70E6A100C41ADA /* jaricom.c in Sources */,
-				558A1F281E70E6A100C41ADA /* jidctflt.c in Sources */,
-				558A1F0F1E70E6A100C41ADA /* jcparam.c in Sources */,
-				558A1F201E70E6A100C41ADA /* jdmerge.c in Sources */,
-				558A1F1F1E70E6A100C41ADA /* jdmaster.c in Sources */,
-				558A1F101E70E6A100C41ADA /* jcprepct.c in Sources */,
-				558A1F111E70E6A100C41ADA /* jcsample.c in Sources */,
-				558A1F1A1E70E6A100C41ADA /* jddctmgr.c in Sources */,
-				558A1F2A1E70E6A100C41ADA /* jidctint.c in Sources */,
-				558A1F181E70E6A100C41ADA /* jdcoefct.c in Sources */,
-				558A1F2B1E70E6A100C41ADA /* jmemmgr.c in Sources */,
-				558A1F041E70E6A100C41ADA /* jcapistd.c in Sources */,
-				558A1F191E70E6A100C41ADA /* jdcolor.c in Sources */,
-				558A1F0D1E70E6A100C41ADA /* jcmaster.c in Sources */,
-				558A1F1E1E70E6A100C41ADA /* jdmarker.c in Sources */,
-				558A1F2E1E70E6A100C41ADA /* jquant2.c in Sources */,
-				558A1F221E70E6A100C41ADA /* jdsample.c in Sources */,
-				558A1F051E70E6A100C41ADA /* jcarith.c in Sources */,
-				558A1F1D1E70E6A100C41ADA /* jdmainct.c in Sources */,
-				558A1F0C1E70E6A100C41ADA /* jcmarker.c in Sources */,
-				558A1F151E70E6A100C41ADA /* jdarith.c in Sources */,
-				558A1F2D1E70E6A100C41ADA /* jquant1.c in Sources */,
-				558A1F131E70E6A100C41ADA /* jdapimin.c in Sources */,
-				558A1F091E70E6A100C41ADA /* jchuff.c in Sources */,
-				558A1F121E70E6A100C41ADA /* jctrans.c in Sources */,
-				558A1F161E70E6A100C41ADA /* jdatadst.c in Sources */,
-				558A1F261E70E6A100C41ADA /* jfdctfst.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1741,11 +1454,6 @@
 			isa = PBXTargetDependency;
 			target = 558A1EDF1E70E62100C41ADA /* exiftags */;
 			targetProxy = 558A1EF71E70E66200C41ADA /* PBXContainerItemProxy */;
-		};
-		558A1F3D1E70E6CE00C41ADA /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 558A1EFD1E70E67F00C41ADA /* jpeg */;
-			targetProxy = 558A1F3C1E70E6CE00C41ADA /* PBXContainerItemProxy */;
 		};
 		558A1F591E70E6F500C41ADA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1936,8 +1644,12 @@
 				GCC_PREFIX_HEADER = Xee_Prefix.pch;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				HEADER_SEARCH_PATHS = "\"$(SRCROOT)\"/Vendor";
+				HEADER_SEARCH_PATHS = (
+					"\"$(SRCROOT)\"/Vendor",
+					"\"$(SRCROOT)\"/Vendor/libjpeg-turbo/include",
+				);
 				INFOPLIST_FILE = Info.plist;
+				LIBRARY_SEARCH_PATHS = "\"$(SRCROOT)\"/Vendor/libjpeg-turbo/lib";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = cx.c3.xee;
@@ -1966,8 +1678,12 @@
 				GCC_PREFIX_HEADER = Xee_Prefix.pch;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				HEADER_SEARCH_PATHS = "\"$(SRCROOT)\"/Vendor";
+				HEADER_SEARCH_PATHS = (
+					"\"$(SRCROOT)\"/Vendor",
+					"\"$(SRCROOT)\"/Vendor/libjpeg-turbo/include",
+				);
 				INFOPLIST_FILE = Info.plist;
+				LIBRARY_SEARCH_PATHS = "\"$(SRCROOT)\"/Vendor/libjpeg-turbo/lib";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = cx.c3.xee;
@@ -2088,7 +1804,10 @@
 					"$(inherited)",
 				);
 				FRAMEWORK_SEARCH_PATHS = "\"$(SRCROOT)\"";
-				HEADER_SEARCH_PATHS = "\"$(SRCROOT)\"/Vendor";
+				HEADER_SEARCH_PATHS = (
+					"\"$(SRCROOT)\"/Vendor",
+					"\"$(SRCROOT)\"/Vendor/libjpeg-turbo/include",
+				);
 				INFOPLIST_FILE = XeeTests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.github.maddthesane.XeeTests;
@@ -2106,7 +1825,10 @@
 				COPY_PHASE_STRIP = NO;
 				ENABLE_NS_ASSERTIONS = NO;
 				FRAMEWORK_SEARCH_PATHS = "\"$(SRCROOT)\"";
-				HEADER_SEARCH_PATHS = "\"$(SRCROOT)\"/Vendor";
+				HEADER_SEARCH_PATHS = (
+					"\"$(SRCROOT)\"/Vendor",
+					"\"$(SRCROOT)\"/Vendor/libjpeg-turbo/include",
+				);
 				INFOPLIST_FILE = XeeTests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.github.maddthesane.XeeTests;
@@ -2142,42 +1864,6 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = NO;
-				CODE_SIGN_IDENTITY = "-";
-				COPY_PHASE_STRIP = NO;
-				ENABLE_NS_ASSERTIONS = NO;
-				EXECUTABLE_PREFIX = lib;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Release;
-		};
-		558A1F001E70E67F00C41ADA /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CODE_SIGN_IDENTITY = "-";
-				COPY_PHASE_STRIP = NO;
-				EXECUTABLE_PREFIX = lib;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Debug;
-		};
-		558A1F011E70E67F00C41ADA /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CODE_SIGN_IDENTITY = "-";
 				COPY_PHASE_STRIP = NO;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -2301,15 +1987,6 @@
 			buildConfigurations = (
 				558A1EE21E70E62100C41ADA /* Debug */,
 				558A1EE31E70E62100C41ADA /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		558A1EFF1E70E67F00C41ADA /* Build configuration list for PBXNativeTarget "jpeg" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				558A1F001E70E67F00C41ADA /* Debug */,
-				558A1F011E70E67F00C41ADA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

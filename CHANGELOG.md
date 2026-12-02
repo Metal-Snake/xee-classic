@@ -25,6 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- JPEG files are read with libjpeg-turbo 3.2.1 instead of IJG libjpeg 9b from 2016.
+  libjpeg-turbo is tested continuously against broken and malicious files and fixes
+  security problems quickly. It also opens JPEGs faster, using the vector units of
+  Apple silicon and Intel processors. Lossless rotating and cropping work as before.
 - GIF files are read with giflib 6.1.3 instead of libungif 4.1 from 2005, which is no
   longer maintained. Every frame of a GIF test suite looks exactly as before.
 - The bundled libpng, which reads PNG files, is updated from 1.2.56 (2015) to 1.6.59, with

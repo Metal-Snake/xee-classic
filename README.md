@@ -44,6 +44,9 @@ Open `Xee.xcodeproj` in Xcode and build the `Xee` scheme, or on the command line
 xcodebuild -scheme Xee -configuration Release -derivedDataPath build
 ```
 
+libjpeg-turbo comes prebuilt in `Vendor/libjpeg-turbo`. To rebuild or update it, install
+`cmake` and `nasm` (for example with Homebrew) and run `scripts/build-libjpeg-turbo.sh`.
+
 ## Changes
 
 See [CHANGELOG.md](CHANGELOG.md).

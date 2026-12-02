@@ -66,17 +66,20 @@ tested 2026-12-02 on macOS 27.2:
   100 MB, up to 568 frames; download once, their terms ask not to fetch at test time).
   The same files would show how Xee's own GIF loader copes with long animations.
 
-### libjpeg (keep, update)
+### libjpeg-turbo (done for now)
 
-`Vendor/libjpeg`, IJG 9b (2016); current is 9f.
+`Vendor/libjpeg-turbo`, libjpeg-turbo 3.2.1, a prebuilt universal static library with
+SIMD code for arm64 (NEON) and x86_64 (SSE2/AVX2), made by
+`scripts/build-libjpeg-turbo.sh` (needs cmake and nasm). Replaced IJG libjpeg 9b on
+2026-12-02; tested by `XeeJPEGLoaderTests`, also under Rosetta for the x86_64 code.
 
-- Must stay: the lossless rotate, flip and crop (`XeeJPEGLosslessSaving.m`, using
-  libjpeg's `transupp`) has no ImageIO equivalent; ImageIO would re-encode.
-- Displaying JPEGs could move to ImageIO (colour management, hardware decoding), keeping
-  libjpeg only for lossless saving.
-- To research: what changed from 9b to 9f (security fixes); whether libjpeg-turbo (faster,
-  well maintained, ships `transupp` too) is a better replacement; whether Xee's JPEG
-  loader uses anything ImageIO lacks (progressive display, comments, thumbnails).
+- Stays: the lossless rotate, flip and crop (`XeeJPEGLosslessSaving.m`, using `transupp`,
+  which the script adds to the library) has no ImageIO equivalent.
+- Updating: change VERSION and SHA256 in the script, run it and the tests.
+- Not measured yet: how much faster large JPEGs open than with libjpeg 9b.
+- Displaying JPEGs could still move to ImageIO for colour management (Xee ignores ICC
+  profiles; Xee's own CMYK conversion is rough), keeping libjpeg-turbo for lossless
+  saving.
 
 ### exiftags (replace?)
 
