@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7D081AC096DC9996EE6024AC /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 0ABB760E8FD3194B3E9D1815 /* LICENSE */; };
+		5F914F2C8085D05CCEC452AE /* THIRD-PARTY-LICENSES.md in Resources */ = {isa = PBXBuildFile; fileRef = 00773E9F3A3BD9A2DF73A122 /* THIRD-PARTY-LICENSES.md */; };
+		5715EAB92E3C6FAE35642D15 /* LGPL-2.1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 052E01327A04E2C5A20382AB /* LGPL-2.1.txt */; };
 		AADCC7A2888F44EFEB49E7BC /* XeeJPEGLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C3C6437970341C62F36312AC /* XeeJPEGLoaderTests.m */; };
 		D49FA07BB05F5D6BF3338556 /* openbsd-reallocarray.c in Sources */ = {isa = PBXBuildFile; fileRef = C6B1114DB9A54B8BEE67CF99 /* openbsd-reallocarray.c */; };
 		340E9647F8A61973C6D062D2 /* XeeGIFLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */; };
@@ -218,6 +221,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0ABB760E8FD3194B3E9D1815 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE; path = LICENSE; sourceTree = SOURCE_ROOT; };
+		00773E9F3A3BD9A2DF73A122 /* THIRD-PARTY-LICENSES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = THIRD-PARTY-LICENSES.md; path = Licenses/THIRD-PARTY-LICENSES.md; sourceTree = SOURCE_ROOT; };
+		052E01327A04E2C5A20382AB /* LGPL-2.1.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = LGPL-2.1.txt; path = Licenses/LGPL-2.1.txt; sourceTree = SOURCE_ROOT; };
 		C3C6437970341C62F36312AC /* XeeJPEGLoaderTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeJPEGLoaderTests.m; sourceTree = "<group>"; };
 		1364A105B1F045715E881A40 /* XeeTestHelpers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeTestHelpers.h; sourceTree = "<group>"; };
 		C6B1114DB9A54B8BEE67CF99 /* openbsd-reallocarray.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = openbsd-reallocarray.c; sourceTree = "<group>"; };
@@ -595,6 +601,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		B81A705FCA25734376BB23DA /* Licenses */ = {
+			isa = PBXGroup;
+			children = (
+				0ABB760E8FD3194B3E9D1815 /* LICENSE */,
+				00773E9F3A3BD9A2DF73A122 /* THIRD-PARTY-LICENSES.md */,
+				052E01327A04E2C5A20382AB /* LGPL-2.1.txt */,
+			);
+			name = Licenses;
+			sourceTree = "<group>";
+		};
 		19C28FB0FE9D524F11CA2CBB /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -909,6 +925,7 @@
 		2A37F4AAFDCFA73011CA2CEA /* Xee */ = {
 			isa = PBXGroup;
 			children = (
+				B81A705FCA25734376BB23DA /* Licenses */,
 				55E22B211E70D6D3009C9E1A /* Classes */,
 				1BE4C35208E4C46300859EE2 /* External Sources */,
 				2A37F4AFFDCFA73011CA2CEA /* Other Sources */,
@@ -1251,6 +1268,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D081AC096DC9996EE6024AC /* LICENSE in Resources */,
+				5F914F2C8085D05CCEC452AE /* THIRD-PARTY-LICENSES.md in Resources */,
+				5715EAB92E3C6FAE35642D15 /* LGPL-2.1.txt in Resources */,
 				1BE782AE10A74D5C007EA6F6 /* PasswordPanel.xib in Resources */,
 				1B4078280EBA122F008D5F17 /* rgb.txt in Resources */,
 				8D15AC2D0486D014006FF6A4 /* MainMenu.xib in Resources */,

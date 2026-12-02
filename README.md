@@ -55,3 +55,9 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 Xee was written by Dag Ågren from 2005 to 2010 and released into the public domain.
 Later versions came from CocoaBob (Retina support), vit9696 and MaddTheSane.
+
+## Licence
+
+The changes of Xee Classic are under the MIT License; the original Xee stays in the
+public domain. The bundled libraries keep their own licences. See [LICENSE](LICENSE) and
+[Licenses/THIRD-PARTY-LICENSES.md](Licenses/THIRD-PARTY-LICENSES.md).

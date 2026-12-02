@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The licences of the bundled libraries come with the app
+  (`THIRD-PARTY-LICENSES.md` in its Resources folder), and the About window lists the
+  current libraries.
+- A licence: the changes of Xee Classic are under the MIT License; the original Xee by
+  Dag Ågren stays in the public domain.
+
 ### Fixed
 
 - CMYK JPEGs with an Adobe marker but no YCCK conversion, as written by many programs

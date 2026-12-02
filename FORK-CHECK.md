@@ -38,7 +38,8 @@ user's own settings) reminds when the date above is more than a month old, or mi
    Not: work on 32-bit, PowerPC or old macOS versions (this fork needs macOS 12); OpenGL
    drawing (replaced by Metal); pure Xcode project churn or reformatting; features that
    turn Xee 2 into something else.
-5. Licence: Xee was released into the public domain by Dag Ågren. The forks carry no
+5. Licence: Xee was released into the public domain by Dag Ågren; Xee Classic's own
+   changes are MIT (see LICENSE). The forks carry no
    licence files of their own. The `madds` line by MaddTheSane is already part of this
    fork. For code from other forks, name the source in the commit message; for anything
    larger than a small fix from a fork without a licence, prefer taking the idea and
