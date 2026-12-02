@@ -531,7 +531,9 @@
 														NSLocalizedString(@"Adobe APP14 marker", @"Adobe APP14 marker property title")
 															value:XeeHexDump(&marker->data[5], marker->data_length - 5, 16)]];
 
-			if (marker->data_length == 12 && marker->data[11] == 2)
+			// Adobe applications store CMYK inverted, whatever the colour transform says
+			// (0: plain CMYK, 2: YCCK), and browsers and ImageIO read them that way.
+			if (marker->data_length >= 12)
 				invert_cmyk = YES;
 		} else {
 			[markerprops addObject:[XeePropertyItem itemWithLabel:[NSString stringWithFormat:

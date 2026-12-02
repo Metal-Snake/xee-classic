@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- CMYK JPEGs with an Adobe marker but no YCCK conversion, as written by many programs
+  including macOS itself, were shown as a negative.
 - Animated GIFs: areas that a frame clears when it ends ("restore to background") become
   transparent, as in web browsers. Before, Xee filled them with a colour, often taken
   from the wrong palette.
@@ -39,8 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The app is now called Xee Classic (`Xee Classic.app`), so it is easy to tell apart from
-  Xee³. Settings and keyboard shortcuts stay where they were.
+- The app is now called Xee Classic (`Xee Classic.app`), so it is easy to tell apart from Xee³.
 - The Animation toolbar group shows Previous Frame before Next Frame.
 
 ### Fixed
