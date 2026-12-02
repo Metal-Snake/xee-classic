@@ -1,0 +1,351 @@
+
+/* Class = "NSMenuItem"; title = "Bring All to Front"; ObjectID = "5"; */
+"5.title" = "Alle nach vorne bringen";
+
+/* Class = "NSMenuItem"; title = "Window"; ObjectID = "19"; */
+"19.title" = "Fenster";
+
+/* Class = "NSMenuItem"; title = "Minimize"; ObjectID = "23"; */
+"23.title" = "Im Dock ablegen";
+
+/* Class = "NSMenu"; title = "Window"; ObjectID = "24"; */
+"24.title" = "Fenster";
+
+/* Class = "NSMenu"; title = "MainMenu"; ObjectID = "29"; */
+"29.title" = "MainMenu";
+
+/* Class = "NSMenuItem"; title = "Xee"; ObjectID = "56"; */
+"56.title" = "Xee Classic";
+
+/* Class = "NSMenu"; title = "Xee"; ObjectID = "57"; */
+"57.title" = "Xee Classic";
+
+/* Class = "NSMenuItem"; title = "About Xee"; ObjectID = "58"; */
+"58.title" = "Über Xee Classic";
+
+/* Class = "NSMenuItem"; title = "Open…"; ObjectID = "72"; */
+"72.title" = "Öffnen …";
+
+/* Class = "NSMenuItem"; title = "Close"; ObjectID = "73"; */
+"73.title" = "Schließen";
+
+/* Class = "NSMenuItem"; title = "Save As…"; ObjectID = "80"; */
+"80.title" = "Sichern unter …";
+
+/* Class = "NSMenu"; title = "File"; ObjectID = "81"; */
+"81.title" = "Ablage";
+
+/* Class = "NSMenuItem"; title = "File"; ObjectID = "83"; */
+"83.title" = "Ablage";
+
+/* Class = "NSMenuItem"; title = "Help"; ObjectID = "103"; */
+"103.title" = "Hilfe";
+
+/* Class = "NSMenu"; title = "Help"; ObjectID = "106"; */
+"106.title" = "Hilfe";
+
+/* Class = "NSMenuItem"; title = "Preferences…"; ObjectID = "129"; */
+"129.title" = "Einstellungen …";
+
+/* Class = "NSMenu"; title = "Services"; ObjectID = "130"; */
+"130.title" = "Dienste";
+
+/* Class = "NSMenuItem"; title = "Services"; ObjectID = "131"; */
+"131.title" = "Dienste";
+
+/* Class = "NSMenuItem"; title = "Hide Xee"; ObjectID = "134"; */
+"134.title" = "Xee Classic ausblenden";
+
+/* Class = "NSMenuItem"; title = "Quit Xee"; ObjectID = "136"; */
+"136.title" = "Xee Classic beenden";
+
+/* Class = "NSMenuItem"; title = "Hide Others"; ObjectID = "145"; */
+"145.title" = "Andere ausblenden";
+
+/* Class = "NSMenuItem"; title = "Show All"; ObjectID = "150"; */
+"150.title" = "Alle einblenden";
+
+/* Class = "NSMenuItem"; title = "Zoom"; ObjectID = "203"; */
+"203.title" = "Zoomen";
+
+/* Class = "NSMenuItem"; title = "View"; ObjectID = "231"; */
+"231.title" = "Darstellung";
+
+/* Class = "NSMenu"; title = "View"; ObjectID = "232"; */
+"232.title" = "Darstellung";
+
+/* Class = "NSMenuItem"; title = "Zoom Out"; ObjectID = "233"; */
+"233.title" = "Verkleinern";
+
+/* Class = "NSMenuItem"; title = "Zoom In"; ObjectID = "234"; */
+"234.title" = "Vergrößern";
+
+/* Class = "NSMenuItem"; title = "Automatic Zoom"; ObjectID = "235"; */
+"235.title" = "Automatischer Zoom";
+
+/* Class = "NSMenu"; title = "Automatic Zoom"; ObjectID = "236"; */
+"236.title" = "Automatischer Zoom";
+
+/* Class = "NSMenuItem"; title = "Shrink To Fit"; ObjectID = "237"; */
+"237.title" = "Zum Einpassen verkleinern";
+
+/* Class = "NSMenuItem"; title = "Enlarge To Fit"; ObjectID = "238"; */
+"238.title" = "Zum Einpassen vergrößern";
+
+/* Class = "NSMenuItem"; title = "Browse"; ObjectID = "241"; */
+"241.title" = "Blättern";
+
+/* Class = "NSMenu"; title = "Browse"; ObjectID = "242"; */
+"242.title" = "Blättern";
+
+/* Class = "NSMenuItem"; title = "Last Image"; ObjectID = "243"; */
+"243.title" = "Letztes Bild";
+
+/* Class = "NSMenuItem"; title = "First Image"; ObjectID = "244"; */
+"244.title" = "Erstes Bild";
+
+/* Class = "NSMenuItem"; title = "Next Image"; ObjectID = "245"; */
+"245.title" = "Nächstes Bild";
+
+/* Class = "NSMenuItem"; title = "Previous Image"; ObjectID = "246"; */
+"246.title" = "Vorheriges Bild";
+
+/* Class = "NSMenuItem"; title = "Fit On Screen"; ObjectID = "251"; */
+"251.title" = "An Bildschirm anpassen";
+
+/* Class = "NSMenuItem"; title = "Actual Size"; ObjectID = "252"; */
+"252.title" = "Originalgröße";
+
+/* Class = "NSMenuItem"; title = "Delete File"; ObjectID = "294"; */
+"294.title" = "Datei löschen";
+
+/* Class = "NSMenuItem"; title = "Open in Editor"; ObjectID = "340"; */
+"340.title" = "Im Editor öffnen";
+
+/* Class = "NSMenu"; title = "Open in Editor"; ObjectID = "341"; */
+"341.title" = "Im Editor öffnen";
+
+/* Class = "NSMenuItem"; title = "Reveal in Finder"; ObjectID = "367"; */
+"367.title" = "Im Finder zeigen";
+
+/* Class = "NSMenuItem"; title = "Default Editor"; ObjectID = "371"; */
+"371.title" = "Standardeditor";
+
+/* Class = "NSMenuItem"; title = "Copy File"; ObjectID = "381"; */
+"381.title" = "Datei kopieren";
+
+/* Class = "NSMenuItem"; title = "Move File"; ObjectID = "385"; */
+"385.title" = "Datei bewegen";
+
+/* Class = "NSMenuItem"; title = "Rename File"; ObjectID = "421"; */
+"421.title" = "Datei umbenennen";
+
+/* Class = "NSMenuItem"; title = "Previous Random Image"; ObjectID = "423"; */
+"423.title" = "Vorheriges Zufallsbild";
+
+/* Class = "NSMenuItem"; title = "Random Image"; ObjectID = "425"; */
+"425.title" = "Zufälliges Bild";
+
+/* Class = "NSMenuItem"; title = "Edit"; ObjectID = "485"; */
+"485.title" = "Bearbeiten";
+
+/* Class = "NSMenu"; title = "Edit"; ObjectID = "486"; */
+"486.title" = "Bearbeiten";
+
+/* Class = "NSMenuItem"; title = "Cut"; ObjectID = "487"; */
+"487.title" = "Ausschneiden";
+
+/* Class = "NSMenuItem"; title = "Copy"; ObjectID = "488"; */
+"488.title" = "Kopieren";
+
+/* Class = "NSMenuItem"; title = "Paste"; ObjectID = "493"; */
+"493.title" = "Einsetzen";
+
+/* Class = "NSMenuItem"; title = "Support BBS…"; ObjectID = "561"; */
+"561.title" = "Support-Forum …";
+
+/* Class = "NSMenuItem"; title = "Home Page…"; ObjectID = "562"; */
+"562.title" = "Website …";
+
+/* Class = "NSMenuItem"; title = "Hide Toolbar"; ObjectID = "565"; */
+"565.title" = "Symbolleiste ausblenden";
+
+/* Class = "NSMenuItem"; title = "Configure Toolbar…"; ObjectID = "566"; */
+"566.title" = "Symbolleiste anpassen …";
+
+/* Class = "NSMenuItem"; title = "Hide Status Bar"; ObjectID = "567"; */
+"567.title" = "Statusleiste ausblenden";
+
+/* Class = "NSMenuItem"; title = "Keyboard Shortcuts…"; ObjectID = "579"; */
+"579.title" = "Tastaturkurzbefehle …";
+
+/* Class = "NSMenuItem"; title = "Skip"; ObjectID = "652"; */
+"652.title" = "Springen";
+
+/* Class = "NSMenu"; title = "Skip"; ObjectID = "653"; */
+"653.title" = "Springen";
+
+/* Class = "NSMenuItem"; title = "10 Images Forward"; ObjectID = "654"; */
+"654.title" = "10 Bilder vor";
+
+/* Class = "NSMenuItem"; title = "100 Images Forward"; ObjectID = "655"; */
+"655.title" = "100 Bilder vor";
+
+/* Class = "NSMenuItem"; title = "10 Images Back"; ObjectID = "656"; */
+"656.title" = "10 Bilder zurück";
+
+/* Class = "NSMenuItem"; title = "100 Images Back"; ObjectID = "657"; */
+"657.title" = "100 Bilder zurück";
+
+/* Class = "NSMenuItem"; title = "Full Screen"; ObjectID = "719"; */
+"719.title" = "Vollbild";
+
+/* Class = "NSMenuItem"; title = "Antialiasing Quality"; ObjectID = "762"; */
+"762.title" = "Kantenglättung";
+
+/* Class = "NSMenu"; title = "Antialiasing Quality"; ObjectID = "763"; */
+"763.title" = "Kantenglättung";
+
+/* Class = "NSMenuItem"; title = "Smooth, Low"; ObjectID = "764"; */
+"764.title" = "Weich, niedrig";
+
+/* Class = "NSMenuItem"; title = "Smooth, High"; ObjectID = "766"; */
+"766.title" = "Weich, hoch";
+
+/* Class = "NSMenuItem"; title = "Smooth, Medium"; ObjectID = "767"; */
+"767.title" = "Weich, mittel";
+
+/* Class = "NSMenuItem"; title = "No Antialiasing"; ObjectID = "769"; */
+"769.title" = "Keine Kantenglättung";
+
+/* Class = "NSMenuItem"; title = "Sharp, Low"; ObjectID = "775"; */
+"775.title" = "Scharf, niedrig";
+
+/* Class = "NSMenuItem"; title = "Sharp, Medium"; ObjectID = "778"; */
+"778.title" = "Scharf, mittel";
+
+/* Class = "NSMenuItem"; title = "Sharp, High"; ObjectID = "780"; */
+"780.title" = "Scharf, hoch";
+
+/* Class = "NSMenuItem"; title = "(High values may cause"; ObjectID = "797"; */
+"797.title" = "(Hohe Werte bewirken eventuell";
+
+/* Class = "NSMenuItem"; title = " colours to be distorted)"; ObjectID = "798"; */
+"798.title" = " Farbverfälschungen)";
+
+/* Class = "NSMenuItem"; title = "Get Info"; ObjectID = "807"; */
+"807.title" = "Informationen";
+
+/* Class = "NSMenuItem"; title = "Automatic Orientation"; ObjectID = "810"; */
+"810.title" = "Automatische Ausrichtung";
+
+/* Class = "NSMenuItem"; title = "Rotate Clockwise"; ObjectID = "812"; */
+"812.title" = "Nach rechts drehen";
+
+/* Class = "NSMenuItem"; title = "Rotate Counter-clockwise"; ObjectID = "813"; */
+"813.title" = "Nach links drehen";
+
+/* Class = "NSMenuItem"; title = "Rotate 180°"; ObjectID = "814"; */
+"814.title" = "Um 180° drehen";
+
+/* Class = "NSMenuItem"; title = "Mirror Horizontal"; ObjectID = "816"; */
+"816.title" = "Horizontal spiegeln";
+
+/* Class = "NSMenuItem"; title = "Mirror Vertical"; ObjectID = "817"; */
+"817.title" = "Vertikal spiegeln";
+
+/* Class = "NSMenuItem"; title = "Undo"; ObjectID = "825"; */
+"825.title" = "Widerrufen";
+
+/* Class = "NSMenuItem"; title = "Redo"; ObjectID = "826"; */
+"826.title" = "Wiederholen";
+
+/* Class = "NSMenuItem"; title = "Actual Orientation"; ObjectID = "829"; */
+"829.title" = "Tatsächliche Ausrichtung";
+
+/* Class = "NSMenuItem"; title = "Save Losslessly"; ObjectID = "837"; */
+"837.title" = "Verlustfrei sichern";
+
+/* Class = "NSMenuItem"; title = "Crop"; ObjectID = "842"; */
+"842.title" = "Beschneiden";
+
+/* Class = "NSMenuItem"; title = "Remember Zoom Level"; ObjectID = "852"; */
+"852.title" = "Zoomstufe merken";
+
+/* Class = "NSMenuItem"; title = "Loop Images While Browsing"; ObjectID = "897"; */
+"897.title" = "Beim Blättern von vorn beginnen";
+
+/* Class = "NSMenuItem"; title = "Next Frame"; ObjectID = "900"; */
+"900.title" = "Nächstes Einzelbild";
+
+/* Class = "NSMenuItem"; title = "Previous Frame"; ObjectID = "901"; */
+"901.title" = "Vorheriges Einzelbild";
+
+/* Class = "NSMenuItem"; title = "Toggle Animation"; ObjectID = "902"; */
+"902.title" = "Animation ein/aus";
+
+/* Class = "NSMenuItem"; title = "Always Open In Full Screen"; ObjectID = "918"; */
+"918.title" = "Immer im Vollbild öffnen";
+
+/* Class = "NSMenuItem"; title = "Slideshow"; ObjectID = "922"; */
+"922.title" = "Diashow";
+
+/* Class = "NSMenu"; title = "Slideshow"; ObjectID = "923"; */
+"923.title" = "Diashow";
+
+/* Class = "NSMenuItem"; title = "2 Seconds"; ObjectID = "924"; */
+"924.title" = "2 Sekunden";
+
+/* Class = "NSMenuItem"; title = "1 Second"; ObjectID = "925"; */
+"925.title" = "1 Sekunde";
+
+/* Class = "NSMenuItem"; title = "Run"; ObjectID = "926"; */
+"926.title" = "Starten";
+
+/* Class = "NSMenuItem"; title = "5 Seconds"; ObjectID = "928"; */
+"928.title" = "5 Sekunden";
+
+/* Class = "NSMenuItem"; title = "20 Seconds"; ObjectID = "929"; */
+"929.title" = "20 Sekunden";
+
+/* Class = "NSMenuItem"; title = "10 Seconds"; ObjectID = "930"; */
+"930.title" = "10 Sekunden";
+
+/* Class = "NSMenuItem"; title = "30 Seconds"; ObjectID = "931"; */
+"931.title" = "30 Sekunden";
+
+/* Class = "NSMenuItem"; title = "1 Minute"; ObjectID = "933"; */
+"933.title" = "1 Minute";
+
+/* Class = "NSMenuItem"; title = "Other..."; ObjectID = "934"; */
+"934.title" = "Andere …";
+
+/* Class = "NSMenuItem"; title = "Random Order"; ObjectID = "936"; */
+"936.title" = "Zufällige Reihenfolge";
+
+/* Class = "NSMenuItem"; title = "Sort Order"; ObjectID = "1046"; */
+"1046.title" = "Sortierung";
+
+/* Class = "NSMenu"; title = "Sort Order"; ObjectID = "1047"; */
+"1047.title" = "Sortierung";
+
+/* Class = "NSMenuItem"; title = "By Filename"; ObjectID = "1048"; */
+"1048.title" = "Nach Dateiname";
+
+/* Class = "NSMenuItem"; title = "By Date"; ObjectID = "1049"; */
+"1049.title" = "Nach Datum";
+
+/* Class = "NSMenuItem"; title = "By Size"; ObjectID = "1050"; */
+"1050.title" = "Nach Größe";
+
+/* Class = "NSMenuItem"; title = "Report a Bug..."; ObjectID = "1060"; */
+"1060.title" = "Fehler melden …";
+
+/* Class = "NSMenuItem"; title = "Smooth Upscaled Images"; ObjectID = "1071"; */
+"1071.title" = "Vergrößerte Bilder glätten";
+
+/* Class = "NSMenuItem"; title = "Remember Zoom Position"; ObjectID = "1082"; */
+"1082.title" = "Zoomposition merken";
+
+/* Class = "NSMenuItem"; title = "Print…"; ObjectID = "g78-wu-tiZ"; */
+"g78-wu-tiZ.title" = "Drucken …";

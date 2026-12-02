@@ -1,0 +1,165 @@
+
+/* Class = "NSWindow"; title = "Xee Preferences"; ObjectID = "388"; */
+"388.title" = "Xee Classic – Einstellungen";
+
+/* Class = "NSTabViewItem"; label = "General"; ObjectID = "393"; */
+"393.label" = "Allgemein";
+
+/* Class = "NSButtonCell"; title = "Use a single window"; ObjectID = "399"; */
+"399.title" = "Ein einziges Fenster verwenden";
+
+/* Class = "NSButtonCell"; title = "Use one window per folder"; ObjectID = "400"; */
+"400.title" = "Ein Fenster pro Ordner verwenden";
+
+/* Class = "NSButtonCell"; title = "Always open a new window"; ObjectID = "401"; */
+"401.title" = "Immer ein neues Fenster öffnen";
+
+/* Class = "NSTabViewItem"; label = "Advanced"; ObjectID = "541"; */
+"541.label" = "Erweitert";
+
+/* Class = "NSButtonCell"; title = "Use YUV (Less accurate, less memory usage)"; ObjectID = "545"; */
+"545.title" = "YUV verwenden (ungenauer, spart Speicher)";
+
+/* Class = "NSButtonCell"; title = "Use RGB (More accurate, more memory usage)"; ObjectID = "546"; */
+"546.title" = "RGB verwenden (genauer, mehr Speicher)";
+
+/* Class = "NSTabViewItem"; label = "Keyboard"; ObjectID = "584"; */
+"584.label" = "Tastatur";
+
+/* Class = "NSButtonCell"; title = "Always resize windows as needed"; ObjectID = "621"; */
+"621.title" = "Fenstergröße immer anpassen";
+
+/* Class = "NSButtonCell"; title = "Do not resize when using the toolbar"; ObjectID = "622"; */
+"622.title" = "Bei Symbolleistenaktionen nicht anpassen";
+
+/* Class = "NSButtonCell"; title = "Never resize windows"; ObjectID = "623"; */
+"623.title" = "Fenstergröße nie anpassen";
+
+/* Class = "NSTabViewItem"; label = "Formats"; ObjectID = "633"; */
+"633.label" = "Formate";
+
+/* Class = "NSTableColumn"; headerCell.title = "File format"; ObjectID = "637"; */
+"637.headerCell.title" = "Dateiformat";
+
+/* Class = "NSTableColumn"; headerCell.title = "Extensions"; ObjectID = "642"; */
+"642.headerCell.title" = "Endungen";
+
+/* Class = "NSTableColumn"; headerCell.title = "Action"; ObjectID = "671"; */
+"671.headerCell.title" = "Aktion";
+
+/* Class = "NSTableColumn"; headerCell.title = "Shortcuts"; ObjectID = "672"; */
+"672.headerCell.title" = "Kurzbefehle";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Add a new shortcut key for the currectly selected action."; ObjectID = "704"; */
+"704.ibShadowedToolTip" = "Einen neuen Kurzbefehl für die ausgewählte Aktion hinzufügen.";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Remove the currently selected shortcut key."; ObjectID = "705"; */
+"705.ibShadowedToolTip" = "Den ausgewählten Kurzbefehl entfernen.";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Reset the shortcut keys of the currently selected action to the defaults."; ObjectID = "706"; */
+"706.ibShadowedToolTip" = "Die Kurzbefehle der ausgewählten Aktion auf die Standardwerte zurücksetzen.";
+
+/* Class = "NSButtonCell"; title = "Automatically orient image"; ObjectID = "847"; */
+"847.title" = "Bild automatisch ausrichten";
+
+/* Class = "NSButtonCell"; title = "Do not automatically orient image"; ObjectID = "848"; */
+"848.title" = "Bild nicht automatisch ausrichten";
+
+/* Class = "NSButtonCell"; title = "Browses images"; ObjectID = "887"; */
+"887.title" = "Blättert durch die Bilder";
+
+/* Class = "NSButtonCell"; title = "Scrolls the image"; ObjectID = "888"; */
+"888.title" = "Verschiebt das Bild";
+
+/* Class = "NSMenu"; title = "OtherViews"; ObjectID = "964"; */
+"964.title" = "OtherViews";
+
+/* Class = "NSMenuItem"; title = "By Size"; ObjectID = "965"; */
+"965.title" = "Nach Größe";
+
+/* Class = "NSMenuItem"; title = "By Filename"; ObjectID = "966"; */
+"966.title" = "Nach Dateiname";
+
+/* Class = "NSMenuItem"; title = "By Date"; ObjectID = "967"; */
+"967.title" = "Nach Datum";
+
+/* Class = "NSMenuItem"; title = "Same As In The Finder"; ObjectID = "968"; */
+"968.title" = "Wie im Finder";
+
+/* Class = "NSTextFieldCell"; title = "Window opening:"; ObjectID = "1067"; */
+"1067.title" = "Fenster öffnen:";
+
+/* Class = "NSTextFieldCell"; title = "Window resizing:"; ObjectID = "1068"; */
+"1068.title" = "Fenstergröße:";
+
+/* Class = "NSTextFieldCell"; title = "Colours:"; ObjectID = "1069"; */
+"1069.title" = "Farben:";
+
+/* Class = "NSTextFieldCell"; title = "Window background"; ObjectID = "1070"; */
+"1070.title" = "Fensterhintergrund";
+
+/* Class = "NSTextFieldCell"; title = "Default image background"; ObjectID = "1071"; */
+"1071.title" = "Standard-Bildhintergrund";
+
+/* Class = "NSTextFieldCell"; title = "Full screen background"; ObjectID = "1072"; */
+"1072.title" = "Vollbildhintergrund";
+
+/* Class = "NSTextFieldCell"; title = "Scroll wheel:"; ObjectID = "1073"; */
+"1073.title" = "Scrollrad:";
+
+/* Class = "NSTextFieldCell"; title = "JPEG loading:"; ObjectID = "1074"; */
+"1074.title" = "JPEG laden:";
+
+/* Class = "NSTextFieldCell"; title = "IFF-ILBM loading:"; ObjectID = "1075"; */
+"1075.title" = "IFF-ILBM laden:";
+
+/* Class = "NSButtonCell"; title = "Use transparent colour"; ObjectID = "1076"; */
+"1076.title" = "Transparente Farbe verwenden";
+
+/* Class = "NSButtonCell"; title = "Use mask as transparency"; ObjectID = "1077"; */
+"1077.title" = "Maske als Transparenz verwenden";
+
+/* Class = "NSTextFieldCell"; title = "PNG loading:"; ObjectID = "1078"; */
+"1078.title" = "PNG laden:";
+
+/* Class = "NSButtonCell"; title = "Strip 16-bit data (Saves memory)"; ObjectID = "1079"; */
+"1079.title" = "16-Bit-Daten reduzieren (spart Speicher)";
+
+/* Class = "NSTextFieldCell"; title = "Image orientation:"; ObjectID = "1080"; */
+"1080.title" = "Bildausrichtung:";
+
+/* Class = "NSTextFieldCell"; title = "Default sort order:"; ObjectID = "1081"; */
+"1081.title" = "Standardsortierung:";
+
+/* Class = "NSTextFieldCell"; title = "Drag and drop keys to reassign them."; ObjectID = "1086"; */
+"1086.title" = "Tasten zum Neuzuordnen ziehen.";
+
+/* Class = "NSTextFieldCell"; title = "Use Xee to open images of the following types:\n"; ObjectID = "1087"; */
+"1087.title" = "Bilder folgender Typen mit Xee Classic öffnen:\n";
+
+/* Class = "NSButtonCell"; title = "Select all"; ObjectID = "1088"; */
+"1088.title" = "Alle auswählen";
+
+/* Class = "NSButtonCell"; title = "Deselect all"; ObjectID = "1089"; */
+"1089.title" = "Alle abwählen";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
+"1090.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1091"; */
+"1091.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1092"; */
+"1092.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1093"; */
+"1093.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1094"; */
+"1094.title" = "Radio";
+
+/* Class = "NSButtonCell"; title = "Quit application when last window is closed"; ObjectID = "o6I-Ax-Xf5"; */
+"o6I-Ax-Xf5.title" = "Mit dem letzten Fenster beenden";
+
+/* Class = "NSSearchFieldCell"; placeholderString = "Search Actions and Shortcuts"; ObjectID = "kbF-lt-Cell"; */
+"kbF-lt-Cell.placeholderString" = "Aktionen und Kurzbefehle durchsuchen";

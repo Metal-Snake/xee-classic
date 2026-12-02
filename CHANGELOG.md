@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- German: menus, windows, settings, messages and the Image Info panel.
+- The EXIF labels and values in the Image Info panel are translated into German, Czech,
+  Spanish, Russian and Chinese.
+
 - The licences of the bundled libraries come with the app
   (`THIRD-PARTY-LICENSES.md` in its Resources folder), and the About window lists the
   current libraries.

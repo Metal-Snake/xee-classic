@@ -1,0 +1,808 @@
+/* High JPEG quality property value */
+" (High)" = " (hoch)";
+
+/* Low JPEG quality property value */
+" (Low)" = " (niedrig)";
+
+/* Maximum JPEG quality property value */
+" (Maximum)" = " (maximal)";
+
+/* Medium JPEG quality property value */
+" (Medium)" = " (mittel)";
+
+/* Unknown JPEG quality property value */
+" (Unknown)" = " (unbekannt)";
+
+/* A file size in kilobytes with one decimal */
+"%.1f kB" = "%.1f kB";
+
+/* A file size in kilobytes with two decimals */
+"%.2f kB" = "%.2f kB";
+
+/* A time in seconds with two decimals */
+"%.2f seconds" = "%.2f Sekunden";
+
+/* File size property value (%@ is shortened filesize, %qu is exact) */
+"%@ (%qu bytes)" = "%1$@ (%2$qu Byte)";
+
+/* Save panel format name for lossless saving (%@ is the format name, currently always JPEG) */
+"%@, Without Recompressing" = "%@, ohne Neukomprimierung";
+
+/* A file size in bytes */
+"%d B" = "%d B";
+
+/* Description for CMYK images */
+"%d bits CMYK" = "%d Bit CMYK";
+
+/* Description for CMYK+alpha images */
+"%d bits CMYK+alpha" = "%d Bit CMYK+Alpha";
+
+/* Description for duotone (Photoshop) images */
+"%d bits duotone" = "%d Bit Duplex";
+
+/* Description for floating-point greyscale images */
+"%d bits FP grey" = "%d Bit FP Grau";
+
+/* Description for floating-point grey+alpha images */
+"%d bits FP grey+alpha" = "%d Bit FP Grau+Alpha";
+
+/* Description for floating-point RGB images */
+"%d bits FP RGB" = "%d Bit FP RGB";
+
+/* Description for floating-point RGBA images */
+"%d bits FP RGBA" = "%d Bit FP RGBA";
+
+/* Description for greyscale images */
+"%d bits grey" = "%d Bit Grau";
+
+/* Description for grey+alpha images */
+"%d bits grey+alpha" = "%d Bit Grau+Alpha";
+
+/* Description for Lab images */
+"%d bits Lab" = "%d Bit Lab";
+
+/* Description for Lab+alpha images */
+"%d bits Lab+alpha" = "%d Bit Lab+Alpha";
+
+/* Description for multichannel (Photoshop) images */
+"%d bits multichannel" = "%d Bit Mehrkanal";
+
+/* Description for RGBA images */
+"%d bits RGB" = "%d Bit RGB";
+
+/* Description for RGBA images */
+"%d bits RGBA" = "%d Bit RGBA";
+
+/* Description for indexed-colour images */
+"%d colours" = "%d Farben";
+
+/* A file size in kilobytes with no decimals */
+"%d kB" = "%d kB";
+
+/* Property value for parsed APPx blocks */
+"(parsed)" = "(ausgewertet)";
+
+/* Name of actual orientation action in undo list */
+"Actual Orientation" = "Tatsächliche Ausrichtung";
+
+/* Actual Size toolbar button label */
+"Actual Size" = "Originalgröße";
+
+/* Photoshop annotation date property title */
+"Added at" = "Hinzugefügt am";
+
+/* Photoshop adjustment layer property title */
+"Adjustment layer" = "Einstellungsebene";
+
+/* Adobe APP14 marker property title */
+"Adobe APP14 marker" = "Adobe-APP14-Marker";
+
+/* Animation toolbar segment label */
+"Animation" = "Animation";
+
+/* Animation toolbar segment title */
+"Animation And Frames" = "Animation und Einzelbilder";
+
+/* Photoshop annotation property title */
+"Annotation" = "Anmerkung";
+
+/* Unknown APPx marker property title */
+"APP%d marker" = "APP%d-Marker";
+
+/* Auto orientation toolbar segment label */
+"Auto Orientation" = "Auto-Ausrichtung";
+
+/* Auto orientation toolbar segment title
+   Automatic Orientation toolbar button label
+   Name of automatic orientation action in undo list */
+"Automatic Orientation" = "Automatische Ausrichtung";
+
+/* Label for highest quality */
+"Best" = "Beste";
+
+/* Description for 1-bit bitmapped images */
+"Bitmap" = "Bitmap";
+
+/* Photoshop layer blending mode property title */
+"Blending mode" = "Füllmethode";
+
+/* Photoshop brightness adjustment layer name property value */
+"Brightness" = "Helligkeit";
+
+/* Cancel button */
+"Cancel" = "Abbrechen";
+
+/* Action name for the keyboard shortcut for cancelling the current action, closing the current window, or closing the list of destinations for copying and moving files */
+"Cancel Action or Close Window or Destination List" = "Aktion abbrechen oder Fenster oder Zielliste schließen";
+
+/* Caption property title */
+"Caption" = "Bildunterschrift";
+
+/* Destination list entry for picking a new folder */
+"Choose a folder..." = "Ordner auswählen …";
+
+/* Photoshop layer color blending mode name property value */
+"Color" = "Farbe";
+
+/* Photoshop color balance adjustment layer name property value */
+"Color balance" = "Farbbalance";
+
+/* Photoshop layer color burn blending mode name property value */
+"Color burn" = "Farbig nachbelichten";
+
+/* Photoshop layer color dodge blending mode name property value */
+"Color dodge" = "Farbig abwedeln";
+
+/* Colour format property label */
+"Colour format" = "Farbformat";
+
+/* Compression type popup for saving TIFFs */
+"Compression:" = "Komprimierung:";
+
+/* Action name for the keyboard shortcut for confirming the current action */
+"Confirm Action" = "Aktion bestätigen";
+
+/* Contains merged image property title */
+"Contains merged image" = "Enthält zusammengefügtes Bild";
+
+/* Copy button and menuitem
+   Copy file toolbar button */
+"Copy" = "Kopieren";
+
+/* Copy file toolbar button label */
+"Copy file" = "Datei kopieren";
+
+/* Alternate Copy menuitem for images */
+"Copy Image" = "Bild kopieren";
+
+/* Action name for the keyboard shortcut for copying to entry 1 in the destination list */
+"Copy to Destination #1" = "In Ziel 1 kopieren";
+
+/* Action name for the keyboard shortcut for copying to entry 10 in the destination list */
+"Copy to Destination #10" = "In Ziel 10 kopieren";
+
+/* Action name for the keyboard shortcut for copying to entry 2 in the destination list */
+"Copy to Destination #2" = "In Ziel 2 kopieren";
+
+/* Action name for the keyboard shortcut for copying to entry 3 in the destination list */
+"Copy to Destination #3" = "In Ziel 3 kopieren";
+
+/* Action name for the keyboard shortcut for copying to entry 4 in the destination list */
+"Copy to Destination #4" = "In Ziel 4 kopieren";
+
+/* Action name for the keyboard shortcut for copying to entry 5 in the destination list */
+"Copy to Destination #5" = "In Ziel 5 kopieren";
+
+/* Action name for the keyboard shortcut for copying to entry 6 in the destination list */
+"Copy to Destination #6" = "In Ziel 6 kopieren";
+
+/* Action name for the keyboard shortcut for copying to entry 7 in the destination list */
+"Copy to Destination #7" = "In Ziel 7 kopieren";
+
+/* Action name for the keyboard shortcut for copying to entry 8 in the destination list */
+"Copy to Destination #8" = "In Ziel 8 kopieren";
+
+/* Action name for the keyboard shortcut for copying to entry 9 in the destination list */
+"Copy to Destination #9" = "In Ziel 9 kopieren";
+
+/* Copyright property title */
+"Copyright" = "Copyright";
+
+/* Copyright URL property title */
+"Copyright URL" = "Copyright-URL";
+
+/* Copyrighted property title */
+"Copyrighted" = "Urheberrechtlich geschützt";
+
+/* Title of the copy failure dialog */
+"Couldn't copy file" = "Datei konnte nicht kopiert werden";
+
+/* Content of the icon installation failure dialog */
+"Couldn't copy the icon files into the application." = "Die Symboldateien konnten nicht in das Programm kopiert werden.";
+
+/* Title of the delete failure dialog */
+"Couldn't delete file" = "Datei konnte nicht gelöscht werden";
+
+/* Statusbar message when image loading fails to even identify a file */
+"Couldn't display file \"%@\"." = "Die Datei „%@“ kann nicht angezeigt werden.";
+
+/* Title of the move failure dialog */
+"Couldn't move file" = "Datei konnte nicht bewegt werden";
+
+/* Title of the rename error dialog */
+"Couldn't rename file" = "Datei konnte nicht umbenannt werden";
+
+/* Content of the file saving failure dialog */
+"Couldn't save the file \"%@\"." = "Die Datei „%@“ konnte nicht gesichert werden.";
+
+/* Creation date property label */
+"Creation date" = "Erstellt";
+
+/* Cropping segment label
+   Name of crop action in undo list */
+"Crop" = "Beschneiden";
+
+/* Crop Tool toolbar button label
+   Cropping toolbar segment title */
+"Crop Tool" = "Beschneidewerkzeug";
+
+/* Cropping bottom property label */
+"Cropping bottom" = "Beschnitt unten";
+
+/* Cropping left property label */
+"Cropping left" = "Beschnitt links";
+
+/* Cropping properties section title */
+"Cropping properties" = "Beschnitt";
+
+/* Cropping right property label */
+"Cropping right" = "Beschnitt rechts";
+
+/* Cropping top property label */
+"Cropping top" = "Beschnitt oben";
+
+/* Title for the popup for the action when cropping in inexact when saving losslessly */
+"Cropping:" = "Beschnitt:";
+
+/* Current crop height property label */
+"Current crop height" = "Aktuelle Beschnitthöhe";
+
+/* Current crop width property label */
+"Current crop width" = "Aktuelle Beschnittbreite";
+
+/* Photoshop curves adjustment layer name property value */
+"Curves" = "Gradationskurven";
+
+/* Photoshop layer darken blending mode name property value */
+"Darken" = "Abdunkeln";
+
+/* Delete button
+   Delete file toolbar button */
+"Delete" = "Löschen";
+
+/* Action name for the keyboard shortcut for deleting the current image (after a confirmation dialog) */
+"Delete After Confirmation" = "Nach Rückfrage löschen";
+
+/* Title of the delete confirmation dialog */
+"Delete File" = "Datei löschen";
+
+/* Delete file toolbar button label
+   Delete file toolbar segment title */
+"Delete file" = "Datei löschen";
+
+/* Description property title */
+"Description" = "Beschreibung";
+
+/* Photoshop layer difference blending mode name property value */
+"Difference" = "Differenz";
+
+/* Photoshop layer dissolve blending mode name property value */
+"Dissolve" = "Sprenkeln";
+
+/* Content of the delete confirmation dialog */
+"Do you want to delete the image file \"%@\"?" = "Möchtest du die Bilddatei „%@“ löschen?";
+
+/* Content of the delete confirmation dialog for remote files */
+"Do you want to delete the image file \"%@\"?\nThe file will be removed immediately." = "Möchtest du die Bilddatei „%@“ löschen?\nDie Datei wird sofort entfernt.";
+
+/* Ducky APP12 marker property title */
+"Ducky APP12 marker" = "Ducky-APP12-Marker";
+
+/* Statusbar message when image loading fails */
+"Error loading image \"%@\"." = "Fehler beim Laden des Bildes „%@“.";
+
+/* Photoshop layer exclusion blending mode name property value */
+"Exclusion" = "Ausschluss";
+
+/* Exif APP1 marker property title */
+"Exif APP1 marker" = "Exif-APP1-Marker";
+
+/* EXIF camera properties section title */
+"EXIF camera properties" = "EXIF-Kameradaten";
+
+/* EXIF image properties section title */
+"EXIF image properties" = "EXIF-Aufnahmedaten";
+
+/* EXIF other properties section title */
+"EXIF other properties" = "Weitere EXIF-Daten";
+
+/* Option to expand the cropping area when saving losslessly */
+"Expand" = "Erweitern";
+
+/* Extended JFIF APP0 marker property title */
+"Extended JFIF APP0 marker" = "Erweiterter JFIF-APP0-Marker";
+
+/* Title of the move/copy to same folder dialog */
+"File already there" = "Datei bereits vorhanden";
+
+/* File comments section title */
+"File comments" = "Dateikommentare";
+
+/* File format property label */
+"File format" = "Dateiformat";
+
+/* Copy/move toolbar segment title */
+"File Handling" = "Dateiverwaltung";
+
+/* File name property label */
+"File name" = "Dateiname";
+
+/* File properties section title */
+"File properties" = "Datei";
+
+/* File size property label */
+"File size" = "Dateigröße";
+
+/* File version property title */
+"File version" = "Dateiversion";
+
+/* First Image toolbar button label */
+"First Image" = "Erstes Bild";
+
+/* First/Last toolbar segment label */
+"First Last" = "Erstes Letztes";
+
+/* First/Last toolbar segment title */
+"First/Last" = "Erstes/Letztes";
+
+/* Fit On Screen toolbar button label */
+"Fit On Screen" = "An Bildschirm anpassen";
+
+/* Format popup for saving images */
+"Format:" = "Format:";
+
+/* Full image height property label */
+"Full image height" = "Volle Bildhöhe";
+
+/* Full image width property label */
+"Full image width" = "Volle Bildbreite";
+
+/* Full path property label */
+"Full path" = "Vollständiger Pfad";
+
+/* Futaba timestamp property label */
+"Futaba timestamp" = "Futaba-Zeitstempel";
+
+/* GIF animation properties section title */
+"GIF animation properties" = "GIF-Animation";
+
+/* Photoshop layer hard light blending mode name property value */
+"Hard light" = "Hartes Licht";
+
+/* Menu item text for hiding the status bar */
+"Hide Status Bar" = "Statusleiste ausblenden";
+
+/* Photoshop layer hue blending mode name property value */
+"Hue" = "Farbton";
+
+/* Photoshop hue/saturation adjustment layer name property value */
+"Hue/saturation" = "Farbton/Sättigung";
+
+/* Photoshop old hue/saturations adjustment layer name property value */
+"Hue/saturation (old)" = "Farbton/Sättigung (alt)";
+
+/* ICC profile APP2 marker property title */
+"ICC profile APP2 marker" = "ICC-Profil-APP2-Marker";
+
+/* ICC profile disabled image property title */
+"ICC profile disabled" = "ICC-Profil deaktiviert";
+
+/* Title of the icon installation failure dialog */
+"Icon Installation Failed" = "Symbole konnten nicht installiert werden";
+
+/* Image height property label */
+"Image height" = "Bildhöhe";
+
+/* Image properties section title */
+"Image properties" = "Bild";
+
+/* Title of the file saving failure dialog */
+"Image saving failed" = "Bild konnte nicht gesichert werden";
+
+/* Image width property label */
+"Image width" = "Bildbreite";
+
+/* Interlaced checkbox for saving PNGs */
+"Interlaced" = "Interlaced";
+
+/* Photoshop invert adjustment layer name property value */
+"Invert" = "Umkehren";
+
+/* IPTC properties section title */
+"IPTC properties" = "IPTC-Daten";
+
+/* JFIF APP0 marker property title */
+"JFIF APP0 marker" = "JFIF-APP0-Marker";
+
+/* JPEG progressive scans property title */
+"JPEG progressive scans" = "Progressive JPEG-Durchgänge";
+
+/* JPEG properties section title */
+"JPEG properties" = "JPEG";
+
+/* JPEG Quality property title */
+"JPEG quality" = "JPEG-Qualität";
+
+/* JPEG type property title */
+"JPEG type" = "JPEG-Typ";
+
+/* Option to keep untranslatable edge blocks */
+"Keep" = "Behalten";
+
+/* Last Image toolbar button label */
+"Last Image" = "Letztes Bild";
+
+/* Photoshop layer name property title */
+"Layer name" = "Ebenenname";
+
+/* Label for lowest quality */
+"Least" = "Geringste";
+
+/* Photoshop levels adjustment layer name property value */
+"Levels" = "Tonwertkorrektur";
+
+/* Photoshop layer lighten blending mode name property value */
+"Lighten" = "Aufhellen";
+
+/* Statusbar message while loading */
+"Loading \"%@\"..." = "„%@“ wird geladen …";
+
+/* Label for lossless quality */
+"Lossless" = "Verlustfrei";
+
+/* Photoshop layer luminosity blending mode name property value */
+"Luminosity" = "Luminanz";
+
+/* LZW TIFF compression popup entry */
+"LZW" = "LZW";
+
+/* Meta APP3 marker property title */
+"Meta APP3 marker" = "Meta-APP3-Marker";
+
+/* Name of mirror horizontal action in undo list */
+"Mirror Horizontal" = "Horizontal spiegeln";
+
+/* Name of mirror vertical action in undo list */
+"Mirror Vertical" = "Vertikal spiegeln";
+
+/* Modification date property label */
+"Modification date" = "Geändert";
+
+/* More properties (from ImageIO.framework) section title */
+"More properties" = "Weitere Daten";
+
+/* Move button
+   Move file toolbar button */
+"Move" = "Bewegen";
+
+/* Move file toolbar button label */
+"Move file" = "Datei bewegen";
+
+/* Action name for the keyboard shortcut for moving to entry 1 in the destination list */
+"Move to Destination #1" = "In Ziel 1 bewegen";
+
+/* Action name for the keyboard shortcut for moving to entry 10 in the destination list */
+"Move to Destination #10" = "In Ziel 10 bewegen";
+
+/* Action name for the keyboard shortcut for moving to entry 2 in the destination list */
+"Move to Destination #2" = "In Ziel 2 bewegen";
+
+/* Action name for the keyboard shortcut for moving to entry 3 in the destination list */
+"Move to Destination #3" = "In Ziel 3 bewegen";
+
+/* Action name for the keyboard shortcut for moving to entry 4 in the destination list */
+"Move to Destination #4" = "In Ziel 4 bewegen";
+
+/* Action name for the keyboard shortcut for moving to entry 5 in the destination list */
+"Move to Destination #5" = "In Ziel 5 bewegen";
+
+/* Action name for the keyboard shortcut for moving to entry 6 in the destination list */
+"Move to Destination #6" = "In Ziel 6 bewegen";
+
+/* Action name for the keyboard shortcut for moving to entry 7 in the destination list */
+"Move to Destination #7" = "In Ziel 7 bewegen";
+
+/* Action name for the keyboard shortcut for moving to entry 8 in the destination list */
+"Move to Destination #8" = "In Ziel 8 bewegen";
+
+/* Action name for the keyboard shortcut for moving to entry 9 in the destination list */
+"Move to Destination #9" = "In Ziel 9 bewegen";
+
+/* Photoshop layer multiply blending mode name property value */
+"Multiply" = "Multiplizieren";
+
+/* Navigation toolbar segment title */
+"Navigation" = "Navigation";
+
+/* Next Frame toolbar button label */
+"Next Frame" = "Nächstes Einzelbild";
+
+/* Next Image toolbar button label */
+"Next Image" = "Nächstes Bild";
+
+/* No property title */
+"No" = "Nein";
+
+/* Default editor menu title when no default editor has been selected */
+"No Default Editor Selected" = "Kein Standardeditor ausgewählt";
+
+/* Status bar message when no images are available */
+"No images available" = "Keine Bilder vorhanden";
+
+/* No TIFF compression popup entry */
+"None" = "Keine";
+
+/* None known property value string for possible creators */
+"None known" = "Keine bekannt";
+
+/* Photoshop layer normal blending mode name property value */
+"Normal" = "Normal";
+
+/* Number of frames GIF property label */
+"Number of frames" = "Anzahl der Einzelbilder";
+
+/* OK Button
+   OK button */
+"OK" = "OK";
+
+/* Photoshop layer opacity property title */
+"Opacity" = "Deckkraft";
+
+/* Optimized JPEG type property value */
+"Optimized" = "Optimiert";
+
+/* Menu item for other delay in slideshow menu when selected */
+"Other (%d Seconds)..." = "Andere (%d Sekunden) …";
+
+/* Menu item for other delay in slideshow menu when not selected */
+"Other..." = "Andere …";
+
+/* Photoshop layer overlay blending mode name property value */
+"Overlay" = "Ineinanderkopieren";
+
+/* PackBits TIFF compression popup entry */
+"PackBits" = "PackBits";
+
+/* Paste menuitem */
+"Paste" = "Einsetzen";
+
+/* Photoshop annotations section title */
+"Photoshop annotations" = "Photoshop-Anmerkungen";
+
+/* Photoshop APP13 marker property title */
+"Photoshop APP13 marker" = "Photoshop-APP13-Marker";
+
+/* Photoshop layer properties section title */
+"Photoshop layer properties" = "Photoshop-Ebenen";
+
+/* Photoshop properties section title */
+"Photoshop properties" = "Photoshop";
+
+/* PVR pixel format property label */
+"Pixel format" = "Pixelformat";
+
+/* PVR pixel packing property label */
+"Pixel packing" = "Pixelanordnung";
+
+/* Possible file creators section title */
+"Possible file creators" = "Mögliche Ersteller der Datei";
+
+/* Photoshop posterize adjustment layer name property value */
+"Posterize" = "Tontrennung";
+
+/* Text asking the user to press keys when assigning a new keyboard shortcut */
+"Press the keys you want as a shortcut for this action." = "Drücke die Tasten, die diese Aktion auslösen sollen.";
+
+/* Prev/Next toolbar segment label */
+"Prev Next" = "Vorheriges Nächstes";
+
+/* Prev/Next toolbar segment title */
+"Prev/Next" = "Vorheriges/Nächstes";
+
+/* Previous toolbar button label */
+"Previous Frame" = "Vorheriges Einzelbild";
+
+/* Previous Image toolbar button label */
+"Previous Image" = "Vorheriges Bild";
+
+/* Error title when failing to find an image saver module that works */
+"Problem Saving Image" = "Problem beim Sichern";
+
+/* Progressive JPEG type property value */
+"Progressive" = "Progressiv";
+
+/* PVR properties section title */
+"PVR properties" = "PVR";
+
+/* Quality slider for saving JPEG and JPEG2000 */
+"Quality:" = "Qualität:";
+
+/* Quantization table property title */
+"Quantization table %d" = "Quantisierungstabelle %d";
+
+/* Reader property title */
+"Reader" = "Leser";
+
+/* Option to remove untranslatable edge blocks */
+"Remove" = "Entfernen";
+
+/* Rename file toolbar button */
+"Rename" = "Umbenennen";
+
+/* Rename file toolbar button label
+   Rename file toolbar segment title */
+"Rename file" = "Datei umbenennen";
+
+/* Name of rotate 180 action in undo list
+   Rotate 180 toolbar button label */
+"Rotate 180" = "Um 180° drehen";
+
+/* Name of rotate clockwise action in undo list
+   Rotate Clockwise toolbar button label */
+"Rotate Clockwise" = "Nach rechts drehen";
+
+/* Name of rotate counter-clockwise action in undo list
+   Rotate Counter-clockwise toolbar button label */
+"Rotate Counter-clockwise" = "Nach links drehen";
+
+/* Rotation segment label
+   Rotation toolbar segment title */
+"Rotation" = "Drehen";
+
+/* Photoshop layer normal blending mode name property value */
+"Saturation" = "Sättigung";
+
+/* Alpha channel checkbox for saving images */
+"Save alpha channel" = "Alphakanal sichern";
+
+/* Save For Web JPEG quality property title */
+"Save For Web JPEG quality" = "JPEG-Qualität „Für Web speichern“";
+
+/* Message when saving an image as */
+"Saving as \"%@\"..." = "Sichern als „%@“ …";
+
+/* Message when saving an image */
+"Saving..." = "Sichern …";
+
+/* Photoshop layer screen blending mode name property value */
+"Screen" = "Negativ multiplizieren";
+
+/* Action name for the scroll down key */
+"Scroll Down" = "Nach unten blättern";
+
+/* Action name for the scroll left key */
+"Scroll Left" = "Nach links blättern";
+
+/* Action name for the scroll right key */
+"Scroll Right" = "Nach rechts blättern";
+
+/* Action name for the scroll up key */
+"Scroll Up" = "Nach oben blättern";
+
+/* Photoshop selective color adjustment layer name property value */
+"Selective color" = "Selektive Farbkorrektur";
+
+/* Title of the default editor submenu */
+"Set Default Editor" = "Standardeditor festlegen";
+
+/* Alternate Paste menuitem for images */
+"Show Clipboard" = "Zwischenablage anzeigen";
+
+/* Menu item text for showing the status bar */
+"Show Status Bar" = "Statusleiste einblenden";
+
+/* Photoshop layer soft light blending mode name property value */
+"Soft light" = "Weiches Licht";
+
+/* Standard JPEG type property value */
+"Standard" = "Standard";
+
+/* Photoshop text layer contents property title */
+"Text layer contents" = "Inhalt der Textebene";
+
+/* Photoshop text layer fonts property title */
+"Text layer fonts" = "Schriften der Textebene";
+
+/* Title of the file exists dialog */
+"The file \"%@\" already exists." = "Die Datei „%@“ ist bereits vorhanden.";
+
+/* Content of the copy failure dialog */
+"The file \"%@\" could not be copied to the folder \"%@\"." = "Die Datei „%1$@“ konnte nicht in den Ordner „%2$@“ kopiert werden.";
+
+/* Content of the delet failure dialog */
+"The file \"%@\" could not be deleted." = "Die Datei „%@“ konnte nicht gelöscht werden.";
+
+/* Content of the move failure dialog */
+"The file \"%@\" could not be moved to the folder \"%@\"." = "Die Datei „%1$@“ konnte nicht in den Ordner „%2$@“ bewegt werden.";
+
+/* Content of the rename collision dialog */
+"The file \"%@\" could not be renamed because another file with the same name already exists." = "Die Datei „%@“ konnte nicht umbenannt werden, weil bereits eine Datei mit diesem Namen existiert.";
+
+/* Content of the rename error dialog */
+"The file \"%@\" could not be renamed." = "Die Datei „%@“ konnte nicht umbenannt werden.";
+
+/* Content of the move/copy to same folder dialog */
+"The source and destination locations are the same." = "Quelle und Ziel sind derselbe Ort.";
+
+/* Text explaining that an entered keyboard shortcut is already in use */
+"This shortcut is already in use." = "Dieser Kurzbefehl ist bereits belegt.";
+
+/* Photoshop threshold adjustment layer name property value */
+"Threshold" = "Schwellenwert";
+
+/* Toggle Animation toolbar button label */
+"Toggle Animation" = "Animation ein/aus";
+
+/* Total playing time GIF property label */
+"Total playing time" = "Gesamtspieldauer";
+
+/* Option to trim the cropping area when saving losslessly */
+"Trim" = "Kürzen";
+
+/* Unknown JPEG type property value */
+"Unknown" = "Unbekannt";
+
+/* Photoshop layer unknown blending mode name property value */
+"Unknown (%c%c%c%c)" = "Unbekannt (%1$c%2$c%3$c%4$c)";
+
+/* Title for the popup for selecting the action for untransformable blocks when saving losslessly */
+"Untransformable edge blocks:" = "Nicht transformierbare Randblöcke:";
+
+/* Version property title */
+"Version" = "Version";
+
+/* Watermarked property title */
+"Watermarked" = "Mit Wasserzeichen";
+
+/* Workflow URL property title */
+"Workflow URL" = "Workflow-URL";
+
+/* Writer property title */
+"Writer" = "Verfasser";
+
+/* Error text when failing to find an image saver module that works */
+"Xee is unable to save this image. Please run Xee on Mac OS X 10.4 or higher for full functionality." = "Xee Classic kann dieses Bild nicht sichern.";
+
+/* XMP APP1 marker property title */
+"XMP APP1 marker" = "XMP-APP1-Marker";
+
+/* XMP properties section title */
+"XMP properties" = "XMP-Daten";
+
+/* Yes property title */
+"Yes" = "Ja";
+
+/* Zoom toolbar segment title */
+"Zoom" = "Zoomen";
+
+/* Zoom In toolbar button label */
+"Zoom In" = "Vergrößern";
+
+/* Zoom Out toolbar button label */
+"Zoom Out" = "Verkleinern";
+
+/* XeeIcons are no longer supported error message */
+"XeeIcons are no longer supported." = "XeeIcons werden nicht mehr unterstützt.";
+
+/* could not locate app to open document with */
+"Unable to locate an application named \"%@\"" = "Das Programm „%@“ wurde nicht gefunden.";

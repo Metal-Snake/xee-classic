@@ -51,9 +51,6 @@
   `convertRows:toBGRA:` converting to that space instead of sRGB). Do it after the item
   above.
 
-- Translate the EXIF labels of the Image Info panel (`XeeEXIFProperties.m`, English only)
-  into the languages of the app's Localizable.strings files.
-
 - Xee's own loaders for PSD, PICT, ILBM, PCX, Maya IFF, Dreamcast, PNM, XBM, XPM and SWF
   parse files from anywhere without a maintained library. Find out which of these ImageIO
   reads as well as Xee does (PSD, PICT on older macOS, PNM?); give the others tests with

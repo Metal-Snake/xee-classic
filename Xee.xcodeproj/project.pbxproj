@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7C8C9D51A8BC830CF7C243C8 /* EXIF.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3A3EDAAB00D34E5542F00242 /* EXIF.strings */; };
 		09000CF6A5912B76654F0212 /* XeeArchiveTests.m in Sources */ = {isa = PBXBuildFile; fileRef = EF56F7C028C2C801E6E0F70F /* XeeArchiveTests.m */; };
 		CA6CF210CC8CEC8744EB7CDE /* XeeEXIFProperties.m in Sources */ = {isa = PBXBuildFile; fileRef = 13E23DEFACE68B5E9DBE5E18 /* XeeEXIFProperties.m */; };
 		6A22C2DBF7FC92F7AF8B551D /* XeeEXIFParserTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C692CB752AFBA9DB1ABB53AF /* XeeEXIFParserTests.m */; };
@@ -196,6 +197,23 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		64007C48D77EAE397E517D33 /* en */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/EXIF.strings; sourceTree = "<group>"; };
+		471388E6025B98200C084995 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/EXIF.strings; sourceTree = "<group>"; };
+		2F8E8AE68B8A7D7EF0816A3C /* cs */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/EXIF.strings; sourceTree = "<group>"; };
+		95AEDB46D2089F511E104131 /* es */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/EXIF.strings; sourceTree = "<group>"; };
+		FEB2F05BFC5D97B1E7C1D077 /* ru */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/EXIF.strings; sourceTree = "<group>"; };
+		7352106CC9B29394E3A21DB2 /* zh_CN */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = zh_CN; path = zh_CN.lproj/EXIF.strings; sourceTree = "<group>"; };
+		DCDB8F5D7B0C2C4075B0C063 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		715B986F2BBF81F4042A9244 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/BrowserWindow.strings; sourceTree = "<group>"; };
+		5496A270DA4E90CA60B6F84B /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		AB9763729054E68EC86B09B8 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/PasswordPanel.strings; sourceTree = "<group>"; };
+		5E73223E243D0F62E40BE466 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/PropertyPanel.strings; sourceTree = "<group>"; };
+		32CCD0DEB39FAB3F645E83DA /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/PrefsWindow.strings; sourceTree = "<group>"; };
+		2E902B89516909F3DEC5CDE8 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/CollisionPanel.strings; sourceTree = "<group>"; };
+		A5DE8AD5892E116FE851AE8B /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/RenamePanel.strings; sourceTree = "<group>"; };
+		CE71FCBED28FC2929F6C211E /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/IconSetWindow.strings; sourceTree = "<group>"; };
+		1BFDBB0B469F0992140AE610 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/SlideshowDelayPanel.strings; sourceTree = "<group>"; };
+		EF120949D0DE23EFCECD65B0 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/MainMenu.strings; sourceTree = "<group>"; };
 		EF56F7C028C2C801E6E0F70F /* XeeArchiveTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeArchiveTests.m; sourceTree = "<group>"; };
 		13E23DEFACE68B5E9DBE5E18 /* XeeEXIFProperties.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeEXIFProperties.m; sourceTree = "<group>"; };
 		C692CB752AFBA9DB1ABB53AF /* XeeEXIFParserTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeEXIFParserTests.m; sourceTree = "<group>"; };
@@ -900,6 +918,7 @@
 				1BE782AC10A74D5C007EA6F6 /* PasswordPanel.xib */,
 				1BDBF88308E9E7E800C83392 /* Credits.rtf */,
 				1B262E6508BF97B000648EBC /* Localizable.strings */,
+				3A3EDAAB00D34E5542F00242 /* EXIF.strings */,
 				8D15AC360486D014006FF6A4 /* Info.plist */,
 				089C165FFE840EACC02AAC07 /* InfoPlist.strings */,
 				1B2823C60C63F33800AA7D9C /* jpeg_quant.txt */,
@@ -1165,6 +1184,7 @@
 				8D15AC2F0486D014006FF6A4 /* InfoPlist.strings in Resources */,
 				1B262DD008BF8CF200648EBC /* BrowserWindow.xib in Resources */,
 				1B262E6608BF97B000648EBC /* Localizable.strings in Resources */,
+				7C8C9D51A8BC830CF7C243C8 /* EXIF.strings in Resources */,
 				1BE7849210ABA3AE007EA6F6 /* Credits.rtf in Resources */,
 				5571AAB31E70AE9200697829 /* Icons.xcassets in Resources */,
 				1BF144930B0B83D3003A8D57 /* PropertyPanel.xib in Resources */,
@@ -1342,6 +1362,19 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
+		3A3EDAAB00D34E5542F00242 /* EXIF.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				64007C48D77EAE397E517D33 /* en */,
+				471388E6025B98200C084995 /* de */,
+				2F8E8AE68B8A7D7EF0816A3C /* cs */,
+				95AEDB46D2089F511E104131 /* es */,
+				FEB2F05BFC5D97B1E7C1D077 /* ru */,
+				7352106CC9B29394E3A21DB2 /* zh_CN */,
+			);
+			name = EXIF.strings;
+			sourceTree = "<group>";
+		};
 		089C165FFE840EACC02AAC07 /* InfoPlist.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -1351,6 +1384,7 @@
 				1BBC3F0B10B3599500A05E29 /* zh_CN */,
 				1B32D4DB10FBFB30002A2C76 /* es */,
 				1C14FD9E1C70BB3C00200498 /* ru */,
+				DCDB8F5D7B0C2C4075B0C063 /* de */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
@@ -1365,6 +1399,7 @@
 				55FD3C9A27916250009FE74D /* ja */,
 				55FD3C9B27916253009FE74D /* ru */,
 				55FD3C9C27916257009FE74D /* es */,
+				715B986F2BBF81F4042A9244 /* de */,
 			);
 			name = BrowserWindow.xib;
 			sourceTree = "<group>";
@@ -1378,6 +1413,7 @@
 				1BBC3F0A10B3598F00A05E29 /* zh_CN */,
 				1B32D4DA10FBFB1C002A2C76 /* es */,
 				1C14FD9C1C70BB2C00200498 /* ru */,
+				5496A270DA4E90CA60B6F84B /* de */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -1392,6 +1428,7 @@
 				55FD3C812791613C009FE74D /* ja */,
 				55FD3C8227916140009FE74D /* ru */,
 				55FD3C8327916144009FE74D /* es */,
+				AB9763729054E68EC86B09B8 /* de */,
 			);
 			name = PasswordPanel.xib;
 			sourceTree = "<group>";
@@ -1406,6 +1443,7 @@
 				55FD3C9527916231009FE74D /* ja */,
 				55FD3C9627916234009FE74D /* ru */,
 				55FD3C9727916238009FE74D /* es */,
+				5E73223E243D0F62E40BE466 /* de */,
 			);
 			name = PropertyPanel.xib;
 			sourceTree = "<group>";
@@ -1420,6 +1458,7 @@
 				55FD3C9F27916270009FE74D /* ja */,
 				55FD3CA027916273009FE74D /* ru */,
 				55FD3CA127916278009FE74D /* es */,
+				32CCD0DEB39FAB3F645E83DA /* de */,
 			);
 			name = PrefsWindow.xib;
 			sourceTree = "<group>";
@@ -1434,6 +1473,7 @@
 				55FD3C902791620B009FE74D /* ja */,
 				55FD3C912791620F009FE74D /* ru */,
 				55FD3C9227916213009FE74D /* es */,
+				2E902B89516909F3DEC5CDE8 /* de */,
 			);
 			name = CollisionPanel.xib;
 			sourceTree = "<group>";
@@ -1448,6 +1488,7 @@
 				55FD3C8B279161EF009FE74D /* cs */,
 				55FD3C8C279161F3009FE74D /* ru */,
 				55FD3C8D279161F7009FE74D /* es */,
+				A5DE8AD5892E116FE851AE8B /* de */,
 			);
 			name = RenamePanel.xib;
 			sourceTree = "<group>";
@@ -1462,6 +1503,7 @@
 				55FD3C86279161B4009FE74D /* ja */,
 				55FD3C87279161B7009FE74D /* ru */,
 				55FD3C88279161BC009FE74D /* es */,
+				CE71FCBED28FC2929F6C211E /* de */,
 			);
 			name = IconSetWindow.xib;
 			sourceTree = "<group>";
@@ -1476,6 +1518,7 @@
 				55FD3C7C2791601C009FE74D /* zh_CN */,
 				55FD3C7D2791602D009FE74D /* ru */,
 				55FD3C7E27916031009FE74D /* es */,
+				1BFDBB0B469F0992140AE610 /* de */,
 			);
 			name = SlideshowDelayPanel.xib;
 			sourceTree = "<group>";
@@ -1490,6 +1533,7 @@
 				55FD3CA427916288009FE74D /* ja */,
 				55FD3CA52791628C009FE74D /* ru */,
 				55FD3CA627916290009FE74D /* es */,
+				EF120949D0DE23EFCECD65B0 /* de */,
 			);
 			name = MainMenu.xib;
 			sourceTree = "<group>";

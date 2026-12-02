@@ -1,0 +1,4 @@
+/* Localized versions of Info.plist keys */
+
+CFBundleName = "Xee Classic";
+NSHumanReadableCopyright = "2005–2010 von Dag Ågren geschrieben und als Public Domain veröffentlicht.\nv2.3 2013 CocoaBob\nCopyright © vit9696 2013–2016\nXee Classic © 2026 MetalSnake, MIT-Lizenz";

@@ -1,0 +1,51 @@
+
+/* Class = "NSBox"; title = "Box"; ObjectID = "12"; */
+"12.title" = "Box";
+
+/* Class = "NSButtonCell"; title = "Cancel"; ObjectID = "46"; */
+"46.title" = "Abbrechen";
+
+/* Class = "NSButtonCell"; title = "Replace"; ObjectID = "47"; */
+"47.title" = "Ersetzen";
+
+/* Class = "NSTextFieldCell"; title = "System Font Text"; ObjectID = "48"; */
+"48.title" = "System Font Text";
+
+/* Class = "NSTextFieldCell"; title = "New name:"; ObjectID = "50"; */
+"50.title" = "Neuer Name:";
+
+/* Class = "NSButtonCell"; title = "Rename"; ObjectID = "51"; */
+"51.title" = "Umbenennen";
+
+/* Class = "NSTextFieldCell"; title = "Format:"; ObjectID = "52"; */
+"52.title" = "Format:";
+
+/* Class = "NSTextFieldCell"; title = "File size:"; ObjectID = "53"; */
+"53.title" = "Dateigröße:";
+
+/* Class = "NSTextFieldCell"; title = "Modified:"; ObjectID = "54"; */
+"54.title" = "Geändert:";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "55"; */
+"55.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "56"; */
+"56.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "57"; */
+"57.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "58"; */
+"58.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "59"; */
+"59.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "dummy"; ObjectID = "60"; */
+"60.title" = "dummy";
+
+/* Class = "NSTextFieldCell"; title = "Existing file"; ObjectID = "61"; */
+"61.title" = "Vorhandene Datei";
+
+/* Class = "NSTextFieldCell"; title = "New file"; ObjectID = "62"; */
+"62.title" = "Neue Datei";
