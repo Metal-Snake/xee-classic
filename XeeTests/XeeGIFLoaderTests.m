@@ -19,6 +19,7 @@
 #import <XADMaster/CSMemoryHandle.h>
 #import "XeeGIFLoader.h"
 #import "XeeProperties.h"
+#import "XeeTestHelpers.h"
 
 @interface XeeGIFLoaderTests : XCTestCase
 @end
@@ -56,39 +57,6 @@
 - (XeeGIFImage *)loadImageAtPath:(NSString *)path
 {
 	return [self loadImageFromHandle:[CSFileHandle fileHandleForReadingAtPath:path]];
-}
-
-// The image drawn into premultiplied RGBA8 in sRGB, so different sources compare equal.
-static NSData *XeeRGBAPixels(CGImageRef image)
-{
-	size_t width = CGImageGetWidth(image), height = CGImageGetHeight(image);
-	NSMutableData *pixels = [NSMutableData dataWithLength:width * height * 4];
-	CGColorSpaceRef srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
-	CGContextRef context = CGBitmapContextCreate([pixels mutableBytes], width, height, 8, width * 4, srgb,
-												 (CGBitmapInfo)kCGImageAlphaPremultipliedLast);
-	CGContextDrawImage(context, CGRectMake(0, 0, width, height), image);
-	CGContextRelease(context);
-	CGColorSpaceRelease(srgb);
-	return pixels;
-}
-
-// Number of pixels that differ by more than a rounding error. Fully transparent pixels
-// count as equal whatever colour they carry.
-static NSInteger XeeDifferentPixels(NSData *actual, NSData *expected)
-{
-	const uint8_t *a = [actual bytes], *e = [expected bytes];
-	NSInteger different = 0;
-	for (NSUInteger i = 0; i < [actual length]; i += 4) {
-		if (a[i + 3] == 0 && e[i + 3] == 0)
-			continue;
-		for (int c = 0; c < 4; c++) {
-			if (abs((int)a[i + c] - (int)e[i + c]) > 2) {
-				different++;
-				break;
-			}
-		}
-	}
-	return different;
 }
 
 - (NSArray<XeeGIFFrame *> *)framesOfImage:(XeeGIFImage *)image

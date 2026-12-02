@@ -88,7 +88,10 @@ tested 2026-12-02 on macOS 27.2:
   (CGImageSourceCopyPropertiesAtIndex).
 - To research: which fields the properties panel shows today that ImageIO does not
   give; how JPEG orientation (auto-rotate) is read today; whether that loss matters.
-- Test files: [sampletestfiles.com media edge cases](https://www.sampletestfiles.com/media-edge-cases/)
+- Tests: `XeeJPEGLoaderTests` (since 2026-12-02) compares decoding with ImageIO, checks
+  all eight EXIF orientations and the lossless rotate, flip and crop, with files from
+  `XeeTests/jpeg/make_test_jpegs.swift` and libjpeg-turbo's test images.
+- More test files: [sampletestfiles.com media edge cases](https://www.sampletestfiles.com/media-edge-cases/)
   (CC0) has `image-exif-orientation-1.jpg` to `-8.jpg` (all eight EXIF orientations),
   plus a CMYK, a progressive and an odd-sized (333x197) JPEG - useful for auto-rotate
   and the JPEG loader.

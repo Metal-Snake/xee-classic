@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AADCC7A2888F44EFEB49E7BC /* XeeJPEGLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C3C6437970341C62F36312AC /* XeeJPEGLoaderTests.m */; };
 		D49FA07BB05F5D6BF3338556 /* openbsd-reallocarray.c in Sources */ = {isa = PBXBuildFile; fileRef = C6B1114DB9A54B8BEE67CF99 /* openbsd-reallocarray.c */; };
 		340E9647F8A61973C6D062D2 /* XeeGIFLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */; };
 		03D00B38A10FA220E1B5E0EB /* XeePNGLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */; };
@@ -282,6 +283,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C3C6437970341C62F36312AC /* XeeJPEGLoaderTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeJPEGLoaderTests.m; sourceTree = "<group>"; };
+		1364A105B1F045715E881A40 /* XeeTestHelpers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeTestHelpers.h; sourceTree = "<group>"; };
 		C6B1114DB9A54B8BEE67CF99 /* openbsd-reallocarray.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = openbsd-reallocarray.c; sourceTree = "<group>"; };
 		2CEC9BEB0B14B3862EE38460 /* gif_hash.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gif_hash.h; sourceTree = "<group>"; };
 		5DCC457CEE62A6F5FCAC8FE0 /* COPYING */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = COPYING; sourceTree = "<group>"; };
@@ -1199,6 +1202,8 @@
 				557CBABF1E8AC3D4008A96AE /* XeeCoroutineTests.m */,
 				F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */,
 				96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */,
+				C3C6437970341C62F36312AC /* XeeJPEGLoaderTests.m */,
+				1364A105B1F045715E881A40 /* XeeTestHelpers.h */,
 				557CBAC11E8AC3D4008A96AE /* Info.plist */,
 			);
 			path = XeeTests;
@@ -1511,6 +1516,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AADCC7A2888F44EFEB49E7BC /* XeeJPEGLoaderTests.m in Sources */,
 				340E9647F8A61973C6D062D2 /* XeeGIFLoaderTests.m in Sources */,
 				03D00B38A10FA220E1B5E0EB /* XeePNGLoaderTests.m in Sources */,
 				557CBAC01E8AC3D4008A96AE /* XeeCoroutineTests.m in Sources */,
