@@ -212,34 +212,40 @@
 
 - (XeeFSRef *)ref
 {
-	if (!ref) {
-		int fh = open([path fileSystemRepresentation], O_WRONLY | O_CREAT | O_TRUNC, 0666);
-		if (fh == -1)
-			return nil;
+	// All entries of an archive share its parser, and in solid archives (7z, RAR) one
+	// decompressor. The loader thread extracts the next picture in advance while the main
+	// thread may extract another one, or the same one, so extractions from one archive
+	// take turns; a second caller for the same entry then finds it already extracted.
+	@synchronized(parser) {
+		if (!ref) {
+			int fh = open([path fileSystemRepresentation], O_WRONLY | O_CREAT | O_TRUNC, 0666);
+			if (fh == -1)
+				return nil;
 
-		@try {
-			CSHandle *srchandle = [parser handleForEntryWithDictionary:dict wantChecksum:NO];
-			if (!srchandle)
-				@throw @"Failed to get handle";
+			@try {
+				CSHandle *srchandle = [parser handleForEntryWithDictionary:dict wantChecksum:NO];
+				if (!srchandle)
+					@throw @"Failed to get handle";
 
-			uint8_t buf[65536];
-			for (;;) {
-				int actual = [srchandle readAtMost:sizeof(buf) toBuffer:buf];
-				if (actual == 0)
-					break;
-				if (write(fh, buf, actual) != actual)
-					@throw @"Failed to write to file";
+				uint8_t buf[65536];
+				for (;;) {
+					int actual = [srchandle readAtMost:sizeof(buf) toBuffer:buf];
+					if (actual == 0)
+						break;
+					if (write(fh, buf, actual) != actual)
+						@throw @"Failed to write to file";
+				}
 			}
-		}
-		@catch (id e) {
-			NSLog(@"Error extracting file %@ from archive %@.", [self descriptiveName], [parser filename]);
+			@catch (id e) {
+				NSLog(@"Error extracting file %@ from archive %@: %@", [self descriptiveName], [parser filename], e);
+				close(fh);
+				return nil;
+			}
+
 			close(fh);
-			return nil;
+
+			ref = [[XeeFSRef alloc] initWithPath:path];
 		}
-
-		close(fh);
-
-		ref = [[XeeFSRef alloc] initWithPath:path];
 	}
 	return ref;
 }

@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Pictures in 7z archives and other solid archives (CB7, solid RAR) after the first one
+  often failed to open: loading the next picture in advance and showing the current one
+  unpacked from the archive at the same time and garbled each other.
 - The Image Info panel was unreadable in dark mode (light text on a white background);
   it now follows light and dark mode, section headers included.
 - EXIF data that is broken or cut short could crash Xee Classic.
