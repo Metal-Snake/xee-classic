@@ -1,7 +1,7 @@
 /*
  * CSMemoryHandle.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -18,17 +18,10 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
  * MA 02110-1301  USA
  */
-#import <Foundation/Foundation.h>
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
 #import "CSHandle.h"
-#pragma clang diagnostic pop
-
-NS_ASSUME_NONNULL_BEGIN
 
 #define CSMemoryHandle XADMemoryHandle
 
-XADEXPORT
 @interface CSMemoryHandle:CSHandle
 {
 	NSData *backingdata;
@@ -36,25 +29,23 @@ XADEXPORT
 }
 
 +(CSMemoryHandle *)memoryHandleForReadingData:(NSData *)data;
-+(CSMemoryHandle *)memoryHandleForReadingBuffer:(const void *)buf length:(size_t)len;
++(CSMemoryHandle *)memoryHandleForReadingBuffer:(const void *)buf length:(unsigned)len;
 +(CSMemoryHandle *)memoryHandleForReadingMappedFile:(NSString *)filename;
 +(CSMemoryHandle *)memoryHandleForWriting;
 
 // Initializers
--(instancetype)initWithData:(NSData *)dataobj;
--(instancetype)initAsCopyOf:(CSMemoryHandle *)other;
+-(id)initWithData:(NSData *)dataobj;
+-(id)initAsCopyOf:(CSMemoryHandle *)other;
+-(void)dealloc;
 
 // Public methods
-@property (NS_NONATOMIC_IOSONLY, readonly, strong) NSData *data;
--(NSMutableData *)mutableData NS_SWIFT_UNAVAILABLE("Call can throw");
-/// Useful for Swift code. Will return \c nil if the backing data isn't
-/// \c NSMutableData
--(nullable NSMutableData *)mutableDataNoThrow;
+-(NSData *)data;
+-(NSMutableData *)mutableData;
 
 // Implemented by this class
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t fileSize;
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t offsetInFile;
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL atEndOfFile;
+-(off_t)fileSize;
+-(off_t)offsetInFile;
+-(BOOL)atEndOfFile;
 
 -(void)seekToFileOffset:(off_t)offs;
 -(void)seekToEndOfFile;
@@ -72,5 +63,3 @@ XADEXPORT
 -(NSString *)name;
 
 @end
-
-NS_ASSUME_NONNULL_END

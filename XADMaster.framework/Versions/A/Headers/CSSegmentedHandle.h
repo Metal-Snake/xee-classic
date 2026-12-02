@@ -1,7 +1,7 @@
 /*
  * CSSegmentedHandle.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -22,10 +22,9 @@
 
 #define CSSegmentedHandle XADSegmentedHandle
 
-XADEXTERN NSExceptionName const CSNoSegmentsException;
-XADEXTERN NSExceptionName const CSSizeOfSegmentUnknownException;
+extern NSString *CSNoSegmentsException;
+extern NSString *CSSizeOfSegmentUnknownException;
 
-XADEXPORT
 @interface CSSegmentedHandle:CSHandle
 {
 	NSInteger count;
@@ -36,26 +35,28 @@ XADEXPORT
 }
 
 // Initializers
--(instancetype)init;
--(instancetype)initAsCopyOf:(CSSegmentedHandle *)other;
+-(id)init;
+-(id)initAsCopyOf:(CSSegmentedHandle *)other;
+-(void)dealloc;
 
 // Public methods
-@property (NS_NONATOMIC_IOSONLY, readonly) CSHandle *currentHandle;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSArray<NSNumber*> *segmentSizes;
+-(CSHandle *)currentHandle;
+-(NSArray *)segmentSizes;
 
 // Implemented by this class
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t fileSize;
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t offsetInFile;
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL atEndOfFile;
+-(off_t)fileSize;
+-(off_t)offsetInFile;
+-(BOOL)atEndOfFile;
 
 -(void)seekToFileOffset:(off_t)offs;
 -(void)seekToEndOfFile;
 -(int)readAtMost:(int)num toBuffer:(void *)buffer;
 
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *name;
+-(NSString *)name;
+-(NSString *)description;
 
 // Implemented by subclasses
-@property (NS_NONATOMIC_IOSONLY, readonly) NSInteger numberOfSegments;
+-(NSInteger)numberOfSegments;
 -(off_t)segmentSizeAtIndex:(NSInteger)index;
 -(CSHandle *)handleAtIndex:(NSInteger)index;
 

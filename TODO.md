@@ -105,17 +105,21 @@ the Address Sanitizer with garbled data.
 `Vendor/libpng`, updated to 1.6.59. Stays for still PNGs: row-by-row display, bKGD and
 text chunks, pixel-exact PngSuite tests. Animated PNGs via ImageIO, see the APNG item.
 
-### XADMaster.framework (update)
+### XADMaster and UniversalDetector (done for now)
 
-Prebuilt binary, version 3.10, from 2022. Opens images inside archives (ZIP, RAR, 7z, ...);
-a lot of parser code. No ImageIO alternative.
+Built since 2026-12-02 by `scripts/build-xadmaster.sh` from MacPaw's sources, pinned to
+master commits (XADMaster 7cb9ee0 of 2026-09-21; the last release tag, v1.10.8, is from
+2023 and lacks the 2026 security fixes), as universal frameworks. Tested by
+`XeeArchiveTests` (ZIP, 7z, split 7z, RAR 4, RAR 5, LHA, ISO 9660, StuffIt, broken
+archives).
 
-- To research: where current sources live (The Unarchiver / MacPaw XADMaster), how far
-  they are ahead, and whether building them as a universal framework is practical.
-
-### UniversalDetector.framework (low priority)
-
-Version 1.2. Detects the text encoding of file names in archives. Little risk.
+- Our patch `scripts/xadmaster-patches/0001-iso9660-limit-rock-ridge-continuations.patch`
+  fixes an endless loop (and an unchecked stack buffer size) in XADMaster's ISO 9660
+  parser on a malicious image (libarchive's `test_read_format_iso_rockridge_ce_loop`).
+  Worth offering upstream as a pull request to MacPaw/XADMaster - ask the user first.
+- Considered and not taken: macOS's own libarchive (3.7.4, linkable, no headers in the
+  SDK). It would replace only the archive reading, not the CSHandle classes all image
+  loaders use, and it lacks StuffIt and ALZip.
 
 ### Own parsers
 

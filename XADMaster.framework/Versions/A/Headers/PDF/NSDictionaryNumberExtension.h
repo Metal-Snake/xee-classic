@@ -1,7 +1,7 @@
 /*
  * NSDictionaryNumberExtension.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -20,21 +20,15 @@
  */
 #import <Foundation/Foundation.h>
 
-NS_ASSUME_NONNULL_BEGIN
+@interface NSDictionary (NumberExtension)
 
-@interface NSDictionary<KeyType, ObjectType> (NumberExtension)
+-(int)intValueForKey:(NSString *)key default:(int)def;
+-(unsigned int)unsignedIntValueForKey:(NSString *)key default:(unsigned int)def;
+-(BOOL)boolValueForKey:(NSString *)key default:(BOOL)def;
+-(float)floatValueForKey:(NSString *)key default:(float)def;
+-(double)doubleValueForKey:(NSString *)key default:(double)def;
 
--(int)intValueForKey:(KeyType)key default:(int)def;
--(unsigned int)unsignedIntValueForKey:(KeyType)key default:(unsigned int)def;
--(NSInteger)integerValueForKey:(KeyType)key default:(NSInteger)def;
--(NSUInteger)unsignedIntegerValueForKey:(KeyType)key default:(NSUInteger)def;
--(BOOL)boolValueForKey:(KeyType)key default:(BOOL)def;
--(float)floatValueForKey:(KeyType)key default:(float)def;
--(double)doubleValueForKey:(KeyType)key default:(double)def;
-
--(NSString *)stringForKey:(KeyType)key default:(NSString *)def;
--(nullable NSArray *)arrayForKey:(KeyType)key;
+-(NSString *)stringForKey:(NSString *)key default:(NSString *)def;
+-(NSArray *)arrayForKey:(NSString *)key;
 
 @end
-
-NS_ASSUME_NONNULL_END

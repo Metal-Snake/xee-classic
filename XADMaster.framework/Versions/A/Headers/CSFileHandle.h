@@ -1,7 +1,7 @@
 /*
  * CSFileHandle.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -18,20 +18,15 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
  * MA 02110-1301  USA
  */
-#import <Foundation/Foundation.h>
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
 #import "CSHandle.h"
-#pragma clang diagnostic pop
 
 #import <stdio.h>
 
 #define CSFileHandle XADFileHandle
 
-XADEXTERN NSExceptionName const CSCannotOpenFileException;
-XADEXTERN NSExceptionName const CSFileErrorException;
+extern NSString *CSCannotOpenFileException;
+extern NSString *CSFileErrorException;
 
-XADEXPORT
 @interface CSFileHandle:CSHandle
 {
 	FILE *fh;
@@ -46,28 +41,23 @@ XADEXPORT
 +(CSFileHandle *)fileHandleForReadingAtPath:(NSString *)path;
 +(CSFileHandle *)fileHandleForWritingAtPath:(NSString *)path;
 +(CSFileHandle *)fileHandleForPath:(NSString *)path modes:(NSString *)modes;
-+(CSFileHandle *)fileHandleForReadingAtFileURL:(NSURL *)path NS_SWIFT_UNAVAILABLE("Use throwing methods instead");
-+(CSFileHandle *)fileHandleForWritingAtFileURL:(NSURL *)path NS_SWIFT_UNAVAILABLE("Use throwing methods instead");
-+(CSFileHandle *)fileHandleForFileURL:(NSURL *)path modes:(NSString *)modes NS_SWIFT_UNAVAILABLE("Use throwing methods instead");
-+(CSFileHandle *)fileHandleForReadingAtFileURL:(NSURL *)path error:(NSError**)outErr;
-+(CSFileHandle *)fileHandleForWritingAtFileURL:(NSURL *)path error:(NSError**)outErr;
-+(CSFileHandle *)fileHandleForFileURL:(NSURL *)path modes:(NSString *)modes error:(NSError**)outErr;
 +(CSFileHandle *)fileHandleForStandardInput;
 +(CSFileHandle *)fileHandleForStandardOutput;
 +(CSFileHandle *)fileHandleForStandardError;
 
 // Initializers
--(instancetype)initWithFilePointer:(FILE *)file closeOnDealloc:(BOOL)closeondealloc path:(NSString *)filepath;
--(instancetype)initAsCopyOf:(CSFileHandle *)other;
+-(id)initWithFilePointer:(FILE *)file closeOnDealloc:(BOOL)closeondealloc path:(NSString *)filepath;
+-(id)initAsCopyOf:(CSFileHandle *)other;
+-(void)dealloc;
 -(void)close;
 
 // Public methods
-@property (NS_NONATOMIC_IOSONLY, readonly) FILE *filePointer;
+-(FILE *)filePointer;
 
 // Implemented by this class
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t fileSize;
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t offsetInFile;
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL atEndOfFile;
+-(off_t)fileSize;
+-(off_t)offsetInFile;
+-(BOOL)atEndOfFile;
 
 -(void)seekToFileOffset:(off_t)offs;
 -(void)seekToEndOfFile;
@@ -78,7 +68,7 @@ XADEXPORT
 -(NSString *)name;
 
 // Internal methods
--(void)_raiseError NS_SWIFT_UNAVAILABLE("Call throws exception");
+-(void)_raiseError;
 -(void)_setMultiMode;
 
 @end

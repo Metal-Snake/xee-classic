@@ -1,7 +1,7 @@
 /*
  * PDFParser.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -24,11 +24,10 @@
 #import "PDFEncryptionHandler.h"
 #import "../ClangAnalyser.h"
 
-XADEXTERN NSExceptionName const PDFWrongMagicException;
-XADEXTERN NSExceptionName const PDFInvalidFormatException;
-XADEXTERN NSExceptionName const PDFParserException;
+extern NSString *PDFWrongMagicException;
+extern NSString *PDFInvalidFormatException;
+extern NSString *PDFParserException;
 
-XADEXPORT
 @interface PDFParser:NSObject
 {
 	CSHandle *mainhandle,*fh;
@@ -40,17 +39,18 @@ XADEXPORT
 	PDFEncryptionHandler *encryption;
 
 	SEL passwordaction;
-	__unsafe_unretained id passwordtarget;
+	id passwordtarget;
 
 	int currchar;
 }
 
-+(instancetype)parserWithHandle:(CSHandle *)handle;
-+(instancetype)parserForPath:(NSString *)path;
++(PDFParser *)parserWithHandle:(CSHandle *)handle;
++(PDFParser *)parserForPath:(NSString *)path;
 
--(instancetype)initWithHandle:(CSHandle *)handle;
+-(id)initWithHandle:(CSHandle *)handle;
+-(void)dealloc;
 
-@property (NS_NONATOMIC_IOSONLY, readonly, getter=isEncrypted) BOOL encrypted;
+-(BOOL)isEncrypted;
 -(BOOL)needsPassword;
 -(BOOL)setPassword:(NSString *)password;
 -(void)setPasswordRequestAction:(SEL)action target:(id)target;
@@ -105,7 +105,7 @@ XADEXPORT
 @end
 
 
-XADEXPORT
+
 @interface PDFString:NSObject <NSCopying>
 {
 	NSData *data;
@@ -113,29 +113,44 @@ XADEXPORT
 	PDFParser *parser;
 }
 
--(instancetype)initWithData:(NSData *)bytes parent:(PDFObjectReference *)parent parser:(PDFParser *)owner;
+-(id)initWithData:(NSData *)bytes parent:(PDFObjectReference *)parent parser:(PDFParser *)owner;
+-(void)dealloc;
 
 -(NSData *)data;
 -(PDFObjectReference *)reference;
 -(NSData *)rawData;
 -(NSString *)string;
 
+-(BOOL)isEqual:(id)other;
+-(unsigned)hash;
+
+-(id)copyWithZone:(NSZone *)zone;
+
+-(NSString *)description;
+
 @end
 
 
-XADEXPORT
+
 @interface PDFObjectReference:NSObject <NSCopying>
 {
 	int num,gen;
 }
 
-+(instancetype)referenceWithNumber:(int)objnum generation:(int)objgen;
-+(instancetype)referenceWithNumberObject:(NSNumber *)objnum generationObject:(NSNumber *)objgen;
++(PDFObjectReference *)referenceWithNumber:(int)objnum generation:(int)objgen;
++(PDFObjectReference *)referenceWithNumberObject:(NSNumber *)objnum generationObject:(NSNumber *)objgen;
 
--(instancetype)initWithNumber:(int)objnum generation:(int)objgen;
+-(id)initWithNumber:(int)objnum generation:(int)objgen;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) int number;
-@property (NS_NONATOMIC_IOSONLY, readonly) int generation;
+-(int)number;
+-(int)generation;
+
+-(BOOL)isEqual:(id)other;
+-(unsigned)hash;
+
+-(id)copyWithZone:(NSZone *)zone;
+
+-(NSString *)description;
 
 @end
 

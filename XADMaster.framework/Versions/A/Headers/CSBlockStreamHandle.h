@@ -2,7 +2,7 @@
 /*
  * CSBlockStreamHandle.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -19,15 +19,10 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
  * MA 02110-1301  USA
  */
-#import <Foundation/Foundation.h>
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
 #import "CSStreamHandle.h"
-#pragma clang diagnostic pop
 
 #define CSBlockStreamHandle XADBlockStreamHandle
 
-XADEXPORT
 @interface CSBlockStreamHandle:CSStreamHandle
 {
 	uint8_t *_currblock;
@@ -37,9 +32,9 @@ XADEXPORT
 }
 
 // Intializers
-//-(instancetype)initWithName:(NSString *)descname length:(off_t)length;
--(instancetype)initWithInputBufferForHandle:(CSHandle *)handle length:(off_t)length bufferSize:(int)buffersize;
--(instancetype)initAsCopyOf:(CSBlockStreamHandle *)other;
+//-(id)initWithName:(NSString *)descname length:(off_t)length;
+-(id)initWithInputBufferForHandle:(CSHandle *)handle length:(off_t)length bufferSize:(int)buffersize;
+-(id)initAsCopyOf:(CSBlockStreamHandle *)other;
 
 // Implemented by this class
 -(void)seekToFileOffset:(off_t)offs;

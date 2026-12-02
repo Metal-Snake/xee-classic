@@ -1,7 +1,7 @@
 /*
  * XADSWFParser.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -18,20 +18,17 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
  * MA 02110-1301  USA
  */
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
 #import "XADArchiveParser.h"
 #import "XADSWFTagParser.h"
-#pragma clang diagnostic pop
 
-XADEXPORT
 @interface XADSWFParser:XADArchiveParser
 {
 	XADSWFTagParser *parser;
 	NSMutableArray *dataobjects;
 }
 
--(instancetype)init;
+-(id)init;
+-(void)dealloc;
 
 +(int)requiredHeaderSize;
 +(BOOL)recognizeFileWithHandle:(CSHandle *)handle firstBytes:(NSData *)data name:(NSString *)name;
@@ -49,10 +46,10 @@ offset:(off_t)offset length:(off_t)length;
 width:(int)width height:(int)height alpha:(BOOL)alpha
 offset:(off_t)offset length:(off_t)length;
 
--(CSHandle *)handleForEntryWithDictionary:(NSDictionary<XADArchiveKeys,id> *)dict wantChecksum:(BOOL)checksum;
+-(CSHandle *)handleForEntryWithDictionary:(NSDictionary *)dict wantChecksum:(BOOL)checksum;
 -(NSData *)convertLosslessFormat:(int)format width:(int)width height:(int)height
 alpha:(BOOL)alpha handle:(CSHandle *)handle;
 
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *formatName;
+-(NSString *)formatName;
 
 @end

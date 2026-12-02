@@ -1,7 +1,7 @@
 /*
  * CSHandle.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -19,9 +19,8 @@
  * MA 02110-1301  USA
  */
 #import <Foundation/Foundation.h>
-#include <stdint.h>
-#import "XADTypes.h"
-#import "ClangAnalyser.h"
+#import <stdint.h>
+
 
 
 #define CSHandleMaxLength 0x7fffffffffffffffll
@@ -38,15 +37,14 @@
 #define ftello ftello64
 #endif
 
-NS_ASSUME_NONNULL_BEGIN
 
-XADEXTERN NSExceptionName const CSOutOfMemoryException;
-XADEXTERN NSExceptionName const CSEndOfFileException;
-XADEXTERN NSExceptionName const CSNotImplementedException;
-XADEXTERN NSExceptionName const CSNotSupportedException;
+extern NSString *CSOutOfMemoryException;
+extern NSString *CSEndOfFileException;
+extern NSString *CSNotImplementedException;
+extern NSString *CSNotSupportedException;
 
 
-XADEXPORT
+
 @interface CSHandle:NSObject <NSCopying>
 {
 	CSHandle *parent;
@@ -55,17 +53,17 @@ XADEXPORT
 	uint8_t writebyte,writebitsleft;
 }
 
--(instancetype)init;
--(instancetype)initWithParentHandle:(CSHandle *)parenthandle;
--(instancetype)initAsCopyOf:(CSHandle *)other;
+-(id)init;
+-(id)initWithParentHandle:(CSHandle *)parenthandle;
+-(id)initAsCopyOf:(CSHandle *)other;
+-(void)dealloc;
 -(void)close;
 
 // Methods implemented by subclasses
 
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t fileSize;
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t offsetInFile;
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL atEndOfFile;
-
+-(off_t)fileSize;
+-(off_t)offsetInFile;
+-(BOOL)atEndOfFile;
 -(void)seekToFileOffset:(off_t)offs;
 -(void)seekToEndOfFile;
 -(void)pushBackByte:(int)byte;
@@ -111,8 +109,8 @@ XADEXPORT
 -(void)flushReadBits;
 
 -(NSData *)readLine;
--(nullable NSString *)readLineWithEncoding:(NSStringEncoding)encoding;
--(nullable NSString *)readUTF8Line;
+-(NSString *)readLineWithEncoding:(NSStringEncoding)encoding;
+-(NSString *)readUTF8Line;
 
 -(NSData *)fileContents;
 -(NSData *)remainingFileContents;
@@ -158,13 +156,17 @@ XADEXPORT
 -(void)writeData:(NSData *)data;
 
 //-(void)_raiseClosed;
--(void)_raiseMemory NS_SWIFT_UNAVAILABLE("Call throws exception") CLANG_ANALYZER_NORETURN;
--(void)_raiseEOF NS_SWIFT_UNAVAILABLE("Call throws exception") CLANG_ANALYZER_NORETURN;
--(void)_raiseNotImplemented:(SEL)selector NS_SWIFT_UNAVAILABLE("Call throws exception") CLANG_ANALYZER_NORETURN;
--(void)_raiseNotSupported:(SEL)selector NS_SWIFT_UNAVAILABLE("Call throws exception") CLANG_ANALYZER_NORETURN;
+-(void)_raiseMemory;
+-(void)_raiseEOF;
+-(void)_raiseNotImplemented:(SEL)selector;
+-(void)_raiseNotSupported:(SEL)selector;
 
-@property (NS_NONATOMIC_IOSONLY, readonly, copy, nullable) NSString *name;
-@property (NS_NONATOMIC_IOSONLY, strong, nullable) CSHandle *parentHandle;
+-(NSString *)name;
+-(CSHandle *)parentHandle;
+-(void)setParentHandle:(CSHandle *)newparent;
+-(NSString *)description;
+
+-(id)copyWithZone:(NSZone *)zone;
 
 @end
 
@@ -193,4 +195,3 @@ static inline void CSSetUInt32LE(uint8_t *b,uint32_t n) { b[3]=(n>>24)&0xff; b[2
 static inline void CSSetUInt64LE(uint8_t *b,uint64_t n) { b[7]=(n>>56)&0xff; b[6]=(n>>48)&0xff; b[5]=(n>>40)&0xff; b[4]=(n>>32)&0xff; b[3]=(n>>24)&0xff; b[2]=(n>>16)&0xff; b[1]=(n>>8)&0xff; b[0]=(n>>0)&0xff;}
 
 
-NS_ASSUME_NONNULL_END

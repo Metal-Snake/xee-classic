@@ -1,7 +1,7 @@
 /*
  * PDFStream.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -25,20 +25,17 @@
 #import "../CSHandle.h"
 #import "../CSByteStreamHandle.h"
 
-typedef NS_ENUM(int, PDFImageType) {
-	PDFUnsupportedImageType = 0,
-	PDFIndexedImageType  = 1,
-	PDFGrayImageType = 2,
-	PDFRGBImageType = 3,
-	PDFCMYKImageType = 4,
-	PDFLabImageType = 5,
-	PDFSeparationImageType = 6,
-	PDFMaskImageType = 7
-};
+#define PDFUnsupportedImageType 0
+#define PDFIndexedImageType 1
+#define PDFGrayImageType 2
+#define PDFRGBImageType 3
+#define PDFCMYKImageType 4
+#define PDFLabImageType 5
+#define PDFSeparationImageType 6
+#define PDFMaskImageType 7
 
 @class PDFParser,PDFObjectReference;
 
-XADEXPORT
 @interface PDFStream:NSObject
 {
 	NSDictionary *dict;
@@ -48,61 +45,61 @@ XADEXPORT
 	PDFParser *parser;
 }
 
-NS_ASSUME_NONNULL_BEGIN
-
--(instancetype)initWithDictionary:(NSDictionary *)dictionary fileHandle:(CSHandle *)filehandle
+-(id)initWithDictionary:(NSDictionary *)dictionary fileHandle:(CSHandle *)filehandle
 offset:(off_t)offset reference:(PDFObjectReference *)reference parser:(PDFParser *)owner;
+-(void)dealloc;
 
-@property (NS_NONATOMIC_IOSONLY, readonly, retain) NSDictionary *dictionary;
-@property (NS_NONATOMIC_IOSONLY, readonly, retain) PDFObjectReference *reference;
+-(NSDictionary *)dictionary;
+-(PDFObjectReference *)reference;
 
-@property (NS_NONATOMIC_IOSONLY, readonly, getter=isImage) BOOL image;
-@property (NS_NONATOMIC_IOSONLY, readonly, getter=isJPEGImage) BOOL JPEGImage;
-@property (NS_NONATOMIC_IOSONLY, readonly, getter=isJPEG2000Image) BOOL JPEG2000Image;
+-(BOOL)isImage;
+-(BOOL)isJPEGImage;
+-(BOOL)isJPEG2000Image;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) int imageWidth;
-@property (NS_NONATOMIC_IOSONLY, readonly) int imageHeight;
-@property (NS_NONATOMIC_IOSONLY, readonly) int imageBitsPerComponent;
+-(int)imageWidth;
+-(int)imageHeight;
+-(int)imageBitsPerComponent;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) PDFImageType imageType;
-@property (NS_NONATOMIC_IOSONLY, readonly) NSInteger numberOfImageComponents;
-@property (NS_NONATOMIC_IOSONLY, readonly) NSString *imageColourSpaceName;
+-(int)imageType;
+-(int)numberOfImageComponents;
+-(NSString *)imageColourSpaceName;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) PDFImageType imagePaletteType;
-@property (NS_NONATOMIC_IOSONLY, readonly) NSInteger numberOfImagePaletteComponents;
-@property (NS_NONATOMIC_IOSONLY, readonly, retain, nullable) NSString *imagePaletteColourSpaceName;
-@property (NS_NONATOMIC_IOSONLY, readonly) NSInteger numberOfImagePaletteColours;
--(nullable NSData *)imagePaletteData;
--(nullable id)_paletteColourSpaceObject;
+-(int)imagePaletteType;
+-(int)numberOfImagePaletteComponents;
+-(NSString *)imagePaletteColourSpaceName;
+-(int)numberOfImagePaletteColours;
+-(NSData *)imagePaletteData;
+-(id)_paletteColourSpaceObject;
 
--(PDFImageType)_typeForColourSpaceObject:(id)colourspace;
--(NSInteger)_numberOfComponentsForColourSpaceObject:(id)colourspace;
--(nullable NSString *)_nameForColourSpaceObject:(id)colourspace;
+-(int)_typeForColourSpaceObject:(id)colourspace;
+-(int)_numberOfComponentsForColourSpaceObject:(id)colourspace;
+-(NSString *)_nameForColourSpaceObject:(id)colourspace;
 
--(nullable NSData *)imageICCColourProfile;
--(nullable NSData *)_ICCColourProfileForColourSpaceObject:(id)colourspace;
+-(NSData *)imageICCColourProfile;
+-(NSData *)_ICCColourProfileForColourSpaceObject:(id)colourspace;
 
--(nullable NSString *)imageSeparationName;
--(nullable NSArray *)imageDecodeArray;
+-(NSString *)imageSeparationName;
+-(NSArray *)imageDecodeArray;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL hasMultipleFilters;
--(nullable NSString *)finalFilter;
+-(BOOL)hasMultipleFilters;
+-(NSString *)finalFilter;
 
 -(CSHandle *)rawHandle;
 -(CSHandle *)handle;
 -(CSHandle *)JPEGHandle;
 -(CSHandle *)handleExcludingLast:(BOOL)excludelast;
--(nullable CSHandle *)handleExcludingLast:(BOOL)excludelast decrypted:(BOOL)decrypted;
--(nullable CSHandle *)handleForFilterName:(NSString *)filtername decodeParms:(NSDictionary *)decodeparms parentHandle:(CSHandle *)parent;
--(nullable CSHandle *)predictorHandleForDecodeParms:(NSDictionary *)decodeparms parentHandle:(CSHandle *)parent;
+-(CSHandle *)handleExcludingLast:(BOOL)excludelast decrypted:(BOOL)decrypted;
+-(CSHandle *)handleForFilterName:(NSString *)filtername decodeParms:(NSDictionary *)decodeparms parentHandle:(CSHandle *)parent;
+-(CSHandle *)predictorHandleForDecodeParms:(NSDictionary *)decodeparms parentHandle:(CSHandle *)parent;
+
+-(NSString *)description;
 
 @end
 
-XADEXPORT
 @interface PDFASCII85Handle:CSByteStreamHandle
 {
 	uint32_t val;
-	uint8_t finalbytes;
+	BOOL finalbytes;
 }
 
 -(id)initWithHandle:(CSHandle *)handle;
@@ -113,6 +110,8 @@ XADEXPORT
 @end
 
 @interface PDFHexHandle:CSByteStreamHandle
+{
+}
 
 -(uint8_t)produceByteAtOffset:(off_t)pos;
 
@@ -120,20 +119,19 @@ XADEXPORT
 
 
 
-XADEXPORT
+
 @interface PDFTIFFPredictorHandle:CSByteStreamHandle
 {
 	int cols,comps,bpc;
 	int prev[4];
 }
 
--(instancetype)initWithHandle:(CSHandle *)handle columns:(int)columns
+-(id)initWithHandle:(CSHandle *)handle columns:(int)columns
 components:(int)components bitsPerComponent:(int)bitspercomp;
 -(uint8_t)produceByteAtOffset:(off_t)pos;
 
 @end
 
-XADEXPORT
 @interface PDFPNGPredictorHandle:CSByteStreamHandle
 {
 	int cols,comps,bpc;
@@ -141,11 +139,10 @@ XADEXPORT
 	int type;
 }
 
--(instancetype)initWithHandle:(CSHandle *)handle columns:(int)columns
+-(id)initWithHandle:(CSHandle *)handle columns:(int)columns
 components:(int)components bitsPerComponent:(int)bitspercomp;
 -(void)resetByteStream;
 -(uint8_t)produceByteAtOffset:(off_t)pos;
 
 @end
 
-NS_ASSUME_NONNULL_END

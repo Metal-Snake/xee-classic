@@ -1,7 +1,7 @@
 /*
  * Checksums.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -18,54 +18,51 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
  * MA 02110-1301  USA
  */
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
 #import "CSHandle.h"
 #import "CSSubHandle.h"
 #import "CSStreamHandle.h"
-#pragma clang diagnostic pop
 
 @interface CSHandle (Checksums)
 
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL hasChecksum;
-@property (NS_NONATOMIC_IOSONLY, readonly, getter=isChecksumCorrect) BOOL checksumCorrect;
+-(BOOL)hasChecksum;
+-(BOOL)isChecksumCorrect;
 
 @end
 
 @interface CSSubHandle (Checksums)
 
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL hasChecksum;
-@property (NS_NONATOMIC_IOSONLY, readonly, getter=isChecksumCorrect) BOOL checksumCorrect;
+-(BOOL)hasChecksum;
+-(BOOL)isChecksumCorrect;
 
 @end
 
 @interface CSStreamHandle (Checksums)
 
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL hasChecksum;
-@property (NS_NONATOMIC_IOSONLY, readonly, getter=isChecksumCorrect) BOOL checksumCorrect;
+-(BOOL)hasChecksum;
+-(BOOL)isChecksumCorrect;
 
 @end
 
 #define CSChecksumWrapperHandle XADChecksumWrapperHandle
 
-XADEXPORT
 @interface CSChecksumWrapperHandle:CSHandle
 {
 	CSHandle *checksum;
 }
 
--(instancetype)initWithHandle:(CSHandle *)handle checksumHandle:(CSHandle *)checksumhandle;
+-(id)initWithHandle:(CSHandle *)handle checksumHandle:(CSHandle *)checksumhandle;
+-(void)dealloc;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t fileSize;
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t offsetInFile;
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL atEndOfFile;
+-(off_t)fileSize;
+-(off_t)offsetInFile;
+-(BOOL)atEndOfFile;
 -(void)seekToFileOffset:(off_t)offs;
 -(void)seekToEndOfFile;
 -(void)pushBackByte:(int)byte;
 -(int)readAtMost:(int)num toBuffer:(void *)buffer;
 -(void)writeBytes:(int)num fromBuffer:(const void *)buffer;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL hasChecksum;
-@property (NS_NONATOMIC_IOSONLY, readonly, getter=isChecksumCorrect) BOOL checksumCorrect;
+-(BOOL)hasChecksum;
+-(BOOL)isChecksumCorrect;
 
 @end

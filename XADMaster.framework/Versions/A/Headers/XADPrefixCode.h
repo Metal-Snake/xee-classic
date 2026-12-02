@@ -1,7 +1,7 @@
 /*
  * XADPrefixCode.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -18,18 +18,13 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
  * MA 02110-1301  USA
  */
-#import <Foundation/Foundation.h>
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
 #import "CSInputBuffer.h"
-#pragma clang diagnostic pop
 
-XADEXTERN NSExceptionName const XADInvalidPrefixCodeException;
+extern NSString *XADInvalidPrefixCodeException;
 
 typedef struct XADCodeTreeNode XADCodeTreeNode;
 typedef struct XADCodeTableEntry XADCodeTableEntry;
 
-XADEXPORT
 @interface XADPrefixCode:NSObject
 {
 	XADCodeTreeNode *tree;
@@ -43,14 +38,15 @@ XADEXPORT
 	XADCodeTableEntry *table1,*table2;
 }
 
-+(instancetype)prefixCode;
-+(instancetype)prefixCodeWithLengths:(const int *)lengths numberOfSymbols:(int)numsymbols
++(XADPrefixCode *)prefixCode;
++(XADPrefixCode *)prefixCodeWithLengths:(const int *)lengths numberOfSymbols:(int)numsymbols
 maximumLength:(int)maxlength shortestCodeIsZeros:(BOOL)zeros;
 
--(instancetype)init NS_DESIGNATED_INITIALIZER;
--(instancetype)initWithStaticTable:(int (*)[2])statictable NS_DESIGNATED_INITIALIZER;
--(instancetype)initWithLengths:(const int *)lengths numberOfSymbols:(int)numsymbols
+-(id)init;
+-(id)initWithStaticTable:(int (*)[2])statictable;
+-(id)initWithLengths:(const int *)lengths numberOfSymbols:(int)numsymbols
 maximumLength:(int)maxlength shortestCodeIsZeros:(BOOL)zeros;
+-(void)dealloc;
 
 -(void)addValue:(int)value forCodeWithHighBitFirst:(uint32_t)code length:(int)length;
 -(void)addValue:(int)value forCodeWithHighBitFirst:(uint32_t)code length:(int)length repeatAt:(int)repeatpos;
@@ -70,5 +66,5 @@ maximumLength:(int)maxlength shortestCodeIsZeros:(BOOL)zeros;
 
 @end
 
-XADEXTERN int CSInputNextSymbolUsingCode(CSInputBuffer *buf,XADPrefixCode *code);
-XADEXTERN int CSInputNextSymbolUsingCodeLE(CSInputBuffer *buf,XADPrefixCode *code);
+int CSInputNextSymbolUsingCode(CSInputBuffer *buf,XADPrefixCode *code);
+int CSInputNextSymbolUsingCodeLE(CSInputBuffer *buf,XADPrefixCode *code);

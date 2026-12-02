@@ -1,7 +1,7 @@
 /*
  * PDFEncryptionUtils.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -21,18 +21,25 @@
 #import <Foundation/Foundation.h>
 #import "../CSHandle.h"
 #import "../CSBlockStreamHandle.h"
+#import "../Crypto/md5.h"
+#import "../Crypto/aes.h"
 
-XADEXTERN NSExceptionName const PDFMD5FinishedException;
+extern NSString *PDFMD5FinishedException;
 
 
-XADEXPORT
+
 @interface PDFMD5Engine:NSObject
+{
+	MD5_CTX md5;
+	unsigned char digest_bytes[16];
+	BOOL done;
+}
 
-+(instancetype)engine;
++(PDFMD5Engine *)engine;
 +(NSData *)digestForData:(NSData *)data;
 +(NSData *)digestForBytes:(const void *)bytes length:(int)length;
 
--(instancetype)init;
+-(id)init;
 
 -(void)updateWithData:(NSData *)data;
 -(void)updateWithBytes:(const void *)bytes length:(unsigned long)length;
@@ -46,10 +53,19 @@ XADEXPORT
 
 
 
-XADEXPORT
-@interface PDFAESHandle:CSBlockStreamHandle
 
--(instancetype)initWithHandle:(CSHandle *)handle key:(NSData *)keydata;
+@interface PDFAESHandle:CSBlockStreamHandle
+{
+	off_t startoffs;
+
+	NSData *key,*iv;
+
+	aes_decrypt_ctx aes;
+	uint8_t ivbuffer[16],streambuffer[16];
+}
+
+-(id)initWithHandle:(CSHandle *)handle key:(NSData *)keydata;
+-(void)dealloc;
 
 -(void)resetBlockStream;
 -(int)produceBlockAtOffset:(off_t)pos;

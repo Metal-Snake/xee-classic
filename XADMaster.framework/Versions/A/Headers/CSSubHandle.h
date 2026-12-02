@@ -1,7 +1,7 @@
 /*
  * CSSubHandle.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -18,31 +18,32 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
  * MA 02110-1301  USA
  */
-#import <Foundation/Foundation.h>
 #import "CSHandle.h"
 
 #define CSSubHandle XADSubHandle
 
-XADEXPORT
 @interface CSSubHandle:CSHandle
 {
 	off_t start,end;
 }
 
 // Initializers
--(instancetype)initWithHandle:(CSHandle *)handle from:(off_t)from length:(off_t)length;
--(instancetype)initAsCopyOf:(CSSubHandle *)other;
+-(id)initWithHandle:(CSHandle *)handle from:(off_t)from length:(off_t)length;
+-(id)initAsCopyOf:(CSSubHandle *)other;
+-(void)dealloc;
 
 // Public methods
-@property (readonly) off_t startOffsetInParent;
+-(off_t)startOffsetInParent;
 
 // Implemented by this class
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t fileSize;
-@property (NS_NONATOMIC_IOSONLY, readonly) off_t offsetInFile;
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL atEndOfFile;
+-(off_t)fileSize;
+-(off_t)offsetInFile;
+-(BOOL)atEndOfFile;
 
 -(void)seekToFileOffset:(off_t)offs;
 -(void)seekToEndOfFile;
 -(int)readAtMost:(int)num toBuffer:(void *)buffer;
+
+-(NSString *)description;
 
 @end

@@ -1,7 +1,7 @@
 /*
  * CSMultiHandle.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -18,28 +18,25 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
  * MA 02110-1301  USA
  */
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
 #import "CSSegmentedHandle.h"
-#pragma clang diagnostic pop
 
 #define CSMultiHandle XADMultiHandle
 
-XADEXPORT
 @interface CSMultiHandle:CSSegmentedHandle
 {
-    NSArray<CSHandle*> *handles;
+	NSArray *handles;
 }
 
-+(CSHandle *)handleWithHandleArray:(NSArray<CSHandle*> *)handlearray;
-+(CSHandle *)handleWithHandles:(CSHandle *)firsthandle,... NS_REQUIRES_NIL_TERMINATION;
++(CSHandle *)handleWithHandleArray:(NSArray *)handlearray;
++(CSHandle *)handleWithHandles:(CSHandle *)firsthandle,...;
 
 // Initializers
--(instancetype)initWithHandles:(NSArray<CSHandle*> *)handlearray;
--(instancetype)initAsCopyOf:(CSMultiHandle *)other;
+-(id)initWithHandles:(NSArray *)handlearray;
+-(id)initAsCopyOf:(CSMultiHandle *)other;
+-(void)dealloc;
 
 // Public methods
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSArray<CSHandle*> *handles;
+-(NSArray *)handles;
 
 // Implemented by this class
 -(NSInteger)numberOfSegments;

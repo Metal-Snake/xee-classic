@@ -46,6 +46,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- The archive library XADMaster (with UniversalDetector) is built from MacPaw's current
+  sources instead of a binary from 2022, with their 2026 fixes for overflows and
+  crashes, plus a fix of our own: a crafted ISO image no longer makes Xee Classic hang.
 - exiftags, a parser for EXIF metadata last updated in 2007, is gone.
 - JPEG files are read with libjpeg-turbo 3.2.1 instead of IJG libjpeg 9b from 2016.
   libjpeg-turbo is tested continuously against broken and malicious files and fixes

@@ -1,7 +1,7 @@
 /*
  * XADPath.h
  *
- * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -18,179 +18,169 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
  * MA 02110-1301  USA
  */
-#import <Foundation/Foundation.h>
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
-#import "XADTypes.h"
 #import "XADString.h"
-#pragma clang diagnostic pop
 
-NS_ASSUME_NONNULL_BEGIN
+#define XADUnixPathSeparator "/"
+#define XADWindowsPathSeparator "\\"
+#define XADEitherPathSeparator "/\\"
+#define XADNoPathSeparator ""
 
-typedef const char* XADPathSeparator NS_TYPED_ENUM;
-XADEXTERN XADPathSeparator const XADUnixPathSeparator NS_SWIFT_NAME(unix);
-XADEXTERN XADPathSeparator const XADWindowsPathSeparator NS_SWIFT_NAME(windows);
-XADEXTERN XADPathSeparator const XADEitherPathSeparator NS_SWIFT_NAME(either);
-XADEXTERN XADPathSeparator const XADNoPathSeparator NS_SWIFT_NAME(none);
-
-XADEXPORT
 @interface XADPath:NSObject <XADString,NSCopying>
 {
 	XADPath *parent;
 
-	NSArray<NSString*> *cachedcanonicalcomponents;
+	NSArray *cachedcanonicalcomponents;
 	NSString *cachedencoding;
 }
 
-#if __has_feature(objc_class_property)
-@property (class, readonly, copy) XADPath *emptyPath;
-#else
 +(XADPath *)emptyPath;
-#endif
-+(instancetype)pathWithString:(NSString *)string;
-+(instancetype)pathWithStringComponents:(NSArray<NSString*> *)components;
-+(instancetype)separatedPathWithString:(NSString *)string;
-+(instancetype)decodedPathWithData:(NSData *)bytedata encodingName:(XADStringEncodingName)encoding separators:(XADPathSeparator)separators;
-+(instancetype)analyzedPathWithData:(NSData *)bytedata source:(XADStringSource *)stringsource
-separators:(XADPathSeparator)pathseparators;
++(XADPath *)pathWithString:(NSString *)string;
++(XADPath *)pathWithStringComponents:(NSArray *)components;
++(XADPath *)separatedPathWithString:(NSString *)string;
++(XADPath *)decodedPathWithData:(NSData *)bytedata encodingName:(NSString *)encoding separators:(const char *)separators;
++(XADPath *)analyzedPathWithData:(NSData *)bytedata source:(XADStringSource *)stringsource
+separators:(const char *)pathseparators;
 
--(instancetype)init NS_DESIGNATED_INITIALIZER;
--(instancetype)initWithParent:(nullable XADPath *)parentpath NS_DESIGNATED_INITIALIZER;
--(instancetype)initWithPath:(XADPath *)path parent:(nullable XADPath *)parentpath;
+-(id)init;
+-(id)initWithParent:(XADPath *)parentpath;
+-(id)initWithPath:(XADPath *)path parent:(XADPath *)parentpath;
 
-@property (NS_NONATOMIC_IOSONLY, getter=isAbsolute, readonly) BOOL absolute;
-@property (NS_NONATOMIC_IOSONLY, getter=isEmpty, readonly) BOOL empty;
+-(void)dealloc;
+
+-(BOOL)isAbsolute;
+-(BOOL)isEmpty;
+-(BOOL)isEqual:(id)other;
 -(BOOL)isCanonicallyEqual:(id)other;
--(BOOL)isCanonicallyEqual:(id)other encodingName:(XADStringEncodingName)encoding;
+-(BOOL)isCanonicallyEqual:(id)other encodingName:(NSString *)encoding;
 -(BOOL)hasPrefix:(XADPath *)other;
 -(BOOL)hasCanonicalPrefix:(XADPath *)other;
--(BOOL)hasCanonicalPrefix:(XADPath *)other encodingName:(XADStringEncodingName)encoding;
+-(BOOL)hasCanonicalPrefix:(XADPath *)other encodingName:(NSString *)encoding;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) NSInteger depth; // Note: Does not take . or .. paths into account.
--(NSInteger)depthWithEncodingName:(XADStringEncodingName)encoding;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSArray<NSString*> *pathComponents;
--(NSArray<NSString*> *)pathComponentsWithEncodingName:(XADStringEncodingName)encoding;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSArray<NSString*> *canonicalPathComponents;
--(NSArray<NSString*> *)canonicalPathComponentsWithEncodingName:(XADStringEncodingName)encoding;
--(void)_addPathComponentsToArray:(NSMutableArray<NSString*> *)components encodingName:(XADStringEncodingName)encoding;
+-(int)depth; // Note: Does not take . or .. paths into account.
+-(int)depthWithEncodingName:(NSString *)encoding;
+-(NSArray *)pathComponents;
+-(NSArray *)pathComponentsWithEncodingName:(NSString *)encoding;
+-(NSArray *)canonicalPathComponents;
+-(NSArray *)canonicalPathComponentsWithEncodingName:(NSString *)encoding;
+-(void)_addPathComponentsToArray:(NSMutableArray *)components encodingName:(NSString *)encoding;
 
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *lastPathComponent;
--(NSString *)lastPathComponentWithEncodingName:(XADStringEncodingName)encoding;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *firstPathComponent;
--(NSString *)firstPathComponentWithEncodingName:(XADStringEncodingName)encoding;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *firstCanonicalPathComponent;
--(NSString *)firstCanonicalPathComponentWithEncodingName:(XADStringEncodingName)encoding;
+-(NSString *)lastPathComponent;
+-(NSString *)lastPathComponentWithEncodingName:(NSString *)encoding;
+-(NSString *)firstPathComponent;
+-(NSString *)firstPathComponentWithEncodingName:(NSString *)encoding;
+-(NSString *)firstCanonicalPathComponent;
+-(NSString *)firstCanonicalPathComponentWithEncodingName:(NSString *)encoding;
 
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) XADPath *pathByDeletingLastPathComponent;
--(XADPath *)pathByDeletingLastPathComponentWithEncodingName:(XADStringEncodingName)encoding;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) XADPath *pathByDeletingFirstPathComponent;
--(XADPath *)pathByDeletingFirstPathComponentWithEncodingName:(XADStringEncodingName)encoding;
+-(XADPath *)pathByDeletingLastPathComponent;
+-(XADPath *)pathByDeletingLastPathComponentWithEncodingName:(NSString *)encoding;
+-(XADPath *)pathByDeletingFirstPathComponent;
+-(XADPath *)pathByDeletingFirstPathComponentWithEncodingName:(NSString *)encoding;
 
 -(XADPath *)pathByAppendingXADStringComponent:(XADString *)component;
 -(XADPath *)pathByAppendingPath:(XADPath *)path;
--(XADPath *)_copyWithParent:(nullable XADPath *)newparent;
+-(XADPath *)_copyWithParent:(XADPath *)newparent;
 
 // These are safe for filesystem use, and adapted to the current platform.
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *sanitizedPathString;
--(NSString *)sanitizedPathStringWithEncodingName:(XADStringEncodingName)encoding;
+-(NSString *)sanitizedPathString;
+-(NSString *)sanitizedPathStringWithEncodingName:(NSString *)encoding;
 
 // XADString interface.
 // NOTE: These are not guaranteed to be safe for usage as filesystem paths,
 // only for display!
--(BOOL)canDecodeWithEncodingName:(XADStringEncodingName)encoding;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSString *string;
--(NSString *)stringWithEncodingName:(XADStringEncodingName)encoding;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) NSData *data;
+-(BOOL)canDecodeWithEncodingName:(NSString *)encoding;
+-(NSString *)string;
+-(NSString *)stringWithEncodingName:(NSString *)encoding;
+-(NSData *)data;
 -(void)_appendPathToData:(NSMutableData *)data;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL encodingIsKnown;
-@property (NS_NONATOMIC_IOSONLY, readonly, copy) XADStringEncodingName encodingName;
-@property (NS_NONATOMIC_IOSONLY, readonly) float confidence;
+-(BOOL)encodingIsKnown;
+-(NSString *)encodingName;
+-(float)confidence;
 
-@property (NS_NONATOMIC_IOSONLY, readonly, strong) XADStringSource *source;
+-(XADStringSource *)source;
 
 #ifdef __APPLE__
 -(BOOL)canDecodeWithEncoding:(NSStringEncoding)encoding;
 -(NSString *)stringWithEncoding:(NSStringEncoding)encoding;
 -(NSString *)sanitizedPathStringWithEncoding:(NSStringEncoding)encoding;
-@property (NS_NONATOMIC_IOSONLY, readonly) NSStringEncoding encoding;
+-(NSStringEncoding)encoding;
 #endif
 
 // Other interfaces.
-@property (NS_NONATOMIC_IOSONLY, readonly) NSUInteger hash;
+-(NSUInteger)hash;
+-(id)copyWithZone:(NSZone *)zone;
 
 // Deprecated.
-@property (NS_NONATOMIC_IOSONLY, readonly, copy, null_unspecified) XADPath *safePath DEPRECATED_ATTRIBUTE; // Deprecated. Use sanitizedPathString: instead.
+-(XADPath *)safePath; // Deprecated. Use sanitizedPathString: instead.
 
 // Subclass methods.
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL _isPartAbsolute;
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL _isPartEmpty;
--(NSInteger)_depthOfPartWithEncodingName:(NSString *)encoding;
--(void)_addPathComponentsOfPartToArray:(NSMutableArray<NSString*> *)array encodingName:(XADStringEncodingName)encoding;
--(NSString *)_lastPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(NSString *)_firstPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(nullable XADPath *)_pathByDeletingLastPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(nullable XADPath *)_pathByDeletingFirstPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(BOOL)_canDecodePartWithEncodingName:(XADStringEncodingName)encoding;
+-(BOOL)_isPartAbsolute;
+-(BOOL)_isPartEmpty;
+-(int)_depthOfPartWithEncodingName:(NSString *)encoding;
+-(void)_addPathComponentsOfPartToArray:(NSMutableArray *)array encodingName:(NSString *)encoding;
+-(NSString *)_lastPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(NSString *)_firstPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(XADPath *)_pathByDeletingLastPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(XADPath *)_pathByDeletingFirstPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(BOOL)_canDecodePartWithEncodingName:(NSString *)encoding;
 -(void)_appendPathForPartToData:(NSMutableData *)data;
-@property (NS_NONATOMIC_IOSONLY, readonly, strong, nullable) XADStringSource *_sourceForPart;
+-(XADStringSource *)_sourceForPart;
 
 @end
 
-XADEXTERN
+
 @interface XADStringPath:XADPath
 {
 	NSString *string;
 }
 
--(instancetype)init UNAVAILABLE_ATTRIBUTE;
--(instancetype)initWithComponentString:(NSString *)pathstring NS_DESIGNATED_INITIALIZER;
--(instancetype)initWithComponentString:(NSString *)pathstring parent:(nullable XADPath *)parentpath NS_DESIGNATED_INITIALIZER;
--(instancetype)initWithPath:(XADStringPath *)path parent:(nullable XADPath *)parentpath;
--(instancetype)initWithParent:(nullable XADPath *)parentpath NS_DESIGNATED_INITIALIZER;
+-(id)initWithComponentString:(NSString *)pathstring;
+-(id)initWithComponentString:(NSString *)pathstring parent:(XADPath *)parentpath;
+-(id)initWithPath:(XADStringPath *)path parent:(XADPath *)parentpath;
+-(void)dealloc;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL _isPartAbsolute;
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL _isPartEmpty;
--(NSInteger)_depthOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(void)_addPathComponentsOfPartToArray:(NSMutableArray *)array encodingName:(XADStringEncodingName)encoding;
--(NSString *)_lastPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(NSString *)_firstPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(nullable XADPath *)_pathByDeletingLastPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(nullable XADPath *)_pathByDeletingFirstPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(BOOL)_canDecodePartWithEncodingName:(XADStringEncodingName)encoding;
+-(BOOL)_isPartAbsolute;
+-(BOOL)_isPartEmpty;
+-(int)_depthOfPartWithEncodingName:(NSString *)encoding;
+-(void)_addPathComponentsOfPartToArray:(NSMutableArray *)array encodingName:(NSString *)encoding;
+-(NSString *)_lastPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(NSString *)_firstPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(XADPath *)_pathByDeletingLastPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(XADPath *)_pathByDeletingFirstPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(BOOL)_canDecodePartWithEncodingName:(NSString *)encoding;
 -(void)_appendPathForPartToData:(NSMutableData *)data;
-@property (NS_NONATOMIC_IOSONLY, readonly, strong, nullable) XADStringSource *_sourceForPart;
+-(XADStringSource *)_sourceForPart;
+
+-(BOOL)isEqual:(id)other;
+-(NSUInteger)hash;
 
 @end
 
-XADEXTERN
 @interface XADRawPath:XADPath
 {
 	NSData *data;
 	XADStringSource *source;
-	XADPathSeparator separators;
+	const char *separators;
 }
 
--(instancetype)init UNAVAILABLE_ATTRIBUTE;
--(instancetype)initWithData:(NSData *)bytedata source:(XADStringSource *)stringsource
-separators:(XADPathSeparator)pathseparators NS_DESIGNATED_INITIALIZER;
--(instancetype)initWithData:(NSData *)bytedata source:(XADStringSource *)stringsource
-separators:(XADPathSeparator)pathseparators parent:(XADPath *)parentpath NS_DESIGNATED_INITIALIZER;
--(instancetype)initWithPath:(XADRawPath *)path parent:(nullable XADPath *)parentpath;
--(instancetype)initWithParent:(nullable XADPath *)parentpath NS_DESIGNATED_INITIALIZER;
+-(id)initWithData:(NSData *)bytedata source:(XADStringSource *)stringsource
+separators:(const char *)pathseparators;
+-(id)initWithData:(NSData *)bytedata source:(XADStringSource *)stringsource
+separators:(const char *)pathseparators parent:(XADPath *)parentpath;
+-(id)initWithPath:(XADRawPath *)path parent:(XADPath *)parentpath;
+-(void)dealloc;
 
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL _isPartAbsolute;
-@property (NS_NONATOMIC_IOSONLY, readonly) BOOL _isPartEmpty;
--(NSInteger)_depthOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(void)_addPathComponentsOfPartToArray:(NSMutableArray<NSString*> *)array encodingName:(XADStringEncodingName)encoding;
--(NSString *)_lastPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(NSString *)_firstPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(nullable XADPath *)_pathByDeletingLastPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(nullable XADPath *)_pathByDeletingFirstPathComponentOfPartWithEncodingName:(XADStringEncodingName)encoding;
--(BOOL)_canDecodePartWithEncodingName:(XADStringEncodingName)encoding;
+-(BOOL)_isPartAbsolute;
+-(BOOL)_isPartEmpty;
+-(int)_depthOfPartWithEncodingName:(NSString *)encoding;
+-(void)_addPathComponentsOfPartToArray:(NSMutableArray *)array encodingName:(NSString *)encoding;
+-(NSString *)_lastPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(NSString *)_firstPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(XADPath *)_pathByDeletingLastPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(XADPath *)_pathByDeletingFirstPathComponentOfPartWithEncodingName:(NSString *)encoding;
+-(BOOL)_canDecodePartWithEncodingName:(NSString *)encoding;
 -(void)_appendPathForPartToData:(NSMutableData *)data;
-@property (NS_NONATOMIC_IOSONLY, readonly, strong, nullable) XADStringSource *_sourceForPart;
+-(XADStringSource *)_sourceForPart;
 
 @end
 
-NS_ASSUME_NONNULL_END
