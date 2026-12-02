@@ -80,14 +80,12 @@ So:
   - [peterdn/gif-test-suite](https://github.com/peterdn/gif-test-suite) (BSD-2-Clause,
     made with ImageMagick, derived from SerenityOS): 13 GIFs - loop and no loop,
     interlacing, variable delays, transparency, every disposal method, frames outside the
-    canvas - each with its expected frames as PNG. Take it as a reference test for the GIF
-    loader, like the PngSuite test (keep its LICENSE next to the files). ImageIO matches
-    every expected frame (checked 2026-12-02). For Xee, watch
-    `animated_transparent_loop_frames_out_of_bounds.gif`: `XeeGIFFrame dispose:` skips
-    frames that reach outside the canvas.
-  - Our own hand-made GIF (`XeeTests/gif/make_edge_case_gif.py`, writes it to the path
-    given): comment, zero and 10 ms delays, the black-disposal case above.
-    Truncated variants are easy to make by cutting files.
+    canvas - each with its expected frames as PNG. In `XeeTests/gif/suite/`, tested by
+    `XeeGIFLoaderTests`; Xee matches every frame since 2026-12-02, and so does ImageIO.
+  - Our own hand-made GIF (`XeeTests/gif/edge_cases.gif`, written by
+    `make_edge_case_gif.py`): comment, zero and 10 ms delays, the black-disposal case
+    above. Also tested by `XeeGIFLoaderTests`, together with truncated copies of all
+    test GIFs.
   - [sampletestfiles.com](https://www.sampletestfiles.com/formats/gif/) (CC0): generic
     GIFs by file size, 1 KB to 100 MB, the large ones with 119 to 568 frames. No edge
     cases or broken files, but good as load tests for memory and speed of long

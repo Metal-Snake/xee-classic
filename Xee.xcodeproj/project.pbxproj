@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		340E9647F8A61973C6D062D2 /* XeeGIFLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */; };
 		03D00B38A10FA220E1B5E0EB /* XeePNGLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */; };
 		0B7EAFF2BCF54694A05E5705 /* arm_init.c in Sources */ = {isa = PBXBuildFile; fileRef = B0567C4CBD4D36510AC5A87F /* arm_init.c */; };
 		00E2FD45D05FF75CFFAA985F /* filter_neon_intrinsics.c in Sources */ = {isa = PBXBuildFile; fileRef = 7BF19322EDAE21667296B0C7 /* filter_neon_intrinsics.c */; };
@@ -282,6 +283,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeGIFLoaderTests.m; sourceTree = "<group>"; };
 		F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeePNGLoaderTests.m; sourceTree = "<group>"; };
 		A5BD87540C3C468C6B5496A2 /* pngdebug.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = pngdebug.h; sourceTree = "<group>"; };
 		B396360C1A7B6B3B61D132D9 /* pnginfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = pnginfo.h; sourceTree = "<group>"; };
@@ -1195,6 +1197,7 @@
 			children = (
 				557CBABF1E8AC3D4008A96AE /* XeeCoroutineTests.m */,
 				F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */,
+				96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */,
 				557CBAC11E8AC3D4008A96AE /* Info.plist */,
 			);
 			path = XeeTests;
@@ -1507,6 +1510,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				340E9647F8A61973C6D062D2 /* XeeGIFLoaderTests.m in Sources */,
 				03D00B38A10FA220E1B5E0EB /* XeePNGLoaderTests.m in Sources */,
 				557CBAC01E8AC3D4008A96AE /* XeeCoroutineTests.m in Sources */,
 			);

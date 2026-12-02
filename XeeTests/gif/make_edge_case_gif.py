@@ -1,5 +1,8 @@
-# Writes a small animated GIF by hand: comment extension, sub-rectangle frames,
-# transparency, disposal methods and delays of 0, 2 and 5 hundredths of a second.
+# Writes edge_cases.gif for XeeGIFLoaderTests by hand: a comment extension,
+# sub-rectangle frames, transparency, disposal "restore to background" with the
+# background index as transparent index, and delays of 0, 2 and 1 hundredths of a second.
+#
+#   python3 make_edge_case_gif.py edge_cases.gif
 import struct, sys
 
 def lzw_uncompressed(indices, min_code_size=2):
@@ -40,6 +43,6 @@ data += b'\x21\xff\x0bNETSCAPE2.0\x03\x01\x00\x00\x00'                       # l
 data += b'\x21\xfe' + bytes([14]) + b'Hello from Xee' + b'\x00'              # comment extension
 data += graphic_control(0, 1) + frame(0, 0, 4, 4, [0] * 16)                  # red, delay 0, keep
 data += graphic_control(2, 2, transparent=3) + frame(1, 1, 2, 2, [2, 3, 2, 2])  # blue 2x2, one transparent, 20 ms, restore bg
-data += graphic_control(5, 1) + frame(0, 0, 1, 1, [1])                       # green 1x1, 50 ms
+data += graphic_control(1, 1) + frame(0, 0, 1, 1, [1])                       # green 1x1, 10 ms
 data += b'\x3b'
 open(sys.argv[1], 'wb').write(data)
