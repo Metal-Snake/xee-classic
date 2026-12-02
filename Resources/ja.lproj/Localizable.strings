@@ -132,8 +132,8 @@
 /* Cancel button */
 "Cancel" = "Cancel";
 
-/* Action name for the keyboard shortcut for cancelling the current action, closing the current window, or drawer */
-"Cancel Action or Close Window or Drawer" = "Cancel Action or Close Window or Drawer";
+/* Action name for the keyboard shortcut for cancelling the current action, closing the current window, or closing the list of destinations for copying and moving files */
+"Cancel Action or Close Window or Destination List" = "Cancel Action or Close Window or Destination List";
 
 /* Caption property title */
 "Caption" = "Caption";

@@ -105,7 +105,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 
 	[shortcuts addActionsFromMenu:[[NSApplication sharedApplication] mainMenu]];
 	[shortcuts addActions:[NSArray arrayWithObjects:
-									   [CSAction actionWithTitle:NSLocalizedString(@"Cancel Action or Close Window or Drawer", @"Action name for the keyboard shortcut for cancelling the current action, closing the current window, or drawer")
+									   [CSAction actionWithTitle:NSLocalizedString(@"Cancel Action or Close Window or Destination List", @"Action name for the keyboard shortcut for cancelling the current action, closing the current window, or closing the list of destinations for copying and moving files")
 														selector:@selector(cancel:)],
 									   [CSAction actionWithTitle:NSLocalizedString(@"Confirm Action", @"Action name for the keyboard shortcut for confirming the current action")
 														selector:@selector(confirm:)],

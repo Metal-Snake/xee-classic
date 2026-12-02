@@ -132,8 +132,8 @@
 /* Cancel button */
 "Cancel" = "Zrušit";
 
-/* Action name for the keyboard shortcut for cancelling the current action, closing the current window, or drawer */
-"Cancel Action or Close Window or Drawer" = "Zrušit akci nebo zavřít okno či přihrádku";
+/* Action name for the keyboard shortcut for cancelling the current action, closing the current window, or closing the list of destinations for copying and moving files */
+"Cancel Action or Close Window or Destination List" = "Zrušit akci nebo zavřít okno či seznam cílů";
 
 /* Caption property title */
 "Caption" = "Titul";

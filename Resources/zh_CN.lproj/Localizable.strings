@@ -134,8 +134,8 @@
 /* Cancel button */
 "Cancel" = "取消";
 
-/* Action name for the keyboard shortcut for cancelling the current action, closing the current window, or drawer */
-"Cancel Action or Close Window or Drawer" = "取消动作或关闭窗口或画图器";
+/* Action name for the keyboard shortcut for cancelling the current action, closing the current window, or closing the list of destinations for copying and moving files */
+"Cancel Action or Close Window or Destination List" = "取消动作或关闭窗口或目标列表";
 
 /* Caption property title */
 "Caption" = "标题";
