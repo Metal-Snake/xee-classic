@@ -36,28 +36,47 @@ General trade-off, true for every library:
 - ImageIO gets security fixes with macOS updates, handles colour management (ICC
   profiles, gamma), supports more formats, and removes code we must maintain.
 - ImageIO is only as current as the user's macOS (no fixes on an unsupported version),
-  its output can change between macOS versions (pixel-exact tests need tolerances), and it
-  returns whole images only, so the row-by-row display while loading is lost.
+  and its output can change between macOS versions (pixel-exact tests need tolerances).
+- Display while loading: an incremental source (CGImageSourceCreateIncremental) gives
+  partial images of a PNG while the data comes in, but none of a GIF (tested
+  2026-12-02 on macOS 27.2). For JPEG not tested yet.
 
 ### giflib instead of libungif, or ImageIO (next)
 
-`Vendor/libungif`, version 4.1 (2004/05). Abandoned; continued as giflib 5.2, whose API
-differs a lot. The most urgent library.
+`Vendor/libungif`, version 4.1 (2004/05). Abandoned; continued as giflib 5.2. The most
+urgent library.
 
-- For giflib: GIF comment extensions (shown under "File comments"; ImageIO does not seem
-  to expose them); frames kept as 1 byte per pixel with Xee's own compositing (ImageIO
-  gives composited RGBA frames, 4 bytes per pixel); Xee's exact handling of zero delays,
-  disposal and transparency stays unchanged.
+Tested 2026-12-02 on macOS 27.2 with a hand-made GIF (comment, sub-rectangle frames,
+transparency, all disposal cases, delays of 0 to 50 ms):
+
+- Comments: ImageIO does expose them, as the undocumented key "Comment 0", "Comment 1",
+  ... in the container's GIF dictionary (CGImageSourceCopyProperties).
+- Delays: ImageIO turns 0 and 10 ms into 100 ms and keeps 20 ms and more - the same rule
+  as Xee (0 or 1 hundredth becomes 10). The raw value is in UnclampedDelayTime. (The SDK
+  header claims everything under 100 ms is raised; that is not what happens.)
+- Frames: ImageIO returns every frame composited to the full canvas as RGBA, 4 bytes
+  per pixel. Xee keeps every frame as 1 byte per pixel (only its own rectangle) and
+  composites into one RGBA canvas.
+- Disposal "restore to background" where the background index is the transparent index:
+  ImageIO fills the area with opaque black (the frame even loses its alpha channel). Xee
+  makes it transparent, as browsers do.
+- Porting to giflib 5 is small: Xee uses only the low-level reading functions
+  (DGifGetRecordType, DGifGetImageDesc, DGifGetLine, DGifGetExtension(Next)), which giflib
+  5 kept; DGifOpen and DGifCloseFile take an extra error argument.
+
+So:
+
+- For giflib: the smallest change, Xee's behaviour stays exactly as it is (including
+  the disposal case above), little memory per frame, pixel-exact tests possible.
 - For ImageIO: one animation loader for GIF, APNG, animated WebP and HEIC sequences;
-  compositing and disposal done by ImageIO (Xee's ~500 lines go); similar porting effort
-  to giflib 5, but with APNG on top.
-- Plan if ImageIO: a new animation loader via ImageIO, GIF comments read by a small block
-  scan of our own, GIF test files with a tolerance (like the PngSuite tests).
-- To research: whether ImageIO really exposes no GIF comments; how ImageIO handles
-  zero or tiny delays (kCGImagePropertyGIFUnclampedDelayTime) and broken or truncated
-  files compared to Xee today; memory and speed for long animations when frames are
-  decoded on demand (CGImageSourceCreateImageAtIndex); whether a test GIF suite with a
-  free licence exists.
+  compositing and disposal done by ImageIO (Xee's ~500 lines of GIF code go). But a
+  different result for the disposal case above, and 4 bytes per pixel per frame unless
+  frames are decoded on demand.
+- Suggestion: giflib 5 for GIF now (quick, no change in behaviour); an ImageIO animation
+  loader for APNG and animated WebP separately.
+- To research: how ImageIO and Xee handle broken or truncated GIFs; memory and speed for
+  long animations when ImageIO frames are decoded on demand
+  (CGImageSourceCreateImageAtIndex); whether a test GIF suite with a free licence exists.
 
 ### libjpeg (keep, update)
 
