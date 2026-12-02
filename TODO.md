@@ -76,7 +76,13 @@ SIMD code for arm64 (NEON) and x86_64 (SSE2/AVX2), made by
 - Stays: the lossless rotate, flip and crop (`XeeJPEGLosslessSaving.m`, using `transupp`,
   which the script adds to the library) has no ImageIO equivalent.
 - Updating: change VERSION and SHA256 in the script, run it and the tests.
-- Not measured yet: how much faster large JPEGs open than with libjpeg 9b.
+- Measured 2026-12-02 (Apple M6 in a VM, median of 7 loads, 3 rounds, both builds
+  with -Os): a detailed 24-megapixel photo loads in about 105 ms instead of 220 ms, a
+  smooth 36-megapixel picture in 65 instead of 155 ms (both about twice as fast); a
+  progressive JPEG gains only about a quarter (160 instead of 210 ms), since its
+  decoding is mostly entropy decoding, which SIMD helps little. Lossless rotation of the
+  24-megapixel photo takes about 200 instead of 450 ms. The VM made single runs vary by
+  up to 40 %.
 - Displaying JPEGs could still move to ImageIO for colour management (Xee ignores ICC
   profiles; Xee's own CMYK conversion is rough), keeping libjpeg-turbo for lossless
   saving.
