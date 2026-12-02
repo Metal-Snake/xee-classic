@@ -69,13 +69,16 @@
 
 - (void)setFullscreenMode:(BOOL)fullscreen
 {
+	// controlBackgroundColor follows light and dark mode; white made the text, which is
+	// light in dark mode, unreadable.
 	if (fullscreen) {
-		[outlineview setBackgroundColor:[[NSColor whiteColor] colorWithAlphaComponent:0.5]];
+		[outlineview setBackgroundColor:[[NSColor controlBackgroundColor] colorWithAlphaComponent:0.5]];
 		[infopanel setOpaque:NO];
 	} else {
-		[outlineview setBackgroundColor:[NSColor whiteColor]];
+		[outlineview setBackgroundColor:[NSColor controlBackgroundColor]];
 		[infopanel setOpaque:YES];
 	}
+	[outlineview setNeedsDisplay:YES];
 }
 
 - (void)frontImageDidChange:(NSNotification *)notification
@@ -248,17 +251,12 @@
 - (id)initWithCoder:(NSCoder *)coder
 {
 	if (self = [super initWithCoder:coder]) {
-		float alpha = [[self backgroundColor] alphaComponent];
-
-		top_normal = [[NSColor colorWithCalibratedWhite:0.95 alpha:alpha] retain];
-		bottom_normal = [[NSColor colorWithCalibratedWhite:0.8 alpha:alpha] retain];
+		// The text colours are system colours, which resolve to the current light or dark
+		// appearance when they are drawn. The gradients are picked in drawRow:.
 		attrs_normal = [[NSDictionary dictionaryWithObjectsAndKeys:
 										  [NSFont boldSystemFontOfSize:14], NSFontAttributeName,
-										  [NSColor controlTextColor], NSForegroundColorAttributeName,
+										  [NSColor labelColor], NSForegroundColorAttributeName,
 										  nil] retain];
-
-		top_selected = [[[NSColor selectedContentBackgroundColor] blendedColorWithFraction:0.2 ofColor:[NSColor whiteColor]] retain];
-		bottom_selected = [[[NSColor selectedContentBackgroundColor] blendedColorWithFraction:0.2 ofColor:[NSColor blackColor]] retain];
 		attrs_selected = [[NSDictionary dictionaryWithObjectsAndKeys:
 											[NSFont boldSystemFontOfSize:14], NSFontAttributeName,
 											[NSColor alternateSelectedControlTextColor], NSForegroundColorAttributeName,
@@ -271,13 +269,33 @@
 
 - (void)dealloc
 {
-	[top_normal release];
-	[bottom_normal release];
 	[attrs_normal release];
-	[top_selected release];
-	[bottom_selected release];
 	[attrs_selected release];
 	[super dealloc];
+}
+
+- (BOOL)isDarkAppearance
+{
+	NSAppearanceName name = [[self effectiveAppearance] bestMatchFromAppearancesWithNames:@[ NSAppearanceNameAqua, NSAppearanceNameDarkAqua ]];
+	return [name isEqualToString:NSAppearanceNameDarkAqua];
+}
+
+// The colours of a section header's gradient, from top to bottom, for the current
+// appearance and the panel's transparency in full screen.
+- (void)headerGradientSelected:(BOOL)selected top:(NSColor **)top bottom:(NSColor **)bottom
+{
+	CGFloat alpha = [[self backgroundColor] alphaComponent];
+	if (selected) {
+		NSColor *accent = [[NSColor selectedContentBackgroundColor] colorUsingColorSpace:[NSColorSpace sRGBColorSpace]];
+		*top = [accent blendedColorWithFraction:0.2 ofColor:[NSColor whiteColor]];
+		*bottom = [accent blendedColorWithFraction:0.2 ofColor:[NSColor blackColor]];
+	} else if ([self isDarkAppearance]) {
+		*top = [NSColor colorWithCalibratedWhite:0.32 alpha:alpha];
+		*bottom = [NSColor colorWithCalibratedWhite:0.22 alpha:alpha];
+	} else {
+		*top = [NSColor colorWithCalibratedWhite:0.95 alpha:alpha];
+		*bottom = [NSColor colorWithCalibratedWhite:0.8 alpha:alpha];
+	}
 }
 
 - (void)drawRow:(int)row clipRect:(NSRect)clip
@@ -287,17 +305,9 @@
 		NSRect rect = [self rectOfRow:row];
 
 		NSColor *top, *bottom;
-		NSDictionary *attrs;
-
-		if ([self isRowSelected:row]) {
-			top = top_selected;
-			bottom = bottom_selected;
-			attrs = attrs_selected;
-		} else {
-			top = top_normal;
-			bottom = bottom_normal;
-			attrs = attrs_normal;
-		}
+		BOOL selected = [self isRowSelected:row];
+		[self headerGradientSelected:selected top:&top bottom:&bottom];
+		NSDictionary *attrs = selected ? attrs_selected : attrs_normal;
 
 		CGShadingRef shading = XeeMakeGradient(top, bottom,
 											   rect.origin, NSMakePoint(rect.origin.x, rect.origin.y + rect.size.height));

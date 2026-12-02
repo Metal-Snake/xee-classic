@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The Image Info panel was unreadable in dark mode (light text on a white background);
+  it now follows light and dark mode, section headers included.
 - EXIF data that is broken or cut short could crash Xee Classic.
 - Saving a JPEG losslessly after turning it wrote orientation 0 instead of 1 when the
   EXIF data is big-endian, as from iPhones and macOS, and never swapped the focal plane

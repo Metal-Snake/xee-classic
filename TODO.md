@@ -26,9 +26,6 @@
   - Research first: how full screen is built - Xee moves the image view into a window of
     its own (`fullscreenwindow` in `XeeController.m`), which has to fit the split view.
 
-- The Image Info panel is unreadable in dark mode: white text on a white background, in
-  every section. Found 2026-12-02 while checking the EXIF properties.
-
 ## Bundled libraries
 
 Xee parses files from anywhere, so every bundled parser should be maintained or replaced.
