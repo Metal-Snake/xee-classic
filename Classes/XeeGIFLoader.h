@@ -1,6 +1,6 @@
 #import "XeeBitmapImage.h"
 
-#import "libungif/gif_lib.h"
+#import "giflib/gif_lib.h"
 
 @class XeeGIFFrame, XeeGIFPalette;
 

@@ -65,7 +65,7 @@ static NSData *XeeRGBAPixels(CGImageRef image)
 	NSMutableData *pixels = [NSMutableData dataWithLength:width * height * 4];
 	CGColorSpaceRef srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
 	CGContextRef context = CGBitmapContextCreate([pixels mutableBytes], width, height, 8, width * 4, srgb,
-												 kCGImageAlphaPremultipliedLast);
+												 (CGBitmapInfo)kCGImageAlphaPremultipliedLast);
 	CGContextDrawImage(context, CGRectMake(0, 0, width, height), image);
 	CGContextRelease(context);
 	CGColorSpaceRelease(srgb);
@@ -170,7 +170,7 @@ static NSInteger XeeDifferentPixels(NSData *actual, NSData *expected)
 	NSString *comment = nil;
 	for (XeePropertyItem *item in [image properties])
 		if ([[item identifier] isEqualToString:@"common.comments"])
-			comment = [[[item value] firstObject] value];
+			comment = [(XeePropertyItem *)[[item value] firstObject] value];
 	XCTAssertEqualObjects(comment, @"Hello from Xee");
 
 	// Frame 1 draws a blue 2x2 square at (1,1) and is disposed with "restore to

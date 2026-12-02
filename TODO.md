@@ -41,58 +41,30 @@ General trade-off, true for every library:
   partial images of a PNG while the data comes in, but none of a GIF (tested
   2026-12-02 on macOS 27.2). For JPEG not tested yet.
 
-### giflib instead of libungif, or ImageIO (next)
+### giflib (done for now)
 
-`Vendor/libungif`, version 4.1 (2004/05). Abandoned; continued as giflib 5.2. The most
-urgent library.
+`Vendor/giflib`, giflib 6.1.3 (replaced libungif 4.1 on 2026-12-02; only the decoder
+files). Stays for GIF: tested pixel-exact by `XeeGIFLoaderTests` against
+peterdn/gif-test-suite (in `XeeTests/gif/suite/`) and a hand-made edge-case GIF.
 
-Tested 2026-12-02 on macOS 27.2 with a hand-made GIF (comment, sub-rectangle frames,
-transparency, all disposal cases, delays of 0 to 50 ms):
+Findings about ImageIO and GIF, for an ImageIO animation loader (APNG, animated WebP),
+tested 2026-12-02 on macOS 27.2:
 
-- Comments: ImageIO does expose them, as the undocumented key "Comment 0", "Comment 1",
-  ... in the container's GIF dictionary (CGImageSourceCopyProperties).
-- Delays: ImageIO turns 0 and 10 ms into 100 ms and keeps 20 ms and more - the same rule
-  as Xee (0 or 1 hundredth becomes 10). The raw value is in UnclampedDelayTime. (The SDK
-  header claims everything under 100 ms is raised; that is not what happens.)
-- Frames: ImageIO returns every frame composited to the full canvas as RGBA, 4 bytes
-  per pixel. Xee keeps every frame as 1 byte per pixel (only its own rectangle) and
-  composites into one RGBA canvas.
+- Comments: exposed as the undocumented key "Comment 0", "Comment 1", ... in the
+  container's GIF dictionary (CGImageSourceCopyProperties).
+- Delays: 0 and 10 ms become 100 ms, 20 ms and more stay - the same rule as Xee. The raw
+  value is in UnclampedDelayTime. (The SDK header claims everything under 100 ms is
+  raised; that is not what happens.)
+- Frames: every frame comes composited to the full canvas as RGBA, 4 bytes per pixel;
+  Xee keeps GIF frames as 1 byte per pixel of their own rectangle.
 - Disposal "restore to background" where the background index is the transparent index,
   in a GIF whose first frame has no transparency: ImageIO fills the area with opaque
-  black (the frame even loses its alpha channel). Xee makes it transparent, as browsers
-  do. When the first frame is transparent already, ImageIO gets it right (see the test
-  suite below).
-- Porting to giflib 5 is small: Xee uses only the low-level reading functions
-  (DGifGetRecordType, DGifGetImageDesc, DGifGetLine, DGifGetExtension(Next)), which giflib
-  5 kept; DGifOpen and DGifCloseFile take an extra error argument.
-
-So:
-
-- For giflib: the smallest change, Xee's behaviour stays exactly as it is (including
-  the disposal case above), little memory per frame, pixel-exact tests possible.
-- For ImageIO: one animation loader for GIF, APNG, animated WebP and HEIC sequences;
-  compositing and disposal done by ImageIO (Xee's ~500 lines of GIF code go). But a
-  different result for the disposal case above, and 4 bytes per pixel per frame unless
-  frames are decoded on demand.
-- Suggestion: giflib 5 for GIF now (quick, no change in behaviour); an ImageIO animation
-  loader for APNG and animated WebP separately.
-- Test files:
-  - [peterdn/gif-test-suite](https://github.com/peterdn/gif-test-suite) (BSD-2-Clause,
-    made with ImageMagick, derived from SerenityOS): 13 GIFs - loop and no loop,
-    interlacing, variable delays, transparency, every disposal method, frames outside the
-    canvas - each with its expected frames as PNG. In `XeeTests/gif/suite/`, tested by
-    `XeeGIFLoaderTests`; Xee matches every frame since 2026-12-02, and so does ImageIO.
-  - Our own hand-made GIF (`XeeTests/gif/edge_cases.gif`, written by
-    `make_edge_case_gif.py`): comment, zero and 10 ms delays, the black-disposal case
-    above. Also tested by `XeeGIFLoaderTests`, together with truncated copies of all
-    test GIFs.
-  - [sampletestfiles.com](https://www.sampletestfiles.com/formats/gif/) (CC0): generic
-    GIFs by file size, 1 KB to 100 MB, the large ones with 119 to 568 frames. No edge
-    cases or broken files, but good as load tests for memory and speed of long
-    animations. Download once, don't fetch at test time (their terms ask for that).
-- To research: how ImageIO and Xee handle broken or truncated GIFs; memory and speed for
-  long animations when ImageIO frames are decoded on demand
-  (CGImageSourceCreateImageAtIndex), with the large sampletestfiles.com GIFs.
+  black and drops the alpha channel. Otherwise it matches every frame of the test suite.
+- To research: memory and speed for long animations when frames are decoded on demand
+  (CGImageSourceCreateImageAtIndex) - with the large GIFs of
+  [sampletestfiles.com](https://www.sampletestfiles.com/formats/gif/) (CC0, 1 KB to
+  100 MB, up to 568 frames; download once, their terms ask not to fetch at test time).
+  The same files would show how Xee's own GIF loader copes with long animations.
 
 ### libjpeg (keep, update)
 

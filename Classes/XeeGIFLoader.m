@@ -52,7 +52,8 @@ static int XeeGIFReadData(GifFileType *gif, GifByteType *buf, int len)
 
 - (SEL)initLoader
 {
-	gif = DGifOpen([self handle], XeeGIFReadData);
+	int error;
+	gif = DGifOpen([self handle], XeeGIFReadData, &error);
 	if (!gif)
 		return NULL;
 
@@ -75,7 +76,7 @@ static int XeeGIFReadData(GifFileType *gif, GifByteType *buf, int len)
 - (void)deallocLoader
 {
 	if (gif)
-		DGifCloseFile(gif);
+		DGifCloseFile(gif, NULL);
 }
 
 - (SEL)startLoading

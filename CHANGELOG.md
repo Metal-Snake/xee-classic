@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- GIF files are read with giflib 6.1.3 instead of libungif 4.1 from 2005, which is no
+  longer maintained. Every frame of a GIF test suite looks exactly as before.
 - The bundled libpng, which reads PNG files, is updated from 1.2.56 (2015) to 1.6.59, with
   the security fixes of the last ten years. Every image of the PngSuite test set decodes
   exactly as before.

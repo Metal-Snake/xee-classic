@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D49FA07BB05F5D6BF3338556 /* openbsd-reallocarray.c in Sources */ = {isa = PBXBuildFile; fileRef = C6B1114DB9A54B8BEE67CF99 /* openbsd-reallocarray.c */; };
 		340E9647F8A61973C6D062D2 /* XeeGIFLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */; };
 		03D00B38A10FA220E1B5E0EB /* XeePNGLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */; };
 		0B7EAFF2BCF54694A05E5705 /* arm_init.c in Sources */ = {isa = PBXBuildFile; fileRef = B0567C4CBD4D36510AC5A87F /* arm_init.c */; };
@@ -215,13 +216,11 @@
 		558A1F561E70E6E800C41ADA /* pngconf.h in Headers */ = {isa = PBXBuildFile; fileRef = 1BE4C11108E22FB500859EE2 /* pngconf.h */; };
 		558A1F5A1E70E6FA00C41ADA /* libpng.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 558A1F421E70E6D500C41ADA /* libpng.a */; };
 		558A1F631E70E73300C41ADA /* dgif_lib.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C16908E23B6C00859EE2 /* dgif_lib.c */; };
-		558A1F641E70E73300C41ADA /* egif_lib.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C16A08E23B6C00859EE2 /* egif_lib.c */; };
 		558A1F651E70E73300C41ADA /* gif_err.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C16B08E23B6C00859EE2 /* gif_err.c */; };
 		558A1F661E70E73300C41ADA /* gif_lib.h in Headers */ = {isa = PBXBuildFile; fileRef = 1BE4C16C08E23B6C00859EE2 /* gif_lib.h */; };
 		558A1F671E70E73300C41ADA /* gif_lib_private.h in Headers */ = {isa = PBXBuildFile; fileRef = 1BE4C16D08E23B6C00859EE2 /* gif_lib_private.h */; };
 		558A1F681E70E73300C41ADA /* gifalloc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C16E08E23B6C00859EE2 /* gifalloc.c */; };
-		558A1F691E70E73300C41ADA /* quantize.c in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C16F08E23B6C00859EE2 /* quantize.c */; };
-		558A1F6C1E70E74900C41ADA /* libungif.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 558A1F5F1E70E72300C41ADA /* libungif.a */; };
+		558A1F6C1E70E74900C41ADA /* libgiflib.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 558A1F5F1E70E72300C41ADA /* libgiflib.a */; };
 		7FC411DE17DC0A8600626F23 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 7FC411DD17DC0A8600626F23 /* libz.tbd */; };
 		8D15AC2D0486D014006FF6A4 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2A37F4B6FDCFA73011CA2CEA /* MainMenu.xib */; };
 		8D15AC2F0486D014006FF6A4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C165FFE840EACC02AAC07 /* InfoPlist.strings */; };
@@ -263,7 +262,7 @@
 			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 558A1F5E1E70E72300C41ADA;
-			remoteInfo = ungif;
+			remoteInfo = giflib;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -283,6 +282,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C6B1114DB9A54B8BEE67CF99 /* openbsd-reallocarray.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = openbsd-reallocarray.c; sourceTree = "<group>"; };
+		2CEC9BEB0B14B3862EE38460 /* gif_hash.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gif_hash.h; sourceTree = "<group>"; };
+		5DCC457CEE62A6F5FCAC8FE0 /* COPYING */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = COPYING; sourceTree = "<group>"; };
 		96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeGIFLoaderTests.m; sourceTree = "<group>"; };
 		F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeePNGLoaderTests.m; sourceTree = "<group>"; };
 		A5BD87540C3C468C6B5496A2 /* pngdebug.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = pngdebug.h; sourceTree = "<group>"; };
@@ -443,13 +445,11 @@
 		1BE4C11D08E22FB500859EE2 /* pngwrite.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = pngwrite.c; sourceTree = "<group>"; };
 		1BE4C11E08E22FB500859EE2 /* pngwtran.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = pngwtran.c; sourceTree = "<group>"; };
 		1BE4C11F08E22FB500859EE2 /* pngwutil.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = pngwutil.c; sourceTree = "<group>"; };
-		1BE4C16908E23B6C00859EE2 /* dgif_lib.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = dgif_lib.c; sourceTree = "<group>"; };
-		1BE4C16A08E23B6C00859EE2 /* egif_lib.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = egif_lib.c; sourceTree = "<group>"; };
-		1BE4C16B08E23B6C00859EE2 /* gif_err.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = gif_err.c; sourceTree = "<group>"; };
-		1BE4C16C08E23B6C00859EE2 /* gif_lib.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = gif_lib.h; sourceTree = "<group>"; };
-		1BE4C16D08E23B6C00859EE2 /* gif_lib_private.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = gif_lib_private.h; sourceTree = "<group>"; };
-		1BE4C16E08E23B6C00859EE2 /* gifalloc.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = gifalloc.c; sourceTree = "<group>"; };
-		1BE4C16F08E23B6C00859EE2 /* quantize.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; path = quantize.c; sourceTree = "<group>"; };
+		1BE4C16908E23B6C00859EE2 /* dgif_lib.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = dgif_lib.c; sourceTree = "<group>"; };
+		1BE4C16B08E23B6C00859EE2 /* gif_err.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = gif_err.c; sourceTree = "<group>"; };
+		1BE4C16C08E23B6C00859EE2 /* gif_lib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gif_lib.h; sourceTree = "<group>"; };
+		1BE4C16D08E23B6C00859EE2 /* gif_lib_private.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gif_lib_private.h; sourceTree = "<group>"; };
+		1BE4C16E08E23B6C00859EE2 /* gifalloc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = gifalloc.c; sourceTree = "<group>"; };
 		1BE4C37A08E4C58300859EE2 /* XeePCXLoader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeePCXLoader.h; sourceTree = "<group>"; };
 		1BE4C37B08E4C58300859EE2 /* XeePCXLoader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeePCXLoader.m; sourceTree = "<group>"; };
 		1BE4C37D08E4C5A300859EE2 /* XeeILBMLoader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeILBMLoader.h; sourceTree = "<group>"; };
@@ -597,7 +597,7 @@
 		558A1EE01E70E62100C41ADA /* libexiftags.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libexiftags.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		558A1EFE1E70E67F00C41ADA /* libjpeg.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libjpeg.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		558A1F421E70E6D500C41ADA /* libpng.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libpng.a; sourceTree = BUILT_PRODUCTS_DIR; };
-		558A1F5F1E70E72300C41ADA /* libungif.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libungif.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		558A1F5F1E70E72300C41ADA /* libgiflib.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libgiflib.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		558DB12B1E78855E00566997 /* XeeParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeParser.h; sourceTree = "<group>"; };
 		55FD3C5A27915099009FE74D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
 		55FD3C5B27915099009FE74D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/PrefsWindow.xib; sourceTree = "<group>"; };
@@ -714,7 +714,7 @@
 				7FC411DE17DC0A8600626F23 /* libz.tbd in Frameworks */,
 				1BECC3C81082A788000385AB /* UniversalDetector.framework in Frameworks */,
 				1BECC3C91082A788000385AB /* XADMaster.framework in Frameworks */,
-				558A1F6C1E70E74900C41ADA /* libungif.a in Frameworks */,
+				558A1F6C1E70E74900C41ADA /* libgiflib.a in Frameworks */,
 				558A1F5A1E70E6FA00C41ADA /* libpng.a in Frameworks */,
 				558A1F3B1E70E6CA00C41ADA /* libjpeg.a in Frameworks */,
 				558A1EF91E70E66900C41ADA /* libexiftags.a in Frameworks */,
@@ -731,7 +731,7 @@
 				558A1EE01E70E62100C41ADA /* libexiftags.a */,
 				558A1EFE1E70E67F00C41ADA /* libjpeg.a */,
 				558A1F421E70E6D500C41ADA /* libpng.a */,
-				558A1F5F1E70E72300C41ADA /* libungif.a */,
+				558A1F5F1E70E72300C41ADA /* libgiflib.a */,
 				557CBABD1E8AC3D4008A96AE /* XeeTests.xctest */,
 			);
 			name = Products;
@@ -849,18 +849,19 @@
 			path = libpng;
 			sourceTree = "<group>";
 		};
-		1BE4C16808E23B6C00859EE2 /* libungif */ = {
+		1BE4C16808E23B6C00859EE2 /* giflib */ = {
 			isa = PBXGroup;
 			children = (
+				C6B1114DB9A54B8BEE67CF99 /* openbsd-reallocarray.c */,
+				2CEC9BEB0B14B3862EE38460 /* gif_hash.h */,
+				5DCC457CEE62A6F5FCAC8FE0 /* COPYING */,
 				1BE4C16908E23B6C00859EE2 /* dgif_lib.c */,
-				1BE4C16A08E23B6C00859EE2 /* egif_lib.c */,
 				1BE4C16B08E23B6C00859EE2 /* gif_err.c */,
 				1BE4C16C08E23B6C00859EE2 /* gif_lib.h */,
 				1BE4C16D08E23B6C00859EE2 /* gif_lib_private.h */,
 				1BE4C16E08E23B6C00859EE2 /* gifalloc.c */,
-				1BE4C16F08E23B6C00859EE2 /* quantize.c */,
 			);
-			path = libungif;
+			path = giflib;
 			sourceTree = "<group>";
 		};
 		1BE4C35108E4C43800859EE2 /* Image Loading */ = {
@@ -1209,7 +1210,7 @@
 				1BF1420E0B094080003A8D57 /* exiftags */,
 				1BE5E0680A7EE50700967AD2 /* libjpeg */,
 				1BE4C10E08E22FB500859EE2 /* libpng */,
-				1BE4C16808E23B6C00859EE2 /* libungif */,
+				1BE4C16808E23B6C00859EE2 /* giflib */,
 			);
 			name = "Dependant libraries";
 			path = Vendor;
@@ -1370,9 +1371,9 @@
 			productReference = 558A1F421E70E6D500C41ADA /* libpng.a */;
 			productType = "com.apple.product-type.library.static";
 		};
-		558A1F5E1E70E72300C41ADA /* ungif */ = {
+		558A1F5E1E70E72300C41ADA /* giflib */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 558A1F601E70E72300C41ADA /* Build configuration list for PBXNativeTarget "ungif" */;
+			buildConfigurationList = 558A1F601E70E72300C41ADA /* Build configuration list for PBXNativeTarget "giflib" */;
 			buildPhases = (
 				558A1F5B1E70E72300C41ADA /* Sources */,
 				558A1F5C1E70E72300C41ADA /* Frameworks */,
@@ -1382,9 +1383,9 @@
 			);
 			dependencies = (
 			);
-			name = ungif;
-			productName = ungif;
-			productReference = 558A1F5F1E70E72300C41ADA /* libungif.a */;
+			name = giflib;
+			productName = giflib;
+			productReference = 558A1F5F1E70E72300C41ADA /* libgiflib.a */;
 			productType = "com.apple.product-type.library.static";
 		};
 		8D15AC270486D014006FF6A4 /* Xee */ = {
@@ -1467,7 +1468,7 @@
 				558A1EDF1E70E62100C41ADA /* exiftags */,
 				558A1EFD1E70E67F00C41ADA /* jpeg */,
 				558A1F411E70E6D500C41ADA /* png */,
-				558A1F5E1E70E72300C41ADA /* ungif */,
+				558A1F5E1E70E72300C41ADA /* giflib */,
 				557CBABC1E8AC3D4008A96AE /* XeeTests */,
 			);
 		};
@@ -1624,10 +1625,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D49FA07BB05F5D6BF3338556 /* openbsd-reallocarray.c in Sources */,
 				558A1F681E70E73300C41ADA /* gifalloc.c in Sources */,
-				558A1F641E70E73300C41ADA /* egif_lib.c in Sources */,
 				558A1F651E70E73300C41ADA /* gif_err.c in Sources */,
-				558A1F691E70E73300C41ADA /* quantize.c in Sources */,
 				558A1F631E70E73300C41ADA /* dgif_lib.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1748,7 +1748,7 @@
 		};
 		558A1F6B1E70E74300C41ADA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 558A1F5E1E70E72300C41ADA /* ungif */;
+			target = 558A1F5E1E70E72300C41ADA /* giflib */;
 			targetProxy = 558A1F6A1E70E74300C41ADA /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -2317,7 +2317,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		558A1F601E70E72300C41ADA /* Build configuration list for PBXNativeTarget "ungif" */ = {
+		558A1F601E70E72300C41ADA /* Build configuration list for PBXNativeTarget "giflib" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				558A1F611E70E72300C41ADA /* Debug */,
