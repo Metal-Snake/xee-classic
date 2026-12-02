@@ -1,5 +1,4 @@
 #import "XeePhotoshopPICTLoader.h"
-//#import "XeeQuicktimeLoader.h"
 #import "XeeImageIOLoader.h"
 
 @implementation XeePhotoshopPICTImage
@@ -402,7 +401,6 @@
 	image = nil;
 
 	[handle seekToFileOffset:0];
-	//	XeeImage *fallbackimage=[[[XeeQuicktimeImage alloc] initWithHandle:handle ref:ref attributes:attrs] autorelease];
 	XeeImage *fallbackimage = [[[XeeImageIOImage alloc] initWithHandle:handle ref:ref attributes:attrs] autorelease];
 	if (!fallbackimage)
 		XeeImageLoaderDone(NO);
