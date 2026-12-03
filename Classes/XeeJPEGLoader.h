@@ -13,16 +13,6 @@
 
 	int mcu_width, mcu_height;
 
-	/*	uint8_t *ycbcr_buffers;
-		JSAMPLE *y_buf,*cb_buf,*cr_buf;
-		JSAMPROW y_lines[16],cb_lines[16],cr_lines[16];
-		JSAMPARRAY image[3];
-
-		uint8_t *cmyk_buffer;
-		BOOL invert_cmyk;*/
-
-	uint8_t *thumb_ptr;
-	int thumb_len;
 	CSHandle *thumbhandle;
 
 	__unsafe_unretained XeeTileImage *mainimage;
@@ -39,13 +29,5 @@
 + (BOOL)canOpenFile:(NSString *)name
 		 firstBlock:(NSData *)block
 		 attributes:(NSDictionary *)attributes;
-
-/*-(SEL)initLoader;
--(void)deallocLoader;
--(SEL)startLoading;
--(SEL)loadRGBOrGrey;
--(SEL)loadCMYK;
--(SEL)loadYUV;
--(SEL)loadThumbnail;*/
 
 @end
