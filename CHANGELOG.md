@@ -15,7 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Decimal numbers in the Image Info panel (EXIF values, GPS position, GIF playing time
   and other values) use the decimal separator of the region set in System Settings,
   for example "f/1,8" in Germany.
-
+- Colour management: PNG and JPEG pictures are shown in the colours their embedded ICC
+  profile describes (for example Display P3 from iPhones, or Adobe RGB), as Preview shows
+  them. PNGs without a profile use their sRGB, gamma and chromaticity chunks.
 - The licences of the bundled libraries come with the app
   (`THIRD-PARTY-LICENSES.md` in its Resources folder), and the About window lists the
   current libraries.
@@ -24,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CMYK JPEGs are converted to RGB by macOS with their embedded CMYK profile (else
+  Generic CMYK) instead of a simple formula, so their colours now match Preview.
 - The list of destinations for Copy File and Move File is a pane on the right side of
   the window instead of a drawer. The window grows by the pane's width, so the picture
   keeps its size; the pane can be resized, and it fits into full screen.
@@ -34,6 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- With "Strip 16-bit data" turned off, 16-bit PNG and PNM pictures came out garbled
+  when copied, saved or turned into thumbnails (wrong byte order).
 - Pictures in 7z archives and other solid archives (CB7, solid RAR) after the first one
   often failed to open: loading the next picture in advance and showing the current one
   unpacked from the archive at the same time and garbled each other.

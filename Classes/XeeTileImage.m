@@ -47,8 +47,21 @@ struct XeeTileImageProviderInfo {
 		free(data);
 
 	[tiles release];
+	CGColorSpaceRelease(filecolorspace);
 
 	[super dealloc];
+}
+
+- (CGColorSpaceRef)fileColorSpace
+{
+	return filecolorspace;
+}
+
+- (void)setFileColorSpace:(CGColorSpaceRef)colorspace
+{
+	CGColorSpaceRetain(colorspace);
+	CGColorSpaceRelease(filecolorspace);
+	filecolorspace = colorspace;
 }
 
 - (void)setData:(uint8_t *)pixeldata freeData:(BOOL)willfree width:(NSInteger)pixelwidth height:(NSInteger)pixelheight

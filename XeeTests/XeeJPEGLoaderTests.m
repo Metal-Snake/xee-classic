@@ -13,6 +13,9 @@
 //    LICENSE.txt): baseline (testorig, testimgint), arithmetic coding (testimgari) and
 //    12 bits per sample (monkey12), which Xee cannot show.
 //
+//  - ../colour/: written by make_colour_files.swift: pictures in Display P3 and Adobe RGB
+//    with their ICC profiles.
+//
 //  The reference is ImageIO. JPEG decoders differ a little (IDCT rounding, chroma
 //  upsampling), so pixels are compared with limits, not for equality; a wrong rotation,
 //  flip or crop moves the shapes in the pictures and fails these limits by far.
@@ -47,6 +50,9 @@ static const int XeeJPEGThreshold = 16;
 
 + (NSString *)pathOf:(NSString *)name
 {
+	NSString *colourPath = [[[[self jpegDirectory] stringByDeletingLastPathComponent] stringByAppendingPathComponent:@"colour"] stringByAppendingPathComponent:name];
+	if ([[NSFileManager defaultManager] fileExistsAtPath:colourPath])
+		return colourPath;
 	NSString *path = [[[self jpegDirectory] stringByAppendingPathComponent:@"files"] stringByAppendingPathComponent:name];
 	if ([[NSFileManager defaultManager] fileExistsAtPath:path])
 		return path;
@@ -140,6 +146,17 @@ static const int XeeJPEGThreshold = 16;
 		[self assertDecodingOf:name];
 }
 
+// Xee uses the embedded ICC profile, both when it converts to RGB itself and on the
+// YUV path.
+- (void)testICCProfileColoursMatchImageIO
+{
+	for (NSNumber *yuv in @[ @NO, @YES ]) {
+		[self usePreferences:@{ XeeUseOrientationKey : @NO, XeeJpegYUVKey : yuv }];
+		for (NSString *name in @[ @"p3.jpg", @"adobergb.jpg" ])
+			[self assertDecodingOf:name];
+	}
+}
+
 // The optional YUV path (preference "jpegYUV") hands 4:2:0 and 4:2:2 images to the
 // renderer without converting them to RGB first.
 - (void)testDecodingInYUVMatchesImageIO
@@ -152,25 +169,11 @@ static const int XeeJPEGThreshold = 16;
 	}
 }
 
-// Xee converts CMYK itself without colour management, ImageIO with it, so only the size
-// and a loose resemblance are checked: a mean difference of about 17 per channel on
-// macOS 27.2, against about 130 when the image comes out as a negative.
-- (void)testCMYKLoads
+// CMYK goes through CoreGraphics with the file's CMYK profile (Generic CMYK here, in an
+// Adobe file with inverted inks), so it matches ImageIO like the RGB files.
+- (void)testCMYKMatchesImageIO
 {
-	NSString *path = [[self class] pathOf:@"cmyk.jpg"];
-	XeeJPEGImage *image = [self loadImageAtPath:path];
-	XCTAssertNotNil(image);
-	XCTAssertFalse([image failed]);
-	size_t width, height;
-	NSData *actual = [self pixelsOfXeeImage:image width:&width height:&height];
-	XCTAssertEqual(width, 256);
-	XCTAssertEqual(height, 192);
-	CGImageRef reference = XeeCreateImageIOImage(path, NO);
-	XeePixelDistance distance = XeeDistanceOfPixels(actual, XeeRGBAPixels(reference), 64);
-	NSLog(@"cmyk.jpg: mean difference %.3f, %.4f of pixels above 64", distance.meanDifference, distance.shareAboveThreshold);
-	XCTAssertLessThan(distance.meanDifference, 30);
-	XCTAssertLessThan(distance.shareAboveThreshold, 0.15);
-	CGImageRelease(reference);
+	[self assertDecodingOf:@"cmyk.jpg"];
 }
 
 // Xee reads the EXIF orientation, and turning the image that way gives the same picture

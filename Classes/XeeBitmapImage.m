@@ -204,6 +204,11 @@ bppixel,bpcomponent,bprow,mode,alpha,flags); */
 
 - (CGColorSpaceRef)createColorSpaceForCGImage
 {
+	// The file's own colour space, if it fits the pixels (an RGB profile for RGB pixels).
+	CGColorSpaceModel model = colourmode == XeeGreyBitmap ? kCGColorSpaceModelMonochrome : kCGColorSpaceModelRGB;
+	if (filecolorspace && CGColorSpaceGetModel(filecolorspace) == model)
+		return CGColorSpaceRetain(filecolorspace);
+
 	switch (colourmode) {
 		case XeeGreyBitmap:
 			return CGColorSpaceCreateDeviceGray();
@@ -216,7 +221,14 @@ bppixel,bpcomponent,bprow,mode,alpha,flags); */
 
 - (CGBitmapInfo)bitmapInfoForCGImage
 {
-	return alphatype | (modeflags & XeeBitmapFloatingPointFlag ? kCGBitmapFloatComponents : 0);
+	CGBitmapInfo info = alphatype | (modeflags & XeeBitmapFloatingPointFlag ? kCGBitmapFloatComponents : 0);
+	// Wide components are stored in host byte order; without saying so, CoreGraphics reads
+	// them as big-endian.
+	if (bitspercomponent == 16)
+		info |= kCGBitmapByteOrder16Host;
+	else if (bitspercomponent == 32)
+		info |= kCGBitmapByteOrder32Host;
+	return info;
 }
 
 - (XeeReadPixelFunction)readPixelFunctionForCGImage

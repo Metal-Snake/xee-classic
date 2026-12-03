@@ -19,6 +19,8 @@ typedef void (*XeeReadPixelFunction)(uint8_t *row, NSInteger x,
 
 	NSMutableArray<XeeBitmapTile *> *tiles;
 	BOOL needsupdate;
+
+	CGColorSpaceRef filecolorspace;
 }
 
 - (instancetype)init;
@@ -30,6 +32,10 @@ typedef void (*XeeReadPixelFunction)(uint8_t *row, NSInteger x,
   bytesPerPixel:(NSInteger)bppixel
 	bytesPerRow:(NSInteger)bprow
   premultiplied:(BOOL)premult;
+
+// The colour space the file says its pixels are in (from an ICC profile, or PNG's sRGB
+// or gamma chunks). Without one, the pixels are taken as sRGB.
+@property (nonatomic) CGColorSpaceRef fileColorSpace;
 
 - (void)setCompleted;
 - (void)setCompletedRowCount:(NSInteger)count;

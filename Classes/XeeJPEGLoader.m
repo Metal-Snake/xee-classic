@@ -415,6 +415,11 @@
 	if (jpeg_created)
 		jpeg_destroy_decompress(&cinfo);
 	[thumbhandle release];
+	CGColorSpaceRelease(iccspace);
+	CGColorSpaceRelease(cmykspace);
+	CGColorSpaceRelease(srgbspace);
+	free(cmykbuffer);
+	free(rgbxbuffer);
 	[super dealloc];
 }
 
@@ -466,6 +471,16 @@
 		default:
 			[self setDepth:@"Unknown"];
 			break;
+	}
+
+	// The embedded ICC profile, from the APP2 markers saved above.
+	JOCTET *iccdata = NULL;
+	unsigned int icclength = 0;
+	if (jpeg_read_icc_profile(&cinfo, &iccdata, &icclength)) {
+		CFDataRef data = CFDataCreate(NULL, iccdata, icclength);
+		iccspace = CGColorSpaceCreateWithICCData(data);
+		CFRelease(data);
+		free(iccdata);
 	}
 
 	// Parse saved markers (EXIF and comments)
@@ -603,6 +618,7 @@
 			mainimage = [[[XeeYUVImage alloc] initWithWidth:width height:height] autorelease];
 			if (!mainimage)
 				XeeImageLoaderDone(NO);
+			[mainimage setFileColorSpace:iccspace];
 			[self addSubImage:mainimage];
 
 			cinfo.raw_data_out = TRUE;
@@ -644,38 +660,64 @@
 				XeeImageLoaderYield();
 			}
 		} else if (cinfo.out_color_space == JCS_CMYK) {
+			// CoreGraphics converts the CMYK pixels to sRGB, with the file's CMYK profile or
+			// else Generic CMYK, a chunk of rows at a time.
 			mainimage = [[[XeeBitmapImage alloc] initWithType:XeeBitmapTypeRGB8 width:width height:height] autorelease];
 			if (!mainimage)
 				XeeImageLoaderDone(NO);
+			srgbspace = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+			[mainimage setFileColorSpace:srgbspace];
 			[self addSubImage:mainimage];
 
-			uint8_t cmyk_buffer[width * 4];
-			//JSAMPARRAY ...
+			if (iccspace && CGColorSpaceGetModel(iccspace) == kCGColorSpaceModelCMYK)
+				cmykspace = CGColorSpaceRetain(iccspace);
+			else
+				cmykspace = CGColorSpaceCreateWithName(kCGColorSpaceGenericCMYK);
+
+			const int chunkrows = 32;
+			cmykbuffer = malloc((size_t)width * 4 * chunkrows);
+			rgbxbuffer = malloc((size_t)width * 4 * chunkrows);
+			if (!cmykbuffer || !rgbxbuffer)
+				XeeImageLoaderDone(NO);
 
 			jpeg_start_decompress(&cinfo);
 			while (cinfo.output_scanline < cinfo.output_height) {
-				uint8_t *cmyk = cmyk_buffer;
-				uint8_t *rgb = XeeImageDataRow(mainimage, cinfo.output_scanline);
+				int firstrow = cinfo.output_scanline;
+				int rows = 0;
+				while (rows < chunkrows && cinfo.output_scanline < cinfo.output_height) {
+					uint8_t *cmykrow = cmykbuffer + (size_t)rows * width * 4;
+					rows += jpeg_read_scanlines(&cinfo, &cmykrow, 1);
+				}
 
-				jpeg_read_scanlines(&cinfo, &cmyk, 1);
+				// Adobe's files store the inks inverted: 0 means full ink.
+				if (invert_cmyk) {
+					for (size_t i = 0; i < (size_t)rows * width * 4; i++)
+						cmykbuffer[i] = 255 - cmykbuffer[i];
+				}
 
-				// super-lame CMYK conversion
-				for (int x = 0; x < width; x++) {
-					uint8_t c = *cmyk++;
-					uint8_t m = *cmyk++;
-					uint8_t y = *cmyk++;
-					uint8_t k = *cmyk++;
+				CGDataProviderRef provider = CGDataProviderCreateWithData(NULL, cmykbuffer, (size_t)rows * width * 4, NULL);
+				CGImageRef cmykimage = CGImageCreate(width, rows, 8, 32, width * 4, cmykspace, kCGImageAlphaNone | kCGBitmapByteOrderDefault,
+					provider, NULL, false, kCGRenderingIntentDefault);
+				CGDataProviderRelease(provider);
+				CGContextRef context = CGBitmapContextCreate(rgbxbuffer, width, rows, 8, width * 4, srgbspace, kCGImageAlphaNoneSkipLast | kCGBitmapByteOrderDefault);
+				if (cmykimage && context) {
+					CGContextSetBlendMode(context, kCGBlendModeCopy);
+					CGContextDrawImage(context, CGRectMake(0, 0, width, rows), cmykimage);
+				}
+				CGContextRelease(context);
+				CGImageRelease(cmykimage);
 
-					if (invert_cmyk) {
-						*rgb++ = (k * c) / 255;
-						*rgb++ = (k * m) / 255;
-						*rgb++ = (k * y) / 255;
-					} else {
-						*rgb++ = (255 - k) * (255 - c) / 255;
-						*rgb++ = (255 - k) * (255 - m) / 255;
-						*rgb++ = (255 - k) * (255 - y) / 255;
+				for (int y = 0; y < rows; y++) {
+					uint8_t *rgbx = rgbxbuffer + (size_t)y * width * 4;
+					uint8_t *rgb = XeeImageDataRow(mainimage, firstrow + y);
+					for (int x = 0; x < width; x++) {
+						*rgb++ = rgbx[0];
+						*rgb++ = rgbx[1];
+						*rgb++ = rgbx[2];
+						rgbx += 4;
 					}
 				}
+
 				[mainimage setCompletedRowCount:cinfo.output_scanline];
 				XeeImageLoaderYield();
 			}
@@ -686,6 +728,7 @@
 				mainimage = [[[XeeBitmapImage alloc] initWithType:XeeBitmapTypeRGB8 width:width height:height] autorelease];
 			if (!mainimage)
 				XeeImageLoaderDone(NO);
+			[mainimage setFileColorSpace:iccspace];
 			[self addSubImage:mainimage];
 
 			jpeg_start_decompress(&cinfo);

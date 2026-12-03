@@ -11,11 +11,18 @@
 //
 //  Set XEE_PNG_REFERENCE_OUT to a path to write the current hashes there instead.
 //
+//  The hashes cover the decoded pixels, not the colour space they are in. Colour
+//  management is tested against ImageIO instead: PngSuite's gamma (gAMA) and
+//  chromaticity (cHRM) images, and the files in colour/ (made by
+//  make_colour_files.swift) with Display P3 and Adobe RGB profiles (iCCP).
+//
 
 #import <XCTest/XCTest.h>
 #import <CommonCrypto/CommonDigest.h>
 #import <XADMaster/CSFileHandle.h>
 #import "XeePNGLoader.h"
+#import "XeePrefKeys.h"
+#import "XeeTestHelpers.h"
 
 @interface XeePNGLoaderTests : XCTestCase
 @end
@@ -43,10 +50,19 @@
 	return result;
 }
 
++ (NSString *)colourDirectory
+{
+	return [[@__FILE__ stringByDeletingLastPathComponent] stringByAppendingPathComponent:@"colour"];
+}
+
 // Loads the file completely; returns nil when the loader gave up.
 - (XeePNGImage *)loadImageNamed:(NSString *)name
 {
-	NSString *path = [[[self class] suiteDirectory] stringByAppendingPathComponent:name];
+	return [self loadImageAtPath:[[[self class] suiteDirectory] stringByAppendingPathComponent:name]];
+}
+
+- (XeePNGImage *)loadImageAtPath:(NSString *)path
+{
 	CSFileHandle *handle = [CSFileHandle fileHandleForReadingAtPath:path];
 	XeePNGImage *image = [[[XeePNGImage alloc] initWithHandle:handle] autorelease];
 	if (!image)
@@ -137,6 +153,66 @@
 		XCTAssertEqualWithAccuracy([colour redComponent], [expected[name][0] doubleValue], 0.01, @"%@", name);
 		XCTAssertEqualWithAccuracy([colour greenComponent], [expected[name][1] doubleValue], 0.01, @"%@", name);
 		XCTAssertEqualWithAccuracy([colour blueComponent], [expected[name][2] doubleValue], 0.01, @"%@", name);
+	}
+}
+
+// Xee's picture and ImageIO's, both converted to sRGB. Xee keeps 16 bits per channel here
+// (by default it strips them to 8, which loses the darkest levels of linear 16-bit images;
+// ImageIO keeps them).
+- (void)comparePixelsWithImageIOAtPath:(NSString *)path xee:(NSData **)xeePixels imageIO:(NSData **)imageIOPixels
+{
+	// Only for this file; the argument domain is not saved. It is put back as it was, since
+	// removing it leaves the value cached for the following tests.
+	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+	NSDictionary *arguments = [[[defaults volatileDomainForName:NSArgumentDomain] copy] autorelease];
+	NSMutableDictionary *preferences = [NSMutableDictionary dictionaryWithDictionary:arguments ?: @{}];
+	preferences[XeePNGStrip16BitKey] = @NO;
+	[defaults setVolatileDomain:preferences forName:NSArgumentDomain];
+	XeePNGImage *image = [self loadImageAtPath:path];
+	[defaults setVolatileDomain:arguments ?: @{} forName:NSArgumentDomain];
+	XCTAssertNotNil(image, @"%@", path);
+
+	CGImageRef actual = [image createCGImage];
+	CGImageRef expected = XeeCreateImageIOImage(path, NO);
+	*xeePixels = *imageIOPixels = nil;
+	if (actual && expected && CGImageGetWidth(actual) == CGImageGetWidth(expected) && CGImageGetHeight(actual) == CGImageGetHeight(expected)) {
+		*xeePixels = XeeRGBAPixels(actual);
+		*imageIOPixels = XeeRGBAPixels(expected);
+	}
+	XCTAssertNotNil(*xeePixels, @"%@: no picture or a different size", path);
+	CGImageRelease(actual);
+	CGImageRelease(expected);
+}
+
+// Xee uses the ICC profile of a file: its colours, converted to sRGB, are those ImageIO
+// shows, in 8 and 16 bits per channel.
+- (void)testICCProfileColoursMatchImageIO
+{
+	for (NSString *name in @[ @"p3.png", @"p3_16bit.png", @"adobergb.png" ]) {
+		NSData *xee, *imageIO;
+		[self comparePixelsWithImageIOAtPath:[[[self class] colourDirectory] stringByAppendingPathComponent:name] xee:&xee imageIO:&imageIO];
+		XCTAssertEqual(XeeDifferentPixels(xee, imageIO), 0, @"%@", name);
+	}
+}
+
+// Every PngSuite image, converted to sRGB, looks as ImageIO shows it; this covers the
+// gamma (g03 to g25) and chromaticity (ccwn) images.
+//
+// Except for the darkest levels with gamma 2.5 (g25*, a decoding exponent of 0.4, whose
+// curve is vertical at black): CoreGraphics flattens the curve of a calibrated colour space
+// there, ImageIO builds an ICC profile with the pure curve. Input levels 1 and 2 of 255 come
+// out as 71 and 99 instead of 93 and 106; files with such a gamma are very rare.
+- (void)testPngSuiteColoursMatchImageIO
+{
+	for (NSString *name in [[self class] suiteFilesWithPrefix:NO]) {
+		NSData *xee, *imageIO;
+		[self comparePixelsWithImageIOAtPath:[[[self class] suiteDirectory] stringByAppendingPathComponent:name] xee:&xee imageIO:&imageIO];
+		if ([name hasPrefix:@"g25"]) {
+			XeePixelDistance distance = XeeDistanceOfPixels(xee, imageIO, 24);
+			XCTAssertLessThan(distance.meanDifference, 1.0, @"%@", name);
+			XCTAssertEqual(distance.shareAboveThreshold, 0, @"%@", name);
+		} else
+			XCTAssertEqual(XeeDifferentPixels(xee, imageIO), 0, @"%@", name);
 	}
 }
 

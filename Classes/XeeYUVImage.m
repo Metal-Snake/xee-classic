@@ -100,6 +100,9 @@ static void XeeBuildYUVConversionTables(void);
 
 - (CGColorSpaceRef)createColorSpaceForCGImage
 {
+	// The pixels are converted to RGB on reading, so an RGB profile of the file applies.
+	if (filecolorspace && CGColorSpaceGetModel(filecolorspace) == kCGColorSpaceModelRGB)
+		return CGColorSpaceRetain(filecolorspace);
 	return CGColorSpaceCreateDeviceRGB();
 }
 

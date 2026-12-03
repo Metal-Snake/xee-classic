@@ -27,6 +27,11 @@
 
 	__unsafe_unretained XeeTileImage *mainimage;
 
+	// Owned here and freed in dealloc, not autoreleased: the loader runs as a coroutine, and
+	// the autorelease pool around it is drained every time it returns.
+	CGColorSpaceRef iccspace, cmykspace, srgbspace;
+	uint8_t *cmykbuffer, *rgbxbuffer;
+
 	BOOL overwriting;
 }
 

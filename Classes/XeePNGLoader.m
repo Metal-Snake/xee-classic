@@ -4,6 +4,70 @@ int is_png_gray_palette(png_structp png, png_infop info);
 
 @implementation XeePNGImage
 
+// The colour space the PNG's pixels are in, by the chunks that describe it, in the order of
+// precedence the PNG specification gives: an ICC profile (iCCP), then sRGB, then gamma (gAMA)
+// with optional chromaticities (cHRM). Returns NULL when the file says nothing, or for a
+// profile that doesn't fit the pixels (colour or grey).
+static CGColorSpaceRef XeeCreatePNGColorSpace(png_structp png, png_infop info, BOOL hascolor)
+{
+	CGColorSpaceModel model = hascolor ? kCGColorSpaceModelRGB : kCGColorSpaceModelMonochrome;
+
+	png_charp name;
+	int compression;
+	png_bytep profile;
+	png_uint_32 profilelength;
+	if (png_get_iCCP(png, info, &name, &compression, &profile, &profilelength)) {
+		CFDataRef data = CFDataCreate(NULL, profile, profilelength);
+		CGColorSpaceRef colorspace = CGColorSpaceCreateWithICCData(data);
+		CFRelease(data);
+		if (colorspace && CGColorSpaceGetModel(colorspace) == model)
+			return colorspace;
+		CGColorSpaceRelease(colorspace);
+		// A broken or unfitting profile: fall through to the other chunks.
+	}
+
+	if (png_get_valid(png, info, PNG_INFO_sRGB)) {
+		if (hascolor)
+			return CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+		else
+			return CGColorSpaceCreateWithName(kCGColorSpaceGenericGrayGamma2_2);
+	}
+
+	// gAMA holds the encoding exponent (0.45455 for the usual 2.2); CoreGraphics wants the
+	// decoding one.
+	double filegamma;
+	if (!png_get_gAMA(png, info, &filegamma) || filegamma <= 0)
+		return NULL;
+	CGFloat gamma = 1 / filegamma;
+	BOOL haschromaticities = hascolor && png_get_valid(png, info, PNG_INFO_cHRM);
+
+	// Linear light, as ImageIO does it. CoreGraphics' calibrated spaces (below) flatten the
+	// curve near black, which loses the darkest levels of linear 16-bit images.
+	if (fabs(gamma - 1) < 0.01 && !haschromaticities)
+		return CGColorSpaceCreateWithName(hascolor ? kCGColorSpaceLinearSRGB : kCGColorSpaceLinearGray);
+
+	// The XYZ values of the three primaries; their sum is the white point. Without a cHRM
+	// chunk, the primaries and the D65 white of sRGB.
+	double red[3] = { 0.4124, 0.2126, 0.0193 };
+	double green[3] = { 0.3576, 0.7152, 0.1192 };
+	double blue[3] = { 0.1805, 0.0722, 0.9505 };
+	if (haschromaticities)
+		png_get_cHRM_XYZ(png, info, &red[0], &red[1], &red[2], &green[0], &green[1], &green[2],
+						 &blue[0], &blue[1], &blue[2]);
+	CGFloat whitepoint[3] = { red[0] + green[0] + blue[0], red[1] + green[1] + blue[1], red[2] + green[2] + blue[2] };
+	CGFloat blackpoint[3] = { 0, 0, 0 };
+	if (whitepoint[1] <= 0)
+		return NULL;
+
+	if (!hascolor)
+		return CGColorSpaceCreateCalibratedGray(whitepoint, blackpoint, gamma);
+
+	CGFloat gammas[3] = { gamma, gamma, gamma };
+	// Column by column: X = r * matrix[0] + g * matrix[3] + b * matrix[6], and so on.
+	CGFloat matrix[9] = { red[0], red[1], red[2], green[0], green[1], green[2], blue[0], blue[1], blue[2] };
+	return CGColorSpaceCreateCalibratedRGB(whitepoint, blackpoint, gammas, matrix);
+}
+
 static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 {
 	[(CSHandle *)png_get_io_ptr(png) readBytes:len toBuffer:buf];
@@ -178,8 +242,6 @@ static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 		}
 	}
 
-	//	if(png_get_gAMA(png_ptr,info_ptr,&gamma)) png_set_gamma(png_ptr,display_exponent,gamma);
-
 	interlace_passes = png_set_interlace_handling(png);
 	png_read_update_info(png, info);
 
@@ -188,6 +250,10 @@ static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 
 	if (bytesperrow < png_get_rowbytes(png, info))
 		return NULL; // shouldn't happen
+
+	CGColorSpaceRef colorspace = XeeCreatePNGColorSpace(png, info, hascolor);
+	[self setFileColorSpace:colorspace];
+	CGColorSpaceRelease(colorspace);
 
 	//	if(comments) [properties addObject:[XeePropertyItem itemWithLabel:
 	//	NSLocalizedString(@"File comments",@"File comments section title")
