@@ -20,17 +20,26 @@ enum {
 
 #pragma mark Number formatting
 
+// A number with `minimumDecimals` to `maximumDecimals` decimals, written the way the
+// user's region writes numbers (3.99 or 3,99), without thousands separators.
+static NSString *XeeNumberString(double value, int minimumDecimals, int maximumDecimals)
+{
+	NSNumberFormatter *formatter = [[[NSNumberFormatter alloc] init] autorelease];
+	[formatter setLocale:[NSLocale currentLocale]];
+	[formatter setNumberStyle:NSNumberFormatterDecimalStyle];
+	[formatter setUsesGroupingSeparator:NO];
+	[formatter setMinimumFractionDigits:minimumDecimals];
+	[formatter setMaximumFractionDigits:maximumDecimals];
+	[formatter setRoundingMode:NSNumberFormatterRoundHalfUp];
+	NSString *text = [formatter stringFromNumber:@(value)];
+	// Rounding a small negative number to zero gives "-0".
+	return [text isEqualToString:@"-0"] ? @"0" : text;
+}
+
 // A number with at most `decimals` decimals and no trailing zeros: 34, 3.99, 1.8.
 static NSString *XeeDecimalString(double value, int decimals)
 {
-	NSString *text = [NSString stringWithFormat:@"%.*f", decimals, value];
-	if ([text rangeOfString:@"."].location != NSNotFound) {
-		while ([text hasSuffix:@"0"])
-			text = [text substringToIndex:[text length] - 1];
-		if ([text hasSuffix:@"."])
-			text = [text substringToIndex:[text length] - 1];
-	}
-	return [text isEqualToString:@"-0"] ? @"0" : text;
+	return XeeNumberString(value, 0, decimals);
 }
 
 static BOOL XeeIsNumber(id value)
@@ -291,7 +300,7 @@ static NSString *XeeCoordinate(id value, NSString *reference)
 	double minutes = (degrees - wholeDegrees) * 60;
 	int wholeMinutes = (int)floor(minutes);
 	double seconds = (minutes - wholeMinutes) * 60;
-	NSString *text = [NSString stringWithFormat:@"%d° %d′ %.2f″", wholeDegrees, wholeMinutes, seconds];
+	NSString *text = [NSString stringWithFormat:@"%d° %d′ %@″", wholeDegrees, wholeMinutes, XeeNumberString(seconds, 2, 2)];
 	if ([reference isKindOfClass:[NSString class]] && [reference length])
 		text = [text stringByAppendingFormat:@" %@", reference];
 	return text;

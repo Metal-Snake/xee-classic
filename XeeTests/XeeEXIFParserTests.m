@@ -98,7 +98,17 @@
 		}
 		[parts addObject:translated];
 	}
-	return [NSString stringWithFormat:@"%@: %@", [self localized:label], [parts componentsJoinedByString:@", "]];
+	NSString *shownValue = [parts componentsJoinedByString:@", "];
+
+	// Numbers are written with the region's decimal separator; the lens model is text
+	// written by the camera and stays as it is.
+	if (![label isEqualToString:@"Lens Model"]) {
+		NSString *separator = [[NSLocale currentLocale] decimalSeparator];
+		NSRegularExpression *decimal = [NSRegularExpression regularExpressionWithPattern:@"(\\d)\\.(\\d)" options:0 error:NULL];
+		shownValue = [decimal stringByReplacingMatchesInString:shownValue options:0 range:NSMakeRange(0, [shownValue length])
+												  withTemplate:[NSString stringWithFormat:@"$1%@$2", separator]];
+	}
+	return [NSString stringWithFormat:@"%@: %@", [self localized:label], shownValue];
 }
 
 // All labels and values the parser offers for the properties panel, as "label: value".

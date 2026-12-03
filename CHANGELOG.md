@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - German: menus, windows, settings, messages and the Image Info panel.
 - The EXIF labels and values in the Image Info panel are translated into German, Czech,
   Spanish, Russian and Chinese.
+- Decimal numbers in the Image Info panel (EXIF values, GPS position, GIF playing time
+  and other values) use the decimal separator of the region set in System Settings,
+  for example "f/1,8" in Germany.
 
 - The licences of the bundled libraries come with the app
   (`THIRD-PARTY-LICENSES.md` in its Resources folder), and the About window lists the

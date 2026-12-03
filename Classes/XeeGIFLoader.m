@@ -282,7 +282,7 @@ static int XeeGIFReadData(GifFileType *gif, GifByteType *buf, int len)
 														   NSLocalizedString(@"Number of frames", @"Number of frames GIF property label"),
 														   @([frames count]),
 														   NSLocalizedString(@"Total playing time", @"Total playing time GIF property label"),
-														   [NSString stringWithFormat:
+														   [NSString localizedStringWithFormat:
 																		 NSLocalizedString(@"%.2f seconds", @"A time in seconds with two decimals"),
 																		 (float)totaltime / 100.0 + 0.005],
 														   nil]];

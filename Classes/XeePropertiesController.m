@@ -159,6 +159,10 @@
 			id value = [item value];
 			if ([value isKindOfClass:[NSDate class]]) {
 				return [dateFormatter stringFromDate:value];
+			} else if ([value isKindOfClass:[NSNumber class]]) {
+				// Numbers are shown with the region's decimal separator (0.5 or 0,5);
+				// whole numbers and flags stay as they are.
+				return [value descriptionWithLocale:[NSLocale currentLocale]];
 			} else {
 				return value;
 			}
