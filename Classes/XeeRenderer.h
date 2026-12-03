@@ -17,11 +17,17 @@ static inline XeeRenderColor XeeMakeRenderColor(float red, float green, float bl
 	return colour;
 }
 
-// Converts an NSColor to sRGB components. Pass a negative alpha to keep the
-// colour's own alpha.
+// The colour space of everything the renderer draws: Display P3, so that pictures in wide
+// colour spaces keep their saturation on wide-gamut screens. It has the transfer curve and
+// white point of sRGB, so greys have the same values in both. Not to be released.
+CGColorSpaceRef XeeRendererColorSpace(void) CF_RETURNS_NOT_RETAINED;
+
+// Converts an NSColor to components in XeeRendererColorSpace. Pass a negative alpha to
+// keep the colour's own alpha.
 XeeRenderColor XeeRenderColorFromNSColor(NSColor *colour, CGFloat alpha);
 
-// Pixel format of every texture the renderer draws: premultiplied BGRA, sRGB.
+// Pixel format of every texture the renderer draws: premultiplied BGRA, in
+// XeeRendererColorSpace.
 #define XeeRendererTexturePixelFormat MTLPixelFormatBGRA8Unorm
 
 // Draws Xee's image views with Metal. A renderer wraps the render command

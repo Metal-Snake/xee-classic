@@ -119,9 +119,19 @@ static simd_float4 XeePremultipliedColor(XeeRenderColor colour)
 							colour.blue * colour.alpha, colour.alpha);
 }
 
+CGColorSpaceRef XeeRendererColorSpace(void)
+{
+	static CGColorSpaceRef colorspace = NULL;
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{
+		colorspace = CGColorSpaceCreateWithName(kCGColorSpaceDisplayP3); // kept for the lifetime of the app
+	});
+	return colorspace;
+}
+
 XeeRenderColor XeeRenderColorFromNSColor(NSColor *colour, CGFloat alpha)
 {
-	NSColor *rgb = [colour colorUsingColorSpace:[NSColorSpace sRGBColorSpace]];
+	NSColor *rgb = [colour colorUsingColorSpace:[NSColorSpace displayP3ColorSpace]];
 	if (!rgb)
 		return XeeMakeRenderColor(0, 0, 0, alpha < 0 ? 1 : alpha);
 	return XeeMakeRenderColor([rgb redComponent], [rgb greenComponent], [rgb blueComponent],

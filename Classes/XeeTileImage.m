@@ -340,7 +340,7 @@ static CGColorSpaceRef XeeCreateDisplayableColorSpace(CGColorSpaceRef colorspace
 	BOOL success = NO;
 	CGColorSpaceRef imagecolorspace = [self createColorSpaceForCGImage];
 	CGColorSpaceRef sourcecolorspace = imagecolorspace ? XeeCreateDisplayableColorSpace(imagecolorspace) : NULL;
-	CGColorSpaceRef destcolorspace = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+	CGColorSpaceRef destcolorspace = CGColorSpaceRetain(XeeRendererColorSpace());
 	CGDataProviderRef provider = CGDataProviderCreateWithData(NULL, source, sourcebytesperrow * numrows, NULL);
 
 	CGImageRef cgimage = NULL;

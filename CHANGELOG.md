@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Colour management: PNG and JPEG pictures are shown in the colours their embedded ICC
   profile describes (for example Display P3 from iPhones, or Adobe RGB), as Preview shows
   them. PNGs without a profile use their sRGB, gamma and chromaticity chunks.
+- Wide colour: the picture is shown in Display P3, so photos in P3 (every iPhone photo)
+  or Adobe RGB keep their full saturation on wide-gamut screens instead of being clipped
+  to sRGB.
 - The licences of the bundled libraries come with the app
   (`THIRD-PARTY-LICENSES.md` in its Resources folder), and the About window lists the
   current libraries.

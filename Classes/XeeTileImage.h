@@ -6,8 +6,8 @@ typedef void (*XeeReadPixelFunction)(uint8_t *row, NSInteger x,
 									 NSInteger pixelsize, uint8_t *dest);
 
 // An image whose pixels live in a memory buffer. For display, the pixels
-// are converted to premultiplied sRGB BGRA and uploaded into GPU textures,
-// one per tile, as soon as rows finish loading.
+// are converted to premultiplied BGRA in Display P3 (XeeRendererColorSpace)
+// and uploaded into GPU textures, one per tile, as soon as rows finish loading.
 @interface XeeTileImage : XeeImage {
   @public
 	uint8_t *data;
@@ -53,6 +53,10 @@ typedef void (*XeeReadPixelFunction)(uint8_t *row, NSInteger x,
 @property (readonly) uint8_t *data NS_RETURNS_INNER_POINTER;
 
 - (CGImageRef)createCGImage CF_RETURNS_RETAINED;
+
+// Converts the given rows to premultiplied BGRA in XeeRendererColorSpace, as they are
+// uploaded for display.
+- (BOOL)convertRows:(XeeSpan)rows toBGRA:(uint8_t *)dest bytesPerRow:(NSInteger)destbytesperrow;
 @property (readonly) NSInteger bitsPerComponentForCGImage;
 @property (readonly) NSInteger bytesPerPixelForCGImage;
 - (CGColorSpaceRef)createColorSpaceForCGImage CF_RETURNS_RETAINED;

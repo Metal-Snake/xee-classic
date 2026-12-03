@@ -22,6 +22,7 @@
 #import <XADMaster/CSFileHandle.h>
 #import "XeePNGLoader.h"
 #import "XeePrefKeys.h"
+#import "XeeRenderer.h"
 #import "XeeTestHelpers.h"
 
 @interface XeePNGLoaderTests : XCTestCase
@@ -214,6 +215,43 @@
 		} else
 			XCTAssertEqual(XeeDifferentPixels(xee, imageIO), 0, @"%@", name);
 	}
+}
+
+// The display tiles hold Display P3: a picture's colours arrive there as ImageIO's picture
+// drawn into Display P3, and P3's pure red stays pure red instead of being clipped to
+// sRGB's (which is 234, 51, 35 in P3).
+- (void)testDisplayTilesKeepWideColours
+{
+	NSArray *paths = @[
+		[[[self class] colourDirectory] stringByAppendingPathComponent:@"p3.png"],
+		[[[self class] colourDirectory] stringByAppendingPathComponent:@"adobergb.png"],
+		[[[self class] suiteDirectory] stringByAppendingPathComponent:@"basn6a08.png"],
+		[[[self class] suiteDirectory] stringByAppendingPathComponent:@"tbrn2c08.png"],
+	];
+	for (NSString *path in paths) {
+		XeePNGImage *image = [self loadImageAtPath:path];
+		XCTAssertNotNil(image, @"%@", path);
+		int width = [image width], height = [image height];
+		NSMutableData *tiles = [NSMutableData dataWithLength:width * height * 4];
+		XCTAssertTrue([image convertRows:XeeMakeSpan(0, height) toBGRA:[tiles mutableBytes] bytesPerRow:width * 4], @"%@", path);
+
+		NSMutableData *expected = [NSMutableData dataWithLength:width * height * 4];
+		CGImageRef reference = XeeCreateImageIOImage(path, NO);
+		CGContextRef context = CGBitmapContextCreate([expected mutableBytes], width, height, 8, width * 4, XeeRendererColorSpace(),
+													 (CGBitmapInfo)kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little);
+		CGContextDrawImage(context, CGRectMake(0, 0, width, height), reference);
+		CGContextRelease(context);
+		CGImageRelease(reference);
+		XCTAssertEqual(XeeDifferentPixels(tiles, expected), 0, @"%@", path);
+	}
+
+	// The red bar of p3.png, top left, in BGRA.
+	XeePNGImage *image = [self loadImageAtPath:paths[0]];
+	uint8_t row[192 * 4];
+	XCTAssertTrue([image convertRows:XeeMakeSpan(10, 1) toBGRA:row bytesPerRow:sizeof(row)]);
+	XCTAssertGreaterThanOrEqual(row[16 * 4 + 2], 253);
+	XCTAssertLessThanOrEqual(row[16 * 4 + 1], 2);
+	XCTAssertLessThanOrEqual(row[16 * 4 + 0], 2);
 }
 
 - (void)testCorruptFilesFailWithoutCrashing

@@ -26,12 +26,13 @@
     [sampletestfiles.com](https://www.sampletestfiles.com/formats/gif/) (CC0, up to 568
     frames; download once, their terms ask not to fetch at test time).
 
-- Wide colour: the display pipeline ends in sRGB, so pictures in a wider colour space,
-  such as Display P3 (every iPhone photo) or Adobe RGB, are shown clipped to sRGB even
-  on P3 screens - correct hues, since the loaders pass on the embedded profiles, but not
-  their full saturation. Showing them fully needs the Metal tiles and the layer in
-  Display P3 or an extended colour space (texture pixel format, `CAMetalLayer
-  colorspace`, and `convertRows:toBGRA:` converting to that space instead of sRGB).
+- Beyond Display P3 (optional): the display works in Display P3 with 8 bits per channel,
+  so colours outside P3 (the most saturated greens and cyans of Adobe RGB, Rec. 2020) are
+  clipped to P3, and HDR pictures to SDR. Showing them needs an extended-range texture
+  format (`MTLPixelFormatRGBA16Float`, twice the GPU memory), an extended colour space
+  for the layer and `convertRows:toBGRA:`, and `wantsExtendedDynamicRangeContent`.
+  Only worth it once Xee loads such pictures with more than 8 bits (HEIC, AVIF, 16-bit
+  PNG with "Strip 16-bit data" off).
 
 - Xee's own loaders for PSD, PICT, ILBM, PCX, Maya IFF, Dreamcast, PNM, XBM, XPM and SWF
   parse files from anywhere without a maintained library. Find out which of these ImageIO

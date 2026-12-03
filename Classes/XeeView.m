@@ -73,9 +73,7 @@ static id<MTLTexture> XeeResizeHandleTexture(void);
 	// Present in sync with Core Animation so live resizing does not flicker.
 	layer.presentsWithTransaction = YES;
 
-	CGColorSpaceRef srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
-	layer.colorspace = srgb;
-	CGColorSpaceRelease(srgb);
+	layer.colorspace = XeeRendererColorSpace();
 
 	return layer;
 }
