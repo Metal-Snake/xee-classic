@@ -108,7 +108,7 @@ As of 2026-11-28 (first check, every branch reviewed):
 - shunnag/XADMaster `cooviewer-modernization` (66 commits on MacPaw's master: about 50
   memory-safety fixes from fuzzing, correctness fixes, performance work) and
   shunnag/universal-detector `cooviewer-modernization` (2 fixes): taken as a whole, Xee
-  builds from them (e0afe70). They lack only MacPaw's last three commits (copyright
+  builds from them (bb607ec). They lack only MacPaw's last three commits (copyright
   holder in file headers, a README badge), no code.
 - sc0w, MacPaw/XADMaster pull request #203 / issue #202 (SHA-1 strict-aliasing UB breaks
   WinZip-AES at GCC -O2): not needed for now. An AES-256 ZIP made with 7-Zip extracts with
