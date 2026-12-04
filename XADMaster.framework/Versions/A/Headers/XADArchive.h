@@ -1,7 +1,7 @@
 /*
  * XADArchive.h
  *
- * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -64,7 +64,10 @@ extern NSString *XADFinderFlags;
 +(XADArchive *)archiveForFile:(NSString *)filename;
 +(XADArchive *)recursiveArchiveForFile:(NSString *)filename;
 
-
+// XADArchive is the only public framework surface available to cooViewer, so
+// expose the app-wide ZIP parser default here and forward it internally.
++(void)setDefaultZipLazyLocalHeaders:(BOOL)flag;
++(BOOL)defaultZipLazyLocalHeaders;
 
 -(id)init;
 -(id)initWithFile:(NSString *)file;
@@ -89,6 +92,7 @@ extern NSString *XADFinderFlags;
 -(NSString *)formatName;
 -(BOOL)isEncrypted;
 -(BOOL)isSolid;
+-(NSInteger)solidGroupOfEntry:(int)n;
 -(BOOL)isCorrupted;
 -(int)numberOfEntries;
 -(BOOL)immediateExtractionFailed;

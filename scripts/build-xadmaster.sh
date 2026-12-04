@@ -1,23 +1,25 @@
 #!/bin/sh
 # Builds XADMaster.framework and UniversalDetector.framework, which Xee uses to read
-# archives and as its file handle classes (CSHandle and friends), from MacPaw's sources
-# as universal (arm64 + x86_64) frameworks, and puts them into the repository root, where
+# archives and as its file handle classes (CSHandle and friends), from the sources of
+# cooViewer's forks of MacPaw's libraries, as universal (arm64 + x86_64) frameworks, and puts them into the repository root, where
 # the Xcode project expects them.
 #
 #   scripts/build-xadmaster.sh
 #
 # Patches in scripts/xadmaster-patches/ are applied to the sources before building.
 #
-# Needs git and Xcode. MacPaw's last release tag (v1.10.8) is from 2023, while the
-# security fixes of 2026 are only on master, so the sources are pinned to commits. To
+# Needs git and Xcode. The forks (branch cooviewer-modernization of shunnag/XADMaster and
+# shunnag/universal-detector) carry MacPaw's master plus about 50 memory-safety fixes
+# from fuzzing and an audit; each change is listed in their MODERNIZATION.md. MacPaw's
+# last release tag (v1.10.8) is from 2023, so the sources are pinned to commits. To
 # update, change the commits below, run the script, run the tests (XeeArchiveTests and
 # the image loader tests) and commit both frameworks together with this script.
 set -eu
 
-XADMASTER_REPOSITORY=https://github.com/MacPaw/XADMaster.git
-XADMASTER_COMMIT=7cb9ee0abbb163f261e4cb74501e15067032319c # master, 2026-09-21
-UNIVERSALDETECTOR_REPOSITORY=https://github.com/MacPaw/universal-detector.git
-UNIVERSALDETECTOR_COMMIT=4eb832d999628edcd3d134e46bd35357c8c99a85 # master, 2022-09-19
+XADMASTER_REPOSITORY=https://github.com/shunnag/XADMaster.git
+XADMASTER_COMMIT=2a3fedc0e0d23eb38817d37804cde46b32a9765f # cooviewer-modernization, 2026-08-31
+UNIVERSALDETECTOR_REPOSITORY=https://github.com/shunnag/universal-detector.git
+UNIVERSALDETECTOR_COMMIT=a857fc6b83c7e7449a80f760375d4289a0c8dada # cooviewer-modernization, 2026-08-17
 DEPLOYMENT_TARGET=12.0
 
 # Headers Xee includes that XADMaster does not make public. The headers they include in

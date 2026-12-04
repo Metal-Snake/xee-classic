@@ -1,7 +1,7 @@
 /*
  * CSZlibHandle.h
  *
- * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -38,7 +38,7 @@ extern NSString *CSZlibException;
 	z_stream zs;
 	BOOL inited,seekback,endstreamateof;
 
-	uint8_t inbuffer[0x4000];
+	uint8_t inbuffer[0x40000];
 }
 
 +(CSZlibHandle *)zlibHandleWithHandle:(CSHandle *)handle;

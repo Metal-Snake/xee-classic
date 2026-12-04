@@ -168,7 +168,9 @@
 {
 	if (self = [super init]) {
 		parser = [parent retain];
-		dict = [entry copy];
+		// Mutable: the ZIP parser fills in facts from the local file header (the data
+		// offset) on the first extraction, and refuses a dictionary it cannot change.
+		dict = [entry mutableCopy];
 		path = [realpath copy];
 		ref = nil;
 
@@ -187,7 +189,7 @@
 {
 	if (self = [super initAsCopyOf:other]) {
 		parser = [other->parser retain];
-		dict = [other->dict copy];
+		dict = [other->dict mutableCopy];
 		ref = [other->ref retain];
 		path = [other->path copy];
 		size = other->size;

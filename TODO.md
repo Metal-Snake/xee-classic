@@ -2,10 +2,11 @@
 
 - Before the next push: wait for MacPaw's answer to the security report about the endless
   loop in XADMaster's ISO 9660 parser (sent 2026-12-02 to security@macpaw.com). Until
-  they fix or publish it, the repository must stay private: it contains the patch
-  (`scripts/xadmaster-patches/`), the test image (`XeeTests/archive/broken/`) and
-  descriptions in commits and CHANGELOG. Afterwards offer the patch as a pull request to
-  MacPaw/XADMaster, if they want it.
+  they fix or publish it, the repository stays private: it contains our patch (removed
+  again, but in the history), the test image (`XeeTests/archive/broken/`) and
+  descriptions in commits and CHANGELOG. Note for the decision: the same loop is public
+  since 2026-08-17 in cooViewer's fork (shunnag/XADMaster, MODERNIZATION.md change 37),
+  which Xee now builds from; tell MacPaw about it.
 
 - Play animated images with ImageIO: APNG and animated WebP (and HEIC sequences). Today
   the PNG loader shows only the first frame. The idea comes from MaddTheSane/xee-1 branch

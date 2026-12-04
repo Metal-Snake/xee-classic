@@ -1,7 +1,7 @@
 /*
  * XADPrefixCode.h
  *
- * Copyright (c) 2017-present, MacPaw Way Ltd. All rights reserved.
+ * Copyright (c) 2017-present, MacPaw Inc. All rights reserved.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -28,7 +28,7 @@ typedef struct XADCodeTableEntry XADCodeTableEntry;
 @interface XADPrefixCode:NSObject
 {
 	XADCodeTreeNode *tree;
-	int numentries,minlength,maxlength;
+	int numentries,treecapacity,minlength,maxlength;
 	BOOL isstatic;
 
 	int currnode;
