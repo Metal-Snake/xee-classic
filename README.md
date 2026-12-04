@@ -41,7 +41,7 @@ Xee Classic keeps its settings under the same name as earlier versions of Xee 2
 Open `Xee.xcodeproj` in Xcode and build the `Xee` scheme, or on the command line:
 
 ```
-xcodebuild -scheme Xee -configuration Release -derivedDataPath build
+xcodebuild -scheme Xee -configuration Release -derivedDataPath build -destination 'generic/platform=macOS'
 ```
 
 libjpeg-turbo comes prebuilt in `Vendor/libjpeg-turbo`, XADMaster and UniversalDetector as
