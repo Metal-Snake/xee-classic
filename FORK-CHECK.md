@@ -7,7 +7,8 @@ Once a month, [CocoaBob/xee](https://github.com/CocoaBob/xee) and
 [santazhang/xee](https://github.com/santazhang/xee) are checked for work worth taking, and
 so are the archive libraries [MacPaw/XADMaster](https://github.com/MacPaw/XADMaster) and
 [MacPaw/universal-detector](https://github.com/MacPaw/universal-detector) with all their
-forks.
+forks. The same check compares the bundled libraries with their latest releases
+(`scripts/library-check.sh`).
 What is watched is set in `scripts/fork-check.conf`; `scripts/fork-check.sh` is generic
 and comes from the `fork-check` skill (replace it with a newer copy from there, keep the
 conf). A SessionStart hook in Claude Code (`scripts/fork-check.sh hook`, set up in the
@@ -65,7 +66,13 @@ user's own settings) reminds when the date above is more than a month old, or mi
    writing own code. Bundled libraries keep their own licences (e.g. libpng). XADMaster
    and UniversalDetector are LGPL 2.1 and stay separate, replaceable frameworks; patches
    to them are LGPL too and their sources are in this repository.
-6. Write the findings as `TODO.md` items (naming the source) or into "Decided", update
+6. `scripts/library-check.sh` compares the bundled libraries (libjpeg-turbo, libpng,
+   giflib) with their latest releases, and the pinned XADMaster and UniversalDetector
+   commits with the heads of cooViewer's branches. For each `UPDATE`, read the release
+   notes: a security fix means updating soon (the build scripts and `Vendor/` folders say
+   how), anything else can wait for the next release of Xee Classic. libpng's 1.7 line is
+   still in beta; stay on 1.6 until it has a stable release.
+7. Write the findings as `TODO.md` items (naming the source) or into "Decided", update
    "State" below, set "Last check", then `scripts/fork-check.sh snapshot`, and commit all
    three files.
 
@@ -78,6 +85,9 @@ first, without cloning.
 As of 2026-12-04:
 
 - The Xee networks: no branch moved since 2026-11-28.
+- Libraries (`scripts/library-check.sh`): libjpeg-turbo 3.2.1, libpng 1.6.59 and
+  giflib 6.1.3 are the latest releases; the XADMaster and UniversalDetector pins are the
+  heads of cooViewer's branches.
 - XADMaster and universal-detector added; first check, every branch reviewed (64 and 22
   forks). `scripts/fork-heads.tsv` now holds 648 branches in 128 repositories.
 - Open upstream: MacPaw/XADMaster pull request #203 and issue #202 (SHA-1 strict
