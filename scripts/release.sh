@@ -101,8 +101,17 @@ echo "Branch $branch, version $current -> $version"
 
 if ! $already_prepared; then
 	step "Preparing $version"
-	/usr/libexec/PlistBuddy -c "Set CFBundleShortVersionString $version" \
-		-c "Set CFBundleVersion $version" Info.plist
+	# Edited as text: PlistBuddy would write the whole file anew, with its keys sorted.
+	python3 - "$version" <<'EOF'
+import re, sys
+version = sys.argv[1]
+text = open('Info.plist').read()
+for key in ('CFBundleShortVersionString', 'CFBundleVersion'):
+    text, count = re.subn(r'(<key>' + key + r'</key>\s*<string>)[^<]*(</string>)', r'\g<1>' + version + r'\g<2>', text)
+    if count != 1:
+        sys.exit(f'Info.plist: {key} found {count} times')
+open('Info.plist', 'w').write(text)
+EOF
 	python3 - "$version" "$(date +%Y-%m-%d)" "$REPO" <<'EOF'
 import re, sys
 version, date, repo = sys.argv[1:]
