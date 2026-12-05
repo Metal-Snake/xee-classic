@@ -935,14 +935,14 @@ static const CGFloat CSActionIndent = 16;
 // Whether the action's name or one of its shortcuts contains the text, so
 // "zoom" finds the zoom actions and "+" finds the action that uses the + key.
 // A shortcut typed as text into the search field: "cmd+a", "⌘A", "Ctrl-Shift-1",
-// "Befehl A", "opt" (only modifiers), ...
+// "opt" (only modifiers), ...
 typedef struct {
 	BOOL isShortcut; // the text starts with at least one modifier
 	NSEventModifierFlags modifiers;
 	NSString *key; // the key's description as CSKeyStroke gives it, or nil for any key
 } CSShortcutQuery;
 
-// The names of the modifiers, in English and German, longest first so that "option"
+// The usual English names of the modifiers, longest first so that "option"
 // is not read as "opt" followed by "ion".
 static NSEventModifierFlags CSModifierForName(NSString *text, NSUInteger *length)
 {
@@ -952,13 +952,11 @@ static NSEventModifierFlags CSModifierForName(NSString *text, NSUInteger *length
 		NSArray *list = @[
 			@[ @"\u2318", @(NSEventModifierFlagCommand) ], @[ @"\u2325", @(NSEventModifierFlagOption) ],
 			@[ @"\u2303", @(NSEventModifierFlagControl) ], @[ @"\u21e7", @(NSEventModifierFlagShift) ],
-			@[ @"command", @(NSEventModifierFlagCommand) ], @[ @"befehl", @(NSEventModifierFlagCommand) ],
-			@[ @"cmd", @(NSEventModifierFlagCommand) ],
-			@[ @"option", @(NSEventModifierFlagOption) ], @[ @"wahl", @(NSEventModifierFlagOption) ],
-			@[ @"opt", @(NSEventModifierFlagOption) ], @[ @"alt", @(NSEventModifierFlagOption) ],
+			@[ @"command", @(NSEventModifierFlagCommand) ], @[ @"cmd", @(NSEventModifierFlagCommand) ],
+			@[ @"option", @(NSEventModifierFlagOption) ], @[ @"opt", @(NSEventModifierFlagOption) ],
+			@[ @"alt", @(NSEventModifierFlagOption) ],
 			@[ @"control", @(NSEventModifierFlagControl) ], @[ @"ctrl", @(NSEventModifierFlagControl) ],
-			@[ @"strg", @(NSEventModifierFlagControl) ], @[ @"ctl", @(NSEventModifierFlagControl) ],
-			@[ @"umschalt", @(NSEventModifierFlagShift) ], @[ @"shift", @(NSEventModifierFlagShift) ],
+			@[ @"ctl", @(NSEventModifierFlagControl) ], @[ @"shift", @(NSEventModifierFlagShift) ],
 		];
 		names = [[list sortedArrayUsingComparator:^NSComparisonResult(NSArray *first, NSArray *second) {
 			return [@([second[0] length]) compare:@([first[0] length])];
@@ -986,15 +984,10 @@ static NSString *CSKeyDescriptionForName(NSString *name)
 	static dispatch_once_t once;
 	dispatch_once(&once, ^{
 		keys = [@{
-			@"space" : @"Space", @"leertaste" : @"Space", @"leer" : @"Space",
-			@"esc" : @"\u238b", @"escape" : @"\u238b",
-			@"tab" : @"\u21e5", @"tabulator" : @"\u21e5",
-			@"return" : @"\u21a9", @"zeilenschalter" : @"\u21a9", @"enter" : @"\u2305", @"eingabe" : @"\u2305",
-			@"backspace" : @"\u232b", @"rückschritt" : @"\u232b", @"delete" : @"\u2326", @"del" : @"\u2326",
-			@"entf" : @"\u2326", @"löschen" : @"\u232b",
-			@"left" : @"\u2190", @"links" : @"\u2190", @"right" : @"\u2192", @"rechts" : @"\u2192",
-			@"up" : @"\u2191", @"hoch" : @"\u2191", @"oben" : @"\u2191",
-			@"down" : @"\u2193", @"runter" : @"\u2193", @"unten" : @"\u2193",
+			@"space" : @"Space", @"esc" : @"\u238b", @"escape" : @"\u238b", @"tab" : @"\u21e5",
+			@"return" : @"\u21a9", @"enter" : @"\u2305",
+			@"backspace" : @"\u232b", @"delete" : @"\u2326", @"del" : @"\u2326",
+			@"left" : @"\u2190", @"right" : @"\u2192", @"up" : @"\u2191", @"down" : @"\u2193",
 		} retain];
 	});
 	return keys[name] ?: name;

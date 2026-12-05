@@ -72,7 +72,7 @@ static CSAction *XeeTestAction(NSString *title, NSArray<CSKeyStroke *> *keys)
 		@[ [CSKeyStroke keyForCharCode:NSLeftArrowFunctionKey modifiers:NSEventModifierFlagOption |
 															   NSEventModifierFlagControl] ]);
 
-	for (NSString *text in @[ @"cmd+a", @"Cmd-A", @"\u2318A", @"command a", @"Befehl+a", @"\u2318 a" ]) {
+	for (NSString *text in @[ @"cmd+a", @"Cmd-A", @"\u2318A", @"command a", @"\u2318 a" ]) {
 		XCTAssertTrue(CSActionMatchesSearchText(orientation, text), @"%@", text);
 		XCTAssertTrue(CSActionMatchesSearchText(shifted, text), @"%@ also finds Shift-Command-A", text);
 	}
@@ -85,7 +85,7 @@ static CSAction *XeeTestAction(NSString *title, NSArray<CSKeyStroke *> *keys)
 	XCTAssertFalse(CSActionMatchesSearchText(orientation, @"cmd+-"));
 
 	XCTAssertTrue(CSActionMatchesSearchText(previous, @"ctrl-alt-left"));
-	XCTAssertTrue(CSActionMatchesSearchText(previous, @"Strg Wahl links"));
+	XCTAssertTrue(CSActionMatchesSearchText(previous, @"Control Option Left"));
 	XCTAssertTrue(CSActionMatchesSearchText(previous, @"ctrl+left"));
 	XCTAssertFalse(CSActionMatchesSearchText(previous, @"cmd+left"));
 	XCTAssertFalse(CSActionMatchesSearchText(previous, @"ctrl+right"));
