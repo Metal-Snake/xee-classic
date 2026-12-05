@@ -12,9 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Keyboard settings list the actions under headings: the menus of the menu bar, in
   their order and with their commands in menu order, then Scrolling, Copy and Move and
   Other for the actions that have no menu item. Before, all actions came in one
-  alphabetical list. The search shows the headings of the actions it finds. As in the
-  Formats list, the rows have more room between them and the shortcuts column takes the
-  room a wider window gives.
+  alphabetical list. The headings are in bold and the actions indented under them. The
+  search shows the headings of the actions it finds. As in the Formats list, the rows
+  have more room between them and the shortcuts column takes the room a wider window
+  gives.
 
 ## [0.3.2] - 2026-12-05
 

@@ -841,6 +841,28 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 
 // CSKeyboardList
 
+// A text cell that draws its text further right, so that the actions stand indented
+// under their section headings.
+@interface CSIndentedTextFieldCell : NSTextFieldCell
+@property CGFloat indent;
+@end
+
+@implementation CSIndentedTextFieldCell
+
+- (NSRect)drawingRectForBounds:(NSRect)bounds
+{
+	NSRect rect = [super drawingRectForBounds:bounds];
+	rect.origin.x += self.indent;
+	rect.size.width = MAX(0, rect.size.width - self.indent);
+	return rect;
+}
+
+@end
+
+// How far the actions are indented under their headings, as the formats under their
+// groups in the Formats list.
+static const CGFloat CSActionIndent = 16;
+
 @implementation CSKeyboardList
 @synthesize keyboardShortcuts;
 
@@ -979,6 +1001,14 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 	[cell setImageAlignment:NSImageAlignLeft];
 	[cell setImageScaling:NSImageScaleNone];
 	[self setRowHeight:18];
+	// The action column's cell indents the actions under their headings.
+	NSTableColumn *titleColumn = [self tableColumnWithIdentifier:@"title"];
+	NSTextFieldCell *oldCell = [titleColumn dataCell];
+	CSIndentedTextFieldCell *titleCell = [[[CSIndentedTextFieldCell alloc] initTextCell:@""] autorelease];
+	[titleCell setFont:[oldCell font]];
+	[titleCell setLineBreakMode:NSLineBreakByTruncatingTail];
+	[titleCell setTextColor:[NSColor controlTextColor]];
+	[titleColumn setDataCell:titleCell];
 	// As in the Formats list: more room between the rows, so that they are easier to
 	// hit (spacing keeps the text vertically centred), and the shortcuts column takes
 	// the room a wider window gives.
@@ -1053,8 +1083,11 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 - (void)tableView:(NSTableView *)table willDisplayCell:(id)cell forTableColumn:(NSTableColumn *)column row:(NSInteger)row
 {
 	if ([[column identifier] isEqual:@"title"]) {
+		BOOL heading = ![self actionAtRow:row];
 		CGFloat size = [NSFont systemFontSize];
-		[(NSCell *)cell setFont:[self actionAtRow:row] ? [NSFont systemFontOfSize:size] : [NSFont boldSystemFontOfSize:size]];
+		[(NSCell *)cell setFont:heading ? [NSFont boldSystemFontOfSize:size] : [NSFont systemFontOfSize:size]];
+		if ([cell isKindOfClass:[CSIndentedTextFieldCell class]])
+			[(CSIndentedTextFieldCell *)cell setIndent:heading ? 0 : CSActionIndent];
 	}
 }
 
