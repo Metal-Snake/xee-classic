@@ -679,12 +679,31 @@ static NSArray<CSAction *> *XeeExtraActionsInSections(NSArray<CSAction *> *actio
 	return YES;
 }
 
+// The settings window, loaded the first time it is needed. It may grow but not shrink
+// below the size its tabs are laid out for: smaller, the controls slide over each
+// other. A frame saved smaller than that (before there was a minimum) is enlarged.
+- (void)loadPrefsWindow
+{
+	if (prefswindow)
+		return;
+	NSNib *nib = [[[NSNib alloc] initWithNibNamed:@"PrefsWindow" bundle:nil] autorelease];
+	[nib xeeInstantiateWithOwner:self];
+
+	NSSize minimum = NSMakeSize(495, 400); // the content size in PrefsWindow.xib
+	[prefswindow setContentMinSize:minimum];
+	NSRect content = [prefswindow contentRectForFrameRect:[prefswindow frame]];
+	if (content.size.width < minimum.width || content.size.height < minimum.height) {
+		CGFloat top = NSMaxY(content);
+		content.size.width = MAX(content.size.width, minimum.width);
+		content.size.height = MAX(content.size.height, minimum.height);
+		content.origin.y = top - content.size.height; // keep the title bar in place
+		[prefswindow setFrame:[prefswindow frameRectForContentRect:content] display:NO];
+	}
+}
+
 - (IBAction)preferences:(id)sender
 {
-	if (!prefswindow) {
-		NSNib *nib = [[[NSNib alloc] initWithNibNamed:@"PrefsWindow" bundle:nil] autorelease];
-		[nib xeeInstantiateWithOwner:self];
-	}
+	[self loadPrefsWindow];
 	[prefswindow makeKeyAndOrderFront:nil];
 }
 
@@ -708,10 +727,7 @@ static NSArray<CSAction *> *XeeExtraActionsInSections(NSArray<CSAction *> *actio
 
 - (IBAction)keyboardShortcuts:(id)sender
 {
-	if (!prefswindow) {
-		NSNib *nib = [[[NSNib alloc] initWithNibNamed:@"PrefsWindow" bundle:nil] autorelease];
-		[nib xeeInstantiateWithOwner:self];
-	}
+	[self loadPrefsWindow];
 	[prefstabs selectTabViewItemAtIndex:1];
 	[prefswindow makeKeyAndOrderFront:self];
 }
