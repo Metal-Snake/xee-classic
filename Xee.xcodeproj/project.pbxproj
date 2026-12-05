@@ -113,7 +113,6 @@
 		1BF28B6E0B5B1A5F00481BED /* PrefsWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1BF28B6D0B5B1A5E00481BED /* PrefsWindow.xib */; };
 		1BF28B700B5B1A7A00481BED /* CollisionPanel.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1BF28B6F0B5B1A7A00481BED /* CollisionPanel.xib */; };
 		1BF28B720B5B1A8500481BED /* RenamePanel.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1BF28B710B5B1A8500481BED /* RenamePanel.xib */; };
-		1BF28B740B5B1A9200481BED /* IconSetWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1BF28B730B5B1A9200481BED /* IconSetWindow.xib */; };
 		1BF28B760B5B1A9D00481BED /* SlideshowDelayPanel.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1BF28B750B5B1A9D00481BED /* SlideshowDelayPanel.xib */; };
 		1BFB09CB0B0FE2C90088CDB4 /* XeeJPEGUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BFB09CA0B0FE2C90088CDB4 /* XeeJPEGUtilities.m */; };
 		1BFB0CD60B11EE040088CDB4 /* XeeImageThumbnailing.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BFB0CD50B11EE040088CDB4 /* XeeImageThumbnailing.m */; };
@@ -214,7 +213,6 @@
 		32CCD0DEB39FAB3F645E83DA /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/PrefsWindow.strings; sourceTree = "<group>"; };
 		2E902B89516909F3DEC5CDE8 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/CollisionPanel.strings; sourceTree = "<group>"; };
 		A5DE8AD5892E116FE851AE8B /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/RenamePanel.strings; sourceTree = "<group>"; };
-		CE71FCBED28FC2929F6C211E /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/IconSetWindow.strings; sourceTree = "<group>"; };
 		1BFDBB0B469F0992140AE610 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/SlideshowDelayPanel.strings; sourceTree = "<group>"; };
 		EF120949D0DE23EFCECD65B0 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/MainMenu.strings; sourceTree = "<group>"; };
 		EF56F7C028C2C801E6E0F70F /* XeeArchiveTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeArchiveTests.m; sourceTree = "<group>"; };
@@ -468,7 +466,6 @@
 		55FD3C5D27915099009FE74D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/PropertyPanel.xib; sourceTree = "<group>"; };
 		55FD3C5E27915099009FE74D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/CollisionPanel.xib; sourceTree = "<group>"; };
 		55FD3C5F27915099009FE74D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/RenamePanel.xib; sourceTree = "<group>"; };
-		55FD3C6027915099009FE74D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/IconSetWindow.xib; sourceTree = "<group>"; };
 		55FD3C6127915099009FE74D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/SlideshowDelayPanel.xib; sourceTree = "<group>"; };
 		55FD3C6227915099009FE74D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/PasswordPanel.xib; sourceTree = "<group>"; };
 		55FD3C67279158A2009FE74D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/MainMenu.strings; sourceTree = "<group>"; };
@@ -477,7 +474,6 @@
 		55FD3C6D279158C6009FE74D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/PropertyPanel.strings; sourceTree = "<group>"; };
 		55FD3C6F279158D5009FE74D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/CollisionPanel.strings; sourceTree = "<group>"; };
 		55FD3C71279158EF009FE74D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/RenamePanel.strings; sourceTree = "<group>"; };
-		55FD3C7327915997009FE74D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/IconSetWindow.strings; sourceTree = "<group>"; };
 		55FD3C77279159A1009FE74D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/PasswordPanel.strings; sourceTree = "<group>"; };
 		55FD3C7927915D97009FE74D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/SlideshowDelayPanel.strings; sourceTree = "<group>"; };
 		55FD3C7A27915FEA009FE74D /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/SlideshowDelayPanel.strings; sourceTree = "<group>"; };
@@ -490,11 +486,6 @@
 		55FD3C812791613C009FE74D /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/PasswordPanel.strings; sourceTree = "<group>"; };
 		55FD3C8227916140009FE74D /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/PasswordPanel.strings; sourceTree = "<group>"; };
 		55FD3C8327916144009FE74D /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/PasswordPanel.strings; sourceTree = "<group>"; };
-		55FD3C84279161AB009FE74D /* zh_CN */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh_CN; path = zh_CN.lproj/IconSetWindow.strings; sourceTree = "<group>"; };
-		55FD3C85279161AF009FE74D /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/IconSetWindow.strings; sourceTree = "<group>"; };
-		55FD3C86279161B4009FE74D /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/IconSetWindow.strings; sourceTree = "<group>"; };
-		55FD3C87279161B7009FE74D /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/IconSetWindow.strings; sourceTree = "<group>"; };
-		55FD3C88279161BC009FE74D /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/IconSetWindow.strings; sourceTree = "<group>"; };
 		55FD3C89279161DD009FE74D /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/RenamePanel.strings; sourceTree = "<group>"; };
 		55FD3C8A279161EB009FE74D /* zh_CN */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh_CN; path = zh_CN.lproj/RenamePanel.strings; sourceTree = "<group>"; };
 		55FD3C8B279161EF009FE74D /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/RenamePanel.strings; sourceTree = "<group>"; };
@@ -918,7 +909,6 @@
 				1BF144920B0B83D3003A8D57 /* PropertyPanel.xib */,
 				1BF28B6F0B5B1A7A00481BED /* CollisionPanel.xib */,
 				1BF28B710B5B1A8500481BED /* RenamePanel.xib */,
-				1BF28B730B5B1A9200481BED /* IconSetWindow.xib */,
 				1BF28B750B5B1A9D00481BED /* SlideshowDelayPanel.xib */,
 				1BE782AC10A74D5C007EA6F6 /* PasswordPanel.xib */,
 				1BDBF88308E9E7E800C83392 /* Credits.rtf */,
@@ -1197,7 +1187,6 @@
 				1BF144930B0B83D3003A8D57 /* PropertyPanel.xib in Resources */,
 				1BF28B700B5B1A7A00481BED /* CollisionPanel.xib in Resources */,
 				1BF28B720B5B1A8500481BED /* RenamePanel.xib in Resources */,
-				1BF28B740B5B1A9200481BED /* IconSetWindow.xib in Resources */,
 				1BF28B760B5B1A9D00481BED /* SlideshowDelayPanel.xib in Resources */,
 				1BF28B6E0B5B1A5F00481BED /* PrefsWindow.xib in Resources */,
 				1B2823C70C63F33800AA7D9C /* jpeg_quant.txt in Resources */,
@@ -1501,21 +1490,6 @@
 				A5DE8AD5892E116FE851AE8B /* de */,
 			);
 			name = RenamePanel.xib;
-			sourceTree = "<group>";
-		};
-		1BF28B730B5B1A9200481BED /* IconSetWindow.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				55FD3C6027915099009FE74D /* Base */,
-				55FD3C7327915997009FE74D /* en */,
-				55FD3C84279161AB009FE74D /* zh_CN */,
-				55FD3C85279161AF009FE74D /* cs */,
-				55FD3C86279161B4009FE74D /* ja */,
-				55FD3C87279161B7009FE74D /* ru */,
-				55FD3C88279161BC009FE74D /* es */,
-				CE71FCBED28FC2929F6C211E /* de */,
-			);
-			name = IconSetWindow.xib;
 			sourceTree = "<group>";
 		};
 		1BF28B750B5B1A9D00481BED /* SlideshowDelayPanel.xib */ = {

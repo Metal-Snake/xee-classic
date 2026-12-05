@@ -45,10 +45,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 {
 	if (self = [super init]) {
 		filesopened = NO;
-		openediconset = nil;
 		prefswindow = nil;
-		iconwindow = nil;
-		iconfield = nil;
 
 		controllers = [[NSMutableDictionary alloc] init];
 	}
@@ -353,60 +350,47 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 {
 	filesopened = YES;
 
-	if ([[filename pathExtension] isEqual:@"xeeicons"]) // icon set
-	{
-		NSError *err = [NSError errorWithDomain:NSOSStatusErrorDomain
-										   code:unimpErr
-									   userInfo:
-										   @{ NSFilePathErrorKey : filename,
-											  NSLocalizedFailureReasonErrorKey : NSLocalizedString(@"XeeIcons are no longer supported.", @"XeeIcons are no longer supported error message") }];
-		[NSApp replyToOpenOrPrint:NSApplicationDelegateReplyFailure];
-		[NSApp presentError:err];
+	XeeFSRef *ref = [XeeFSRef refForPath:filename], *dirref = nil;
 
-		return NO;
+	XeeImageSource *source = nil;
+	if ([ref isDirectory]) {
+		source = [[[XeeDirectorySource alloc] initWithDirectory:ref] autorelease];
+		dirref = ref;
 	} else {
-		XeeFSRef *ref = [XeeFSRef refForPath:filename], *dirref = nil;
+		if (!source) {
+			source = [[[XeePDFSource alloc] initWithFile:filename] autorelease];
+			dirref = nil;
+		}
 
-		XeeImageSource *source = nil;
-		if ([ref isDirectory]) {
-			source = [[[XeeDirectorySource alloc] initWithDirectory:ref] autorelease];
-			dirref = ref;
-		} else {
-			if (!source) {
-				source = [[[XeePDFSource alloc] initWithFile:filename] autorelease];
-				dirref = nil;
-			}
+		if (!source) {
+			source = [[[XeeSWFSource alloc] initWithFile:filename] autorelease];
+			dirref = nil;
+		}
 
-			if (!source) {
-				source = [[[XeeSWFSource alloc] initWithFile:filename] autorelease];
-				dirref = nil;
-			}
-
-			if (!source) {
-				XeeImage *image = [XeeImage imageForRef:ref];
-				if (image) {
-					source = [[[XeeDirectorySource alloc] initWithImage:image] autorelease];
-					dirref = [ref parent];
-				}
-			}
-
-			if (!source) {
-				source = [[[XeeArchiveSource alloc] initWithArchive:filename] autorelease];
-				dirref = nil;
-			}
-
-			if (!source) {
-				source = [[[XeeDirectorySource alloc] initWithRef:ref] autorelease];
+		if (!source) {
+			XeeImage *image = [XeeImage imageForRef:ref];
+			if (image) {
+				source = [[[XeeDirectorySource alloc] initWithImage:image] autorelease];
 				dirref = [ref parent];
 			}
 		}
 
-		XeeController *controller = [self controllerForDirectory:dirref];
-		[controller setImageSource:source];
-		[controller autoFullScreen];
+		if (!source) {
+			source = [[[XeeArchiveSource alloc] initWithArchive:filename] autorelease];
+			dirref = nil;
+		}
 
-		return YES;
+		if (!source) {
+			source = [[[XeeDirectorySource alloc] initWithRef:ref] autorelease];
+			dirref = [ref parent];
+		}
 	}
+
+	XeeController *controller = [self controllerForDirectory:dirref];
+	[controller setImageSource:source];
+	[controller autoFullScreen];
+
+	return YES;
 }
 
 - (IBAction)openDocument:(id)sender
@@ -697,38 +681,6 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 	[[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:@"http://wakaba.c3.cx/s/apps/xee.html"]];
 }
 
-- (IBAction)installIconSet:(id)sender
-{
-	NSString *resdir = [[NSBundle bundleForClass:[self class]] resourcePath];
-	NSEnumerator *enumerator = [[self iconNames] objectEnumerator];
-	NSString *iconname;
-	while (iconname = [enumerator nextObject]) {
-		NSString *destname = [resdir stringByAppendingPathComponent:iconname];
-
-		if (![[NSFileManager defaultManager] removeItemAtPath:destname error:NULL] || ![[NSFileManager defaultManager] copyItemAtPath:[openediconset stringByAppendingPathComponent:iconname] toPath:destname error:NULL]) {
-			NSAlert *alert = [[[NSAlert alloc] init] autorelease];
-
-			[alert setMessageText:NSLocalizedString(@"Icon Installation Failed", @"Title of the icon installation failure dialog")];
-			[alert setInformativeText:NSLocalizedString(@"Couldn't copy the icon files into the application.", @"Content of the icon installation failure dialog")];
-			[alert addButtonWithTitle:NSLocalizedString(@"OK", "OK button")];
-
-			[alert runModal];
-			[iconwindow orderOut:nil];
-			return;
-		}
-	}
-	[iconwindow orderOut:nil];
-}
-
-- (void)windowWillClose:(NSNotification *)notification
-{
-	if ([notification object] == iconwindow) {
-		[iconfield setStringValue:@""];
-		[openediconset release];
-		openediconset = nil;
-	}
-}
-
 - (IBAction)setAntialiasing:(id)sender
 {
 	[[NSUserDefaults standardUserDefaults] setInteger:[(NSMenuItem *)sender tag] forKey:@"antialiasQuality"];
@@ -851,18 +803,6 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 		return delegate;
 	else
 		return nil;
-}
-
-- (NSArray *)iconNames
-{
-	return [NSArray arrayWithObjects:
-						@"Xee.icns", @"bmp.icns", @"crw.icns", @"dng.icns",
-						@"exr.icns", @"fax.icns", @"fpx.icns", @"gif.icns",
-						@"icns.icns", @"ico.icns", @"ilbm.icns", @"jp2.icns",
-						@"jpeg.icns", @"pcx.icns", @"pic.icns", @"pict.icns",
-						@"png.icns", @"pntg.icns", @"psd.icns", @"qtif.icns",
-						@"sgi.icns", @"tga.icns", @"tiff.icns", @"xbm.icns",
-						nil];
 }
 
 - (XeePropertiesController *)propertiesController

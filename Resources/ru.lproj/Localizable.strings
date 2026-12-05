@@ -217,9 +217,6 @@
 /* Title of the copy failure dialog */
 "Couldn't copy file" = "Невозможно скопировать файл";
 
-/* Content of the icon instation failure dialog */
-"Couldn't copy the icon files into the application." = "Невозможно скопировать файлы иконкок в приложение.";
-
 /* Title of the delete failure dialog */
 "Couldn't delete file" = "Невозможно удалить файл";
 
@@ -406,9 +403,6 @@
 
 /* ICC profile disabled image property title */
 "ICC profile disabled" = "ICC профиль отключён";
-
-/* Title of the icon installation failure dialog */
-"Icon Installation Failed" = "Ошибка при установки иконки";
 
 /* Image height property label */
 "Image height" = "Высота изображения";
@@ -800,7 +794,5 @@
 
 /* Zoom Out toolbar button label */
 "Zoom Out" = "Уменьшить";
-
-"XeeIcons are no longer supported." = "XeeIcons больше не поддерживаются.";
 
 "Unable to locate an application named \"%@\"" = "Не удается найти программу «%@».";

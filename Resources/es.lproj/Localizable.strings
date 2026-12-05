@@ -220,9 +220,6 @@
 /* Title of the copy failure dialog */
 "Couldn't copy file" = "Imposible copiar archivo";
 
-/* Content of the icon installation failure dialog */
-"Couldn't copy the icon files into the application." = "Imposible copiar iconos en la aplicación";
-
 /* Title of the delete failure dialog */
 "Couldn't delete file" = "Imposible borrar archivo";
 
@@ -413,9 +410,6 @@
 
 /* ICC profile disabled image property title */
 "ICC profile disabled" = "Perfil ICC desactivado";
-
-/* Title of the icon installation failure dialog */
-"Icon Installation Failed" = "Error al Instalar Iconos";
 
 /* Image height property label */
 "Image height" = "Altura";
@@ -814,7 +808,5 @@
 
 /* Zoom Out toolbar button label */
 "Zoom Out" = "Aumentar";
-
-"XeeIcons are no longer supported." = "XeeIcons ya no es compatible.";
 
 "Unable to locate an application named \"%@\"" = "No se encuentra ninguna aplicación llamada “%@”.";

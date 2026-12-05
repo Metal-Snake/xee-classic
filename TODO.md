@@ -37,6 +37,15 @@
   archives: looking inside would mean unpacking. Costs one small read per such file,
   which shows on large folders and network drives, hence the setting.
 
+- Quick Look extension (thumbnail and preview): the Finder shows pictures as thumbnails
+  and with the space bar only for formats macOS reads itself. For the formats only Xee
+  reads (PCX, ILBM, Maya IFF, Dreamcast, PNM, XBM, XPM, PICT on newer macOS, ...) it
+  shows a plain document icon. A QLThumbnailProvider and a QLPreviewingController would
+  use Xee's loaders in a sandboxed extension process; the loaders and their libraries
+  must then build as a framework both targets share. The modern stand-in for the old
+  `.xeeicons` icon sets, which changed the document icons inside the app bundle and
+  broke its signature.
+
 - Xee's own loaders for PSD, PICT, ILBM, PCX, Maya IFF, Dreamcast, PNM, XBM, XPM and SWF
   parse files from anywhere without a maintained library. Find out which of these ImageIO
   reads as well as Xee does (PSD, PICT on older macOS, PNM?); give the others tests with

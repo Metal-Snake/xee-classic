@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   last few texts that were missing ("Print…", "Quit application when last window is
   closed" and two messages).
 
+### Removed
+
+- Xee Classic no longer claims `.xeeicons` icon sets. Installing them had been switched
+  off since 2017, because changing the app's own files breaks its signature; opening one
+  only showed a message saying so.
+
 ### Fixed
 
 - Browsing a folder or an archive skipped TIFF, BMP, JPEG 2000, HEIC, WebP, AVIF and

@@ -220,9 +220,6 @@
 /* Title of the copy failure dialog */
 "Couldn't copy file" = "无法拷贝文件";
 
-/* Content of the icon installation failure dialog */
-"Couldn't copy the icon files into the application." = "无法拷贝图标文件到该应用程序。";
-
 /* Title of the delete failure dialog */
 "Couldn't delete file" = "无法删除文件";
 
@@ -413,9 +410,6 @@
 
 /* ICC profile disabled image property title */
 "ICC profile disabled" = "ICC 简介禁用";
-
-/* Title of the icon installation failure dialog */
-"Icon Installation Failed" = "图标安装失败";
 
 /* Image height property label */
 "Image height" = "图像高度";
@@ -813,7 +807,5 @@
 
 /* Zoom Out toolbar button label */
 "Zoom Out" = "缩小";
-
-"XeeIcons are no longer supported." = "不再支持 XeeIcons。";
 
 "Unable to locate an application named \"%@\"" = "找不到名为“%@”的应用程序。";

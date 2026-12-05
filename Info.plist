@@ -1074,20 +1074,6 @@
 		<dict>
 			<key>CFBundleTypeExtensions</key>
 			<array>
-				<string>xeeicons</string>
-			</array>
-			<key>CFBundleTypeIconFile</key>
-			<string>Xee</string>
-			<key>CFBundleTypeName</key>
-			<string>Xee Icon Set</string>
-			<key>CFBundleTypeRole</key>
-			<string>Viewer</string>
-			<key>LSTypeIsPackage</key>
-			<true/>
-		</dict>
-		<dict>
-			<key>CFBundleTypeExtensions</key>
-			<array>
 				<string>*</string>
 			</array>
 			<key>CFBundleTypeName</key>

@@ -8,8 +8,6 @@ extern NSString *XeeRefreshImageNotification;
 	NSNib *browsernib;
 	BOOL filesopened;
 
-	NSString *openediconset;
-
 	CSAction *actions[20];
 
 	NSMutableDictionary *controllers;
@@ -34,9 +32,6 @@ extern NSString *XeeRefreshImageNotification;
 	IBOutlet NSColorWell *imagewell;
 	IBOutlet NSColorWell *windowwell;
 	IBOutlet NSColorWell *fullscreenwell;
-
-	IBOutlet NSWindow *iconwindow;
-	IBOutlet NSTextField *iconfield;
 
 	IBOutlet XeeController *windowcontroller;
 
@@ -77,9 +72,6 @@ extern NSString *XeeRefreshImageNotification;
 - (IBAction)openBugReport:(id)sender;
 - (IBAction)openHomePage:(id)sender;
 
-- (IBAction)installIconSet:(id)sender;
-- (void)windowWillClose:(NSNotification *)notification;
-
 - (IBAction)setAntialiasing:(id)sender;
 - (IBAction)setUpscaling:(id)sender;
 
@@ -94,7 +86,6 @@ extern NSString *XeeRefreshImageNotification;
 
 - (BOOL)xeeFocus;
 - (XeeController *)focusedController;
-- (NSArray<NSString *> *)iconNames;
 - (XeePropertiesController *)propertiesController;
 - (CSAction **)copyAndMoveActions;
 
