@@ -2,8 +2,6 @@
 #import "XeePrefKeys.h"
 #import "XeeGraphicsStuff.h"
 
-extern BOOL finderlaunch;
-
 int main(int argc, char *argv[])
 {
 	NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
@@ -46,8 +44,6 @@ int main(int argc, char *argv[])
 		[[NSUserDefaults standardUserDefaults] addSuiteNamed:@"com.apple.systemsound"];
 
 	[pool release];
-
-	finderlaunch = argc != 1;
 
 	return NSApplicationMain(argc, (const char **)argv);
 }

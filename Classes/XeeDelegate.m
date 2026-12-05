@@ -36,7 +36,6 @@
 #import "XeeControllerFileActions.h"
 
 XeeDelegate *maindelegate = nil;
-BOOL finderlaunch;
 NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 
 @implementation XeeDelegate
@@ -336,9 +335,34 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 
 }
 
+// Started without a picture (from the Dock, Launchpad or the Finder), Xee has no window
+// to show; offer the Open dialog instead, unless the user turned that off. Files opened
+// at launch arrive before this, so filesopened tells the two cases apart.
 - (void)applicationDidFinishLaunching:(NSNotification *)notification
 {
-	//	if(!filesopened&&finderlaunch) [self openDocument:self];
+	if (!filesopened && [self shouldOfferOpenPanel])
+		dispatch_async(dispatch_get_main_queue(), ^{
+			if (!filesopened)
+				[self openDocument:self];
+		});
+}
+
+// A click on the Dock icon while no window is open does the same.
+- (BOOL)applicationShouldHandleReopen:(NSApplication *)app hasVisibleWindows:(BOOL)visible
+{
+	if (!visible && [self shouldOfferOpenPanel]) {
+		[self openDocument:self];
+		return NO;
+	}
+	return YES;
+}
+
+- (BOOL)shouldOfferOpenPanel
+{
+	// Not while the app only hosts the unit tests: a modal dialog would stop them.
+	if ([[NSProcessInfo processInfo] environment][@"XCTestConfigurationFilePath"])
+		return NO;
+	return [[NSUserDefaults standardUserDefaults] boolForKey:XeeOpenFilePanelOnLaunchKey];
 }
 
 - (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)theApplication

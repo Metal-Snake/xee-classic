@@ -169,3 +169,5 @@
 
 /* Class = "NSSearchFieldCell"; placeholderString = "Search Actions and Shortcuts"; ObjectID = "kbF-lt-Cell"; */
 "kbF-lt-Cell.placeholderString" = "Aktionen und Kurzbefehle durchsuchen";
+
+"opL-cl-n01.title" = "Beim Start ohne Bild den Öffnen-Dialog zeigen";

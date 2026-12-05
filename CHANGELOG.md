@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   have more room between them, so they are easier to hit.
   The extensions column takes the room a wider window gives, so long lists such as
   JPEG's can be read in full.
+- Started without a picture, from the Dock, Launchpad or the Finder, Xee Classic shows
+  the Open dialog instead of only its menu bar; a click on the Dock icon while no window
+  is open does the same. A new setting in Advanced turns this off. (Xee did this once;
+  it stopped working when macOS no longer told apps that the Finder started them.)
 
 ### Changed
 

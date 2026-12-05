@@ -169,3 +169,6 @@
 
 /* Class = "NSSearchFieldCell"; placeholderString = "Search Actions and Shortcuts"; ObjectID = "kbF-lt-Cell"; */
 "kbF-lt-Cell.placeholderString" = "Search Actions and Shortcuts";
+
+/* Class = "NSButtonCell"; title = "Show the Open dialog when started without a picture"; ObjectID = "opL-cl-n01"; */
+"opL-cl-n01.title" = "Show the Open dialog when started without a picture";

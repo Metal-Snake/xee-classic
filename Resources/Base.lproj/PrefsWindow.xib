@@ -661,6 +661,17 @@
                                                 <binding destination="266" name="value" keyPath="values.quitOnClose" id="iHX-6S-HiF"/>
                                             </connections>
                                         </button>
+                                        <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="opL-bt-n01">
+                                            <rect key="frame" x="161" y="66" width="324" height="18"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                                            <buttonCell key="cell" type="check" title="Show the Open dialog when started without a picture" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="opL-cl-n01">
+                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                <font key="font" metaFont="system"/>
+                                            </buttonCell>
+                                            <connections>
+                                                <binding destination="266" name="value" keyPath="values.openFilePanelOnLaunch" id="opL-bd-n01"/>
+                                            </connections>
+                                        </button>
                                     </subviews>
                                 </view>
                             </tabViewItem>
