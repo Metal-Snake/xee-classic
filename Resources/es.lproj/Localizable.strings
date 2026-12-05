@@ -810,3 +810,19 @@
 "Zoom Out" = "Aumentar";
 
 "Unable to locate an application named \"%@\"" = "No se encuentra ninguna aplicación llamada “%@”.";
+
+"Common formats" = "Formatos comunes";
+
+"Modern formats" = "Formatos modernos";
+
+"HDR formats" = "Formatos HDR";
+
+"Camera raw formats" = "Formatos RAW de cámara";
+
+"Apple formats" = "Formatos de Apple";
+
+"Windows formats" = "Formatos de Windows";
+
+"Other formats" = "Otros formatos";
+
+"Comic book archives" = "Archivos de cómic";

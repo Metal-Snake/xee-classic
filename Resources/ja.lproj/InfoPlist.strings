@@ -2,3 +2,101 @@
 
 CFBundleName = "Xee Classic";
 NSHumanReadableCopyright = "Written in 2005-2010 by Dag Ågren, and released into the Public Domain.\nv2.3 2013 CocoaBob\nCopyright © vit9696 2013-2016\nXee Classic © 2026 MetalSnake, MIT License";
+
+"JPEG Image" = "JPEG イメージ";
+
+"JPEG 2000 Image" = "JPEG 2000 イメージ";
+
+"Adobe Photoshop Image" = "Adobe Photoshop イメージ";
+
+"TIFF Image" = "TIFF イメージ";
+
+"HEIC Image" = "HEIC イメージ";
+
+"HEIF Image" = "HEIF イメージ";
+
+"WebP Image" = "WebP イメージ";
+
+"AVIF Image" = "AVIF イメージ";
+
+"OpenEXR Image" = "OpenEXR イメージ";
+
+"Radiance Image" = "Radiance イメージ";
+
+"Apple PICT Image" = "Apple PICT イメージ";
+
+"Apple QuickTime Image" = "Apple QuickTime イメージ";
+
+"Apple MacPaint Image" = "Apple MacPaint イメージ";
+
+"Targa Image" = "Targa イメージ";
+
+"Silicon Graphics Image" = "Silicon Graphics イメージ";
+
+"FlashPix Image" = "FlashPix イメージ";
+
+"X BitMap Image" = "X BitMap イメージ";
+
+"X PixMap Image" = "X PixMap イメージ";
+
+"PNM Image" = "PNM イメージ";
+
+"Dreamcast PVR Image" = "Dreamcast PVR イメージ";
+
+"Adobe Raw Image" = "Adobe RAW イメージ";
+
+"Leica Raw Image" = "Leica RAW イメージ";
+
+"Panasonic Raw Image" = "Panasonic RAW イメージ";
+
+"Kodak Raw Image" = "Kodak RAW イメージ";
+
+"Canon CR2 Raw Image" = "Canon CR2 RAW イメージ";
+
+"Canon CRW Raw Image" = "Canon CRW RAW イメージ";
+
+"Minolta Raw Image" = "Minolta RAW イメージ";
+
+"Fuji Raw Image" = "Fuji RAW イメージ";
+
+"Nikon Raw Image" = "Nikon RAW イメージ";
+
+"Olympus Raw Image" = "Olympus RAW イメージ";
+
+"Sony Raw Image" = "Sony RAW イメージ";
+
+"Zip Archive" = "ZIP アーカイブ";
+
+"RAR Archive" = "RAR アーカイブ";
+
+"7-Zip Archive" = "7-Zip アーカイブ";
+
+"LhA Archive" = "LhA アーカイブ";
+
+"StuffIt Archive" = "StuffIt アーカイブ";
+
+"Portable Network Graphics Image" = "PNG イメージ (Portable Network Graphics)";
+
+"Graphics Interchange Format Image" = "GIF イメージ (Graphics Interchange Format)";
+
+"Apple Icon Image" = "Apple アイコン";
+
+"Windows Bitmap Image" = "Windows ビットマップイメージ";
+
+"Windows Icon" = "Windows アイコン";
+
+"Picture Exchange" = "PCX イメージ (Picture Exchange)";
+
+"IFF ILBM" = "IFF ILBM イメージ";
+
+"Fax Document" = "ファクス書類";
+
+"Archive File" = "アーカイブファイル";
+
+"Comic Book Zip Archive" = "コミックブックアーカイブ (ZIP)";
+
+"Comic Book Rar Archive" = "コミックブックアーカイブ (RAR)";
+
+"Any file" = "任意のファイル";
+
+"Folder" = "フォルダ";

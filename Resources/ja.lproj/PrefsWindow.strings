@@ -141,7 +141,7 @@
 "1088.title" = "すべてを選択";
 
 /* Class = "NSButtonCell"; title = "すべてを選択解除"; ObjectID = "1089"; */
-"1089.title" = "すべてを選択解除";
+"1089.title" = "すべて解除";
 
 /* Class = "NSButtonCell"; title = "Select common"; ObjectID = "cmF-cl-n01"; */
 "cmF-cl-n01.title" = "一般的な形式を選択";

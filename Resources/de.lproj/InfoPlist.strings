@@ -2,3 +2,101 @@
 
 CFBundleName = "Xee Classic";
 NSHumanReadableCopyright = "2005–2010 von Dag Ågren geschrieben und als Public Domain veröffentlicht.\nv2.3 2013 CocoaBob\nCopyright © vit9696 2013–2016\nXee Classic © 2026 MetalSnake, MIT-Lizenz";
+
+"JPEG Image" = "JPEG-Bild";
+
+"JPEG 2000 Image" = "JPEG-2000-Bild";
+
+"Adobe Photoshop Image" = "Adobe-Photoshop-Bild";
+
+"TIFF Image" = "TIFF-Bild";
+
+"HEIC Image" = "HEIC-Bild";
+
+"HEIF Image" = "HEIF-Bild";
+
+"WebP Image" = "WebP-Bild";
+
+"AVIF Image" = "AVIF-Bild";
+
+"OpenEXR Image" = "OpenEXR-Bild";
+
+"Radiance Image" = "Radiance-Bild";
+
+"Apple PICT Image" = "Apple-PICT-Bild";
+
+"Apple QuickTime Image" = "Apple-QuickTime-Bild";
+
+"Apple MacPaint Image" = "Apple-MacPaint-Bild";
+
+"Targa Image" = "Targa-Bild";
+
+"Silicon Graphics Image" = "Silicon-Graphics-Bild";
+
+"FlashPix Image" = "FlashPix-Bild";
+
+"X BitMap Image" = "X-BitMap-Bild";
+
+"X PixMap Image" = "X-PixMap-Bild";
+
+"PNM Image" = "PNM-Bild";
+
+"Dreamcast PVR Image" = "Dreamcast-PVR-Bild";
+
+"Adobe Raw Image" = "Adobe-RAW-Bild";
+
+"Leica Raw Image" = "Leica-RAW-Bild";
+
+"Panasonic Raw Image" = "Panasonic-RAW-Bild";
+
+"Kodak Raw Image" = "Kodak-RAW-Bild";
+
+"Canon CR2 Raw Image" = "Canon-CR2-RAW-Bild";
+
+"Canon CRW Raw Image" = "Canon-CRW-RAW-Bild";
+
+"Minolta Raw Image" = "Minolta-RAW-Bild";
+
+"Fuji Raw Image" = "Fuji-RAW-Bild";
+
+"Nikon Raw Image" = "Nikon-RAW-Bild";
+
+"Olympus Raw Image" = "Olympus-RAW-Bild";
+
+"Sony Raw Image" = "Sony-RAW-Bild";
+
+"Zip Archive" = "ZIP-Archiv";
+
+"RAR Archive" = "RAR-Archiv";
+
+"7-Zip Archive" = "7-Zip-Archiv";
+
+"LhA Archive" = "LhA-Archiv";
+
+"StuffIt Archive" = "StuffIt-Archiv";
+
+"Portable Network Graphics Image" = "PNG-Bild (Portable Network Graphics)";
+
+"Graphics Interchange Format Image" = "GIF-Bild (Graphics Interchange Format)";
+
+"Apple Icon Image" = "Apple-Symbol";
+
+"Windows Bitmap Image" = "Windows-Bitmap-Bild";
+
+"Windows Icon" = "Windows-Symbol";
+
+"Picture Exchange" = "PCX-Bild (Picture Exchange)";
+
+"IFF ILBM" = "IFF-ILBM-Bild";
+
+"Fax Document" = "Faxdokument";
+
+"Archive File" = "Archivdatei";
+
+"Comic Book Zip Archive" = "Comic-Archiv (ZIP)";
+
+"Comic Book Rar Archive" = "Comic-Archiv (RAR)";
+
+"Any file" = "Beliebige Datei";
+
+"Folder" = "Ordner";

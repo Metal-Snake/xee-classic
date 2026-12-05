@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The Formats settings show the formats in groups (common, modern, HDR, camera raw,
+  Apple, Windows, other, comic book archives) that fold and unfold; Xee Classic
+  remembers which are folded. A group's tick shows whether all, some or none of its
+  formats open with Xee Classic, and ticks or unticks them all at once.
+
+### Changed
+
+- The names of the formats in the Formats settings are translated, for example
+  "JPEG-Bild" in German.
+
+### Fixed
+
+- Chinese: "Deselect all" in the Formats settings said "Invert selection", and the
+  "Extensions" column said "Feature extensions".
+- Japanese: the "Deselect all" button was cut off and read like "Select all".
+
 ## [0.3.1] - 2026-12-05
 
 ### Added

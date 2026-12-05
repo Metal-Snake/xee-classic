@@ -42,7 +42,7 @@
 "637.headerCell.title" = "文件格式";
 
 /* Class = "NSTableColumn"; headerCell.title = "功能扩展"; ObjectID = "642"; */
-"642.headerCell.title" = "功能扩展";
+"642.headerCell.title" = "扩展名";
 
 /* Class = "NSTableColumn"; headerCell.title = "操作"; ObjectID = "671"; */
 "671.headerCell.title" = "操作";
@@ -141,7 +141,7 @@
 "1088.title" = "全选";
 
 /* Class = "NSButtonCell"; title = "反选"; ObjectID = "1089"; */
-"1089.title" = "反选";
+"1089.title" = "全不选";
 
 /* Class = "NSButtonCell"; title = "Select common"; ObjectID = "cmF-cl-n01"; */
 "cmF-cl-n01.title" = "选择常用格式";

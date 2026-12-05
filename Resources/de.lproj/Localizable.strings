@@ -797,3 +797,19 @@
 
 /* could not locate app to open document with */
 "Unable to locate an application named \"%@\"" = "Das Programm „%@“ wurde nicht gefunden.";
+
+"Common formats" = "Gängige Formate";
+
+"Modern formats" = "Moderne Formate";
+
+"HDR formats" = "HDR-Formate";
+
+"Camera raw formats" = "Kamera-RAW-Formate";
+
+"Apple formats" = "Apple-Formate";
+
+"Windows formats" = "Windows-Formate";
+
+"Other formats" = "Weitere Formate";
+
+"Comic book archives" = "Comic-Archive";

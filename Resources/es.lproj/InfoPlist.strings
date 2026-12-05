@@ -2,3 +2,101 @@
 
 CFBundleName = "Xee Classic";
 NSHumanReadableCopyright = "Escrito en 2005-2010 por Dag Ågren, y lanzado como Dominio Público.\nv2.3 2013 CocoaBob\nCopyright © vit9696 2013-2016\nXee Classic © 2026 MetalSnake, licencia MIT";
+
+"JPEG Image" = "Imagen JPEG";
+
+"JPEG 2000 Image" = "Imagen JPEG 2000";
+
+"Adobe Photoshop Image" = "Imagen Adobe Photoshop";
+
+"TIFF Image" = "Imagen TIFF";
+
+"HEIC Image" = "Imagen HEIC";
+
+"HEIF Image" = "Imagen HEIF";
+
+"WebP Image" = "Imagen WebP";
+
+"AVIF Image" = "Imagen AVIF";
+
+"OpenEXR Image" = "Imagen OpenEXR";
+
+"Radiance Image" = "Imagen Radiance";
+
+"Apple PICT Image" = "Imagen Apple PICT";
+
+"Apple QuickTime Image" = "Imagen Apple QuickTime";
+
+"Apple MacPaint Image" = "Imagen Apple MacPaint";
+
+"Targa Image" = "Imagen Targa";
+
+"Silicon Graphics Image" = "Imagen Silicon Graphics";
+
+"FlashPix Image" = "Imagen FlashPix";
+
+"X BitMap Image" = "Imagen X BitMap";
+
+"X PixMap Image" = "Imagen X PixMap";
+
+"PNM Image" = "Imagen PNM";
+
+"Dreamcast PVR Image" = "Imagen Dreamcast PVR";
+
+"Adobe Raw Image" = "Imagen RAW de Adobe";
+
+"Leica Raw Image" = "Imagen RAW de Leica";
+
+"Panasonic Raw Image" = "Imagen RAW de Panasonic";
+
+"Kodak Raw Image" = "Imagen RAW de Kodak";
+
+"Canon CR2 Raw Image" = "Imagen RAW de Canon CR2";
+
+"Canon CRW Raw Image" = "Imagen RAW de Canon CRW";
+
+"Minolta Raw Image" = "Imagen RAW de Minolta";
+
+"Fuji Raw Image" = "Imagen RAW de Fuji";
+
+"Nikon Raw Image" = "Imagen RAW de Nikon";
+
+"Olympus Raw Image" = "Imagen RAW de Olympus";
+
+"Sony Raw Image" = "Imagen RAW de Sony";
+
+"Zip Archive" = "Archivo ZIP";
+
+"RAR Archive" = "Archivo RAR";
+
+"7-Zip Archive" = "Archivo 7-Zip";
+
+"LhA Archive" = "Archivo LhA";
+
+"StuffIt Archive" = "Archivo StuffIt";
+
+"Portable Network Graphics Image" = "Imagen PNG (Portable Network Graphics)";
+
+"Graphics Interchange Format Image" = "Imagen GIF (Graphics Interchange Format)";
+
+"Apple Icon Image" = "Icono de Apple";
+
+"Windows Bitmap Image" = "Imagen de mapa de bits de Windows";
+
+"Windows Icon" = "Icono de Windows";
+
+"Picture Exchange" = "Imagen PCX (Picture Exchange)";
+
+"IFF ILBM" = "Imagen IFF ILBM";
+
+"Fax Document" = "Documento de fax";
+
+"Archive File" = "Archivo comprimido";
+
+"Comic Book Zip Archive" = "Archivo de cómic (ZIP)";
+
+"Comic Book Rar Archive" = "Archivo de cómic (RAR)";
+
+"Any file" = "Cualquier archivo";
+
+"Folder" = "Carpeta";

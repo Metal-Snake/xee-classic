@@ -2,3 +2,101 @@
 
 CFBundleName = "Xee Classic";
 NSHumanReadableCopyright = "程序于 2005-2010 由Dag Ågren编写并在公共域名发布\n简体中文本地化 贺天皞\nv2.3 2013 CocoaBob\nCopyright © vit9696 2013-2016\nXee Classic © 2026 MetalSnake，MIT 许可证";
+
+"JPEG Image" = "JPEG 图像";
+
+"JPEG 2000 Image" = "JPEG 2000 图像";
+
+"Adobe Photoshop Image" = "Adobe Photoshop 图像";
+
+"TIFF Image" = "TIFF 图像";
+
+"HEIC Image" = "HEIC 图像";
+
+"HEIF Image" = "HEIF 图像";
+
+"WebP Image" = "WebP 图像";
+
+"AVIF Image" = "AVIF 图像";
+
+"OpenEXR Image" = "OpenEXR 图像";
+
+"Radiance Image" = "Radiance 图像";
+
+"Apple PICT Image" = "Apple PICT 图像";
+
+"Apple QuickTime Image" = "Apple QuickTime 图像";
+
+"Apple MacPaint Image" = "Apple MacPaint 图像";
+
+"Targa Image" = "Targa 图像";
+
+"Silicon Graphics Image" = "Silicon Graphics 图像";
+
+"FlashPix Image" = "FlashPix 图像";
+
+"X BitMap Image" = "X BitMap 图像";
+
+"X PixMap Image" = "X PixMap 图像";
+
+"PNM Image" = "PNM 图像";
+
+"Dreamcast PVR Image" = "Dreamcast PVR 图像";
+
+"Adobe Raw Image" = "Adobe RAW 图像";
+
+"Leica Raw Image" = "Leica RAW 图像";
+
+"Panasonic Raw Image" = "Panasonic RAW 图像";
+
+"Kodak Raw Image" = "Kodak RAW 图像";
+
+"Canon CR2 Raw Image" = "Canon CR2 RAW 图像";
+
+"Canon CRW Raw Image" = "Canon CRW RAW 图像";
+
+"Minolta Raw Image" = "Minolta RAW 图像";
+
+"Fuji Raw Image" = "Fuji RAW 图像";
+
+"Nikon Raw Image" = "Nikon RAW 图像";
+
+"Olympus Raw Image" = "Olympus RAW 图像";
+
+"Sony Raw Image" = "Sony RAW 图像";
+
+"Zip Archive" = "ZIP 归档";
+
+"RAR Archive" = "RAR 归档";
+
+"7-Zip Archive" = "7-Zip 归档";
+
+"LhA Archive" = "LhA 归档";
+
+"StuffIt Archive" = "StuffIt 归档";
+
+"Portable Network Graphics Image" = "PNG 图像 (Portable Network Graphics)";
+
+"Graphics Interchange Format Image" = "GIF 图像 (Graphics Interchange Format)";
+
+"Apple Icon Image" = "Apple 图标";
+
+"Windows Bitmap Image" = "Windows 位图图像";
+
+"Windows Icon" = "Windows 图标";
+
+"Picture Exchange" = "PCX 图像 (Picture Exchange)";
+
+"IFF ILBM" = "IFF ILBM 图像";
+
+"Fax Document" = "传真文稿";
+
+"Archive File" = "归档文件";
+
+"Comic Book Zip Archive" = "漫画书归档 (ZIP)";
+
+"Comic Book Rar Archive" = "漫画书归档 (RAR)";
+
+"Any file" = "任意文件";
+
+"Folder" = "文件夹";

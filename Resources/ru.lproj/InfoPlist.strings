@@ -2,3 +2,101 @@
 
 CFBundleName = "Xee Classic";
 NSHumanReadableCopyright = "Создана в 2005-2010 Dag Ågren и выпущена в свободный доступ.\nv2.3 2013 CocoaBob\nCopyright © vit9696 2013-2016\nXee Classic © 2026 MetalSnake, лицензия MIT";
+
+"JPEG Image" = "Изображение JPEG";
+
+"JPEG 2000 Image" = "Изображение JPEG 2000";
+
+"Adobe Photoshop Image" = "Изображение Adobe Photoshop";
+
+"TIFF Image" = "Изображение TIFF";
+
+"HEIC Image" = "Изображение HEIC";
+
+"HEIF Image" = "Изображение HEIF";
+
+"WebP Image" = "Изображение WebP";
+
+"AVIF Image" = "Изображение AVIF";
+
+"OpenEXR Image" = "Изображение OpenEXR";
+
+"Radiance Image" = "Изображение Radiance";
+
+"Apple PICT Image" = "Изображение Apple PICT";
+
+"Apple QuickTime Image" = "Изображение Apple QuickTime";
+
+"Apple MacPaint Image" = "Изображение Apple MacPaint";
+
+"Targa Image" = "Изображение Targa";
+
+"Silicon Graphics Image" = "Изображение Silicon Graphics";
+
+"FlashPix Image" = "Изображение FlashPix";
+
+"X BitMap Image" = "Изображение X BitMap";
+
+"X PixMap Image" = "Изображение X PixMap";
+
+"PNM Image" = "Изображение PNM";
+
+"Dreamcast PVR Image" = "Изображение Dreamcast PVR";
+
+"Adobe Raw Image" = "Изображение RAW Adobe";
+
+"Leica Raw Image" = "Изображение RAW Leica";
+
+"Panasonic Raw Image" = "Изображение RAW Panasonic";
+
+"Kodak Raw Image" = "Изображение RAW Kodak";
+
+"Canon CR2 Raw Image" = "Изображение RAW Canon CR2";
+
+"Canon CRW Raw Image" = "Изображение RAW Canon CRW";
+
+"Minolta Raw Image" = "Изображение RAW Minolta";
+
+"Fuji Raw Image" = "Изображение RAW Fuji";
+
+"Nikon Raw Image" = "Изображение RAW Nikon";
+
+"Olympus Raw Image" = "Изображение RAW Olympus";
+
+"Sony Raw Image" = "Изображение RAW Sony";
+
+"Zip Archive" = "Архив ZIP";
+
+"RAR Archive" = "Архив RAR";
+
+"7-Zip Archive" = "Архив 7-Zip";
+
+"LhA Archive" = "Архив LhA";
+
+"StuffIt Archive" = "Архив StuffIt";
+
+"Portable Network Graphics Image" = "Изображение PNG (Portable Network Graphics)";
+
+"Graphics Interchange Format Image" = "Изображение GIF (Graphics Interchange Format)";
+
+"Apple Icon Image" = "Значок Apple";
+
+"Windows Bitmap Image" = "Точечный рисунок Windows";
+
+"Windows Icon" = "Значок Windows";
+
+"Picture Exchange" = "Изображение PCX (Picture Exchange)";
+
+"IFF ILBM" = "Изображение IFF ILBM";
+
+"Fax Document" = "Документ факса";
+
+"Archive File" = "Файл архива";
+
+"Comic Book Zip Archive" = "Архив комикса (ZIP)";
+
+"Comic Book Rar Archive" = "Архив комикса (RAR)";
+
+"Any file" = "Любой файл";
+
+"Folder" = "Папка";

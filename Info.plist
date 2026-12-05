@@ -36,6 +36,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>common</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.jpeg</string>
@@ -55,6 +57,8 @@
 			<string>JPEG 2000 Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>common</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.jpeg-2000</string>
@@ -82,6 +86,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>common</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.png</string>
@@ -109,6 +115,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>common</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.compuserve.gif</string>
@@ -132,6 +140,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>common</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.adobe.photoshop-image</string>
@@ -162,6 +172,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>common</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.tiff</string>
@@ -183,6 +195,8 @@
 			<string>HEIC Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>modern</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.heic</string>
@@ -204,6 +218,8 @@
 			<string>HEIF Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>modern</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.heif</string>
@@ -223,6 +239,8 @@
 			<string>WebP Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>modern</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>org.webmproject.webp</string>
@@ -242,6 +260,8 @@
 			<string>AVIF Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>modern</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.avif</string>
@@ -268,6 +288,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>hdr</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.ilm.openexr-image</string>
@@ -289,6 +311,8 @@
 			<string>Radiance Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>hdr</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.radiance</string>
@@ -312,6 +336,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.adobe.raw-image</string>
@@ -326,6 +352,8 @@
 			<string>Leica Raw Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.leica.raw-image</string>
@@ -345,6 +373,8 @@
 			<string>Panasonic Raw Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.panasonic.raw-image</string>
@@ -364,6 +394,8 @@
 			<string>Kodak Raw Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.kodak.raw-image</string>
@@ -387,6 +419,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.canon.cr2-raw-image</string>
@@ -410,6 +444,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.canon.crw-raw-image</string>
@@ -429,6 +465,8 @@
 			<string>Minolta Raw Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.konicaminolta.raw-image</string>
@@ -448,6 +486,8 @@
 			<string>Fuji Raw Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.fuji.raw-image</string>
@@ -471,6 +511,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.nikon.raw-image</string>
@@ -490,6 +532,8 @@
 			<string>Olympus Raw Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.olympus.raw-image</string>
@@ -509,6 +553,8 @@
 			<string>Sony Raw Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>raw</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.sony.raw-image</string>
@@ -536,6 +582,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>apple</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.apple.pict</string>
@@ -563,6 +611,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>apple</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.apple.quicktime-image</string>
@@ -586,6 +636,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>apple</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.apple.macpaint-image</string>
@@ -605,6 +657,8 @@
 			<string>Apple Icon Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>apple</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.apple.icns</string>
@@ -629,6 +683,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>windows</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.microsoft.bmp</string>
@@ -648,6 +704,8 @@
 			<string>Windows Icon</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>windows</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.microsoft.ico</string>
@@ -677,6 +735,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>other</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.truevision.tga-image</string>
@@ -701,6 +761,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>other</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>cx.c3.pcx</string>
@@ -724,6 +786,8 @@
 			<string>IFF ILBM</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>other</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.ea.iff-ilbm</string>
@@ -749,6 +813,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>other</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.sgi.sgi-image</string>
@@ -768,6 +834,8 @@
 			<string>FlashPix Image</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>other</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.kodak.flashpix-image</string>
@@ -795,6 +863,8 @@
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>other</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.xbitmap-image</string>
@@ -861,6 +931,8 @@
 			<string>Fax Document</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>other</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>public.fax</string>
@@ -890,6 +962,8 @@
 			<string>Comic Book Zip Archive</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>comics</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>cx.c3.cbz-archive</string>
@@ -909,6 +983,8 @@
 			<string>Comic Book Rar Archive</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
+			<key>XeeFormatGroup</key>
+			<string>comics</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>cx.c3.cbr-archive</string>

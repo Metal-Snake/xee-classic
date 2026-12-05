@@ -809,3 +809,19 @@
 "Zoom Out" = "缩小";
 
 "Unable to locate an application named \"%@\"" = "找不到名为“%@”的应用程序。";
+
+"Common formats" = "常用格式";
+
+"Modern formats" = "新式格式";
+
+"HDR formats" = "HDR 格式";
+
+"Camera raw formats" = "相机 RAW 格式";
+
+"Apple formats" = "Apple 格式";
+
+"Windows formats" = "Windows 格式";
+
+"Other formats" = "其他格式";
+
+"Comic book archives" = "漫画书归档";

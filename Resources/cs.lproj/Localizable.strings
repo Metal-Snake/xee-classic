@@ -796,3 +796,19 @@
 "Zoom Out" = "Oddálit";
 
 "Unable to locate an application named \"%@\"" = "Aplikaci s názvem „%@“ nelze najít.";
+
+"Common formats" = "Běžné formáty";
+
+"Modern formats" = "Moderní formáty";
+
+"HDR formats" = "Formáty HDR";
+
+"Camera raw formats" = "Formáty RAW z fotoaparátů";
+
+"Apple formats" = "Formáty Apple";
+
+"Windows formats" = "Formáty Windows";
+
+"Other formats" = "Další formáty";
+
+"Comic book archives" = "Archivy komiksů";

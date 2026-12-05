@@ -796,3 +796,19 @@
 "Zoom Out" = "Уменьшить";
 
 "Unable to locate an application named \"%@\"" = "Не удается найти программу «%@».";
+
+"Common formats" = "Основные форматы";
+
+"Modern formats" = "Современные форматы";
+
+"HDR formats" = "Форматы HDR";
+
+"Camera raw formats" = "Форматы RAW камер";
+
+"Apple formats" = "Форматы Apple";
+
+"Windows formats" = "Форматы Windows";
+
+"Other formats" = "Другие форматы";
+
+"Comic book archives" = "Архивы комиксов";

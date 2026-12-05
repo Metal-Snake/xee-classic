@@ -797,3 +797,27 @@
 
 /* could not locate app to open document with */
 "Unable to locate an application named \"%@\"" = "Unable to locate an application named “%@”.";
+
+/* Group in the Formats settings: JPEG, PNG, GIF, TIFF, ... */
+"Common formats" = "Common formats";
+
+/* Group in the Formats settings: HEIC, HEIF, WebP, AVIF */
+"Modern formats" = "Modern formats";
+
+/* Group in the Formats settings: OpenEXR, Radiance */
+"HDR formats" = "HDR formats";
+
+/* Group in the Formats settings: raw files of digital cameras */
+"Camera raw formats" = "Camera raw formats";
+
+/* Group in the Formats settings: PICT, MacPaint, icons, ... */
+"Apple formats" = "Apple formats";
+
+/* Group in the Formats settings: BMP, ICO */
+"Windows formats" = "Windows formats";
+
+/* Group in the Formats settings: Targa, PCX, SGI, fax, ... */
+"Other formats" = "Other formats";
+
+/* Group in the Formats settings: CBZ, CBR */
+"Comic book archives" = "Comic book archives";

@@ -796,3 +796,19 @@
 "Zoom Out" = "縮小";
 
 "Unable to locate an application named \"%@\"" = "「%@」という名前のアプリケーションが見つかりません。";
+
+"Common formats" = "一般的な形式";
+
+"Modern formats" = "新しい形式";
+
+"HDR formats" = "HDR 形式";
+
+"Camera raw formats" = "カメラ RAW 形式";
+
+"Apple formats" = "Apple の形式";
+
+"Windows formats" = "Windows の形式";
+
+"Other formats" = "その他の形式";
+
+"Comic book archives" = "コミックブックアーカイブ";

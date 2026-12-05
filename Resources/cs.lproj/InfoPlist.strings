@@ -2,3 +2,101 @@
 
 CFBundleName = "Xee Classic";
 NSHumanReadableCopyright = "Vytvořil 2005-2010 programátor Dag Ågren a dáno k dispozici jako Public Domain.\nv2.3 2013 CocoaBob\nCopyright © vit9696 2013-2016\nXee Classic © 2026 MetalSnake, licence MIT";
+
+"JPEG Image" = "Obrázek JPEG";
+
+"JPEG 2000 Image" = "Obrázek JPEG 2000";
+
+"Adobe Photoshop Image" = "Obrázek Adobe Photoshop";
+
+"TIFF Image" = "Obrázek TIFF";
+
+"HEIC Image" = "Obrázek HEIC";
+
+"HEIF Image" = "Obrázek HEIF";
+
+"WebP Image" = "Obrázek WebP";
+
+"AVIF Image" = "Obrázek AVIF";
+
+"OpenEXR Image" = "Obrázek OpenEXR";
+
+"Radiance Image" = "Obrázek Radiance";
+
+"Apple PICT Image" = "Obrázek Apple PICT";
+
+"Apple QuickTime Image" = "Obrázek Apple QuickTime";
+
+"Apple MacPaint Image" = "Obrázek Apple MacPaint";
+
+"Targa Image" = "Obrázek Targa";
+
+"Silicon Graphics Image" = "Obrázek Silicon Graphics";
+
+"FlashPix Image" = "Obrázek FlashPix";
+
+"X BitMap Image" = "Obrázek X BitMap";
+
+"X PixMap Image" = "Obrázek X PixMap";
+
+"PNM Image" = "Obrázek PNM";
+
+"Dreamcast PVR Image" = "Obrázek Dreamcast PVR";
+
+"Adobe Raw Image" = "Obrázek RAW Adobe";
+
+"Leica Raw Image" = "Obrázek RAW Leica";
+
+"Panasonic Raw Image" = "Obrázek RAW Panasonic";
+
+"Kodak Raw Image" = "Obrázek RAW Kodak";
+
+"Canon CR2 Raw Image" = "Obrázek RAW Canon CR2";
+
+"Canon CRW Raw Image" = "Obrázek RAW Canon CRW";
+
+"Minolta Raw Image" = "Obrázek RAW Minolta";
+
+"Fuji Raw Image" = "Obrázek RAW Fuji";
+
+"Nikon Raw Image" = "Obrázek RAW Nikon";
+
+"Olympus Raw Image" = "Obrázek RAW Olympus";
+
+"Sony Raw Image" = "Obrázek RAW Sony";
+
+"Zip Archive" = "Archiv ZIP";
+
+"RAR Archive" = "Archiv RAR";
+
+"7-Zip Archive" = "Archiv 7-Zip";
+
+"LhA Archive" = "Archiv LhA";
+
+"StuffIt Archive" = "Archiv StuffIt";
+
+"Portable Network Graphics Image" = "Obrázek PNG (Portable Network Graphics)";
+
+"Graphics Interchange Format Image" = "Obrázek GIF (Graphics Interchange Format)";
+
+"Apple Icon Image" = "Ikona Apple";
+
+"Windows Bitmap Image" = "Obrázek Windows Bitmap";
+
+"Windows Icon" = "Ikona Windows";
+
+"Picture Exchange" = "Obrázek PCX (Picture Exchange)";
+
+"IFF ILBM" = "Obrázek IFF ILBM";
+
+"Fax Document" = "Faxový dokument";
+
+"Archive File" = "Archiv";
+
+"Comic Book Zip Archive" = "Archiv komiksu (ZIP)";
+
+"Comic Book Rar Archive" = "Archiv komiksu (RAR)";
+
+"Any file" = "Libovolný soubor";
+
+"Folder" = "Složka";

@@ -8,13 +8,34 @@ static NSArray<NSString *> *CSCommonImageTypes(void)
 		@"org.webmproject.webp" ];
 }
 
+// The names of the groups, in the user's language. A group missing here is shown under
+// its key.
+static NSString *CSFormatGroupName(NSString *group)
+{
+	NSDictionary *names = @{
+		@"common" : NSLocalizedString(@"Common formats", @"Group in the Formats settings: JPEG, PNG, GIF, TIFF, ..."),
+		@"modern" : NSLocalizedString(@"Modern formats", @"Group in the Formats settings: HEIC, HEIF, WebP, AVIF"),
+		@"hdr" : NSLocalizedString(@"HDR formats", @"Group in the Formats settings: OpenEXR, Radiance"),
+		@"raw" : NSLocalizedString(@"Camera raw formats", @"Group in the Formats settings: raw files of digital cameras"),
+		@"apple" : NSLocalizedString(@"Apple formats", @"Group in the Formats settings: PICT, MacPaint, icons, ..."),
+		@"windows" : NSLocalizedString(@"Windows formats", @"Group in the Formats settings: BMP, ICO"),
+		@"other" : NSLocalizedString(@"Other formats", @"Group in the Formats settings: Targa, PCX, SGI, fax, ..."),
+		@"comics" : NSLocalizedString(@"Comic book archives", @"Group in the Formats settings: CBZ, CBR"),
+	};
+	return names[group] ?: group;
+}
+
+// The user's folded groups are kept under this key.
+static NSString *const CSCollapsedFormatGroupsKey = @"collapsedFormatGroups";
+
 @implementation CSFileTypeList
 
 - (id)initWithCoder:(NSCoder *)coder
 {
 	if (self = [super initWithCoder:coder]) {
-		listSource = [[CSFileTypeListSource alloc] initWithTableView:self];
-		[self setDataSource:(id)listSource];
+		listSource = [[CSFileTypeListSource alloc] initWithOutlineView:self];
+		[self setDataSource:listSource];
+		[self setDelegate:listSource];
 	}
 	return self;
 }
@@ -22,15 +43,25 @@ static NSArray<NSString *> *CSCommonImageTypes(void)
 - (id)initWithFrame:(NSRect)frame
 {
 	if (self = [super initWithFrame:frame]) {
-		listSource = [[CSFileTypeListSource alloc] initWithTableView:self];
-		[self setDataSource:(id)listSource];
+		listSource = [[CSFileTypeListSource alloc] initWithOutlineView:self];
+		[self setDataSource:listSource];
+		[self setDelegate:listSource];
 	}
 	return self;
+}
+
+- (void)awakeFromNib
+{
+	[super awakeFromNib];
+	[self reloadData];
+	[listSource restoreExpandedGroups];
 }
 
 - (void)dealloc
 {
 	[[NSNotificationCenter defaultCenter] removeObserver:self];
+	[self setDelegate:nil];
+	[self setDataSource:nil];
 	[listSource release];
 	[super dealloc];
 }
@@ -75,11 +106,13 @@ static NSArray<NSString *> *CSCommonImageTypes(void)
 
 @implementation CSFileTypeListSource
 
-- (id)initWithTableView:(NSTableView *)table
+@synthesize groups;
+
+- (id)initWithOutlineView:(NSOutlineView *)view
 {
 	if (self = [super init]) {
-		filetypes = [[self readFileTypes] retain];
-		tableView = table;
+		groups = [[self readGroups] retain];
+		outlineView = view;
 		pendingChanges = [[NSMutableArray alloc] init];
 	}
 	return self;
@@ -87,39 +120,89 @@ static NSArray<NSString *> *CSCommonImageTypes(void)
 
 - (void)dealloc
 {
-	[filetypes release];
+	[groups release];
 	[pendingChanges release];
+	[groupCheckboxCell release];
 	[super dealloc];
 }
 
-- (NSArray *)readFileTypes
+// The document types of Info.plist that are not hidden, in their groups. Names come in
+// the user's language from InfoPlist.strings, as the Finder shows them.
+- (NSArray *)readGroups
 {
-	NSMutableArray *array = [NSMutableArray array];
-	NSArray *types = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleDocumentTypes"];
-	NSArray *hidden = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CSHiddenDocumentTypes"];
+	NSBundle *bundle = [NSBundle mainBundle];
+	NSArray *documentTypes = [bundle objectForInfoDictionaryKey:@"CFBundleDocumentTypes"];
+	NSArray *hidden = [bundle objectForInfoDictionaryKey:@"CSHiddenDocumentTypes"];
 
-	for (NSDictionary<NSString *, id> *dict in types) {
-		NSArray *types = [dict objectForKey:@"LSItemContentTypes"];
-		if (types) {
-			NSString *description = [dict objectForKey:@"CFBundleTypeName"];
-			NSString *extensions = [[dict objectForKey:@"CFBundleTypeExtensions"] componentsJoinedByString:@", "];
-			NSString *type = types.firstObject;
-
-			if (!hidden || ![hidden containsObject:type])
-				[array addObject:[NSDictionary dictionaryWithObjectsAndKeys:
-												   type, @"type",
-												   description, @"description",
-												   extensions, @"extensions",
-												   nil]];
+	NSMutableArray *groupOrder = [NSMutableArray array];
+	NSMutableDictionary *typesOfGroup = [NSMutableDictionary dictionary];
+	for (NSDictionary<NSString *, id> *documentType in documentTypes) {
+		NSString *type = [documentType[@"LSItemContentTypes"] firstObject];
+		if (!type || [hidden containsObject:type])
+			continue;
+		NSString *name = documentType[@"CFBundleTypeName"] ?: type;
+		NSDictionary *entry = @{
+			@"type" : type,
+			@"description" : [bundle localizedStringForKey:name value:name table:@"InfoPlist"],
+			@"extensions" : [documentType[@"CFBundleTypeExtensions"] componentsJoinedByString:@", "] ?: @"",
+		};
+		NSString *group = documentType[@"XeeFormatGroup"] ?: @"other";
+		if (!typesOfGroup[group]) {
+			typesOfGroup[group] = [NSMutableArray array];
+			[groupOrder addObject:group];
 		}
+		[typesOfGroup[group] addObject:entry];
 	}
 
-	return [NSArray arrayWithArray:array];
+	NSMutableArray *result = [NSMutableArray array];
+	for (NSString *group in groupOrder)
+		[result addObject:@{
+			@"group" : group,
+			@"description" : CSFormatGroupName(group),
+			@"children" : [NSArray arrayWithArray:typesOfGroup[group]],
+		}];
+	return [NSArray arrayWithArray:result];
 }
 
 - (NSArray *)allTypes
 {
-	return [filetypes valueForKey:@"type"];
+	NSMutableArray *types = [NSMutableArray array];
+	for (NSDictionary *group in groups)
+		[types addObjectsFromArray:[group[@"children"] valueForKey:@"type"]];
+	return types;
+}
+
+static BOOL CSIsGroup(id item)
+{
+	return [item objectForKey:@"children"] != nil;
+}
+
+- (void)restoreExpandedGroups
+{
+	NSArray *collapsed = [[NSUserDefaults standardUserDefaults] stringArrayForKey:CSCollapsedFormatGroupsKey];
+	for (NSDictionary *group in groups)
+		if (![collapsed containsObject:group[@"group"]])
+			[outlineView expandItem:group];
+}
+
+- (void)rememberGroup:(NSDictionary *)group collapsed:(BOOL)collapsed
+{
+	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+	NSMutableArray *list = [NSMutableArray arrayWithArray:[defaults stringArrayForKey:CSCollapsedFormatGroupsKey] ?: @[]];
+	[list removeObject:group[@"group"]];
+	if (collapsed)
+		[list addObject:group[@"group"]];
+	[defaults setObject:list forKey:CSCollapsedFormatGroupsKey];
+}
+
+- (void)outlineViewItemDidExpand:(NSNotification *)notification
+{
+	[self rememberGroup:notification.userInfo[@"NSObject"] collapsed:NO];
+}
+
+- (void)outlineViewItemDidCollapse:(NSNotification *)notification
+{
+	[self rememberGroup:notification.userInfo[@"NSObject"] collapsed:YES];
 }
 
 // The bundle identifier of the app macOS opens files of this type with, as the Finder
@@ -137,32 +220,84 @@ static NSArray<NSString *> *CSCommonImageTypes(void)
 	return [[[NSBundle mainBundle] bundleIdentifier] isEqual:[self currentHandlerForType:type]];
 }
 
-- (NSInteger)numberOfRowsInTableView:(NSTableView *)table
+// A group's tick: on when all its types open with this app, mixed when some do.
+- (NSControlStateValue)stateOfGroup:(NSDictionary *)group
 {
-	return [filetypes count];
+	NSUInteger own = 0, count = [group[@"children"] count];
+	for (NSDictionary *entry in group[@"children"])
+		if ([self isOwnType:entry[@"type"]])
+			own++;
+	if (own == 0)
+		return NSControlStateValueOff;
+	return own == count ? NSControlStateValueOn : NSControlStateValueMixed;
 }
 
-- (id)tableView:(NSTableView *)table objectValueForTableColumn:(NSTableColumn *)column row:(NSInteger)row
+- (NSInteger)outlineView:(NSOutlineView *)view numberOfChildrenOfItem:(id)item
+{
+	return item ? [item[@"children"] count] : [groups count];
+}
+
+- (id)outlineView:(NSOutlineView *)view child:(NSInteger)index ofItem:(id)item
+{
+	return item ? item[@"children"][index] : groups[index];
+}
+
+- (BOOL)outlineView:(NSOutlineView *)view isItemExpandable:(id)item
+{
+	return CSIsGroup(item);
+}
+
+- (id)outlineView:(NSOutlineView *)view objectValueForTableColumn:(NSTableColumn *)column byItem:(id)item
 {
 	NSString *ident = [column identifier];
-	NSString *type = [[filetypes objectAtIndex:row] objectForKey:@"type"];
-
-	if ([ident isEqual:@"enabled"])
-		return [NSNumber numberWithBool:[self isOwnType:type]];
-	else
-		return [[filetypes objectAtIndex:row] objectForKey:ident];
+	if ([ident isEqual:@"enabled"]) {
+		if (CSIsGroup(item))
+			return @([self stateOfGroup:item]);
+		return @([self isOwnType:item[@"type"]]);
+	}
+	return item[ident];
 }
 
-- (void)tableView:(NSTableView *)table setObjectValue:(id)object forTableColumn:(NSTableColumn *)column row:(NSInteger)row
+- (void)outlineView:(NSOutlineView *)view setObjectValue:(id)object forTableColumn:(NSTableColumn *)column byItem:(id)item
 {
 	if (![[column identifier] isEqual:@"enabled"])
 		return;
 
-	NSString *type = [[filetypes objectAtIndex:row] objectForKey:@"type"];
-	if ([object boolValue])
-		[self claimTypes:@[ type ]];
+	if (CSIsGroup(item)) {
+		// The new value of a tri-state checkbox cycles; what counts is what the group
+		// had: all ticked unticks them all, anything else ticks them all.
+		NSArray *types = [item[@"children"] valueForKey:@"type"];
+		if ([self stateOfGroup:item] == NSControlStateValueOn)
+			[self surrenderTypes:types];
+		else
+			[self claimTypes:types];
+	} else if ([object boolValue])
+		[self claimTypes:@[ item[@"type"] ]];
 	else
-		[self surrenderTypes:@[ type ]];
+		[self surrenderTypes:@[ item[@"type"] ]];
+}
+
+// A group's checkbox needs the mixed state, which the types' checkboxes must not have
+// (a click would cycle into it). The cell must allow it before it gets its value, so
+// groups get a checkbox cell of their own.
+- (NSCell *)outlineView:(NSOutlineView *)view dataCellForTableColumn:(NSTableColumn *)column item:(id)item
+{
+	if (!column)
+		return nil; // no cell spans the whole row
+	if (![[column identifier] isEqual:@"enabled"] || !CSIsGroup(item))
+		return [column dataCellForRow:[view rowForItem:item]];
+	if (!groupCheckboxCell) {
+		groupCheckboxCell = [[column dataCell] copy];
+		[groupCheckboxCell setAllowsMixedState:YES];
+	}
+	return groupCheckboxCell;
+}
+
+// The cells of a column are shared by all rows: set the font for every row.
+- (void)outlineView:(NSOutlineView *)view willDisplayCell:(id)cell forTableColumn:(NSTableColumn *)column item:(id)item
+{
+	if (![[column identifier] isEqual:@"enabled"])
+		[(NSCell *)cell setFont:CSIsGroup(item) ? [NSFont boldSystemFontOfSize:[NSFont systemFontSize]] : [NSFont systemFontOfSize:[NSFont systemFontSize]]];
 }
 
 - (void)claimTypes:(NSArray *)types
@@ -230,7 +365,7 @@ static NSArray<NSString *> *CSCommonImageTypes(void)
 - (void)startNextChange
 {
 	if (changing || ![pendingChanges count]) {
-		[tableView reloadData];
+		[outlineView reloadData];
 		return;
 	}
 
@@ -247,7 +382,7 @@ static NSArray<NSString *> *CSCommonImageTypes(void)
 													if (error)
 														NSLog(@"Could not change the app for %@: %@", change[@"type"], error);
 													changing = NO;
-													[tableView reloadData];
+													[outlineView reloadData];
 													[self startNextChange];
 												});
 											}];
