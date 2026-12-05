@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   down to its title bar and the controls slid over each other. A window saved too small
   opens at the minimum size.
 - Command-A selects the text in the search fields of the settings. Elsewhere it keeps its
-  shortcut, Automatic Orientation.
+  shortcut.
 
 ### Changed
 
