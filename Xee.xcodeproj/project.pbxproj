@@ -204,6 +204,7 @@
 		95AEDB46D2089F511E104131 /* es */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/EXIF.strings; sourceTree = "<group>"; };
 		FEB2F05BFC5D97B1E7C1D077 /* ru */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/EXIF.strings; sourceTree = "<group>"; };
 		7352106CC9B29394E3A21DB2 /* zh_CN */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = zh_CN; path = zh_CN.lproj/EXIF.strings; sourceTree = "<group>"; };
+		B7E1A4C2D9F04E3A8C5B6D01 /* ja */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/EXIF.strings; sourceTree = "<group>"; };
 		DCDB8F5D7B0C2C4075B0C063 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		715B986F2BBF81F4042A9244 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/BrowserWindow.strings; sourceTree = "<group>"; };
 		5496A270DA4E90CA60B6F84B /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -1375,6 +1376,7 @@
 				95AEDB46D2089F511E104131 /* es */,
 				FEB2F05BFC5D97B1E7C1D077 /* ru */,
 				7352106CC9B29394E3A21DB2 /* zh_CN */,
+				B7E1A4C2D9F04E3A8C5B6D01 /* ja */,
 			);
 			name = EXIF.strings;
 			sourceTree = "<group>";

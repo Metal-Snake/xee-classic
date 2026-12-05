@@ -206,13 +206,13 @@
 "Copy to Destination #9" = "Скопировать в директорию #9";
 
 /* Copyright property title */
-"Copyright" = "Copyright";
+"Copyright" = "Авторские права";
 
 /* Copyright URL property title */
-"Copyright URL" = "Copyright URL";
+"Copyright URL" = "URL авторских прав";
 
 /* Copyrighted property title */
-"Copyrighted" = "Copyrighted";
+"Copyrighted" = "Защищено авторским правом";
 
 /* Title of the copy failure dialog */
 "Couldn't copy file" = "Невозможно скопировать файл";
@@ -775,7 +775,7 @@
 "Watermarked" = "Водяной знак";
 
 /* Workflow URL property title */
-"Workflow URL" = "Workflow URL";
+"Workflow URL" = "URL рабочего процесса";
 
 /* Writer property title */
 "Writer" = "Автор";
@@ -801,3 +801,6 @@
 /* Zoom Out toolbar button label */
 "Zoom Out" = "Уменьшить";
 
+"XeeIcons are no longer supported." = "XeeIcons больше не поддерживаются.";
+
+"Unable to locate an application named \"%@\"" = "Не удается найти программу «%@».";

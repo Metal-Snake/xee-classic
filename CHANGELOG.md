@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   default app. It could already show them when opened directly.
 - A "Select common" button in the Formats settings makes Xee Classic the app for JPEG,
   PNG, GIF, TIFF, HEIC and WebP. macOS asks once for each format.
+- Japanese: the messages, the Image Info panel and the EXIF labels and values are
+  translated; before, only the menus and windows were.
+- Czech: the menus and the password dialog are translated. Every language now has the
+  last few texts that were missing ("Print…", "Quit application when last window is
+  closed" and two messages).
 
 ### Fixed
 

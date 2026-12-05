@@ -3,19 +3,19 @@
 "5.title" = "Xee Classic";
 
 /* Class = "NSMenu"; title = "Menu"; ObjectID = "172"; */
-"172.title" = "Menu";
+"172.title" = "Меню";
 
 /* Class = "NSMenuItem"; title = "Open in Finder"; ObjectID = "173"; */
-"173.title" = "Open in Finder";
+"173.title" = "Показать в Finder";
 
 /* Class = "NSMenuItem"; title = "Remove From List"; ObjectID = "174"; */
-"174.title" = "Remove From List";
+"174.title" = "Удалить из списка";
 
 /* Class = "NSMenuItem"; title = "Browse Images"; ObjectID = "196"; */
-"196.title" = "Browse Images";
+"196.title" = "Просмотреть изображения";
 
 /* Class = "NSSegmentedCell"; 253.ibShadowedLabels[0] = "Copy file"; ObjectID = "253"; */
-"253.ibShadowedLabels[0]" = "Copy file";
+"253.ibShadowedLabels[0]" = "Копировать файл";
 
 /* Class = "NSSegmentedCell"; 253.ibShadowedLabels[1] = "Move file"; ObjectID = "253"; */
-"253.ibShadowedLabels[1]" = "Move file";
+"253.ibShadowedLabels[1]" = "Переместить файл";

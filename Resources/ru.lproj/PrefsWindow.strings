@@ -51,13 +51,13 @@
 "672.headerCell.title" = "Клавиатурное сокращение";
 
 /* Class = "NSButton"; ibShadowedToolTip = "Add a new shortcut key for the currectly selected action."; ObjectID = "704"; */
-"704.ibShadowedToolTip" = "Add a new shortcut key for the currectly selected action.";
+"704.ibShadowedToolTip" = "Добавить сочетание клавиш для выбранного действия.";
 
 /* Class = "NSButton"; ibShadowedToolTip = "Remove the currently selected shortcut key."; ObjectID = "705"; */
-"705.ibShadowedToolTip" = "Remove the currently selected shortcut key.";
+"705.ibShadowedToolTip" = "Удалить выбранное сочетание клавиш.";
 
 /* Class = "NSButton"; ibShadowedToolTip = "Reset the shortcut keys of the currently selected action to the defaults."; ObjectID = "706"; */
-"706.ibShadowedToolTip" = "Reset the shortcut keys of the currently selected action to the defaults.";
+"706.ibShadowedToolTip" = "Вернуть стандартные сочетания клавиш для выбранного действия.";
 
 /* Class = "NSButtonCell"; title = "Автоматически ориентировать изображение"; ObjectID = "847"; */
 "847.title" = "Автоматически ориентировать изображение";
@@ -169,3 +169,5 @@
 
 /* Class = "NSSearchFieldCell"; placeholderString = "Search Actions and Shortcuts"; ObjectID = "kbF-lt-Cell"; */
 "kbF-lt-Cell.placeholderString" = "Поиск действий и сочетаний клавиш";
+
+"o6I-Ax-Xf5.title" = "Завершать после закрытия последнего окна";

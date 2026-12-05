@@ -206,10 +206,10 @@
 "Copy to Destination #9" = "Kopírovat na místo #9";
 
 /* Copyright property title */
-"Copyright" = "Copyright";
+"Copyright" = "Autorská práva";
 
 /* Copyright URL property title */
-"Copyright URL" = "Copyright URL";
+"Copyright URL" = "URL autorských práv";
 
 /* Copyrighted property title */
 "Copyrighted" = "Copyright";
@@ -550,7 +550,7 @@
 "No images available" = "Nejsou dostupné žádné obrázky";
 
 /* No TIFF compression popup entry */
-"None" = "None";
+"None" = "Žádná";
 
 /* None known property value string for possible creators */
 "None known" = "Nic známého";
@@ -602,7 +602,7 @@
 "Pixel format" = "Formát Pixelu";
 
 /* PVR pixel packing property label */
-"Pixel packing" = "Pixel packing";
+"Pixel packing" = "Balení pixelů";
 
 /* Possible file creators section title */
 "Possible file creators" = "Možný tvůrce souboru";
@@ -801,3 +801,6 @@
 /* Zoom Out toolbar button label */
 "Zoom Out" = "Oddálit";
 
+"XeeIcons are no longer supported." = "XeeIcons již nejsou podporovány.";
+
+"Unable to locate an application named \"%@\"" = "Aplikaci s názvem „%@“ nelze najít.";

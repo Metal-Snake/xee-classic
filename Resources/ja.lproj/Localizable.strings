@@ -1,17 +1,17 @@
 /* High JPEG quality property value */
-" (High)" = " (High)";
+" (High)" = " (高)";
 
 /* Low JPEG quality property value */
-" (Low)" = " (Low)";
+" (Low)" = " (低)";
 
 /* Maximum JPEG quality property value */
-" (Maximum)" = " (Maximum)";
+" (Maximum)" = " (最高)";
 
 /* Medium JPEG quality property value */
-" (Medium)" = " (Medium)";
+" (Medium)" = " (中)";
 
 /* Unknown JPEG quality property value */
-" (Unknown)" = " (Unknown)";
+" (Unknown)" = " (不明)";
 
 /* A file size in kilobytes with one decimal */
 "%.1f kB" = "%.1f kB";
@@ -20,784 +20,787 @@
 "%.2f kB" = "%.2f kB";
 
 /* A time in seconds with two decimals */
-"%.2f seconds" = "%.2f seconds";
+"%.2f seconds" = "%.2f 秒";
 
 /* File size property value (%@ is shortened filesize, %qu is exact) */
-"%@ (%qu bytes)" = "%1$@ (%2$qu bytes)";
+"%@ (%qu bytes)" = "%1$@ (%2$qu バイト)";
 
 /* Save panel format name for lossless saving (%@ is the format name, currently always JPEG) */
-"%@, Without Recompressing" = "%@, Without Recompressing";
+"%@, Without Recompressing" = "%@（再圧縮なし）";
 
 /* A file size in bytes */
 "%d B" = "%d B";
 
 /* Description for CMYK images */
-"%d bits CMYK" = "%d bits CMYK";
+"%d bits CMYK" = "%d ビット CMYK";
 
 /* Description for CMYK+alpha images */
-"%d bits CMYK+alpha" = "%d bits CMYK+alpha";
+"%d bits CMYK+alpha" = "%d ビット CMYK+アルファ";
 
 /* Description for duotone (Photoshop) images */
-"%d bits duotone" = "%d bits duotone";
+"%d bits duotone" = "%d ビット ダブルトーン";
 
 /* Description for floating-point greyscale images */
-"%d bits FP grey" = "%d bits FP grey";
+"%d bits FP grey" = "%d ビット 浮動小数点グレー";
 
 /* Description for floating-point grey+alpha images */
-"%d bits FP grey+alpha" = "%d bits FP grey+alpha";
+"%d bits FP grey+alpha" = "%d ビット 浮動小数点グレー+アルファ";
 
 /* Description for floating-point RGB images */
-"%d bits FP RGB" = "%d bits FP RGB";
+"%d bits FP RGB" = "%d ビット 浮動小数点 RGB";
 
 /* Description for floating-point RGBA images */
-"%d bits FP RGBA" = "%d bits FP RGBA";
+"%d bits FP RGBA" = "%d ビット 浮動小数点 RGBA";
 
 /* Description for greyscale images */
-"%d bits grey" = "%d bits grey";
+"%d bits grey" = "%d ビット グレー";
 
 /* Description for grey+alpha images */
-"%d bits grey+alpha" = "%d bits grey+alpha";
+"%d bits grey+alpha" = "%d ビット グレー+アルファ";
 
 /* Description for Lab images */
-"%d bits Lab" = "%d bits Lab";
+"%d bits Lab" = "%d ビット Lab";
 
 /* Description for Lab+alpha images */
-"%d bits Lab+alpha" = "%d bits Lab+alpha";
+"%d bits Lab+alpha" = "%d ビット Lab+アルファ";
 
 /* Description for multichannel (Photoshop) images */
-"%d bits multichannel" = "%d bits multichannel";
+"%d bits multichannel" = "%d ビット マルチチャンネル";
 
 /* Description for RGBA images */
-"%d bits RGB" = "%d bits RGB";
+"%d bits RGB" = "%d ビット RGB";
 
 /* Description for RGBA images */
-"%d bits RGBA" = "%d bits RGBA";
+"%d bits RGBA" = "%d ビット RGBA";
 
 /* Description for indexed-colour images */
-"%d colours" = "%d colours";
+"%d colours" = "%d 色";
 
 /* A file size in kilobytes with no decimals */
 "%d kB" = "%d kB";
 
 /* Property value for parsed APPx blocks */
-"(parsed)" = "(parsed)";
+"(parsed)" = "（解析済み）";
 
 /* Name of actual orientation action in undo list */
-"Actual Orientation" = "Actual Orientation";
+"Actual Orientation" = "実際の表示方向";
 
 /* Actual Size toolbar button label */
-"Actual Size" = "Actual Size";
+"Actual Size" = "実際のサイズ";
 
 /* Photoshop annotation date property title */
-"Added at" = "Added at";
+"Added at" = "追加日時";
 
 /* Photoshop adjustment layer property title */
-"Adjustment layer" = "Adjustment layer";
+"Adjustment layer" = "調整レイヤー";
 
 /* Adobe APP14 marker property title */
-"Adobe APP14 marker" = "Adobe APP14 marker";
+"Adobe APP14 marker" = "Adobe APP14 マーカー";
 
 /* Animation toolbar segment label */
-"Animation" = "Animation";
+"Animation" = "アニメーション";
 
 /* Animation toolbar segment title */
-"Animation And Frames" = "Animation And Frames";
+"Animation And Frames" = "アニメーションとフレーム";
 
 /* Photoshop annotation property title */
-"Annotation" = "Annotation";
+"Annotation" = "注釈";
 
 /* Unknown APPx marker property title */
-"APP%d marker" = "APP%d marker";
+"APP%d marker" = "APP%d マーカー";
 
 /* Auto orientation toolbar segment label */
-"Auto Orientation" = "Auto Orientation";
+"Auto Orientation" = "表示方向の自動設定";
 
 /* Auto orientation toolbar segment title
    Automatic Orientation toolbar button label
    Name of automatic orientation action in undo list */
-"Automatic Orientation" = "Automatic Orientation";
+"Automatic Orientation" = "表示方向を自動設定";
 
 /* Label for highest quality */
-"Best" = "Best";
+"Best" = "最高";
 
 /* Description for 1-bit bitmapped images */
-"Bitmap" = "Bitmap";
+"Bitmap" = "ビットマップ";
 
 /* Photoshop layer blending mode property title */
-"Blending mode" = "Blending mode";
+"Blending mode" = "描画モード";
 
 /* Photoshop brightness adjustment layer name property value */
-"Brightness" = "Brightness";
+"Brightness" = "明るさ";
 
 /* Cancel button */
-"Cancel" = "Cancel";
+"Cancel" = "キャンセル";
 
 /* Action name for the keyboard shortcut for cancelling the current action, closing the current window, or closing the list of destinations for copying and moving files */
-"Cancel Action or Close Window or Destination List" = "Cancel Action or Close Window or Destination List";
+"Cancel Action or Close Window or Destination List" = "操作をキャンセル、またはウインドウやコピー先リストを閉じる";
 
 /* Caption property title */
-"Caption" = "Caption";
+"Caption" = "キャプション";
 
 /* Destination list entry for picking a new folder */
-"Choose a folder..." = "Choose a folder...";
+"Choose a folder..." = "フォルダを選択…";
 
 /* Photoshop layer color blending mode name property value */
-"Color" = "Color";
+"Color" = "カラー";
 
 /* Photoshop color balance adjustment layer name property value */
-"Color balance" = "Color balance";
+"Color balance" = "カラーバランス";
 
 /* Photoshop layer color burn blending mode name property value */
-"Color burn" = "Color burn";
+"Color burn" = "焼き込みカラー";
 
 /* Photoshop layer color dodge blending mode name property value */
-"Color dodge" = "Color dodge";
+"Color dodge" = "覆い焼きカラー";
 
 /* Colour format property label */
-"Colour format" = "Colour format";
+"Colour format" = "カラー形式";
 
 /* Compression type popup for saving TIFFs */
-"Compression:" = "Compression:";
+"Compression:" = "圧縮：";
 
 /* Action name for the keyboard shortcut for confirming the current action */
-"Confirm Action" = "Confirm Action";
+"Confirm Action" = "操作を確定";
 
 /* Contains merged image property title */
-"Contains merged image" = "Contains merged image";
+"Contains merged image" = "統合イメージを含む";
 
 /* Copy button and menuitem
    Copy file toolbar button */
-"Copy" = "Copy";
+"Copy" = "コピー";
 
 /* Copy file toolbar button label */
-"Copy file" = "Copy file";
+"Copy file" = "ファイルをコピー";
 
 /* Alternate Copy menuitem for images */
-"Copy Image" = "Copy Image";
+"Copy Image" = "イメージをコピー";
 
 /* Action name for the keyboard shortcut for copying to entry 1 in the destination list */
-"Copy to Destination #1" = "Copy to Destination #1";
+"Copy to Destination #1" = "コピー先 1 にコピー";
 
 /* Action name for the keyboard shortcut for copying to entry 10 in the destination list */
-"Copy to Destination #10" = "Copy to Destination #10";
+"Copy to Destination #10" = "コピー先 10 にコピー";
 
 /* Action name for the keyboard shortcut for copying to entry 2 in the destination list */
-"Copy to Destination #2" = "Copy to Destination #2";
+"Copy to Destination #2" = "コピー先 2 にコピー";
 
 /* Action name for the keyboard shortcut for copying to entry 3 in the destination list */
-"Copy to Destination #3" = "Copy to Destination #3";
+"Copy to Destination #3" = "コピー先 3 にコピー";
 
 /* Action name for the keyboard shortcut for copying to entry 4 in the destination list */
-"Copy to Destination #4" = "Copy to Destination #4";
+"Copy to Destination #4" = "コピー先 4 にコピー";
 
 /* Action name for the keyboard shortcut for copying to entry 5 in the destination list */
-"Copy to Destination #5" = "Copy to Destination #5";
+"Copy to Destination #5" = "コピー先 5 にコピー";
 
 /* Action name for the keyboard shortcut for copying to entry 6 in the destination list */
-"Copy to Destination #6" = "Copy to Destination #6";
+"Copy to Destination #6" = "コピー先 6 にコピー";
 
 /* Action name for the keyboard shortcut for copying to entry 7 in the destination list */
-"Copy to Destination #7" = "Copy to Destination #7";
+"Copy to Destination #7" = "コピー先 7 にコピー";
 
 /* Action name for the keyboard shortcut for copying to entry 8 in the destination list */
-"Copy to Destination #8" = "Copy to Destination #8";
+"Copy to Destination #8" = "コピー先 8 にコピー";
 
 /* Action name for the keyboard shortcut for copying to entry 9 in the destination list */
-"Copy to Destination #9" = "Copy to Destination #9";
+"Copy to Destination #9" = "コピー先 9 にコピー";
 
 /* Copyright property title */
-"Copyright" = "Copyright";
+"Copyright" = "著作権";
 
 /* Copyright URL property title */
-"Copyright URL" = "Copyright URL";
+"Copyright URL" = "著作権 URL";
 
 /* Copyrighted property title */
-"Copyrighted" = "Copyrighted";
+"Copyrighted" = "著作権あり";
 
 /* Title of the copy failure dialog */
-"Couldn't copy file" = "Couldn't copy file";
+"Couldn't copy file" = "ファイルをコピーできませんでした";
 
 /* Content of the icon installation failure dialog */
-"Couldn't copy the icon files into the application." = "Couldn't copy the icon files into the application.";
+"Couldn't copy the icon files into the application." = "アイコンファイルをアプリケーションにコピーできませんでした。";
 
 /* Title of the delete failure dialog */
-"Couldn't delete file" = "Couldn't delete file";
+"Couldn't delete file" = "ファイルを削除できませんでした";
 
 /* Statusbar message when image loading fails to even identify a file */
-"Couldn't display file \"%@\"." = "Couldn't display file \"%@\".";
+"Couldn't display file \"%@\"." = "ファイル「%@」を表示できませんでした。";
 
 /* Title of the move failure dialog */
-"Couldn't move file" = "Couldn't move file";
+"Couldn't move file" = "ファイルを移動できませんでした";
 
 /* Title of the rename error dialog */
-"Couldn't rename file" = "Couldn't rename file";
+"Couldn't rename file" = "ファイル名を変更できませんでした";
 
 /* Content of the file saving failure dialog */
-"Couldn't save the file \"%@\"." = "Couldn't save the file \"%@\".";
+"Couldn't save the file \"%@\"." = "ファイル「%@」を保存できませんでした。";
 
 /* Creation date property label */
-"Creation date" = "Creation date";
+"Creation date" = "作成日";
 
 /* Cropping segment label
    Name of crop action in undo list */
-"Crop" = "Crop";
+"Crop" = "切り取り";
 
 /* Crop Tool toolbar button label
    Cropping toolbar segment title */
-"Crop Tool" = "Crop Tool";
+"Crop Tool" = "切り取りツール";
 
 /* Cropping bottom property label */
-"Cropping bottom" = "Cropping bottom";
+"Cropping bottom" = "切り取り（下）";
 
 /* Cropping left property label */
-"Cropping left" = "Cropping left";
+"Cropping left" = "切り取り（左）";
 
 /* Cropping properties section title */
-"Cropping properties" = "Cropping properties";
+"Cropping properties" = "切り取りのプロパティ";
 
 /* Cropping right property label */
-"Cropping right" = "Cropping right";
+"Cropping right" = "切り取り（右）";
 
 /* Cropping top property label */
-"Cropping top" = "Cropping top";
+"Cropping top" = "切り取り（上）";
 
 /* Title for the popup for the action when cropping in inexact when saving losslessly */
-"Cropping:" = "Cropping:";
+"Cropping:" = "切り取り：";
 
 /* Current crop height property label */
-"Current crop height" = "Current crop height";
+"Current crop height" = "現在の切り取りの高さ";
 
 /* Current crop width property label */
-"Current crop width" = "Current crop width";
+"Current crop width" = "現在の切り取りの幅";
 
 /* Photoshop curves adjustment layer name property value */
-"Curves" = "Curves";
+"Curves" = "トーンカーブ";
 
 /* Photoshop layer darken blending mode name property value */
-"Darken" = "Darken";
+"Darken" = "比較（暗）";
 
 /* Delete button
    Delete file toolbar button */
-"Delete" = "Delete";
+"Delete" = "削除";
 
 /* Action name for the keyboard shortcut for deleting the current image (after a confirmation dialog) */
-"Delete After Confirmation" = "Delete After Confirmation";
+"Delete After Confirmation" = "確認してから削除";
 
 /* Title of the delete confirmation dialog */
-"Delete File" = "Delete File";
+"Delete File" = "ファイルを削除";
 
 /* Delete file toolbar button label
    Delete file toolbar segment title */
-"Delete file" = "Delete file";
+"Delete file" = "ファイルを削除";
 
 /* Description property title */
-"Description" = "Description";
+"Description" = "説明";
 
 /* Photoshop layer difference blending mode name property value */
-"Difference" = "Difference";
+"Difference" = "差の絶対値";
 
 /* Photoshop layer dissolve blending mode name property value */
-"Dissolve" = "Dissolve";
+"Dissolve" = "ディザ合成";
 
 /* Content of the delete confirmation dialog */
-"Do you want to delete the image file \"%@\"?" = "Do you want to delete the image file \"%@\"?";
+"Do you want to delete the image file \"%@\"?" = "イメージファイル「%@」を削除しますか？";
 
 /* Content of the delete confirmation dialog for remote files */
-"Do you want to delete the image file \"%@\"?\nThe file will be removed immediately." = "Do you want to delete the image file \"%@\"?\nThe file will be removed immediately.";
+"Do you want to delete the image file \"%@\"?\nThe file will be removed immediately." = "イメージファイル「%@」を削除しますか？\nファイルはすぐに削除されます。";
 
 /* Ducky APP12 marker property title */
-"Ducky APP12 marker" = "Ducky APP12 marker";
+"Ducky APP12 marker" = "Ducky APP12 マーカー";
 
 /* Statusbar message when image loading fails */
-"Error loading image \"%@\"." = "Error loading image \"%@\".";
+"Error loading image \"%@\"." = "イメージ「%@」の読み込み中にエラーが起きました。";
 
 /* Photoshop layer exclusion blending mode name property value */
-"Exclusion" = "Exclusion";
+"Exclusion" = "除外";
 
 /* Exif APP1 marker property title */
-"Exif APP1 marker" = "Exif APP1 marker";
+"Exif APP1 marker" = "Exif APP1 マーカー";
 
 /* EXIF camera properties section title */
-"EXIF camera properties" = "EXIF camera properties";
+"EXIF camera properties" = "EXIF カメラのプロパティ";
 
 /* EXIF image properties section title */
-"EXIF image properties" = "EXIF image properties";
+"EXIF image properties" = "EXIF イメージのプロパティ";
 
 /* EXIF other properties section title */
-"EXIF other properties" = "EXIF other properties";
+"EXIF other properties" = "EXIF その他のプロパティ";
 
 /* Option to expand the cropping area when saving losslessly */
-"Expand" = "Expand";
+"Expand" = "拡張";
 
 /* Extended JFIF APP0 marker property title */
-"Extended JFIF APP0 marker" = "Extended JFIF APP0 marker";
+"Extended JFIF APP0 marker" = "拡張 JFIF APP0 マーカー";
 
 /* Title of the move/copy to same folder dialog */
-"File already there" = "File already there";
+"File already there" = "同じ名前のファイルがあります";
 
 /* File comments section title */
-"File comments" = "File comments";
+"File comments" = "ファイルのコメント";
 
 /* File format property label */
-"File format" = "File format";
+"File format" = "ファイルの形式";
 
 /* Copy/move toolbar segment title */
-"File Handling" = "File Handling";
+"File Handling" = "ファイル操作";
 
 /* File name property label */
-"File name" = "File name";
+"File name" = "ファイル名";
 
 /* File properties section title */
-"File properties" = "File properties";
+"File properties" = "ファイルのプロパティ";
 
 /* File size property label */
-"File size" = "File size";
+"File size" = "ファイルサイズ";
 
 /* File version property title */
-"File version" = "File version";
+"File version" = "ファイルのバージョン";
 
 /* First Image toolbar button label */
-"First Image" = "First Image";
+"First Image" = "最初のイメージ";
 
 /* First/Last toolbar segment label */
-"First Last" = "First Last";
+"First Last" = "最初 最後";
 
 /* First/Last toolbar segment title */
-"First/Last" = "First/Last";
+"First/Last" = "最初／最後";
 
 /* Fit On Screen toolbar button label */
-"Fit On Screen" = "Fit On Screen";
+"Fit On Screen" = "スクリーンに合わせる";
 
 /* Format popup for saving images */
-"Format:" = "Format:";
+"Format:" = "形式：";
 
 /* Full image height property label */
-"Full image height" = "Full image height";
+"Full image height" = "イメージ全体の高さ";
 
 /* Full image width property label */
-"Full image width" = "Full image width";
+"Full image width" = "イメージ全体の幅";
 
 /* Full path property label */
-"Full path" = "Full path";
+"Full path" = "フルパス";
 
 /* Futaba timestamp property label */
-"Futaba timestamp" = "Futaba timestamp";
+"Futaba timestamp" = "Futaba タイムスタンプ";
 
 /* GIF animation properties section title */
-"GIF animation properties" = "GIF animation properties";
+"GIF animation properties" = "GIF アニメーションのプロパティ";
 
 /* Photoshop layer hard light blending mode name property value */
-"Hard light" = "Hard light";
+"Hard light" = "ハードライト";
 
 /* Menu item text for hiding the status bar */
-"Hide Status Bar" = "Hide Status Bar";
+"Hide Status Bar" = "ステータスバーを隠す";
 
 /* Photoshop layer hue blending mode name property value */
-"Hue" = "Hue";
+"Hue" = "色相";
 
 /* Photoshop hue/saturation adjustment layer name property value */
-"Hue/saturation" = "Hue/saturation";
+"Hue/saturation" = "色相・彩度";
 
 /* Photoshop old hue/saturations adjustment layer name property value */
-"Hue/saturation (old)" = "Hue/saturation (old)";
+"Hue/saturation (old)" = "色相・彩度（旧）";
 
 /* ICC profile APP2 marker property title */
-"ICC profile APP2 marker" = "ICC profile APP2 marker";
+"ICC profile APP2 marker" = "ICC プロファイル APP2 マーカー";
 
 /* ICC profile disabled image property title */
-"ICC profile disabled" = "ICC profile disabled";
+"ICC profile disabled" = "ICC プロファイル無効";
 
 /* Title of the icon installation failure dialog */
-"Icon Installation Failed" = "Icon Installation Failed";
+"Icon Installation Failed" = "アイコンをインストールできませんでした";
 
 /* Image height property label */
-"Image height" = "Image height";
+"Image height" = "イメージの高さ";
 
 /* Image properties section title */
-"Image properties" = "Image properties";
+"Image properties" = "イメージのプロパティ";
 
 /* Title of the file saving failure dialog */
-"Image saving failed" = "Image saving failed";
+"Image saving failed" = "イメージを保存できませんでした";
 
 /* Image width property label */
-"Image width" = "Image width";
+"Image width" = "イメージの幅";
 
 /* Interlaced checkbox for saving PNGs */
-"Interlaced" = "Interlaced";
+"Interlaced" = "インターレース";
 
 /* Photoshop invert adjustment layer name property value */
-"Invert" = "Invert";
+"Invert" = "階調の反転";
 
 /* IPTC properties section title */
-"IPTC properties" = "IPTC properties";
+"IPTC properties" = "IPTC のプロパティ";
 
 /* JFIF APP0 marker property title */
-"JFIF APP0 marker" = "JFIF APP0 marker";
+"JFIF APP0 marker" = "JFIF APP0 マーカー";
 
 /* JPEG progressive scans property title */
-"JPEG progressive scans" = "JPEG progressive scans";
+"JPEG progressive scans" = "JPEG プログレッシブスキャン数";
 
 /* JPEG properties section title */
-"JPEG properties" = "JPEG properties";
+"JPEG properties" = "JPEG のプロパティ";
 
 /* JPEG Quality property title */
-"JPEG quality" = "JPEG quality";
+"JPEG quality" = "JPEG 画質";
 
 /* JPEG type property title */
-"JPEG type" = "JPEG type";
+"JPEG type" = "JPEG の種類";
 
 /* Option to keep untranslatable edge blocks */
-"Keep" = "Keep";
+"Keep" = "保持";
 
 /* Last Image toolbar button label */
-"Last Image" = "Last Image";
+"Last Image" = "最後のイメージ";
 
 /* Photoshop layer name property title */
-"Layer name" = "Layer name";
+"Layer name" = "レイヤー名";
 
 /* Label for lowest quality */
-"Least" = "Least";
+"Least" = "最低";
 
 /* Photoshop levels adjustment layer name property value */
-"Levels" = "Levels";
+"Levels" = "レベル補正";
 
 /* Photoshop layer lighten blending mode name property value */
-"Lighten" = "Lighten";
+"Lighten" = "比較（明）";
 
 /* Statusbar message while loading */
-"Loading \"%@\"..." = "Loading \"%@\"...";
+"Loading \"%@\"..." = "「%@」を読み込み中…";
 
 /* Label for lossless quality */
-"Lossless" = "Lossless";
+"Lossless" = "ロスレス";
 
 /* Photoshop layer luminosity blending mode name property value */
-"Luminosity" = "Luminosity";
+"Luminosity" = "輝度";
 
 /* LZW TIFF compression popup entry */
 "LZW" = "LZW";
 
 /* Meta APP3 marker property title */
-"Meta APP3 marker" = "Meta APP3 marker";
+"Meta APP3 marker" = "Meta APP3 マーカー";
 
 /* Name of mirror horizontal action in undo list */
-"Mirror Horizontal" = "Mirror Horizontal";
+"Mirror Horizontal" = "水平方向に反転";
 
 /* Name of mirror vertical action in undo list */
-"Mirror Vertical" = "Mirror Vertical";
+"Mirror Vertical" = "垂直方向に反転";
 
 /* Modification date property label */
-"Modification date" = "Modification date";
+"Modification date" = "変更日";
 
 /* More properties (from ImageIO.framework) section title */
-"More properties" = "More properties";
+"More properties" = "その他のプロパティ";
 
 /* Move button
    Move file toolbar button */
-"Move" = "Move";
+"Move" = "移動";
 
 /* Move file toolbar button label */
-"Move file" = "Move file";
+"Move file" = "ファイルを移動";
 
 /* Action name for the keyboard shortcut for moving to entry 1 in the destination list */
-"Move to Destination #1" = "Move to Destination #1";
+"Move to Destination #1" = "移動先 1 に移動";
 
 /* Action name for the keyboard shortcut for moving to entry 10 in the destination list */
-"Move to Destination #10" = "Move to Destination #10";
+"Move to Destination #10" = "移動先 10 に移動";
 
 /* Action name for the keyboard shortcut for moving to entry 2 in the destination list */
-"Move to Destination #2" = "Move to Destination #2";
+"Move to Destination #2" = "移動先 2 に移動";
 
 /* Action name for the keyboard shortcut for moving to entry 3 in the destination list */
-"Move to Destination #3" = "Move to Destination #3";
+"Move to Destination #3" = "移動先 3 に移動";
 
 /* Action name for the keyboard shortcut for moving to entry 4 in the destination list */
-"Move to Destination #4" = "Move to Destination #4";
+"Move to Destination #4" = "移動先 4 に移動";
 
 /* Action name for the keyboard shortcut for moving to entry 5 in the destination list */
-"Move to Destination #5" = "Move to Destination #5";
+"Move to Destination #5" = "移動先 5 に移動";
 
 /* Action name for the keyboard shortcut for moving to entry 6 in the destination list */
-"Move to Destination #6" = "Move to Destination #6";
+"Move to Destination #6" = "移動先 6 に移動";
 
 /* Action name for the keyboard shortcut for moving to entry 7 in the destination list */
-"Move to Destination #7" = "Move to Destination #7";
+"Move to Destination #7" = "移動先 7 に移動";
 
 /* Action name for the keyboard shortcut for moving to entry 8 in the destination list */
-"Move to Destination #8" = "Move to Destination #8";
+"Move to Destination #8" = "移動先 8 に移動";
 
 /* Action name for the keyboard shortcut for moving to entry 9 in the destination list */
-"Move to Destination #9" = "Move to Destination #9";
+"Move to Destination #9" = "移動先 9 に移動";
 
 /* Photoshop layer multiply blending mode name property value */
-"Multiply" = "Multiply";
+"Multiply" = "乗算";
 
 /* Navigation toolbar segment title */
-"Navigation" = "Navigation";
+"Navigation" = "ナビゲーション";
 
 /* Next Frame toolbar button label */
-"Next Frame" = "Next Frame";
+"Next Frame" = "次のフレーム";
 
 /* Next Image toolbar button label */
-"Next Image" = "Next Image";
+"Next Image" = "次のイメージ";
 
 /* No property title */
-"No" = "No";
+"No" = "いいえ";
 
 /* Default editor menu title when no default editor has been selected */
-"No Default Editor Selected" = "No Default Editor Selected";
+"No Default Editor Selected" = "省略時のエディタが選択されていません";
 
 /* Status bar message when no images are available */
-"No images available" = "No images available";
+"No images available" = "表示できるイメージがありません";
 
 /* No TIFF compression popup entry */
-"None" = "None";
+"None" = "なし";
 
 /* None known property value string for possible creators */
-"None known" = "None known";
+"None known" = "不明";
 
 /* Photoshop layer normal blending mode name property value */
-"Normal" = "Normal";
+"Normal" = "通常";
 
 /* Number of frames GIF property label */
-"Number of frames" = "Number of frames";
+"Number of frames" = "フレーム数";
 
 /* OK Button
    OK button */
 "OK" = "OK";
 
 /* Photoshop layer opacity property title */
-"Opacity" = "Opacity";
+"Opacity" = "不透明度";
 
 /* Optimized JPEG type property value */
-"Optimized" = "Optimized";
+"Optimized" = "最適化";
 
 /* Menu item for other delay in slideshow menu when selected */
-"Other (%d Seconds)..." = "Other (%d Seconds)...";
+"Other (%d Seconds)..." = "その他（%d 秒）…";
 
 /* Menu item for other delay in slideshow menu when not selected */
-"Other..." = "Other...";
+"Other..." = "その他…";
 
 /* Photoshop layer overlay blending mode name property value */
-"Overlay" = "Overlay";
+"Overlay" = "オーバーレイ";
 
 /* PackBits TIFF compression popup entry */
 "PackBits" = "PackBits";
 
 /* Paste menuitem */
-"Paste" = "Paste";
+"Paste" = "ペースト";
 
 /* Photoshop annotations section title */
-"Photoshop annotations" = "Photoshop annotations";
+"Photoshop annotations" = "Photoshop の注釈";
 
 /* Photoshop APP13 marker property title */
-"Photoshop APP13 marker" = "Photoshop APP13 marker";
+"Photoshop APP13 marker" = "Photoshop APP13 マーカー";
 
 /* Photoshop layer properties section title */
-"Photoshop layer properties" = "Photoshop layer properties";
+"Photoshop layer properties" = "Photoshop レイヤーのプロパティ";
 
 /* Photoshop properties section title */
-"Photoshop properties" = "Photoshop properties";
+"Photoshop properties" = "Photoshop のプロパティ";
 
 /* PVR pixel format property label */
-"Pixel format" = "Pixel format";
+"Pixel format" = "ピクセル形式";
 
 /* PVR pixel packing property label */
-"Pixel packing" = "Pixel packing";
+"Pixel packing" = "ピクセルのパッキング";
 
 /* Possible file creators section title */
-"Possible file creators" = "Possible file creators";
+"Possible file creators" = "作成元の候補";
 
 /* Photoshop posterize adjustment layer name property value */
-"Posterize" = "Posterize";
+"Posterize" = "ポスタリゼーション";
 
 /* Text asking the user to press keys when assigning a new keyboard shortcut */
-"Press the keys you want as a shortcut for this action." = "Press the keys you want as a shortcut for this action.";
+"Press the keys you want as a shortcut for this action." = "このアクションのショートカットにするキーを押してください。";
 
 /* Prev/Next toolbar segment label */
-"Prev Next" = "Prev Next";
+"Prev Next" = "前 次";
 
 /* Prev/Next toolbar segment title */
-"Prev/Next" = "Prev/Next";
+"Prev/Next" = "前／次";
 
 /* Previous toolbar button label */
-"Previous Frame" = "Previous Frame";
+"Previous Frame" = "前のフレーム";
 
 /* Previous Image toolbar button label */
-"Previous Image" = "Previous Image";
+"Previous Image" = "前のイメージ";
 
 /* Error title when failing to find an image saver module that works */
-"Problem Saving Image" = "Problem Saving Image";
+"Problem Saving Image" = "イメージの保存に関する問題";
 
 /* Progressive JPEG type property value */
-"Progressive" = "Progressive";
+"Progressive" = "プログレッシブ";
 
 /* PVR properties section title */
-"PVR properties" = "PVR properties";
+"PVR properties" = "PVR のプロパティ";
 
 /* Quality slider for saving JPEG and JPEG2000 */
-"Quality:" = "Quality:";
+"Quality:" = "画質：";
 
 /* Quantization table property title */
-"Quantization table %d" = "Quantization table %d";
+"Quantization table %d" = "量子化テーブル %d";
 
 /* Reader property title */
-"Reader" = "Reader";
+"Reader" = "読み込み側";
 
 /* Option to remove untranslatable edge blocks */
-"Remove" = "Remove";
+"Remove" = "削除";
 
 /* Rename file toolbar button */
-"Rename" = "Rename";
+"Rename" = "名前を変更";
 
 /* Rename file toolbar button label
    Rename file toolbar segment title */
-"Rename file" = "Rename file";
+"Rename file" = "ファイル名を変更";
 
 /* Name of rotate 180 action in undo list
    Rotate 180 toolbar button label */
-"Rotate 180" = "Rotate 180";
+"Rotate 180" = "180° 回転";
 
 /* Name of rotate clockwise action in undo list
    Rotate Clockwise toolbar button label */
-"Rotate Clockwise" = "Rotate Clockwise";
+"Rotate Clockwise" = "時計回りに回転";
 
 /* Name of rotate counter-clockwise action in undo list
    Rotate Counter-clockwise toolbar button label */
-"Rotate Counter-clockwise" = "Rotate Counter-clockwise";
+"Rotate Counter-clockwise" = "反時計回りに回転";
 
 /* Rotation segment label
    Rotation toolbar segment title */
-"Rotation" = "Rotation";
+"Rotation" = "回転";
 
 /* Photoshop layer normal blending mode name property value */
-"Saturation" = "Saturation";
+"Saturation" = "彩度";
 
 /* Alpha channel checkbox for saving images */
-"Save alpha channel" = "Save alpha channel";
+"Save alpha channel" = "アルファチャンネルを保存";
 
 /* Save For Web JPEG quality property title */
-"Save For Web JPEG quality" = "Save For Web JPEG quality";
+"Save For Web JPEG quality" = "「Web 用に保存」の JPEG 画質";
 
 /* Message when saving an image as */
-"Saving as \"%@\"..." = "Saving as \"%@\"...";
+"Saving as \"%@\"..." = "「%@」として保存中…";
 
 /* Message when saving an image */
-"Saving..." = "Saving...";
+"Saving..." = "保存中…";
 
 /* Photoshop layer screen blending mode name property value */
-"Screen" = "Screen";
+"Screen" = "スクリーン";
 
 /* Action name for the scroll down key */
-"Scroll Down" = "Scroll Down";
+"Scroll Down" = "下にスクロール";
 
 /* Action name for the scroll left key */
-"Scroll Left" = "Scroll Left";
+"Scroll Left" = "左にスクロール";
 
 /* Action name for the scroll right key */
-"Scroll Right" = "Scroll Right";
+"Scroll Right" = "右にスクロール";
 
 /* Action name for the scroll up key */
-"Scroll Up" = "Scroll Up";
+"Scroll Up" = "上にスクロール";
 
 /* Photoshop selective color adjustment layer name property value */
-"Selective color" = "Selective color";
+"Selective color" = "特定色域の選択";
 
 /* Title of the default editor submenu */
-"Set Default Editor" = "Set Default Editor";
+"Set Default Editor" = "省略時のエディタを設定";
 
 /* Alternate Paste menuitem for images */
-"Show Clipboard" = "Show Clipboard";
+"Show Clipboard" = "クリップボードを表示";
 
 /* Menu item text for showing the status bar */
-"Show Status Bar" = "Show Status Bar";
+"Show Status Bar" = "ステータスバーを表示";
 
 /* Photoshop layer soft light blending mode name property value */
-"Soft light" = "Soft light";
+"Soft light" = "ソフトライト";
 
 /* Standard JPEG type property value */
-"Standard" = "Standard";
+"Standard" = "標準";
 
 /* Photoshop text layer contents property title */
-"Text layer contents" = "Text layer contents";
+"Text layer contents" = "テキストレイヤーの内容";
 
 /* Photoshop text layer fonts property title */
-"Text layer fonts" = "Text layer fonts";
+"Text layer fonts" = "テキストレイヤーのフォント";
 
 /* Title of the file exists dialog */
-"The file \"%@\" already exists." = "The file \"%@\" already exists.";
+"The file \"%@\" already exists." = "ファイル「%@」はすでに存在します。";
 
 /* Content of the copy failure dialog */
-"The file \"%@\" could not be copied to the folder \"%@\"." = "The file \"%1$@\" could not be copied to the folder \"%2$@\".";
+"The file \"%@\" could not be copied to the folder \"%@\"." = "ファイル「%1$@」をフォルダ「%2$@」にコピーできませんでした。";
 
 /* Content of the delet failure dialog */
-"The file \"%@\" could not be deleted." = "The file \"%@\" could not be deleted.";
+"The file \"%@\" could not be deleted." = "ファイル「%@」を削除できませんでした。";
 
 /* Content of the move failure dialog */
-"The file \"%@\" could not be moved to the folder \"%@\"." = "The file \"%1$@\" could not be moved to the folder \"%2$@\".";
+"The file \"%@\" could not be moved to the folder \"%@\"." = "ファイル「%1$@」をフォルダ「%2$@」に移動できませんでした。";
 
 /* Content of the rename collision dialog */
-"The file \"%@\" could not be renamed because another file with the same name already exists." = "The file \"%@\" could not be renamed because another file with the same name already exists.";
+"The file \"%@\" could not be renamed because another file with the same name already exists." = "同じ名前のファイルがすでにあるため、ファイル「%@」の名前を変更できませんでした。";
 
 /* Content of the rename error dialog */
-"The file \"%@\" could not be renamed." = "The file \"%@\" could not be renamed.";
+"The file \"%@\" could not be renamed." = "ファイル「%@」の名前を変更できませんでした。";
 
 /* Content of the move/copy to same folder dialog */
-"The source and destination locations are the same." = "The source and destination locations are the same.";
+"The source and destination locations are the same." = "コピー元とコピー先が同じです。";
 
 /* Text explaining that an entered keyboard shortcut is already in use */
-"This shortcut is already in use." = "This shortcut is already in use.";
+"This shortcut is already in use." = "このショートカットはすでに使われています。";
 
 /* Photoshop threshold adjustment layer name property value */
-"Threshold" = "Threshold";
+"Threshold" = "2 階調化";
 
 /* Toggle Animation toolbar button label */
-"Toggle Animation" = "Toggle Animation";
+"Toggle Animation" = "アニメーションを入／切";
 
 /* Total playing time GIF property label */
-"Total playing time" = "Total playing time";
+"Total playing time" = "総再生時間";
 
 /* Option to trim the cropping area when saving losslessly */
-"Trim" = "Trim";
+"Trim" = "切り捨て";
 
 /* Unknown JPEG type property value */
-"Unknown" = "Unknown";
+"Unknown" = "不明";
 
 /* Photoshop layer unknown blending mode name property value */
-"Unknown (%c%c%c%c)" = "Unknown (%1$c%2$c%3$c%4$c)";
+"Unknown (%c%c%c%c)" = "不明 (%1$c%2$c%3$c%4$c)";
 
 /* Title for the popup for selecting the action for untransformable blocks when saving losslessly */
-"Untransformable edge blocks:" = "Untransformable edge blocks:";
+"Untransformable edge blocks:" = "変換できない端のブロック：";
 
 /* Version property title */
-"Version" = "Version";
+"Version" = "バージョン";
 
 /* Watermarked property title */
-"Watermarked" = "Watermarked";
+"Watermarked" = "透かしあり";
 
 /* Workflow URL property title */
-"Workflow URL" = "Workflow URL";
+"Workflow URL" = "ワークフロー URL";
 
 /* Writer property title */
-"Writer" = "Writer";
+"Writer" = "書き出し側";
 
 /* Error text when failing to find an image saver module that works */
-"Xee is unable to save this image. Please run Xee on Mac OS X 10.4 or higher for full functionality." = "Xee Classic is unable to save this image. Please run Xee Classic on Mac OS X 10.4 or higher for full functionality.";
+"Xee is unable to save this image. Please run Xee on Mac OS X 10.4 or higher for full functionality." = "Xee Classic はこのイメージを保存できません。すべての機能を使うには、Mac OS X 10.4 以降で Xee Classic を実行してください。";
 
 /* XMP APP1 marker property title */
-"XMP APP1 marker" = "XMP APP1 marker";
+"XMP APP1 marker" = "XMP APP1 マーカー";
 
 /* XMP properties section title */
-"XMP properties" = "XMP properties";
+"XMP properties" = "XMP のプロパティ";
 
 /* Yes property title */
-"Yes" = "Yes";
+"Yes" = "はい";
 
 /* Zoom toolbar segment title */
-"Zoom" = "Zoom";
+"Zoom" = "拡大／縮小";
 
 /* Zoom In toolbar button label */
-"Zoom In" = "Zoom In";
+"Zoom In" = "拡大";
 
 /* Zoom Out toolbar button label */
-"Zoom Out" = "Zoom Out";
+"Zoom Out" = "縮小";
 
+"XeeIcons are no longer supported." = "XeeIcons には対応していません。";
+
+"Unable to locate an application named \"%@\"" = "「%@」という名前のアプリケーションが見つかりません。";

@@ -38,7 +38,7 @@
 "%d bits CMYK+alpha" = "%d bits CMYK+alpha";
 
 /* Description for duotone (Photoshop) images */
-"%d bits duotone" = "%d bits duotone";
+"%d bits duotone" = "%d bits bitono";
 
 /* Description for floating-point greyscale images */
 "%d bits FP grey" = "%d bits FP gris";
@@ -212,7 +212,7 @@
 "Copyright" = "Copyright";
 
 /* Copyright URL property title */
-"Copyright URL" = "Copyright URL";
+"Copyright URL" = "URL de copyright";
 
 /* Copyrighted property title */
 "Copyrighted" = "Copyright";
@@ -400,7 +400,7 @@
 "Hide Status Bar" = "Ocultar Barra de Estado";
 
 /* Photoshop layer hue blending mode name property value */
-"Hue" = "Hue";
+"Hue" = "Tono";
 
 /* Photoshop hue/saturation adjustment layer name property value */
 "Hue/saturation" = "Hue/saturación";
@@ -608,10 +608,10 @@
 "Photoshop properties" = "Propiedades Photoshop";
 
 /* PVR pixel format property label */
-"Pixel format" = "Pixel format";
+"Pixel format" = "Formato de píxel";
 
 /* PVR pixel packing property label */
-"Pixel packing" = "Pixel packing";
+"Pixel packing" = "Empaquetado de píxeles";
 
 /* Possible file creators section title */
 "Possible file creators" = "File creator";
@@ -814,3 +814,7 @@
 
 /* Zoom Out toolbar button label */
 "Zoom Out" = "Aumentar";
+
+"XeeIcons are no longer supported." = "XeeIcons ya no es compatible.";
+
+"Unable to locate an application named \"%@\"" = "No se encuentra ninguna aplicación llamada “%@”.";

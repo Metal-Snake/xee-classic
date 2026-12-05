@@ -1,15 +1,15 @@
 
 /* Class = "NSMenuItem"; title = "Bring All to Front"; ObjectID = "5"; */
-"5.title" = "Bring All to Front";
+"5.title" = "Přenést vše dopředu";
 
 /* Class = "NSMenuItem"; title = "Window"; ObjectID = "19"; */
-"19.title" = "Window";
+"19.title" = "Okno";
 
 /* Class = "NSMenuItem"; title = "Minimize"; ObjectID = "23"; */
-"23.title" = "Minimize";
+"23.title" = "Minimalizovat";
 
 /* Class = "NSMenu"; title = "Window"; ObjectID = "24"; */
-"24.title" = "Window";
+"24.title" = "Okno";
 
 /* Class = "NSMenu"; title = "MainMenu"; ObjectID = "29"; */
 "29.title" = "MainMenu";
@@ -21,331 +21,333 @@
 "57.title" = "Xee Classic";
 
 /* Class = "NSMenuItem"; title = "About Xee"; ObjectID = "58"; */
-"58.title" = "About Xee Classic";
+"58.title" = "O aplikaci Xee Classic";
 
 /* Class = "NSMenuItem"; title = "Open…"; ObjectID = "72"; */
-"72.title" = "Open…";
+"72.title" = "Otevřít…";
 
 /* Class = "NSMenuItem"; title = "Close"; ObjectID = "73"; */
-"73.title" = "Close";
+"73.title" = "Zavřít";
 
 /* Class = "NSMenuItem"; title = "Save As…"; ObjectID = "80"; */
-"80.title" = "Save As…";
+"80.title" = "Uložit jako…";
 
 /* Class = "NSMenu"; title = "File"; ObjectID = "81"; */
-"81.title" = "File";
+"81.title" = "Soubor";
 
 /* Class = "NSMenuItem"; title = "File"; ObjectID = "83"; */
-"83.title" = "File";
+"83.title" = "Soubor";
 
 /* Class = "NSMenuItem"; title = "Help"; ObjectID = "103"; */
-"103.title" = "Help";
+"103.title" = "Nápověda";
 
 /* Class = "NSMenu"; title = "Help"; ObjectID = "106"; */
-"106.title" = "Help";
+"106.title" = "Nápověda";
 
 /* Class = "NSMenuItem"; title = "Preferences…"; ObjectID = "129"; */
-"129.title" = "Preferences…";
+"129.title" = "Nastavení…";
 
 /* Class = "NSMenu"; title = "Services"; ObjectID = "130"; */
-"130.title" = "Services";
+"130.title" = "Služby";
 
 /* Class = "NSMenuItem"; title = "Services"; ObjectID = "131"; */
-"131.title" = "Services";
+"131.title" = "Služby";
 
 /* Class = "NSMenuItem"; title = "Hide Xee"; ObjectID = "134"; */
-"134.title" = "Hide Xee Classic";
+"134.title" = "Skrýt Xee Classic";
 
 /* Class = "NSMenuItem"; title = "Quit Xee"; ObjectID = "136"; */
-"136.title" = "Quit Xee Classic";
+"136.title" = "Ukončit Xee Classic";
 
 /* Class = "NSMenuItem"; title = "Hide Others"; ObjectID = "145"; */
-"145.title" = "Hide Others";
+"145.title" = "Skrýt ostatní";
 
 /* Class = "NSMenuItem"; title = "Show All"; ObjectID = "150"; */
-"150.title" = "Show All";
+"150.title" = "Zobrazit vše";
 
 /* Class = "NSMenuItem"; title = "Zoom"; ObjectID = "203"; */
-"203.title" = "Zoom";
+"203.title" = "Změnit velikost";
 
 /* Class = "NSMenuItem"; title = "View"; ObjectID = "231"; */
-"231.title" = "View";
+"231.title" = "Zobrazení";
 
 /* Class = "NSMenu"; title = "View"; ObjectID = "232"; */
-"232.title" = "View";
+"232.title" = "Zobrazení";
 
 /* Class = "NSMenuItem"; title = "Zoom Out"; ObjectID = "233"; */
-"233.title" = "Zoom Out";
+"233.title" = "Zmenšit";
 
 /* Class = "NSMenuItem"; title = "Zoom In"; ObjectID = "234"; */
-"234.title" = "Zoom In";
+"234.title" = "Zvětšit";
 
 /* Class = "NSMenuItem"; title = "Automatic Zoom"; ObjectID = "235"; */
-"235.title" = "Automatic Zoom";
+"235.title" = "Automatická velikost";
 
 /* Class = "NSMenu"; title = "Automatic Zoom"; ObjectID = "236"; */
-"236.title" = "Automatic Zoom";
+"236.title" = "Automatická velikost";
 
 /* Class = "NSMenuItem"; title = "Shrink To Fit"; ObjectID = "237"; */
-"237.title" = "Shrink To Fit";
+"237.title" = "Zmenšit na velikost okna";
 
 /* Class = "NSMenuItem"; title = "Enlarge To Fit"; ObjectID = "238"; */
-"238.title" = "Enlarge To Fit";
+"238.title" = "Zvětšit na velikost okna";
 
 /* Class = "NSMenuItem"; title = "Browse"; ObjectID = "241"; */
-"241.title" = "Browse";
+"241.title" = "Procházet";
 
 /* Class = "NSMenu"; title = "Browse"; ObjectID = "242"; */
-"242.title" = "Browse";
+"242.title" = "Procházet";
 
 /* Class = "NSMenuItem"; title = "Last Image"; ObjectID = "243"; */
-"243.title" = "Last Image";
+"243.title" = "Poslední obrázek";
 
 /* Class = "NSMenuItem"; title = "First Image"; ObjectID = "244"; */
-"244.title" = "First Image";
+"244.title" = "První obrázek";
 
 /* Class = "NSMenuItem"; title = "Next Image"; ObjectID = "245"; */
-"245.title" = "Next Image";
+"245.title" = "Další obrázek";
 
 /* Class = "NSMenuItem"; title = "Previous Image"; ObjectID = "246"; */
-"246.title" = "Previous Image";
+"246.title" = "Předchozí obrázek";
 
 /* Class = "NSMenuItem"; title = "Fit On Screen"; ObjectID = "251"; */
-"251.title" = "Fit On Screen";
+"251.title" = "Přizpůsobit obrazovce";
 
 /* Class = "NSMenuItem"; title = "Actual Size"; ObjectID = "252"; */
-"252.title" = "Actual Size";
+"252.title" = "Skutečná velikost";
 
 /* Class = "NSMenuItem"; title = "Delete File"; ObjectID = "294"; */
-"294.title" = "Delete File";
+"294.title" = "Smazat soubor";
 
 /* Class = "NSMenuItem"; title = "Open in Editor"; ObjectID = "340"; */
-"340.title" = "Open in Editor";
+"340.title" = "Otevřít v editoru";
 
 /* Class = "NSMenu"; title = "Open in Editor"; ObjectID = "341"; */
-"341.title" = "Open in Editor";
+"341.title" = "Otevřít v editoru";
 
 /* Class = "NSMenuItem"; title = "Reveal in Finder"; ObjectID = "367"; */
-"367.title" = "Reveal in Finder";
+"367.title" = "Zobrazit ve Finderu";
 
 /* Class = "NSMenuItem"; title = "Default Editor"; ObjectID = "371"; */
-"371.title" = "Default Editor";
+"371.title" = "Výchozí editor";
 
 /* Class = "NSMenuItem"; title = "Copy File"; ObjectID = "381"; */
-"381.title" = "Copy File";
+"381.title" = "Kopírovat soubor";
 
 /* Class = "NSMenuItem"; title = "Move File"; ObjectID = "385"; */
-"385.title" = "Move File";
+"385.title" = "Přesunout soubor";
 
 /* Class = "NSMenuItem"; title = "Rename File"; ObjectID = "421"; */
-"421.title" = "Rename File";
+"421.title" = "Přejmenovat soubor";
 
 /* Class = "NSMenuItem"; title = "Previous Random Image"; ObjectID = "423"; */
-"423.title" = "Previous Random Image";
+"423.title" = "Předchozí náhodný obrázek";
 
 /* Class = "NSMenuItem"; title = "Random Image"; ObjectID = "425"; */
-"425.title" = "Random Image";
+"425.title" = "Náhodný obrázek";
 
 /* Class = "NSMenuItem"; title = "Edit"; ObjectID = "485"; */
-"485.title" = "Edit";
+"485.title" = "Úpravy";
 
 /* Class = "NSMenu"; title = "Edit"; ObjectID = "486"; */
-"486.title" = "Edit";
+"486.title" = "Úpravy";
 
 /* Class = "NSMenuItem"; title = "Cut"; ObjectID = "487"; */
-"487.title" = "Cut";
+"487.title" = "Vyjmout";
 
 /* Class = "NSMenuItem"; title = "Copy"; ObjectID = "488"; */
-"488.title" = "Copy";
+"488.title" = "Kopírovat";
 
 /* Class = "NSMenuItem"; title = "Paste"; ObjectID = "493"; */
-"493.title" = "Paste";
+"493.title" = "Vložit";
 
 /* Class = "NSMenuItem"; title = "Support BBS…"; ObjectID = "561"; */
-"561.title" = "Support BBS…";
+"561.title" = "Diskusní fórum…";
 
 /* Class = "NSMenuItem"; title = "Home Page…"; ObjectID = "562"; */
-"562.title" = "Home Page…";
+"562.title" = "Domovská stránka…";
 
 /* Class = "NSMenuItem"; title = "Hide Toolbar"; ObjectID = "565"; */
-"565.title" = "Hide Toolbar";
+"565.title" = "Skrýt nástrojový panel";
 
 /* Class = "NSMenuItem"; title = "Configure Toolbar…"; ObjectID = "566"; */
-"566.title" = "Configure Toolbar…";
+"566.title" = "Upravit nástrojový panel…";
 
 /* Class = "NSMenuItem"; title = "Hide Status Bar"; ObjectID = "567"; */
-"567.title" = "Hide Status Bar";
+"567.title" = "Skrýt stavový řádek";
 
 /* Class = "NSMenuItem"; title = "Keyboard Shortcuts…"; ObjectID = "579"; */
-"579.title" = "Keyboard Shortcuts…";
+"579.title" = "Klávesové zkratky…";
 
 /* Class = "NSMenuItem"; title = "Skip"; ObjectID = "652"; */
-"652.title" = "Skip";
+"652.title" = "Přeskočit";
 
 /* Class = "NSMenu"; title = "Skip"; ObjectID = "653"; */
-"653.title" = "Skip";
+"653.title" = "Přeskočit";
 
 /* Class = "NSMenuItem"; title = "10 Images Forward"; ObjectID = "654"; */
-"654.title" = "10 Images Forward";
+"654.title" = "O 10 obrázků vpřed";
 
 /* Class = "NSMenuItem"; title = "100 Images Forward"; ObjectID = "655"; */
-"655.title" = "100 Images Forward";
+"655.title" = "O 100 obrázků vpřed";
 
 /* Class = "NSMenuItem"; title = "10 Images Back"; ObjectID = "656"; */
-"656.title" = "10 Images Back";
+"656.title" = "O 10 obrázků zpět";
 
 /* Class = "NSMenuItem"; title = "100 Images Back"; ObjectID = "657"; */
-"657.title" = "100 Images Back";
+"657.title" = "O 100 obrázků zpět";
 
 /* Class = "NSMenuItem"; title = "Full Screen"; ObjectID = "719"; */
-"719.title" = "Full Screen";
+"719.title" = "Celá obrazovka";
 
 /* Class = "NSMenuItem"; title = "Antialiasing Quality"; ObjectID = "762"; */
-"762.title" = "Antialiasing Quality";
+"762.title" = "Kvalita vyhlazování";
 
 /* Class = "NSMenu"; title = "Antialiasing Quality"; ObjectID = "763"; */
-"763.title" = "Antialiasing Quality";
+"763.title" = "Kvalita vyhlazování";
 
 /* Class = "NSMenuItem"; title = "Smooth, Low"; ObjectID = "764"; */
-"764.title" = "Smooth, Low";
+"764.title" = "Měkké, nízká";
 
 /* Class = "NSMenuItem"; title = "Smooth, High"; ObjectID = "766"; */
-"766.title" = "Smooth, High";
+"766.title" = "Měkké, vysoká";
 
 /* Class = "NSMenuItem"; title = "Smooth, Medium"; ObjectID = "767"; */
-"767.title" = "Smooth, Medium";
+"767.title" = "Měkké, střední";
 
 /* Class = "NSMenuItem"; title = "No Antialiasing"; ObjectID = "769"; */
-"769.title" = "No Antialiasing";
+"769.title" = "Bez vyhlazování";
 
 /* Class = "NSMenuItem"; title = "Sharp, Low"; ObjectID = "775"; */
-"775.title" = "Sharp, Low";
+"775.title" = "Ostré, nízká";
 
 /* Class = "NSMenuItem"; title = "Sharp, Medium"; ObjectID = "778"; */
-"778.title" = "Sharp, Medium";
+"778.title" = "Ostré, střední";
 
 /* Class = "NSMenuItem"; title = "Sharp, High"; ObjectID = "780"; */
-"780.title" = "Sharp, High";
+"780.title" = "Ostré, vysoká";
 
 /* Class = "NSMenuItem"; title = "(High values may cause"; ObjectID = "797"; */
-"797.title" = "(High values may cause";
+"797.title" = "(Vysoké hodnoty mohou";
 
 /* Class = "NSMenuItem"; title = " colours to be distorted)"; ObjectID = "798"; */
-"798.title" = " colours to be distorted)";
+"798.title" = " zkreslit barvy)";
 
 /* Class = "NSMenuItem"; title = "Get Info"; ObjectID = "807"; */
-"807.title" = "Get Info";
+"807.title" = "Informace";
 
 /* Class = "NSMenuItem"; title = "Automatic Orientation"; ObjectID = "810"; */
-"810.title" = "Automatic Orientation";
+"810.title" = "Automatická orientace";
 
 /* Class = "NSMenuItem"; title = "Rotate Clockwise"; ObjectID = "812"; */
-"812.title" = "Rotate Clockwise";
+"812.title" = "Otočit doprava";
 
 /* Class = "NSMenuItem"; title = "Rotate Counter-clockwise"; ObjectID = "813"; */
-"813.title" = "Rotate Counter-clockwise";
+"813.title" = "Otočit doleva";
 
 /* Class = "NSMenuItem"; title = "Rotate 180°"; ObjectID = "814"; */
-"814.title" = "Rotate 180°";
+"814.title" = "Otočit o 180°";
 
 /* Class = "NSMenuItem"; title = "Mirror Horizontal"; ObjectID = "816"; */
-"816.title" = "Mirror Horizontal";
+"816.title" = "Zrcadlit vodorovně";
 
 /* Class = "NSMenuItem"; title = "Mirror Vertical"; ObjectID = "817"; */
-"817.title" = "Mirror Vertical";
+"817.title" = "Zrcadlit svisle";
 
 /* Class = "NSMenuItem"; title = "Undo"; ObjectID = "825"; */
-"825.title" = "Undo";
+"825.title" = "Odvolat";
 
 /* Class = "NSMenuItem"; title = "Redo"; ObjectID = "826"; */
-"826.title" = "Redo";
+"826.title" = "Znovu";
 
 /* Class = "NSMenuItem"; title = "Actual Orientation"; ObjectID = "829"; */
-"829.title" = "Actual Orientation";
+"829.title" = "Původní orientace";
 
 /* Class = "NSMenuItem"; title = "Save Losslessly"; ObjectID = "837"; */
-"837.title" = "Save Losslessly";
+"837.title" = "Uložit bezeztrátově";
 
 /* Class = "NSMenuItem"; title = "Crop"; ObjectID = "842"; */
-"842.title" = "Crop";
+"842.title" = "Oříznout";
 
 /* Class = "NSMenuItem"; title = "Remember Zoom Level"; ObjectID = "852"; */
-"852.title" = "Remember Zoom Level";
+"852.title" = "Pamatovat si zvětšení";
 
 /* Class = "NSMenuItem"; title = "Loop Images While Browsing"; ObjectID = "897"; */
-"897.title" = "Loop Images While Browsing";
+"897.title" = "Při procházení pokračovat od začátku";
 
 /* Class = "NSMenuItem"; title = "Next Frame"; ObjectID = "900"; */
-"900.title" = "Next Frame";
+"900.title" = "Další snímek";
 
 /* Class = "NSMenuItem"; title = "Previous Frame"; ObjectID = "901"; */
-"901.title" = "Previous Frame";
+"901.title" = "Předchozí snímek";
 
 /* Class = "NSMenuItem"; title = "Toggle Animation"; ObjectID = "902"; */
-"902.title" = "Toggle Animation";
+"902.title" = "Zapnout/vypnout animaci";
 
 /* Class = "NSMenuItem"; title = "Always Open In Full Screen"; ObjectID = "918"; */
-"918.title" = "Always Open In Full Screen";
+"918.title" = "Vždy otevírat na celou obrazovku";
 
 /* Class = "NSMenuItem"; title = "Slideshow"; ObjectID = "922"; */
-"922.title" = "Slideshow";
+"922.title" = "Prezentace";
 
 /* Class = "NSMenu"; title = "Slideshow"; ObjectID = "923"; */
-"923.title" = "Slideshow";
+"923.title" = "Prezentace";
 
 /* Class = "NSMenuItem"; title = "2 Seconds"; ObjectID = "924"; */
-"924.title" = "2 Seconds";
+"924.title" = "2 sekundy";
 
 /* Class = "NSMenuItem"; title = "1 Second"; ObjectID = "925"; */
-"925.title" = "1 Second";
+"925.title" = "1 sekunda";
 
 /* Class = "NSMenuItem"; title = "Run"; ObjectID = "926"; */
-"926.title" = "Run";
+"926.title" = "Spustit";
 
 /* Class = "NSMenuItem"; title = "5 Seconds"; ObjectID = "928"; */
-"928.title" = "5 Seconds";
+"928.title" = "5 sekund";
 
 /* Class = "NSMenuItem"; title = "20 Seconds"; ObjectID = "929"; */
-"929.title" = "20 Seconds";
+"929.title" = "20 sekund";
 
 /* Class = "NSMenuItem"; title = "10 Seconds"; ObjectID = "930"; */
-"930.title" = "10 Seconds";
+"930.title" = "10 sekund";
 
 /* Class = "NSMenuItem"; title = "30 Seconds"; ObjectID = "931"; */
-"931.title" = "30 Seconds";
+"931.title" = "30 sekund";
 
 /* Class = "NSMenuItem"; title = "1 Minute"; ObjectID = "933"; */
-"933.title" = "1 Minute";
+"933.title" = "1 minuta";
 
 /* Class = "NSMenuItem"; title = "Other..."; ObjectID = "934"; */
-"934.title" = "Other...";
+"934.title" = "Jiné…";
 
 /* Class = "NSMenuItem"; title = "Random Order"; ObjectID = "936"; */
-"936.title" = "Random Order";
+"936.title" = "Náhodné pořadí";
 
 /* Class = "NSMenuItem"; title = "Sort Order"; ObjectID = "1046"; */
-"1046.title" = "Sort Order";
+"1046.title" = "Řazení";
 
 /* Class = "NSMenu"; title = "Sort Order"; ObjectID = "1047"; */
-"1047.title" = "Sort Order";
+"1047.title" = "Řazení";
 
 /* Class = "NSMenuItem"; title = "By Filename"; ObjectID = "1048"; */
-"1048.title" = "By Filename";
+"1048.title" = "Podle názvu souboru";
 
 /* Class = "NSMenuItem"; title = "By Date"; ObjectID = "1049"; */
-"1049.title" = "By Date";
+"1049.title" = "Podle data";
 
 /* Class = "NSMenuItem"; title = "By Size"; ObjectID = "1050"; */
-"1050.title" = "By Size";
+"1050.title" = "Podle velikosti";
 
 /* Class = "NSMenuItem"; title = "Report a Bug..."; ObjectID = "1060"; */
-"1060.title" = "Report a Bug...";
+"1060.title" = "Nahlásit chybu…";
 
 /* Class = "NSMenuItem"; title = "Smooth Upscaled Images"; ObjectID = "1071"; */
-"1071.title" = "Smooth Upscaled Images";
+"1071.title" = "Vyhlazovat zvětšené obrázky";
 
 /* Class = "NSMenuItem"; title = "Remember Zoom Position"; ObjectID = "1082"; */
-"1082.title" = "Remember Zoom Position";
+"1082.title" = "Pamatovat si pozici zvětšení";
 
 /* Class = "NSMenuItem"; title = "Print…"; ObjectID = "2lf-CC-fUc"; */
 "2lf-CC-fUc.title" = "Print…";
+
+"g78-wu-tiZ.title" = "Tisk…";

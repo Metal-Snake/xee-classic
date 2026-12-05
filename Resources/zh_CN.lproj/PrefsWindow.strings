@@ -169,3 +169,5 @@
 
 /* Class = "NSSearchFieldCell"; placeholderString = "Search Actions and Shortcuts"; ObjectID = "kbF-lt-Cell"; */
 "kbF-lt-Cell.placeholderString" = "搜索操作和快捷键";
+
+"o6I-Ax-Xf5.title" = "关闭最后一个窗口后退出";

@@ -813,3 +813,7 @@
 
 /* Zoom Out toolbar button label */
 "Zoom Out" = "缩小";
+
+"XeeIcons are no longer supported." = "不再支持 XeeIcons。";
+
+"Unable to locate an application named \"%@\"" = "找不到名为“%@”的应用程序。";
