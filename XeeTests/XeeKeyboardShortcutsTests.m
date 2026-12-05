@@ -74,7 +74,7 @@ static CSAction *XeeTestAction(NSString *title, NSArray<CSKeyStroke *> *keys)
 
 	for (NSString *text in @[ @"cmd+a", @"Cmd-A", @"\u2318A", @"command a", @"Befehl+a", @"\u2318 a" ]) {
 		XCTAssertTrue(CSActionMatchesSearchText(orientation, text), @"%@", text);
-		XCTAssertFalse(CSActionMatchesSearchText(shifted, text), @"%@ is not Shift-Command-A", text);
+		XCTAssertTrue(CSActionMatchesSearchText(shifted, text), @"%@ also finds Shift-Command-A", text);
 	}
 	XCTAssertTrue(CSActionMatchesSearchText(shifted, @"cmd+shift+a"));
 	XCTAssertTrue(CSActionMatchesSearchText(shifted, @"\u21e7\u2318A"));
@@ -86,7 +86,9 @@ static CSAction *XeeTestAction(NSString *title, NSArray<CSKeyStroke *> *keys)
 
 	XCTAssertTrue(CSActionMatchesSearchText(previous, @"ctrl-alt-left"));
 	XCTAssertTrue(CSActionMatchesSearchText(previous, @"Strg Wahl links"));
-	XCTAssertFalse(CSActionMatchesSearchText(previous, @"ctrl+left"));
+	XCTAssertTrue(CSActionMatchesSearchText(previous, @"ctrl+left"));
+	XCTAssertFalse(CSActionMatchesSearchText(previous, @"cmd+left"));
+	XCTAssertFalse(CSActionMatchesSearchText(previous, @"ctrl+right"));
 
 	// Only modifiers: every shortcut that uses them.
 	XCTAssertTrue(CSActionMatchesSearchText(previous, @"opt"));

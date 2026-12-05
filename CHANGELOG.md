@@ -14,8 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   all buttons and a group's checkbox then act on the formats found. When the search is
   cleared, the groups are open or folded as before.
 - The search in the Keyboard settings finds shortcuts typed as text, such as "cmd+a",
-  "⌘A", "ctrl-shift-1" or "Befehl A", and with modifiers alone ("opt") every shortcut
-  that uses them. Command, Option, Control and Shift are understood in English, in
+  "⌘A", "ctrl-shift-1" or "Befehl A". It finds every shortcut with at least the
+  modifiers typed: "cmd+a" finds ⌘A and ⇧⌘A, and modifiers alone ("opt") every
+  shortcut that uses them. Command, Option, Control and Shift are understood in English, in
   German and as their symbols.
 
 ### Fixed

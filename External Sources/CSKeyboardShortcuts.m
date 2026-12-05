@@ -1035,10 +1035,11 @@ static BOOL CSKeyMatchesShortcutQuery(CSKeyStroke *key, CSShortcutQuery query)
 	if ([character length] && ![[character lowercaseString] isEqual:character])
 		modifiers |= NSEventModifierFlagShift;
 
-	if (!query.key) // only modifiers: every shortcut that uses them
-		return (modifiers & query.modifiers) == query.modifiers;
-	return modifiers == query.modifiers &&
-		[[key descriptionOfCharacter] caseInsensitiveCompare:query.key] == NSOrderedSame;
+	// The shortcut must use at least the modifiers typed: "cmd+a" finds ⌘A and ⇧⌘A,
+	// "cmd" alone every shortcut with Command.
+	if ((modifiers & query.modifiers) != query.modifiers)
+		return NO;
+	return !query.key || [[key descriptionOfCharacter] caseInsensitiveCompare:query.key] == NSOrderedSame;
 }
 
 static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
