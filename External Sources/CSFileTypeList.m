@@ -53,8 +53,41 @@ static NSString *const CSCollapsedFormatGroupsKey = @"collapsedFormatGroups";
 - (void)awakeFromNib
 {
 	[super awakeFromNib];
+	// More room between the rows, so that they are easier to hit. Spacing instead of a
+	// taller row keeps the text and checkboxes vertically centred.
+	[self setIntercellSpacing:NSMakeSize(3, 8)];
+	[self setTarget:self];
+	[self setAction:@selector(rowClicked:)];
 	[self reloadData];
 	[listSource restoreExpandedGroups];
+}
+
+// A click anywhere in a row does what the row is for: a group folds or unfolds, a
+// format is ticked or unticked. Clicks on the checkbox or the disclosure triangle are
+// already handled by them.
+- (IBAction)rowClicked:(id)sender
+{
+	NSInteger row = [self clickedRow];
+	if (row < 0)
+		return;
+	NSInteger checkboxColumn = [self columnWithIdentifier:@"enabled"];
+	if ([self clickedColumn] == checkboxColumn)
+		return;
+	NSPoint click = [self convertPoint:[[NSApp currentEvent] locationInWindow] fromView:nil];
+	if (NSPointInRect(click, [self frameOfOutlineCellAtRow:row]))
+		return;
+
+	id item = [self itemAtRow:row];
+	if ([self isExpandable:item]) {
+		if ([self isItemExpanded:item])
+			[[self animator] collapseItem:item];
+		else
+			[[self animator] expandItem:item];
+	} else {
+		NSTableColumn *column = [self tableColumns][checkboxColumn];
+		BOOL ticked = [[listSource outlineView:self objectValueForTableColumn:column byItem:item] boolValue];
+		[listSource outlineView:self setObjectValue:@(!ticked) forTableColumn:column byItem:item];
+	}
 }
 
 - (void)dealloc
