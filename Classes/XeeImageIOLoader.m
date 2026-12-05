@@ -26,7 +26,16 @@ static void XeeImageIOReleaseInfo(void *info)
 
 + (NSArray *)fileTypes
 {
-	return [NSBitmapImageRep imageTypes];
+	// The type identifiers ImageIO reads, and their filename extensions: folders and
+	// archives pick their pictures by extension, so without them TIFF, BMP, HEIC, WebP
+	// and the other ImageIO-only formats were skipped while browsing.
+	NSMutableArray *types = [NSMutableArray array];
+	for (NSString *identifier in [NSBitmapImageRep imageTypes]) {
+		[types addObject:identifier];
+		for (NSString *extension in [UTType typeWithIdentifier:identifier].tags[UTTagClassFilenameExtension])
+			[types addObject:[extension lowercaseString]];
+	}
+	return types;
 }
 
 + (BOOL)canOpenFile:(NSString *)name firstBlock:(NSData *)block attributes:(NSDictionary *)attributes

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Browsing a folder or an archive skipped TIFF, BMP, JPEG 2000, HEIC, WebP, AVIF and
+  the other formats that Xee Classic reads through macOS.
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		7C8C9D51A8BC830CF7C243C8 /* EXIF.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3A3EDAAB00D34E5542F00242 /* EXIF.strings */; };
 		09000CF6A5912B76654F0212 /* XeeArchiveTests.m in Sources */ = {isa = PBXBuildFile; fileRef = EF56F7C028C2C801E6E0F70F /* XeeArchiveTests.m */; };
+		A1F1E5B7C0D24E6F8A9B0C11 /* XeeFileTypeTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A1F1E5B7C0D24E6F8A9B0C12 /* XeeFileTypeTests.m */; };
 		CA6CF210CC8CEC8744EB7CDE /* XeeEXIFProperties.m in Sources */ = {isa = PBXBuildFile; fileRef = 13E23DEFACE68B5E9DBE5E18 /* XeeEXIFProperties.m */; };
 		6A22C2DBF7FC92F7AF8B551D /* XeeEXIFParserTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C692CB752AFBA9DB1ABB53AF /* XeeEXIFParserTests.m */; };
 		7D081AC096DC9996EE6024AC /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 0ABB760E8FD3194B3E9D1815 /* LICENSE */; };
@@ -215,6 +216,7 @@
 		1BFDBB0B469F0992140AE610 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/SlideshowDelayPanel.strings; sourceTree = "<group>"; };
 		EF120949D0DE23EFCECD65B0 /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/MainMenu.strings; sourceTree = "<group>"; };
 		EF56F7C028C2C801E6E0F70F /* XeeArchiveTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeArchiveTests.m; sourceTree = "<group>"; };
+		A1F1E5B7C0D24E6F8A9B0C12 /* XeeFileTypeTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeFileTypeTests.m; sourceTree = "<group>"; };
 		13E23DEFACE68B5E9DBE5E18 /* XeeEXIFProperties.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeEXIFProperties.m; sourceTree = "<group>"; };
 		C692CB752AFBA9DB1ABB53AF /* XeeEXIFParserTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeEXIFParserTests.m; sourceTree = "<group>"; };
 		0ABB760E8FD3194B3E9D1815 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE; path = LICENSE; sourceTree = SOURCE_ROOT; };
@@ -956,6 +958,7 @@
 			isa = PBXGroup;
 			children = (
 				EF56F7C028C2C801E6E0F70F /* XeeArchiveTests.m */,
+				A1F1E5B7C0D24E6F8A9B0C12 /* XeeFileTypeTests.m */,
 				C692CB752AFBA9DB1ABB53AF /* XeeEXIFParserTests.m */,
 				557CBABF1E8AC3D4008A96AE /* XeeCoroutineTests.m */,
 				F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */,
@@ -1205,6 +1208,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				09000CF6A5912B76654F0212 /* XeeArchiveTests.m in Sources */,
+				A1F1E5B7C0D24E6F8A9B0C11 /* XeeFileTypeTests.m in Sources */,
 				6A22C2DBF7FC92F7AF8B551D /* XeeEXIFParserTests.m in Sources */,
 				AADCC7A2888F44EFEB49E7BC /* XeeJPEGLoaderTests.m in Sources */,
 				340E9647F8A61973C6D062D2 /* XeeGIFLoaderTests.m in Sources */,
