@@ -56,6 +56,10 @@ static NSString *const CSCollapsedFormatGroupsKey = @"collapsedFormatGroups";
 	// More room between the rows, so that they are easier to hit. Spacing instead of a
 	// taller row keeps the text and checkboxes vertically centred.
 	[self setIntercellSpacing:NSMakeSize(3, 8)];
+	// The extensions column takes the room a wider window gives, so that long lists of
+	// extensions (JPEG has eight) can be read in full.
+	[self setColumnAutoresizingStyle:NSTableViewLastColumnOnlyAutoresizingStyle];
+	[self sizeLastColumnToFit];
 	[self setTarget:self];
 	[self setAction:@selector(rowClicked:)];
 	[self reloadData];

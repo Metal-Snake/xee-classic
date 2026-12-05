@@ -19,7 +19,6 @@
 				<string>JPE</string>
 				<string>thm</string>
 				<string>THM</string>
-				<string>*</string>
 			</array>
 			<key>CFBundleTypeIconFile</key>
 			<string>jpeg</string>
@@ -32,7 +31,6 @@
 			<key>CFBundleTypeOSTypes</key>
 			<array>
 				<string>JPEG</string>
-				<string>????</string>
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>

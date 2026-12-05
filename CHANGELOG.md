@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   formats open with Xee Classic, and ticks or unticks them all at once. A click anywhere
   in a row is enough: it folds or unfolds a group and ticks or unticks a format. The rows
   have more room between them, so they are easier to hit.
+  The extensions column takes the room a wider window gives, so long lists such as
+  JPEG's can be read in full.
 
 ### Changed
 
