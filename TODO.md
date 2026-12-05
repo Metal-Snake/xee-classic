@@ -27,6 +27,16 @@
   Only worth it once Xee loads such pictures with more than 8 bits (HEIC, AVIF, 16-bit
   PNG with "Strip 16-bit data" off).
 
+- Optional setting "Recognise pictures by their content" (default off, today's
+  behaviour): when browsing folders, also show files without an extension or with an
+  unknown one if their first bytes are a picture Xee reads (for example from browser
+  caches or old Macs). Read only those files, skip extensions macOS maps to other types
+  (movies, text, PDF, apps), and remember the result per file so a re-read of the folder
+  does not read them again. Needs a content check for the ImageIO formats (its loader
+  accepts everything); the own loaders have one in `canOpenFile:firstBlock:`. Not for
+  archives: looking inside would mean unpacking. Costs one small read per such file,
+  which shows on large folders and network drives, hence the setting.
+
 - Xee's own loaders for PSD, PICT, ILBM, PCX, Maya IFF, Dreamcast, PNM, XBM, XPM and SWF
   parse files from anywhere without a maintained library. Find out which of these ImageIO
   reads as well as Xee does (PSD, PICT on older macOS, PNM?); give the others tests with
