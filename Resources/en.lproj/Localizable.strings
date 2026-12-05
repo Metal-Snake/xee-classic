@@ -821,3 +821,12 @@
 
 /* Group in the Formats settings: CBZ, CBR */
 "Comic book archives" = "Comic book archives";
+
+/* Section of the keyboard shortcuts list: the scroll keys */
+"Scrolling" = "Scrolling";
+
+/* Section of the keyboard shortcuts list: copying and moving to the destinations */
+"Copy and Move" = "Copy and Move";
+
+/* Section of the keyboard shortcuts list: cancel, confirm, delete */
+"Other" = "Other";

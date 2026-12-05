@@ -20,6 +20,11 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 
 + (NSArray *)parseMenu:(NSMenu *)menu namespace:(NSMutableSet *)namespace
 {
+	return [self parseMenu:menu namespace:namespace section:nil];
+}
+
++ (NSArray *)parseMenu:(NSMenu *)menu namespace:(NSMutableSet *)namespace section:(NSString *)section
+{
 	NSMutableArray *array = [NSMutableArray array];
 
 	NSInteger count = [menu numberOfItems];
@@ -29,9 +34,13 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 		SEL sel = [item action];
 
 		if (submenu) {
-			[array addObjectsFromArray:[self parseMenu:submenu namespace:namespace]];
+			// In the menu bar, a menu starts a section; deeper submenus stay in theirs.
+			NSString *subsection = section ?: ([[submenu title] length] ? [submenu title] : [item title]);
+			[array addObjectsFromArray:[self parseMenu:submenu namespace:namespace section:subsection]];
 		} else if (sel) {
-			[array addObject:[CSAction actionFromMenuItem:item namespace:namespace]];
+			CSAction *action = [CSAction actionFromMenuItem:item namespace:namespace];
+			[action setSection:section];
+			[array addObject:action];
 		}
 	}
 
@@ -64,7 +73,7 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 - (void)addActions:(NSArray *)moreactions
 {
 	NSArray *oldActions = actions;
-	actions = [[[actions arrayByAddingObjectsFromArray:moreactions] sortedArrayUsingSelector:@selector(compare:)] retain];
+	actions = [[actions arrayByAddingObjectsFromArray:moreactions] retain];
 	[oldActions release];
 }
 
@@ -141,6 +150,7 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 @implementation CSAction
 @synthesize title;
 @synthesize identifier;
+@synthesize section;
 @synthesize selector = sel;
 
 + (CSAction *)actionWithTitle:(NSString *)acttitle selector:(SEL)selector
@@ -234,6 +244,7 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 	[defshortcuts release];
 	[item release];
 	[fullimage release];
+	[section release];
 
 	[super dealloc];
 }
@@ -851,12 +862,52 @@ static NSPasteboardType const CSKeyStrokePasteboardType = @"cx.c3.xee.keystroke"
 	[keyboardShortcuts release];
 	[filterText release];
 	[filteredActions release];
+	[rows release];
 	[super dealloc];
 }
 
 - (NSArray *)visibleActions
 {
 	return filteredActions ?: [keyboardShortcuts actions];
+}
+
+// The rows of the list: under the title of each section, the shown actions of that
+// section, in their order. Sections come in the order of their first action.
+- (void)updateRows
+{
+	NSMutableArray *sectionOrder = [NSMutableArray array];
+	NSMutableDictionary *actionsOfSection = [NSMutableDictionary dictionary];
+	for (CSAction *action in [self visibleActions]) {
+		NSString *section = [action section] ?: @"";
+		if (!actionsOfSection[section]) {
+			actionsOfSection[section] = [NSMutableArray array];
+			[sectionOrder addObject:section];
+		}
+		[actionsOfSection[section] addObject:action];
+	}
+
+	NSMutableArray *newRows = [NSMutableArray array];
+	for (NSString *section in sectionOrder) {
+		if ([section length])
+			[newRows addObject:section];
+		[newRows addObjectsFromArray:actionsOfSection[section]];
+	}
+	[rows release];
+	rows = [newRows copy];
+}
+
+- (CSAction *)actionAtRow:(NSInteger)row
+{
+	if (row < 0 || row >= (NSInteger)[rows count])
+		return nil;
+	id entry = rows[row];
+	return [entry isKindOfClass:[CSAction class]] ? entry : nil;
+}
+
+- (NSInteger)rowOfAction:(CSAction *)action
+{
+	NSUInteger row = action ? [rows indexOfObjectIdenticalTo:action] : NSNotFound;
+	return row == NSNotFound ? -1 : (NSInteger)row;
 }
 
 // Whether the action's name or one of its shortcuts contains the text, so
@@ -886,6 +937,7 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 		}
 		filteredActions = [matches copy];
 	}
+	[self updateRows];
 }
 
 - (IBAction)filterChanged:(id)sender
@@ -898,8 +950,8 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 	[self reloadData];
 
 	// Keep the selected action selected if it is still shown.
-	NSUInteger row = selectedaction ? [[self visibleActions] indexOfObjectIdenticalTo:selectedaction] : NSNotFound;
-	if (row != NSNotFound) {
+	NSInteger row = [self rowOfAction:selectedaction];
+	if (row >= 0) {
 		[self selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO];
 		[self scrollRowToVisible:row];
 	} else {
@@ -940,6 +992,7 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 
 	[self setDelegate:self];
 	[self setDataSource:self];
+	[self updateRows];
 	[self reloadData];
 	[self performSelectorOnMainThread:@selector(reloadData) withObject:nil waitUntilDone:NO];
 	[self updateButtons];
@@ -947,10 +1000,13 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 
 - (id)tableView:(NSTableView *)table objectValueForTableColumn:(NSTableColumn *)column row:(NSInteger)row
 {
+	CSAction *action = [self actionAtRow:row];
+	if (!action) // a section heading, shown across the row
+		return column ? nil : rows[row];
+
 	if ([[column identifier] isEqual:@"title"]) {
-		return [[[self visibleActions] objectAtIndex:row] title];
+		return [action title];
 	} else if ([[column identifier] isEqual:@"shortcuts"]) {
-		CSAction *action = [[self visibleActions] objectAtIndex:row];
 
 		if (action == dropaction) {
 			NSImage *image = [[NSImage alloc] initWithSize:[action imageSizeWithDropSize:dropsize]];
@@ -977,7 +1033,25 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)table
 {
-	return [[self visibleActions] count];
+	return [rows count];
+}
+
+// Section headings are drawn as group rows and cannot be selected.
+- (BOOL)tableView:(NSTableView *)table isGroupRow:(NSInteger)row
+{
+	return row >= 0 && row < (NSInteger)[rows count] && ![self actionAtRow:row];
+}
+
+- (BOOL)tableView:(NSTableView *)table shouldSelectRow:(NSInteger)row
+{
+	return [self actionAtRow:row] != nil;
+}
+
+- (NSCell *)tableView:(NSTableView *)table dataCellForTableColumn:(NSTableColumn *)column row:(NSInteger)row
+{
+	if (!column) // the cell across a group row: the heading's text
+		return [self actionAtRow:row] ? nil : [[[NSTextFieldCell alloc] initTextCell:@""] autorelease];
+	return [column dataCellForRow:row];
 }
 
 - (void)tableViewSelectionDidChange:(NSNotification *)notification
@@ -1160,11 +1234,12 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 	if (colindex >= 0 && rowindex >= 0) {
 		NSTableColumn *col = [[self tableColumns] objectAtIndex:colindex];
 
-		if ([[col identifier] isEqual:@"shortcuts"]) {
+		CSAction *action = [self actionAtRow:rowindex];
+		if (action && [[col identifier] isEqual:@"shortcuts"]) {
 			if (frame) {
 				*frame = [self frameOfCellAtColumn:colindex row:rowindex];
 			}
-			return [[self visibleActions] objectAtIndex:rowindex];
+			return action;
 		}
 	}
 	return nil;
@@ -1191,17 +1266,15 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 
 - (CSAction *)getSelectedAction
 {
-	return [[self visibleActions] objectAtIndex:[self selectedRow]];
+	return [self actionAtRow:[self selectedRow]];
 }
 
 - (IBAction)addShortcut:(id)sender
 {
-	NSInteger rowindex = [self selectedRow];
-	if (rowindex < 0) {
+	CSAction *action = [self actionAtRow:[self selectedRow]];
+	if (!action) {
 		return;
 	}
-
-	CSAction *action = [[self visibleActions] objectAtIndex:rowindex];
 
 	[infoTextField setStringValue:NSLocalizedString(@"Press the keys you want as a shortcut for this action.", @"Text asking the user to press keys when assigning a new keyboard shortcut")];
 
@@ -1219,7 +1292,7 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 			CSAction *otheraction = [[keyboardShortcuts actions] objectAtIndex:otherrow];
 			if (![[self visibleActions] containsObject:otheraction])
 				[self showAllActions];
-			otherrow = [[self visibleActions] indexOfObjectIdenticalTo:otheraction];
+			otherrow = [self rowOfAction:otheraction];
 			[self selectRowIndexes:[NSIndexSet indexSetWithIndex:otherrow] byExtendingSelection:NO];
 			[self scrollRowToVisible:otherrow];
 			selected = other;
@@ -1250,12 +1323,10 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 	if (!selected) {
 		return;
 	}
-	NSInteger rowindex = [self selectedRow];
-	if (rowindex < 0) {
+	CSAction *action = [self actionAtRow:[self selectedRow]];
+	if (!action) {
 		return;
 	}
-
-	CSAction *action = [[self visibleActions] objectAtIndex:rowindex];
 
 	NSMutableArray *newshortcuts = [[action shortcuts] mutableCopy];
 	[newshortcuts removeObjectIdenticalTo:selected];
@@ -1270,12 +1341,10 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 
 - (IBAction)resetToDefaults:(id)sender
 {
-	NSInteger rowindex = [self selectedRow];
-	if (rowindex < 0) {
+	CSAction *action = [self actionAtRow:[self selectedRow]];
+	if (!action) {
 		return;
 	}
-
-	CSAction *action = [[self visibleActions] objectAtIndex:rowindex];
 
 	[action resetToDefaults];
 	selected = nil;

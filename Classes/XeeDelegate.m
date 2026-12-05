@@ -38,6 +38,32 @@
 XeeDelegate *maindelegate = nil;
 NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 
+// The actions that have no menu item, under headings of their own in the shortcuts
+// list, after the menus: scrolling, copying and moving to the destination list, and
+// the rest.
+static NSArray<CSAction *> *XeeExtraActionsInSections(NSArray<CSAction *> *actions)
+{
+	NSString *scrolling = NSLocalizedString(@"Scrolling", @"Section of the keyboard shortcuts list: the scroll keys");
+	NSString *copyAndMove = NSLocalizedString(@"Copy and Move", @"Section of the keyboard shortcuts list: copying and moving to the destinations");
+	NSString *other = NSLocalizedString(@"Other", @"Section of the keyboard shortcuts list: cancel, confirm, delete");
+
+	NSMutableArray *scrollActions = [NSMutableArray array], *copyActions = [NSMutableArray array], *otherActions = [NSMutableArray array];
+	for (CSAction *action in actions) {
+		NSString *identifier = [action identifier];
+		if ([identifier hasPrefix:@"scroll"]) {
+			[action setSection:scrolling];
+			[scrollActions addObject:action];
+		} else if ([identifier hasPrefix:@"copyToDestination"] || [identifier hasPrefix:@"moveToDestination"]) {
+			[action setSection:copyAndMove];
+			[copyActions addObject:action];
+		} else {
+			[action setSection:other];
+			[otherActions addObject:action];
+		}
+	}
+	return [[scrollActions arrayByAddingObjectsFromArray:copyActions] arrayByAddingObjectsFromArray:otherActions];
+}
+
 @implementation XeeDelegate
 
 - (id)init
@@ -100,7 +126,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 	CSKeyboardShortcuts *shortcuts = [CSKeyboardShortcuts defaultShortcuts];
 
 	[shortcuts addActionsFromMenu:[[NSApplication sharedApplication] mainMenu]];
-	[shortcuts addActions:[NSArray arrayWithObjects:
+	[shortcuts addActions:XeeExtraActionsInSections([NSArray arrayWithObjects:
 									   [CSAction actionWithTitle:NSLocalizedString(@"Cancel Action or Close Window or Destination List", @"Action name for the keyboard shortcut for cancelling the current action, closing the current window, or closing the list of destinations for copying and moving files")
 														selector:@selector(cancel:)],
 									   [CSAction actionWithTitle:NSLocalizedString(@"Confirm Action", @"Action name for the keyboard shortcut for confirming the current action")
@@ -155,7 +181,7 @@ NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
 													  identifier:@"scrollLeft"],
 									   [CSAction actionWithTitle:NSLocalizedString(@"Scroll Right", @"Action name for the scroll right key")
 													  identifier:@"scrollRight"],
-									   nil]];
+									   nil])];
 
 	[shortcuts addShortcuts:[NSDictionary dictionaryWithObjectsAndKeys:
 											  [NSArray arrayWithObjects:[CSKeyStroke keyForCharCode:27 modifiers:0], nil],

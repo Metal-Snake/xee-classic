@@ -18,12 +18,17 @@ NS_ASSUME_NONNULL_BEGIN
 + (NSArray<CSAction *> *)parseMenu:(NSMenu *)menu;
 + (NSArray<CSAction *> *)parseMenu:(NSMenu *)menu
 						 namespace:(NSMutableSet<NSString *> *)aNamespace;
+// As above; each action's section is the title of the menu bar menu it is in.
++ (NSArray<CSAction *> *)parseMenu:(NSMenu *)menu
+						 namespace:(NSMutableSet<NSString *> *)aNamespace
+						   section:(nullable NSString *)section;
 
 @property (class, readonly, retain, nullable)
 	CSKeyboardShortcuts *defaultShortcuts;
 
 - (instancetype)init;
 
+// In the order they were added: the menus' actions in menu order, then the others.
 @property (readonly, copy) NSArray<CSAction *> *actions;
 
 - (void)addActions:(NSArray<CSAction *> *)actions;
@@ -51,6 +56,7 @@ NS_ASSUME_NONNULL_BEGIN
 	int spacing;
 
 	NSMutableArray *shortcuts, *defshortcuts;
+	NSString *section;
 }
 
 + (CSAction *)actionWithTitle:(NSString *)acttitle selector:(SEL)selector;
@@ -78,6 +84,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (readonly, copy) NSString *identifier;
 @property (readonly, nullable) SEL selector;
 @property (readonly, getter=isMenuItem) BOOL menuItem;
+// The heading the action is listed under in the shortcuts list, such as the menu it
+// is in.
+@property (copy, nullable) NSString *section;
 
 - (void)setDefaultShortcuts:(NSArray<CSKeyStroke *> *)shortcutarray;
 - (void)addDefaultShortcut:(CSKeyStroke *)shortcut;
@@ -163,6 +172,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 	NSString *filterText;	   // what the search field above the list holds
 	NSArray *filteredActions; // the actions shown in the list, or nil for all
+	NSArray *rows;			   // the list's rows: section titles (strings) and actions
 }
 
 - (void)awakeFromNib;
@@ -185,6 +195,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 // The actions shown in the list: all of them, or those matching the filter.
 @property (readonly, copy) NSArray<CSAction *> *visibleActions;
+// The action in a row, or nil for a section heading.
+- (nullable CSAction *)actionAtRow:(NSInteger)row;
 
 // Action of the search field: shows only the actions whose name or one of
 // whose shortcuts contains the text.
