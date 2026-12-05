@@ -143,6 +143,12 @@
 /* Class = "NSButtonCell"; title = "すべてを選択解除"; ObjectID = "1089"; */
 "1089.title" = "すべてを選択解除";
 
+/* Class = "NSButtonCell"; title = "Select common"; ObjectID = "cmF-cl-n01"; */
+"cmF-cl-n01.title" = "一般的な形式を選択";
+
+/* Class = "NSButton"; toolTip = "Open JPEG, PNG, GIF, TIFF, HEIC and WebP pictures with Xee Classic. macOS asks once for each format."; ObjectID = "cmF-bt-n01"; */
+"cmF-bt-n01.toolTip" = "JPEG、PNG、GIF、TIFF、HEIC、WebP の画像を Xee Classic で開きます。macOS は形式ごとに確認します。";
+
 /* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
 "1090.title" = "Radio";
 

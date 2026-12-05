@@ -2,6 +2,9 @@
 
 @class CSFileTypeListSource;
 
+// The list of document types in the Formats settings. A ticked type is one that macOS
+// opens with this app; ticking or unticking one asks macOS to change that, which it
+// confirms with the user, once per type.
 @interface CSFileTypeList : NSTableView {
 	CSFileTypeListSource *listSource;
 }
@@ -11,6 +14,8 @@
 
 - (IBAction)selectAll:(id)sender;
 - (IBAction)deselectAll:(id)sender;
+// JPEG, PNG, GIF, TIFF, HEIC and WebP.
+- (IBAction)selectCommonTypes:(id)sender;
 
 @end
 
@@ -24,16 +29,16 @@
 
 @interface CSFileTypeListSource : NSObject <NSTableViewDataSource, NSTableViewDelegate> {
 	NSArray *filetypes;
+	NSTableView *tableView; // not retained: the table owns this source
+	NSMutableArray *pendingChanges; // {app, type} waiting for their turn
+	BOOL changing; // a change is waiting for the user's answer
 }
 
-- (instancetype)init;
+- (instancetype)initWithTableView:(NSTableView *)table;
 @property (readonly, copy) NSArray<NSDictionary<NSString *, id> *> *readFileTypes;
+@property (readonly) NSArray<NSString *> *allTypes;
 
-- (void)claimAllTypes;
-- (void)surrenderAllTypes;
-- (void)claimType:(NSString *)type;
-- (void)surrenderType:(NSString *)type;
-- (void)setHandler:(NSString *)handler forType:(NSString *)type;
-- (void)removeHandlerForType:(NSString *)type;
+- (void)claimTypes:(NSArray<NSString *> *)types;
+- (void)surrenderTypes:(NSArray<NSString *> *)types;
 
 @end

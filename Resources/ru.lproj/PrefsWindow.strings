@@ -143,6 +143,12 @@
 /* Class = "NSButtonCell"; title = "Убрать все"; ObjectID = "1089"; */
 "1089.title" = "Убрать все";
 
+/* Class = "NSButtonCell"; title = "Select common"; ObjectID = "cmF-cl-n01"; */
+"cmF-cl-n01.title" = "Выбрать основные";
+
+/* Class = "NSButton"; toolTip = "Open JPEG, PNG, GIF, TIFF, HEIC and WebP pictures with Xee Classic. macOS asks once for each format."; ObjectID = "cmF-bt-n01"; */
+"cmF-bt-n01.toolTip" = "Открывать изображения JPEG, PNG, GIF, TIFF, HEIC и WebP в Xee Classic. macOS спросит подтверждение для каждого формата.";
+
 /* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
 "1090.title" = "Radio";
 

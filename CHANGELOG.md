@@ -7,10 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- HEIC, HEIF, WebP and AVIF pictures (HEIC is what iPhones take) are listed in the
+  Formats settings and in the Finder's "Open With", so Xee Classic can be made their
+  default app. It could already show them when opened directly.
+- A "Select common" button in the Formats settings makes Xee Classic the app for JPEG,
+  PNG, GIF, TIFF, HEIC and WebP. macOS asks once for each format.
+
 ### Fixed
 
 - Browsing a folder or an archive skipped TIFF, BMP, JPEG 2000, HEIC, WebP, AVIF and
   the other formats that Xee Classic reads through macOS.
+- The Formats settings ticked formats that macOS still opened with another app, such
+  as JPEG and PNG with Preview, so ticking them did nothing. They now show which app
+  really opens each format and change it the way macOS expects, with its confirmation;
+  a declined change leaves the tick off, and unticking hands the format back to the app
+  it opened with before.
 
 ## [0.3.0] - 2026-12-04
 

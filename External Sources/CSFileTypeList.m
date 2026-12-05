@@ -1,11 +1,19 @@
 #import "CSFileTypeList.h"
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
+
+// The formats most pictures come in, for the "Select common" button.
+static NSArray<NSString *> *CSCommonImageTypes(void)
+{
+	return @[ @"public.jpeg", @"public.png", @"com.compuserve.gif", @"public.tiff", @"public.heic",
+		@"org.webmproject.webp" ];
+}
 
 @implementation CSFileTypeList
 
 - (id)initWithCoder:(NSCoder *)coder
 {
 	if (self = [super initWithCoder:coder]) {
-		listSource = [[CSFileTypeListSource alloc] init];
+		listSource = [[CSFileTypeListSource alloc] initWithTableView:self];
 		[self setDataSource:(id)listSource];
 	}
 	return self;
@@ -14,8 +22,7 @@
 - (id)initWithFrame:(NSRect)frame
 {
 	if (self = [super initWithFrame:frame]) {
-		NSLog(@"Custom view mode in IB not supported yet");
-		listSource = [[CSFileTypeListSource alloc] init];
+		listSource = [[CSFileTypeListSource alloc] initWithTableView:self];
 		[self setDataSource:(id)listSource];
 	}
 	return self;
@@ -23,30 +30,57 @@
 
 - (void)dealloc
 {
+	[[NSNotificationCenter defaultCenter] removeObserver:self];
 	[listSource release];
 	[super dealloc];
 }
 
+// The default apps can change in the Finder while the settings are open; show the
+// current state whenever the window comes to the front.
+- (void)viewWillMoveToWindow:(NSWindow *)newWindow
+{
+	NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
+	[center removeObserver:self name:NSWindowDidBecomeKeyNotification object:nil];
+	if (newWindow)
+		[center addObserver:self selector:@selector(windowDidBecomeKey:) name:NSWindowDidBecomeKeyNotification object:newWindow];
+	[super viewWillMoveToWindow:newWindow];
+}
+
+- (void)windowDidBecomeKey:(NSNotification *)notification
+{
+	[self reloadData];
+}
+
 - (IBAction)selectAll:(id)sender
 {
-	[(CSFileTypeListSource *)[self dataSource] claimAllTypes];
-	[self reloadData];
+	[listSource claimTypes:[listSource allTypes]];
 }
 
 - (IBAction)deselectAll:(id)sender
 {
-	[(CSFileTypeListSource *)[self dataSource] surrenderAllTypes];
-	[self reloadData];
+	[listSource surrenderTypes:[listSource allTypes]];
+}
+
+- (IBAction)selectCommonTypes:(id)sender
+{
+	NSArray *listed = [listSource allTypes];
+	NSMutableArray *types = [NSMutableArray array];
+	for (NSString *type in CSCommonImageTypes())
+		if ([listed containsObject:type])
+			[types addObject:type];
+	[listSource claimTypes:types];
 }
 
 @end
 
-@implementation CSFileTypeListSource : NSObject
+@implementation CSFileTypeListSource
 
-- (id)init
+- (id)initWithTableView:(NSTableView *)table
 {
 	if (self = [super init]) {
 		filetypes = [[self readFileTypes] retain];
+		tableView = table;
+		pendingChanges = [[NSMutableArray alloc] init];
 	}
 	return self;
 }
@@ -54,6 +88,7 @@
 - (void)dealloc
 {
 	[filetypes release];
+	[pendingChanges release];
 	[super dealloc];
 }
 
@@ -82,6 +117,26 @@
 	return [NSArray arrayWithArray:array];
 }
 
+- (NSArray *)allTypes
+{
+	return [filetypes valueForKey:@"type"];
+}
+
+// The bundle identifier of the app macOS opens files of this type with, as the Finder
+// does on a double click. (The viewer role alone, which this list once showed, is not
+// it: an app registered as editor, as Preview is for JPEG and PNG, wins over a viewer.)
+- (NSString *)currentHandlerForType:(NSString *)type
+{
+	UTType *uttype = [UTType typeWithIdentifier:type];
+	NSURL *app = uttype ? [[NSWorkspace sharedWorkspace] URLForApplicationToOpenContentType:uttype] : nil;
+	return app ? [[NSBundle bundleWithURL:app] bundleIdentifier] : nil;
+}
+
+- (BOOL)isOwnType:(NSString *)type
+{
+	return [[[NSBundle mainBundle] bundleIdentifier] isEqual:[self currentHandlerForType:type]];
+}
+
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)table
 {
 	return [filetypes count];
@@ -90,109 +145,112 @@
 - (id)tableView:(NSTableView *)table objectValueForTableColumn:(NSTableColumn *)column row:(NSInteger)row
 {
 	NSString *ident = [column identifier];
+	NSString *type = [[filetypes objectAtIndex:row] objectForKey:@"type"];
 
-	if ([ident isEqual:@"enabled"]) {
-		NSString *self_id = [[NSBundle mainBundle] bundleIdentifier];
-		NSString *type = [[filetypes objectAtIndex:row] objectForKey:@"type"];
-		NSString *handler = [(id)LSCopyDefaultRoleHandlerForContentType((CFStringRef)type, kLSRolesViewer) autorelease];
-		return [NSNumber numberWithBool:[self_id isEqual:handler]];
-	} else {
+	if ([ident isEqual:@"enabled"])
+		return [NSNumber numberWithBool:[self isOwnType:type]];
+	else
 		return [[filetypes objectAtIndex:row] objectForKey:ident];
-	}
 }
 
 - (void)tableView:(NSTableView *)table setObjectValue:(id)object forTableColumn:(NSTableColumn *)column row:(NSInteger)row
 {
-	NSString *ident = [column identifier];
+	if (![[column identifier] isEqual:@"enabled"])
+		return;
 
-	if ([ident isEqual:@"enabled"]) {
-		NSString *type = [[filetypes objectAtIndex:row] objectForKey:@"type"];
+	NSString *type = [[filetypes objectAtIndex:row] objectForKey:@"type"];
+	if ([object boolValue])
+		[self claimTypes:@[ type ]];
+	else
+		[self surrenderTypes:@[ type ]];
+}
 
-		if ([object boolValue])
-			[self claimType:type];
+- (void)claimTypes:(NSArray *)types
+{
+	NSURL *ownapp = [[NSBundle mainBundle] bundleURL];
+	for (NSString *type in types) {
+		if ([self isOwnType:type])
+			continue;
+		// Remember the app this type opened with, to give it back when unticked.
+		NSString *oldhandler = [self currentHandlerForType:type];
+		if (oldhandler)
+			[[NSUserDefaults standardUserDefaults] setObject:oldhandler forKey:[@"oldHandler." stringByAppendingString:type]];
+		[self queueApplication:ownapp forType:type];
+	}
+	[self startNextChange];
+}
+
+- (void)surrenderTypes:(NSArray *)types
+{
+	for (NSString *type in types) {
+		if (![self isOwnType:type])
+			continue;
+		NSURL *app = [self otherApplicationForType:type];
+		if (app)
+			[self queueApplication:app forType:type];
 		else
-			[self surrenderType:type];
+			NSLog(@"No other app opens %@; it stays with this one.", type);
 	}
+	[self startNextChange];
 }
 
-- (void)claimAllTypes
+// The app to hand a type back to: the one it opened with before, if it is still there,
+// else the first other app that can open it.
+- (NSURL *)otherApplicationForType:(NSString *)type
 {
-	NSEnumerator *enumerator = [filetypes objectEnumerator];
-	NSDictionary *type;
-	while (type = [enumerator nextObject])
-		[self claimType:[type objectForKey:@"type"]];
-}
-
-- (void)surrenderAllTypes
-{
-	NSEnumerator *enumerator = [filetypes objectEnumerator];
-	NSDictionary *type;
-	while (type = [enumerator nextObject])
-		[self surrenderType:[type objectForKey:@"type"]];
-}
-
-- (void)claimType:(NSString *)type
-{
+	NSWorkspace *workspace = [NSWorkspace sharedWorkspace];
 	NSString *self_id = [[NSBundle mainBundle] bundleIdentifier];
-	NSString *oldhandler = [(id)LSCopyDefaultRoleHandlerForContentType((CFStringRef)type, kLSRolesViewer) autorelease];
 
-	if (oldhandler && ![oldhandler isEqual:self_id]) {
-		[[NSUserDefaults standardUserDefaults]
-			setObject:oldhandler
-			   forKey:[@"oldHandler." stringByAppendingString:type]];
-	}
-
-	[self setHandler:self_id forType:type];
-}
-
-- (void)surrenderType:(NSString *)type
-{
-	NSString *self_id = [[NSBundle mainBundle] bundleIdentifier];
 	NSString *oldhandler = [[NSUserDefaults standardUserDefaults] stringForKey:[@"oldHandler." stringByAppendingString:type]];
-
-	if (oldhandler && ![oldhandler isEqual:self_id])
-		[self setHandler:oldhandler forType:type];
-	else
-		[self removeHandlerForType:type];
-}
-
-- (void)setHandler:(NSString *)handler forType:(NSString *)type
-{
-	LSSetDefaultRoleHandlerForContentType((CFStringRef)type, kLSRolesViewer, (CFStringRef)handler);
-}
-
-- (void)removeHandlerForType:(NSString *)type
-{
-	NSMutableArray *handlers = [NSMutableArray array];
-	NSString *self_id = [[NSBundle mainBundle] bundleIdentifier];
-
-	[handlers addObjectsFromArray:CFBridgingRelease(LSCopyAllRoleHandlersForContentType((CFStringRef)type, kLSRolesViewer))];
-	[handlers addObjectsFromArray:CFBridgingRelease(LSCopyAllRoleHandlersForContentType((CFStringRef)type, kLSRolesViewer))];
-
-	NSString *ext = [UTType typeWithIdentifier:type].preferredFilenameExtension;
-	NSString *filename = [NSString stringWithFormat:@"/tmp/CSFileTypeList%04x.%@", rand() & 0xffff, ext];
-
-	[[NSFileManager defaultManager] createFileAtPath:filename contents:nil attributes:nil];
-	NSArray<NSURL *> *apps = CFBridgingRelease(LSCopyApplicationURLsForURL((CFURLRef)[NSURL fileURLWithPath:filename], kLSRolesAll));
-	[[NSFileManager defaultManager] removeItemAtPath:filename error:NULL];
-
-	for (NSURL *url in apps) {
-		NSString *identifier = [[NSBundle bundleWithPath:[url path]] bundleIdentifier];
-		if (identifier)
-			[handlers addObject:identifier];
+	if (oldhandler && ![oldhandler isEqual:self_id]) {
+		NSURL *app = [workspace URLForApplicationWithBundleIdentifier:oldhandler];
+		if (app)
+			return app;
 	}
 
-	for (;;) {
-		NSInteger index = [handlers indexOfObject:self_id];
-		if (index == NSNotFound)
-			break;
-		[handlers removeObjectAtIndex:index];
+	UTType *uttype = [UTType typeWithIdentifier:type];
+	if (!uttype)
+		return nil;
+	for (NSURL *app in [workspace URLsForApplicationsToOpenContentType:uttype]) {
+		NSString *identifier = [[NSBundle bundleWithURL:app] bundleIdentifier];
+		if (identifier && ![identifier isEqual:self_id])
+			return app;
+	}
+	return nil;
+}
+
+- (void)queueApplication:(NSURL *)app forType:(NSString *)type
+{
+	if ([UTType typeWithIdentifier:type])
+		[pendingChanges addObject:@{ @"app" : app, @"type" : type }];
+}
+
+// macOS asks the user to confirm each change in a dialog of its own, so the changes go
+// one after the other: the next starts when the previous one is answered.
+- (void)startNextChange
+{
+	if (changing || ![pendingChanges count]) {
+		[tableView reloadData];
+		return;
 	}
 
-	if ([handlers count])
-		[self setHandler:[handlers objectAtIndex:0] forType:type];
-	else
-		[self setHandler:@"__dummy__" forType:type];
+	NSDictionary *change = [[[pendingChanges objectAtIndex:0] retain] autorelease];
+	[pendingChanges removeObjectAtIndex:0];
+	changing = YES;
+
+	UTType *uttype = [UTType typeWithIdentifier:change[@"type"]];
+	[[NSWorkspace sharedWorkspace] setDefaultApplicationAtURL:change[@"app"]
+											toOpenContentType:uttype
+											completionHandler:^(NSError *error) {
+												dispatch_async(dispatch_get_main_queue(), ^{
+													// Declined by the user, or refused: the list shows what macOS does now.
+													if (error)
+														NSLog(@"Could not change the app for %@: %@", change[@"type"], error);
+													changing = NO;
+													[tableView reloadData];
+													[self startNextChange];
+												});
+											}];
 }
 
 @end
