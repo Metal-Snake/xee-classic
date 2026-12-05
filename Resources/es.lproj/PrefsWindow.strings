@@ -147,7 +147,7 @@
 "cmF-cl-n01.title" = "Comunes";
 
 /* Class = "NSButton"; toolTip = "Open JPEG, PNG, GIF, TIFF, HEIC and WebP pictures with Xee Classic. macOS asks once for each format."; ObjectID = "cmF-bt-n01"; */
-"cmF-bt-n01.toolTip" = "Abrir las imágenes JPEG, PNG, GIF, TIFF, HEIC y WebP con Xee Classic. macOS pregunta una vez por cada formato.";
+"cmF-bt-n01.ibShadowedToolTip" = "Abrir las imágenes JPEG, PNG, GIF, TIFF, HEIC y WebP con Xee Classic. macOS pregunta una vez por cada formato.";
 
 /* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
 "1090.title" = "Radio";
@@ -163,9 +163,6 @@
 
 /* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1094"; */
 "1094.title" = "Radio";
-
-/* Class = "NSButtonCell"; title = "Quit application when last window is closed"; ObjectID = "i2X-C6-Vav"; */
-"i2X-C6-Vav.title" = "Quit application when last window is closed";
 
 /* Class = "NSSearchFieldCell"; placeholderString = "Search Actions and Shortcuts"; ObjectID = "kbF-lt-Cell"; */
 "kbF-lt-Cell.placeholderString" = "Buscar acciones y atajos";

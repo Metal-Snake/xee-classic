@@ -147,7 +147,7 @@
 "cmF-cl-n01.title" = "Gängige auswählen";
 
 /* Class = "NSButton"; toolTip = "Open JPEG, PNG, GIF, TIFF, HEIC and WebP pictures with Xee Classic. macOS asks once for each format."; ObjectID = "cmF-bt-n01"; */
-"cmF-bt-n01.toolTip" = "JPEG-, PNG-, GIF-, TIFF-, HEIC- und WebP-Bilder mit Xee Classic öffnen. macOS fragt bei jedem Format einmal nach.";
+"cmF-bt-n01.ibShadowedToolTip" = "JPEG-, PNG-, GIF-, TIFF-, HEIC- und WebP-Bilder mit Xee Classic öffnen. macOS fragt bei jedem Format einmal nach.";
 
 /* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
 "1090.title" = "Radio";

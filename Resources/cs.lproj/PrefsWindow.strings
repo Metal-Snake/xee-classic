@@ -147,7 +147,7 @@
 "cmF-cl-n01.title" = "Vybrat běžné";
 
 /* Class = "NSButton"; toolTip = "Open JPEG, PNG, GIF, TIFF, HEIC and WebP pictures with Xee Classic. macOS asks once for each format."; ObjectID = "cmF-bt-n01"; */
-"cmF-bt-n01.toolTip" = "Otevírat obrázky JPEG, PNG, GIF, TIFF, HEIC a WebP v Xee Classic. macOS se zeptá u každého formátu zvlášť.";
+"cmF-bt-n01.ibShadowedToolTip" = "Otevírat obrázky JPEG, PNG, GIF, TIFF, HEIC a WebP v Xee Classic. macOS se zeptá u každého formátu zvlášť.";
 
 /* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1090"; */
 "1090.title" = "Radio";
@@ -163,9 +163,6 @@
 
 /* Class = "NSButtonCell"; title = "Radio"; ObjectID = "1094"; */
 "1094.title" = "Radio";
-
-/* Class = "NSButtonCell"; title = "Quit application when last window is closed"; ObjectID = "2I5-fc-czJ"; */
-"2I5-fc-czJ.title" = "Quit application when last window is closed";
 
 /* Class = "NSSearchFieldCell"; placeholderString = "Search Actions and Shortcuts"; ObjectID = "kbF-lt-Cell"; */
 "kbF-lt-Cell.placeholderString" = "Hledat akce a zkratky";
