@@ -979,6 +979,12 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 	[cell setImageAlignment:NSImageAlignLeft];
 	[cell setImageScaling:NSImageScaleNone];
 	[self setRowHeight:18];
+	// As in the Formats list: more room between the rows, so that they are easier to
+	// hit (spacing keeps the text vertically centred), and the shortcuts column takes
+	// the room a wider window gives.
+	[self setIntercellSpacing:NSMakeSize(3, 8)];
+	[self setColumnAutoresizingStyle:NSTableViewLastColumnOnlyAutoresizingStyle];
+	[self sizeLastColumnToFit];
 	[self setMatchAlgorithm:KFPrefixMatchAlgorithm];
 	[self setSearchColumnIdentifiers:[NSSet setWithObject:@"title"]];
 
@@ -1001,8 +1007,8 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 - (id)tableView:(NSTableView *)table objectValueForTableColumn:(NSTableColumn *)column row:(NSInteger)row
 {
 	CSAction *action = [self actionAtRow:row];
-	if (!action) // a section heading, shown across the row
-		return column ? nil : rows[row];
+	if (!action) // a section heading: its title in the action column
+		return [[column identifier] isEqual:@"title"] ? rows[row] : nil;
 
 	if ([[column identifier] isEqual:@"title"]) {
 		return [action title];
@@ -1036,22 +1042,20 @@ static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 	return [rows count];
 }
 
-// Section headings are drawn as group rows and cannot be selected.
-- (BOOL)tableView:(NSTableView *)table isGroupRow:(NSInteger)row
-{
-	return row >= 0 && row < (NSInteger)[rows count] && ![self actionAtRow:row];
-}
-
+// Section headings are ordinary rows in bold, as the groups in the Formats list (group
+// rows would be drawn taller and in small grey text); they cannot be selected.
 - (BOOL)tableView:(NSTableView *)table shouldSelectRow:(NSInteger)row
 {
 	return [self actionAtRow:row] != nil;
 }
 
-- (NSCell *)tableView:(NSTableView *)table dataCellForTableColumn:(NSTableColumn *)column row:(NSInteger)row
+// The cells of a column are shared by all rows: set the font for every row.
+- (void)tableView:(NSTableView *)table willDisplayCell:(id)cell forTableColumn:(NSTableColumn *)column row:(NSInteger)row
 {
-	if (!column) // the cell across a group row: the heading's text
-		return [self actionAtRow:row] ? nil : [[[NSTextFieldCell alloc] initTextCell:@""] autorelease];
-	return [column dataCellForRow:row];
+	if ([[column identifier] isEqual:@"title"]) {
+		CGFloat size = [NSFont systemFontSize];
+		[(NSCell *)cell setFont:[self actionAtRow:row] ? [NSFont systemFontOfSize:size] : [NSFont boldSystemFontOfSize:size]];
+	}
 }
 
 - (void)tableViewSelectionDidChange:(NSNotification *)notification
