@@ -21,3 +21,6 @@ Crap
 
 # Working files of the coding assistant
 scratchpad/
+
+# Claude Code: local skills and settings
+.claude/

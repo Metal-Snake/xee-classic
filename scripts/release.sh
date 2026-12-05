@@ -15,9 +15,9 @@
 #  4. Builds the Release app (clean), checks its signature, architectures, version and
 #     that it does not hold the committer's email address, opens a test picture in it,
 #     and zips it as Xee-Classic-<version>.zip.
-#  5. Publishes: tags v<version>, pushes the branch to itself and to master (only as a
-#     fast-forward) and the tag, creates the GitHub release with the changelog section
-#     and install notes, and checks that the uploaded zip is the one built.
+#  5. Publishes: tags v<version>, pushes main (only as a fast-forward) and the tag,
+#     creates the GitHub release with the changelog section and install notes, and
+#     checks that the uploaded zip is the one built.
 #  6. Updates the Homebrew cask (version and sha256) in Metal-Snake/homebrew-tap and
 #     pushes it; then upgrades the local Homebrew install, if there is one, as a test.
 #
@@ -32,7 +32,7 @@ cd "$(dirname "$0")/.."
 REPO=Metal-Snake/xee-classic
 TAP_REPO=Metal-Snake/homebrew-tap
 CASK=Casks/xee-classic.rb
-MAIN_BRANCH=master
+MAIN_BRANCH=main
 APP_NAME="Xee Classic"
 TEST_PICTURE=XeeTests/exif/GPS.jpg
 
@@ -76,6 +76,7 @@ plist_version() { /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" 
 
 step "Checking"
 branch=$(git symbolic-ref --short HEAD)
+[ "$branch" = "$MAIN_BRANCH" ] || fail "releases are made from $MAIN_BRANCH, not from $branch"
 [ -z "$(git status --porcelain)" ] || fail "the working tree has uncommitted changes"
 current=$(plist_version Info.plist)
 already_prepared=false
@@ -95,7 +96,7 @@ section = re.search(r'^## \[Unreleased\]\n(.*?)^## \[', text, re.S | re.M)
 sys.exit(0 if section and re.search(r'^- ', section.group(1), re.M) else 1)
 EOF
 fi
-echo "Branch $branch, version $current -> $version"
+echo "Version $current -> $version"
 
 # --- 2. Prepare ------------------------------------------------------------------------
 
@@ -181,7 +182,7 @@ fi
 # --- 5. Publish ------------------------------------------------------------------------
 
 if ! $assume_yes; then
-	printf '\nPublish %s: tag, push %s and %s, GitHub release, Homebrew cask? [y/N] ' "$tag" "$branch" "$MAIN_BRANCH"
+	printf '\nPublish %s: tag, push %s, GitHub release, Homebrew cask? [y/N] ' "$tag" "$MAIN_BRANCH"
 	read -r answer
 	[ "$answer" = y ] || [ "$answer" = Y ] || { echo "Stopped; nothing was published."; exit 1; }
 fi
@@ -189,10 +190,10 @@ fi
 step "Tagging and pushing"
 remote_url="https://github.com/$REPO.git"
 git fetch -q "$remote_url" "$MAIN_BRANCH:refs/remotes/origin/$MAIN_BRANCH"
-git merge-base --is-ancestor "origin/$MAIN_BRANCH" HEAD || fail "$MAIN_BRANCH has commits that $branch lacks"
+git merge-base --is-ancestor "origin/$MAIN_BRANCH" HEAD || fail "$MAIN_BRANCH on GitHub has commits that are not here"
 git rev-parse -q --verify "refs/tags/$tag" >/dev/null || git tag -a "$tag" -m "$APP_NAME $version" HEAD
 [ "$(git rev-parse "$tag^{commit}")" = "$(git rev-parse HEAD)" ] || fail "the tag $tag is not on HEAD"
-git push -q "$remote_url" "HEAD:refs/heads/$branch" "HEAD:refs/heads/$MAIN_BRANCH" "refs/tags/$tag"
+git push -q "$remote_url" "HEAD:refs/heads/$MAIN_BRANCH" "refs/tags/$tag"
 
 step "Creating the GitHub release"
 if gh release view "$tag" -R "$REPO" >/dev/null 2>&1; then
