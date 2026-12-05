@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-05
+
 ### Added
 
 - A search field in the Formats settings. It finds formats by name, extension (with or
@@ -250,7 +252,8 @@ By CocoaBob.
 - Changed the default background colour from black to grey.
 - Optimised the drawing of status bar icons.
 
-[Unreleased]: https://github.com/Metal-Snake/xee-classic/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/Metal-Snake/xee-classic/compare/v0.3.3...HEAD
+[0.3.3]: https://github.com/Metal-Snake/xee-classic/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/Metal-Snake/xee-classic/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/Metal-Snake/xee-classic/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Metal-Snake/xee-classic/compare/v0.2.0...v0.3.0
