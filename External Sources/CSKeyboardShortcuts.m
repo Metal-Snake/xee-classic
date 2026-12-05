@@ -934,16 +934,131 @@ static const CGFloat CSActionIndent = 16;
 
 // Whether the action's name or one of its shortcuts contains the text, so
 // "zoom" finds the zoom actions and "+" finds the action that uses the + key.
+// A shortcut typed as text into the search field: "cmd+a", "⌘A", "Ctrl-Shift-1",
+// "Befehl A", "opt" (only modifiers), ...
+typedef struct {
+	BOOL isShortcut; // the text starts with at least one modifier
+	NSEventModifierFlags modifiers;
+	NSString *key; // the key's description as CSKeyStroke gives it, or nil for any key
+} CSShortcutQuery;
+
+// The names of the modifiers, in English and German, longest first so that "option"
+// is not read as "opt" followed by "ion".
+static NSEventModifierFlags CSModifierForName(NSString *text, NSUInteger *length)
+{
+	static NSArray<NSArray *> *names;
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{
+		NSArray *list = @[
+			@[ @"\u2318", @(NSEventModifierFlagCommand) ], @[ @"\u2325", @(NSEventModifierFlagOption) ],
+			@[ @"\u2303", @(NSEventModifierFlagControl) ], @[ @"\u21e7", @(NSEventModifierFlagShift) ],
+			@[ @"command", @(NSEventModifierFlagCommand) ], @[ @"befehl", @(NSEventModifierFlagCommand) ],
+			@[ @"cmd", @(NSEventModifierFlagCommand) ],
+			@[ @"option", @(NSEventModifierFlagOption) ], @[ @"wahl", @(NSEventModifierFlagOption) ],
+			@[ @"opt", @(NSEventModifierFlagOption) ], @[ @"alt", @(NSEventModifierFlagOption) ],
+			@[ @"control", @(NSEventModifierFlagControl) ], @[ @"ctrl", @(NSEventModifierFlagControl) ],
+			@[ @"strg", @(NSEventModifierFlagControl) ], @[ @"ctl", @(NSEventModifierFlagControl) ],
+			@[ @"umschalt", @(NSEventModifierFlagShift) ], @[ @"shift", @(NSEventModifierFlagShift) ],
+		];
+		names = [[list sortedArrayUsingComparator:^NSComparisonResult(NSArray *first, NSArray *second) {
+			return [@([second[0] length]) compare:@([first[0] length])];
+		}] retain];
+	});
+	NSCharacterSet *letters = [NSCharacterSet letterCharacterSet];
+	for (NSArray *entry in names) {
+		NSString *name = entry[0];
+		if (![text hasPrefix:name])
+			continue;
+		// A word must end there: "alter" is not "alt" + "er". The symbols need no end.
+		if ([name length] > 1 && [text length] > [name length] &&
+			[letters characterIsMember:[text characterAtIndex:[name length]]])
+			continue;
+		*length = [name length];
+		return [entry[1] unsignedIntegerValue];
+	}
+	return 0;
+}
+
+// Names of keys that CSKeyStroke shows as symbols, so that "cmd+left" finds ⌘←.
+static NSString *CSKeyDescriptionForName(NSString *name)
+{
+	static NSDictionary<NSString *, NSString *> *keys;
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{
+		keys = [@{
+			@"space" : @"Space", @"leertaste" : @"Space", @"leer" : @"Space",
+			@"esc" : @"\u238b", @"escape" : @"\u238b",
+			@"tab" : @"\u21e5", @"tabulator" : @"\u21e5",
+			@"return" : @"\u21a9", @"zeilenschalter" : @"\u21a9", @"enter" : @"\u2305", @"eingabe" : @"\u2305",
+			@"backspace" : @"\u232b", @"rückschritt" : @"\u232b", @"delete" : @"\u2326", @"del" : @"\u2326",
+			@"entf" : @"\u2326", @"löschen" : @"\u232b",
+			@"left" : @"\u2190", @"links" : @"\u2190", @"right" : @"\u2192", @"rechts" : @"\u2192",
+			@"up" : @"\u2191", @"hoch" : @"\u2191", @"oben" : @"\u2191",
+			@"down" : @"\u2193", @"runter" : @"\u2193", @"unten" : @"\u2193",
+		} retain];
+	});
+	return keys[name] ?: name;
+}
+
+static CSShortcutQuery CSParseShortcutQuery(NSString *text)
+{
+	CSShortcutQuery query = { NO, 0, nil };
+	NSString *rest = [text lowercaseString];
+	NSCharacterSet *spaces = [NSCharacterSet whitespaceCharacterSet];
+	for (;;) {
+		rest = [rest stringByTrimmingCharactersInSet:spaces];
+		NSUInteger length = 0;
+		NSEventModifierFlags modifier = CSModifierForName(rest, &length);
+		if (!modifier)
+			break;
+		query.isShortcut = YES;
+		query.modifiers |= modifier;
+		rest = [[rest substringFromIndex:length] stringByTrimmingCharactersInSet:spaces];
+		// One "+" or "-" may join a modifier to the next part; a second one is the key
+		// itself, as in "cmd+-".
+		if ([rest hasPrefix:@"+"] || ([rest hasPrefix:@"-"] && [rest length] > 1))
+			rest = [rest substringFromIndex:1];
+	}
+	rest = [rest stringByTrimmingCharactersInSet:spaces];
+	if (query.isShortcut && [rest length])
+		query.key = CSKeyDescriptionForName(rest);
+	return query;
+}
+
+static BOOL CSKeyMatchesShortcutQuery(CSKeyStroke *key, CSShortcutQuery query)
+{
+	// CSKeyStroke counts an upper case letter as shifted, as its description shows it.
+	NSEventModifierFlags relevant = NSEventModifierFlagCommand | NSEventModifierFlagOption |
+		NSEventModifierFlagControl | NSEventModifierFlagShift;
+	NSEventModifierFlags modifiers = [key modifiers] & relevant;
+	NSString *character = [key character];
+	if ([character length] && ![[character lowercaseString] isEqual:character])
+		modifiers |= NSEventModifierFlagShift;
+
+	if (!query.key) // only modifiers: every shortcut that uses them
+		return (modifiers & query.modifiers) == query.modifiers;
+	return modifiers == query.modifiers &&
+		[[key descriptionOfCharacter] caseInsensitiveCompare:query.key] == NSOrderedSame;
+}
+
 static BOOL CSActionMatchesFilter(CSAction *action, NSString *text)
 {
 	NSStringCompareOptions options = NSCaseInsensitiveSearch | NSDiacriticInsensitiveSearch;
 	if ([[action title] rangeOfString:text options:options].location != NSNotFound)
 		return YES;
+	CSShortcutQuery query = CSParseShortcutQuery(text);
 	for (CSKeyStroke *key in [action shortcuts]) {
 		if ([[key description] rangeOfString:text options:options].location != NSNotFound)
 			return YES;
+		if (query.isShortcut && CSKeyMatchesShortcutQuery(key, query))
+			return YES;
 	}
 	return NO;
+}
+
+BOOL CSActionMatchesSearchText(CSAction *action, NSString *text)
+{
+	return CSActionMatchesFilter(action, text);
 }
 
 - (void)updateFilteredActions

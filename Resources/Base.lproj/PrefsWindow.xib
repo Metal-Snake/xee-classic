@@ -240,7 +240,7 @@
                                     <rect key="frame" x="10" y="33" width="503" height="367"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
-                                        <searchField wantsLayer="YES" verticalHuggingPriority="750" fixedFrame="YES" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kbF-lt-Srch">
+                                        <searchField wantsLayer="YES" verticalHuggingPriority="750" fixedFrame="YES" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kbF-lt-Srch" customClass="CSSearchField">
                                             <rect key="frame" x="20" y="343" width="463" height="22"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                             <searchFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" borderStyle="bezel" placeholderString="Search Actions and Shortcuts" usesSingleLineMode="YES" bezelStyle="round" sendsSearchStringImmediately="YES" id="kbF-lt-Cell">
@@ -360,11 +360,23 @@
                                     <rect key="frame" x="10" y="33" width="503" height="367"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <subviews>
+                                        <searchField wantsLayer="YES" verticalHuggingPriority="750" fixedFrame="YES" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fmF-lt-Srch" customClass="CSSearchField">
+                                            <rect key="frame" x="20" y="320" width="463" height="22"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                                            <searchFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" borderStyle="bezel" placeholderString="Search Formats and Extensions" usesSingleLineMode="YES" bezelStyle="round" sendsSearchStringImmediately="YES" id="fmF-lt-Cell">
+                                                <font key="font" metaFont="system"/>
+                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            </searchFieldCell>
+                                            <connections>
+                                                <action selector="filterChanged:" target="636" id="fmF-lt-Actn"/>
+                                            </connections>
+                                        </searchField>
                                         <scrollView fixedFrame="YES" autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="0.0" verticalLineScroll="19" verticalPageScroll="0.0" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="635">
-                                            <rect key="frame" x="20" y="44" width="463" height="298"/>
+                                            <rect key="frame" x="20" y="44" width="463" height="268"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <clipView key="contentView" id="wRl-vI-pPm">
-                                                <rect key="frame" x="1" y="1" width="461" height="296"/>
+                                                <rect key="frame" x="1" y="1" width="461" height="266"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
                                                     <outlineView verticalHuggingPriority="750" allowsExpansionToolTips="YES" alternatingRowBackgroundColors="YES" columnReordering="NO" multipleSelection="NO" autosaveName="xeeformatoutline" headerView="1103" indentationPerLevel="16" outlineTableColumn="637" id="636" customClass="CSFileTypeList">

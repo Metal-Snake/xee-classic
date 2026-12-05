@@ -155,6 +155,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
+// Whether the Keyboard settings show an action for a search text: its title or a
+// shortcut contains the text, or the text names one of its shortcuts ("cmd+a", "⌘A",
+// "ctrl shift 1", "opt" for every shortcut with Option, ...).
+BOOL CSActionMatchesSearchText(CSAction *action, NSString *text);
+
 @interface CSKeyboardList
 	: KFTypeSelectTableView <NSTableViewDataSource, NSTableViewDelegate,
 							 NSDraggingSource, NSDraggingDestination> {

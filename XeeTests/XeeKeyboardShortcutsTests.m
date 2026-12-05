@@ -3,7 +3,8 @@
 //  XeeTests
 //
 //  Tests the sections of the keyboard shortcuts list: actions read from the menu bar
-//  are listed under the menu they are in, in menu order.
+//  are listed under the menu they are in, in menu order; and the search, which finds an
+//  action by a shortcut typed as text.
 //
 
 #import <XCTest/XCTest.h>
@@ -45,6 +46,57 @@ static NSMenuItem *XeeTestItem(NSString *title, SEL action)
 	NSArray<CSAction *> *actions = [CSKeyboardShortcuts parseMenu:bar];
 	XCTAssertEqualObjects([actions valueForKey:@"title"], (@[ @"Open", @"Close", @"Zoom In", @"Shrink" ]));
 	XCTAssertEqualObjects([actions valueForKey:@"section"], (@[ @"File", @"File", @"View", @"View" ]));
+}
+
+static CSAction *XeeTestAction(NSString *title, NSArray<CSKeyStroke *> *keys)
+{
+	CSAction *action = [[[CSAction alloc] initWithTitle:title
+											 identifier:[@"XeeSearchTest" stringByAppendingString:title]
+											   selector:NULL
+												 target:nil
+										defaultShortcut:nil] autorelease];
+	[action setDefaultShortcuts:keys];
+	[action resetToDefaults];
+	return action;
+}
+
+- (void)testSearchFindsShortcutsTypedAsText
+{
+	CSAction *orientation = XeeTestAction(@"Automatic Orientation",
+		@[ [CSKeyStroke keyForCharacter:@"a" modifiers:NSEventModifierFlagCommand] ]);
+	CSAction *shifted = XeeTestAction(@"Select Something",
+		@[ [CSKeyStroke keyForCharacter:@"A" modifiers:NSEventModifierFlagCommand] ]);
+	CSAction *zoomOut = XeeTestAction(@"Zoom Out",
+		@[ [CSKeyStroke keyForCharacter:@"-" modifiers:NSEventModifierFlagCommand] ]);
+	CSAction *previous = XeeTestAction(@"Previous Image",
+		@[ [CSKeyStroke keyForCharCode:NSLeftArrowFunctionKey modifiers:NSEventModifierFlagOption |
+															   NSEventModifierFlagControl] ]);
+
+	for (NSString *text in @[ @"cmd+a", @"Cmd-A", @"\u2318A", @"command a", @"Befehl+a", @"\u2318 a" ]) {
+		XCTAssertTrue(CSActionMatchesSearchText(orientation, text), @"%@", text);
+		XCTAssertFalse(CSActionMatchesSearchText(shifted, text), @"%@ is not Shift-Command-A", text);
+	}
+	XCTAssertTrue(CSActionMatchesSearchText(shifted, @"cmd+shift+a"));
+	XCTAssertTrue(CSActionMatchesSearchText(shifted, @"\u21e7\u2318A"));
+	XCTAssertFalse(CSActionMatchesSearchText(orientation, @"cmd+shift+a"));
+
+	XCTAssertTrue(CSActionMatchesSearchText(zoomOut, @"cmd+-"));
+	XCTAssertTrue(CSActionMatchesSearchText(zoomOut, @"cmd -"));
+	XCTAssertFalse(CSActionMatchesSearchText(orientation, @"cmd+-"));
+
+	XCTAssertTrue(CSActionMatchesSearchText(previous, @"ctrl-alt-left"));
+	XCTAssertTrue(CSActionMatchesSearchText(previous, @"Strg Wahl links"));
+	XCTAssertFalse(CSActionMatchesSearchText(previous, @"ctrl+left"));
+
+	// Only modifiers: every shortcut that uses them.
+	XCTAssertTrue(CSActionMatchesSearchText(previous, @"opt"));
+	XCTAssertTrue(CSActionMatchesSearchText(orientation, @"cmd"));
+	XCTAssertFalse(CSActionMatchesSearchText(orientation, @"ctrl"));
+
+	// Plain words still search the titles, and a word that begins with a modifier's
+	// name is no modifier.
+	XCTAssertTrue(CSActionMatchesSearchText(orientation, @"orient"));
+	XCTAssertFalse(CSActionMatchesSearchText(orientation, @"alternative"));
 }
 
 @end

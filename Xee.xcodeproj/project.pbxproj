@@ -81,6 +81,7 @@
 		1BB983E30B18C357000B4425 /* XeeCollisionPanel.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB983E20B18C357000B4425 /* XeeCollisionPanel.m */; };
 		1BB983E80B18C363000B4425 /* XeeRenamePanel.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB983E70B18C363000B4425 /* XeeRenamePanel.m */; };
 		1BB984070B18C479000B4425 /* CSFileTypeList.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB984060B18C479000B4425 /* CSFileTypeList.m */; };
+		C5A1E0010000000000000003 /* CSSearchField.m in Sources */ = {isa = PBXBuildFile; fileRef = C5A1E0010000000000000002 /* CSSearchField.m */; };
 		1BB98D6B0B1CBCCB000B4425 /* XeeKQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB98D6A0B1CBCCB000B4425 /* XeeKQueue.m */; };
 		1BB98F170B1E1E5A000B4425 /* XeeFSRef.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BB98F160B1E1E5A000B4425 /* XeeFSRef.m */; };
 		A1D7E2000000000000000006 /* XeeRenderer.m in Sources */ = {isa = PBXBuildFile; fileRef = A1D7E2000000000000000005 /* XeeRenderer.m */; };
@@ -339,6 +340,8 @@
 		1BB983E70B18C363000B4425 /* XeeRenamePanel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeRenamePanel.m; sourceTree = "<group>"; };
 		1BB984050B18C479000B4425 /* CSFileTypeList.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = CSFileTypeList.h; sourceTree = "<group>"; };
 		1BB984060B18C479000B4425 /* CSFileTypeList.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = CSFileTypeList.m; sourceTree = "<group>"; };
+		C5A1E0010000000000000001 /* CSSearchField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CSSearchField.h; sourceTree = "<group>"; };
+		C5A1E0010000000000000002 /* CSSearchField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CSSearchField.m; sourceTree = "<group>"; };
 		1BB9863D0B19FBC0000B4425 /* XeePDFSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeePDFSource.h; sourceTree = "<group>"; };
 		1BB9863E0B19FBC0000B4425 /* XeePDFSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeePDFSource.m; sourceTree = "<group>"; };
 		1BB98D690B1CBCCB000B4425 /* XeeKQueue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeKQueue.h; sourceTree = "<group>"; };
@@ -1003,6 +1006,8 @@
 				1B3D33610937B89200345FD0 /* CSKeyboardShortcuts.m */,
 				1BB984050B18C479000B4425 /* CSFileTypeList.h */,
 				1BB984060B18C479000B4425 /* CSFileTypeList.m */,
+				C5A1E0010000000000000001 /* CSSearchField.h */,
+				C5A1E0010000000000000002 /* CSSearchField.m */,
 				1B5E0A400C8A37DA00F22867 /* CSCoroutine.h */,
 				1B5E0A410C8A37DA00F22867 /* CSCoroutine.m */,
 				1B5553E80B28DCF700DC7FF3 /* CSDesktopServices.h */,
@@ -1306,6 +1311,7 @@
 				1BB983E30B18C357000B4425 /* XeeCollisionPanel.m in Sources */,
 				1BB983E80B18C363000B4425 /* XeeRenamePanel.m in Sources */,
 				1BB984070B18C479000B4425 /* CSFileTypeList.m in Sources */,
+				C5A1E0010000000000000003 /* CSSearchField.m in Sources */,
 				1BB98D6B0B1CBCCB000B4425 /* XeeKQueue.m in Sources */,
 				1BB98F170B1E1E5A000B4425 /* XeeFSRef.m in Sources */,
 				A1D7E2000000000000000006 /* XeeRenderer.m in Sources */,

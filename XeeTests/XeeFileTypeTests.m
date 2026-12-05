@@ -61,4 +61,33 @@
 	XCTAssertEqual([[source allTypes] count], 38u);
 }
 
+- (void)testFormatsSearch
+{
+	CSFileTypeListSource *source = [[[CSFileTypeListSource alloc] initWithOutlineView:nil] autorelease];
+	NSUInteger all = [[source allTypes] count];
+
+	// By extension, with or without the dot: only the group that has it, with only it.
+	for (NSString *text in @[ @"webp", @".webp", @" WebP " ]) {
+		source.filterText = text;
+		XCTAssertEqualObjects([[source shownGroups] valueForKey:@"group"], @[ @"modern" ], @"%@", text);
+		XCTAssertEqualObjects([source shownTypes], @[ @"org.webmproject.webp" ], @"%@", text);
+	}
+
+	// A group's name shows the whole group.
+	NSDictionary *raw = nil;
+	for (NSDictionary *group in [source groups])
+		if ([group[@"group"] isEqual:@"raw"])
+			raw = group;
+	source.filterText = raw[@"description"];
+	XCTAssertTrue([[source shownGroups] containsObject:raw]);
+	XCTAssertEqual([[source shownChildrenOfGroup:raw] count], [raw[@"children"] count]);
+
+	source.filterText = @"no such format at all";
+	XCTAssertEqual([[source shownGroups] count], 0u);
+	XCTAssertEqual([[source shownTypes] count], 0u);
+
+	source.filterText = @"";
+	XCTAssertEqual([[source shownTypes] count], all);
+}
+
 @end

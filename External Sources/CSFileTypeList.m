@@ -66,6 +66,11 @@ static NSString *const CSCollapsedFormatGroupsKey = @"collapsedFormatGroups";
 	[listSource restoreExpandedGroups];
 }
 
+- (IBAction)filterChanged:(id)sender
+{
+	[listSource setFilterText:[sender stringValue]];
+}
+
 // A click anywhere in a row does what the row is for: a group folds or unfolds, a
 // format is ticked or unticked. Clicks on the checkbox or the disclosure triangle are
 // already handled by them.
@@ -121,12 +126,12 @@ static NSString *const CSCollapsedFormatGroupsKey = @"collapsedFormatGroups";
 
 - (IBAction)selectAll:(id)sender
 {
-	[listSource claimTypes:[listSource allTypes]];
+	[listSource claimTypes:[listSource shownTypes]];
 }
 
 - (IBAction)deselectAll:(id)sender
 {
-	[listSource surrenderTypes:[listSource allTypes]];
+	[listSource surrenderTypes:[listSource shownTypes]];
 }
 
 - (IBAction)selectCommonTypes:(id)sender
@@ -160,6 +165,8 @@ static NSString *const CSCollapsedFormatGroupsKey = @"collapsedFormatGroups";
 	[groups release];
 	[pendingChanges release];
 	[groupCheckboxCell release];
+	[filterText release];
+	[shownChildren release];
 	[super dealloc];
 }
 
@@ -214,16 +221,98 @@ static BOOL CSIsGroup(id item)
 	return [item objectForKey:@"children"] != nil;
 }
 
+static BOOL CSTextContains(NSString *text, NSString *searched)
+{
+	return [text rangeOfString:searched options:NSCaseInsensitiveSearch | NSDiacriticInsensitiveSearch].location != NSNotFound;
+}
+
+- (NSString *)filterText
+{
+	return filterText;
+}
+
+- (void)setFilterText:(NSString *)text
+{
+	text = [text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+	// ".jpg" is searched for as "jpg", the way the extensions are listed.
+	if ([text hasPrefix:@"."])
+		text = [text substringFromIndex:1];
+	if (![text length])
+		text = nil;
+	if (text == filterText || [text isEqual:filterText])
+		return;
+	BOOL wasFiltering = filterText != nil;
+	[filterText release];
+	filterText = [text copy];
+
+	[shownChildren release];
+	shownChildren = nil;
+	if (filterText) {
+		NSMutableDictionary *matches = [NSMutableDictionary dictionary];
+		for (NSDictionary *group in groups) {
+			if (CSTextContains(group[@"description"], filterText)) {
+				matches[group[@"group"]] = group[@"children"];
+				continue;
+			}
+			NSMutableArray *children = [NSMutableArray array];
+			for (NSDictionary *entry in group[@"children"])
+				if (CSTextContains(entry[@"description"], filterText) || CSTextContains(entry[@"extensions"], filterText) ||
+					CSTextContains(entry[@"type"], filterText))
+					[children addObject:entry];
+			if ([children count])
+				matches[group[@"group"]] = children;
+		}
+		shownChildren = [matches copy];
+	}
+
+	[outlineView reloadData];
+	// Opening and folding for the search is not the user's doing: it is not remembered.
+	if (filterText) {
+		for (NSDictionary *group in [self shownGroups])
+			[outlineView expandItem:group];
+	} else if (wasFiltering)
+		[self restoreExpandedGroups];
+}
+
+- (NSArray *)shownGroups
+{
+	if (!shownChildren)
+		return groups;
+	NSMutableArray *shown = [NSMutableArray array];
+	for (NSDictionary *group in groups)
+		if (shownChildren[group[@"group"]])
+			[shown addObject:group];
+	return shown;
+}
+
+- (NSArray *)shownChildrenOfGroup:(NSDictionary *)group
+{
+	return shownChildren ? (shownChildren[group[@"group"]] ?: @[]) : group[@"children"];
+}
+
+- (NSArray *)shownTypes
+{
+	NSMutableArray *types = [NSMutableArray array];
+	for (NSDictionary *group in [self shownGroups])
+		[types addObjectsFromArray:[[self shownChildrenOfGroup:group] valueForKey:@"type"]];
+	return types;
+}
+
 - (void)restoreExpandedGroups
 {
 	NSArray *collapsed = [[NSUserDefaults standardUserDefaults] stringArrayForKey:CSCollapsedFormatGroupsKey];
-	for (NSDictionary *group in groups)
-		if (![collapsed containsObject:group[@"group"]])
+	for (NSDictionary *group in groups) {
+		if ([collapsed containsObject:group[@"group"]])
+			[outlineView collapseItem:group];
+		else
 			[outlineView expandItem:group];
+	}
 }
 
 - (void)rememberGroup:(NSDictionary *)group collapsed:(BOOL)collapsed
 {
+	if (filterText)
+		return; // the search opens all groups; what the user folded stays as it was
 	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 	NSMutableArray *list = [NSMutableArray arrayWithArray:[defaults stringArrayForKey:CSCollapsedFormatGroupsKey] ?: @[]];
 	[list removeObject:group[@"group"]];
@@ -257,11 +346,13 @@ static BOOL CSIsGroup(id item)
 	return [[[NSBundle mainBundle] bundleIdentifier] isEqual:[self currentHandlerForType:type]];
 }
 
-// A group's tick: on when all its types open with this app, mixed when some do.
+// A group's tick: on when all its types open with this app, mixed when some do. While
+// searching, it is about the types shown, and ticks only those.
 - (NSControlStateValue)stateOfGroup:(NSDictionary *)group
 {
-	NSUInteger own = 0, count = [group[@"children"] count];
-	for (NSDictionary *entry in group[@"children"])
+	NSArray *children = [self shownChildrenOfGroup:group];
+	NSUInteger own = 0, count = [children count];
+	for (NSDictionary *entry in children)
 		if ([self isOwnType:entry[@"type"]])
 			own++;
 	if (own == 0)
@@ -271,12 +362,12 @@ static BOOL CSIsGroup(id item)
 
 - (NSInteger)outlineView:(NSOutlineView *)view numberOfChildrenOfItem:(id)item
 {
-	return item ? [item[@"children"] count] : [groups count];
+	return item ? [[self shownChildrenOfGroup:item] count] : [[self shownGroups] count];
 }
 
 - (id)outlineView:(NSOutlineView *)view child:(NSInteger)index ofItem:(id)item
 {
-	return item ? item[@"children"][index] : groups[index];
+	return item ? [self shownChildrenOfGroup:item][index] : [self shownGroups][index];
 }
 
 - (BOOL)outlineView:(NSOutlineView *)view isItemExpandable:(id)item
@@ -303,7 +394,7 @@ static BOOL CSIsGroup(id item)
 	if (CSIsGroup(item)) {
 		// The new value of a tri-state checkbox cycles; what counts is what the group
 		// had: all ticked unticks them all, anything else ticks them all.
-		NSArray *types = [item[@"children"] valueForKey:@"type"];
+		NSArray *types = [[self shownChildrenOfGroup:item] valueForKey:@"type"];
 		if ([self stateOfGroup:item] == NSControlStateValueOn)
 			[self surrenderTypes:types];
 		else

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A search field in the Formats settings. It finds formats by name, extension (with or
+  without the dot) or type, and whole groups by their name; the Select all and Deselect
+  all buttons and a group's checkbox then act on the formats found. When the search is
+  cleared, the groups are open or folded as before.
+- The search in the Keyboard settings finds shortcuts typed as text, such as "cmd+a",
+  "⌘A", "ctrl-shift-1" or "Befehl A", and with modifiers alone ("opt") every shortcut
+  that uses them. Command, Option, Control and Shift are understood in English, in
+  German and as their symbols.
+
+### Fixed
+
+- Command-A selects the text in the search fields of the settings. Elsewhere it keeps its
+  shortcut, Automatic Orientation.
+
 ### Changed
 
 - The Keyboard settings list the actions under headings: the menus of the menu bar, in
