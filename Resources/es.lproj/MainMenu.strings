@@ -348,3 +348,6 @@
 "1082.title" = "Recordar Posición del Zoom";
 
 "g78-wu-tiZ.title" = "Imprimir…";
+
+/* Class = "NSMenuItem"; title = "Actual Size in Points"; ObjectID = "1087"; */
+"1087.title" = "Tamaño real en puntos";

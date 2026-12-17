@@ -348,3 +348,6 @@
 "1082.title" = "记住变焦位置";
 
 "g78-wu-tiZ.title" = "打印…";
+
+/* Class = "NSMenuItem"; title = "Actual Size in Points"; ObjectID = "1087"; */
+"1087.title" = "以点为单位的实际大小";

@@ -116,6 +116,10 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 	BOOL resizeBlocked;
 - (NSSize)maxViewSize;
 - (NSSize)minViewSize;
+- (CGFloat)backingScale;
+- (CGFloat)actualSizeScale;
+- (NSSize)viewPixelSizeForZoom:(CGFloat)newzoom;
+- (CGFloat)zoomToFitViewSize:(NSSize)size;
 - (NSRect)availableScreenSpace;
 
 - (void)displayErrorMessage:(NSString *)title text:(NSString *)text;

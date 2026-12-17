@@ -24,6 +24,7 @@
 #define XeeRememberZoomKey @"rememberZoom"
 #define XeeRememberFocusKey @"rememberFocus"
 #define XeeSavedZoomKey @"savedZoom"
+#define XeeActualSizeInPointsKey @"actualSizeInPoints"
 #define XeeScrollWheelFunctionKey @"scrollWheelFunction"
 #define XeeWrapImageBrowsingKey @"wrapImageBrowsing"
 #define XeeAutoFullscreenKey @"autoFullscreen"

@@ -478,6 +478,12 @@ CA
                                     <action selector="zoomFit:" target="-1" id="255"/>
                                 </connections>
                             </menuItem>
+                            <menuItem title="Actual Size in Points" id="1087">
+                                <connections>
+                                    <action selector="actualSizeInPointsChanged:" target="239" id="1089"/>
+                                    <binding destination="266" name="value" keyPath="values.actualSizeInPoints" id="1088"/>
+                                </connections>
+                            </menuItem>
                             <menuItem isSeparatorItem="YES" id="428">
                                 <modifierMask key="keyEquivalentModifierMask" command="YES"/>
                             </menuItem>

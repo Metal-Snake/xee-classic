@@ -349,3 +349,6 @@
 
 /* Class = "NSMenuItem"; title = "Print…"; ObjectID = "g78-wu-tiZ"; */
 "g78-wu-tiZ.title" = "Drucken …";
+
+/* Class = "NSMenuItem"; title = "Actual Size in Points"; ObjectID = "1087"; */
+"1087.title" = "Originalgröße in Punkten";

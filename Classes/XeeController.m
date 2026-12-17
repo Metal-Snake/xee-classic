@@ -123,6 +123,11 @@ static NSMutableArray *controllers = nil;
 												 name:XeeRefreshImageNotification
 											   object:nil];
 
+	[[NSNotificationCenter defaultCenter] addObserver:self
+											 selector:@selector(actualSizeUnitDidChangeNotification:)
+												 name:XeeActualSizeUnitDidChangeNotification
+											   object:nil];
+
 	NSToolbar *toolbar = [[NSToolbar alloc] initWithIdentifier:@"BrowserToolbar"];
 	toolbar.delegate = self;
 	toolbar.displayMode = NSToolbarDisplayModeIconOnly;
@@ -259,6 +264,21 @@ static NSMutableArray *controllers = nil;
 	[imageview invalidate];
 }
 
+- (void)actualSizeUnitDidChangeNotification:(NSNotification *)notification
+{
+	[self setZoom:zoom];
+}
+
+// Moved to a screen with another resolution: keep the zoom, so the picture
+// keeps its size in image pixels per screen pixel (or per point).
+- (void)windowDidChangeBackingProperties:(NSNotification *)notification
+{
+	CGFloat oldscale = [[[notification userInfo] objectForKey:NSBackingPropertyOldScaleFactorKey] doubleValue];
+	if (oldscale == [[notification object] backingScaleFactor])
+		return;
+	[self setZoom:zoom];
+}
+
 - (void)scrollWheel:(NSEvent *)event
 {
 	if ([[NSUserDefaults standardUserDefaults] integerForKey:XeeScrollWheelFunctionKey] == 0) {
@@ -389,8 +409,7 @@ static NSMutableArray *controllers = nil;
 
 - (void)xeeView:(XeeView *)view imageSizeDidChange:(XeeImage *)image
 {
-	NSSize newsize = NSMakeSize(zoom * (float)[currimage width], zoom * (float)[currimage height]);
-	[self setImageSize:newsize];
+	[self setImageSize:[self viewPixelSizeForZoom:zoom]];
 
 	[imageview setTool:movetool];
 	[imageview setFocus:NSMakePoint(0, 0)];
@@ -621,8 +640,7 @@ static NSMutableArray *controllers = nil;
 	if (!currimage)
 		return;
 
-	NSSize newsize = NSMakeSize(floor(newzoom * (CGFloat)[currimage width] + 0.5), floor(newzoom * (CGFloat)[currimage height] + 0.5));
-	[self setImageSize:newsize];
+	[self setImageSize:[self viewPixelSizeForZoom:newzoom]];
 
 	zoom = newzoom;
 	[[NSUserDefaults standardUserDefaults] setFloat:zoom forKey:@"savedZoom"];
@@ -682,13 +700,10 @@ static NSMutableArray *controllers = nil;
 	NSSize viewsize = [imageview bounds].size;
 	NSSize minsize = [self minViewSize];
 
-	// Retina Support
-	NSScreen *currentScreen = [imageview.window screen];
-	if ([currentScreen respondsToSelector:@selector(backingScaleFactor)]) {
-		CGFloat scaleFactor = [currentScreen backingScaleFactor];
-		size.width /= scaleFactor;
-		size.height /= scaleFactor;
-	}
+	// The image size is in screen pixels, the window in points.
+	CGFloat backingscale = [self backingScale];
+	size.width /= backingscale;
+	size.height /= backingscale;
 
 	if (size.width < minsize.width) {
 		size.width = minsize.width;
@@ -746,21 +761,7 @@ static NSMutableArray *controllers = nil;
 	BOOL rememberfocus = [defaults boolForKey:XeeRememberFocusKey];
 	CGFloat savedzoom = [defaults floatForKey:XeeSavedZoomKey];
 
-	CGFloat imgWidthInPoints = (CGFloat)[currimage width];
-	CGFloat imgHeightInPoints = (CGFloat)[currimage height];
-
-	// Retina Support
-	NSScreen *currentScreen = [imageview.window screen];
-	if ([currentScreen respondsToSelector:@selector(backingScaleFactor)]) {
-		CGFloat scaleFactor = [currentScreen backingScaleFactor];
-		imgWidthInPoints /= scaleFactor;
-		imgHeightInPoints /= scaleFactor;
-	}
-
-	CGFloat horiz_zoom = maxsize.width / imgWidthInPoints;
-	CGFloat vert_zoom = maxsize.height / imgHeightInPoints;
-
-	CGFloat min_zoom = fmin(horiz_zoom, vert_zoom);
+	CGFloat min_zoom = [self zoomToFitViewSize:maxsize];
 
 	if (remember) {
 		zoom = savedzoom;
@@ -775,9 +776,43 @@ static NSMutableArray *controllers = nil;
 		zoom = min_zoom;
 	}
 
-	NSSize newsize = NSMakeSize(zoom * (CGFloat)[currimage width], zoom * (CGFloat)[currimage height]);
+	[self setImageSize:[self viewPixelSizeForZoom:zoom] resetFocus:!rememberfocus];
+}
 
-	[self setImageSize:newsize resetFocus:!rememberfocus];
+// Screen pixels per point of the window: 2 on a Retina screen, 1 otherwise.
+- (CGFloat)backingScale
+{
+	NSWindow *viewwindow = [imageview window];
+	CGFloat scale = viewwindow ? [viewwindow backingScaleFactor] : [[NSScreen mainScreen] backingScaleFactor];
+	return scale > 0 ? scale : 1;
+}
+
+// How many screen pixels one image pixel covers at 100% zoom: one, or one
+// point (two pixels on a Retina screen) when the user chose so in the View menu.
+- (CGFloat)actualSizeScale
+{
+	if ([[NSUserDefaults standardUserDefaults] boolForKey:XeeActualSizeInPointsKey])
+		return [self backingScale];
+	return 1;
+}
+
+// The size of the current image in screen pixels at the given zoom; the
+// image view works in screen pixels.
+- (NSSize)viewPixelSizeForZoom:(CGFloat)newzoom
+{
+	CGFloat scale = newzoom * [self actualSizeScale];
+	return NSMakeSize(floor(scale * (CGFloat)[currimage width] + 0.5), floor(scale * (CGFloat)[currimage height] + 0.5));
+}
+
+// The zoom at which the current image just fits into a view of the given
+// size in points.
+- (CGFloat)zoomToFitViewSize:(NSSize)size
+{
+	CGFloat pixelsperimagepixel = [self actualSizeScale];
+	CGFloat backingscale = [self backingScale];
+	CGFloat horizontal = size.width * backingscale / ((CGFloat)[currimage width] * pixelsperimagepixel);
+	CGFloat vertical = size.height * backingscale / ((CGFloat)[currimage height] * pixelsperimagepixel);
+	return fmin(horizontal, vertical);
 }
 
 @synthesize resizeBlocked = blocked;

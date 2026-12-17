@@ -22,6 +22,7 @@ int main(int argc, char *argv[])
 										   @NO, XeeRememberZoomKey,
 										   @NO, XeeRememberFocusKey,
 										   @1, XeeSavedZoomKey,
+										   @NO, XeeActualSizeInPointsKey,
 										   @1, XeeScrollWheelFunctionKey,
 										   @NO, XeeWrapImageBrowsingKey,
 										   @NO, XeeAutoFullscreenKey,

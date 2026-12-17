@@ -188,23 +188,8 @@ NSInteger XeeNumberOfZoomLevels = 21;
 {
 	[self setResizeBlockFromSender:sender];
 
-	NSSize maxsize = [self maxViewSize];
-
-	float imgWidthInPoints = (float)[currimage width];
-	float imgHeightInPoints = (float)[currimage height];
-
-	// Retina Support
-	NSScreen *currentScreen = [imageview.window screen];
-	if ([currentScreen respondsToSelector:@selector(backingScaleFactor)]) {
-		float scaleFactor = [currentScreen backingScaleFactor];
-		imgWidthInPoints /= scaleFactor;
-		imgHeightInPoints /= scaleFactor;
-	}
-
-	float horiz_zoom = maxsize.width / imgWidthInPoints;
-	float vert_zoom = maxsize.height / imgHeightInPoints;
-
-	[self setZoom:horiz_zoom < vert_zoom ? horiz_zoom : vert_zoom];
+	if (currimage)
+		[self setZoom:[self zoomToFitViewSize:[self maxViewSize]]];
 
 	[self setResizeBlock:NO];
 }

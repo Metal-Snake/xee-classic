@@ -2,6 +2,7 @@
 #import "XeeFSRef.h"
 
 extern NSString *XeeRefreshImageNotification;
+extern NSString *XeeActualSizeUnitDidChangeNotification;
 @class XeeController, XeeKeyboardShortcuts, XeePropertiesController, CSAction;
 
 @interface XeeDelegate : NSObject {
@@ -80,6 +81,7 @@ extern NSString *XeeRefreshImageNotification;
 - (IBAction)randomOrderStub:(id)sender;
 - (IBAction)rememberZoomStub:(id)sender;
 - (IBAction)rememberFocusStub:(id)sender;
+- (IBAction)actualSizeInPointsChanged:(id)sender;
 
 - (XeeController *)controllerForDirectory:(XeeFSRef *)directory;
 - (void)controllerWillExit:(XeeController *)controller;

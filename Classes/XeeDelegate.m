@@ -37,6 +37,7 @@
 
 XeeDelegate *maindelegate = nil;
 NSString *XeeRefreshImageNotification = @"XeeRefreshImageNotification";
+NSString *XeeActualSizeUnitDidChangeNotification = @"XeeActualSizeUnitDidChangeNotification";
 
 // The actions that have no menu item, under headings of their own in the shortcuts
 // list, after the menus: scrolling, copying and moving to the destination list, and
@@ -784,6 +785,16 @@ static NSArray<CSAction *> *XeeExtraActionsInSections(NSArray<CSAction *> *actio
 
 - (IBAction)rememberFocusStub:(id)sender
 {
+}
+
+// Every open window shows its picture again at the same zoom in the new unit.
+// The menu item's action runs before its binding stores the new value, so the
+// windows are told only on the next pass of the run loop.
+- (IBAction)actualSizeInPointsChanged:(id)sender
+{
+	dispatch_async(dispatch_get_main_queue(), ^{
+		[[NSNotificationCenter defaultCenter] postNotificationName:XeeActualSizeUnitDidChangeNotification object:nil];
+	});
 }
 
 - (XeeController *)controllerForDirectory:(XeeFSRef *)directory

@@ -348,3 +348,6 @@
 "1082.title" = "拡大／縮小時の位置を記憶";
 
 "g78-wu-tiZ.title" = "プリント…";
+
+/* Class = "NSMenuItem"; title = "Actual Size in Points"; ObjectID = "1087"; */
+"1087.title" = "実際のサイズをポイント単位で";

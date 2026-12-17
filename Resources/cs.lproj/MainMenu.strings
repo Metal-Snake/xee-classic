@@ -348,3 +348,6 @@
 "1082.title" = "Pamatovat si pozici zvětšení";
 
 "g78-wu-tiZ.title" = "Tisk…";
+
+/* Class = "NSMenuItem"; title = "Actual Size in Points"; ObjectID = "1087"; */
+"1087.title" = "Skutečná velikost v bodech";

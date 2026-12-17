@@ -348,3 +348,6 @@
 "1082.title" = "Запомнить позицию увеличения";
 
 "g78-wu-tiZ.title" = "Напечатать…";
+
+/* Class = "NSMenuItem"; title = "Actual Size in Points"; ObjectID = "1087"; */
+"1087.title" = "Реальный размер в пунктах";
