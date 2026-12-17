@@ -100,6 +100,8 @@ static NSMutableArray *controllers = nil;
 	[delaypanel release];
 
 	[[NSNotificationCenter defaultCenter] removeObserver:self];
+	if (awake)
+		[[NSUserDefaults standardUserDefaults] removeObserver:self forKeyPath:XeeActualSizeInPointsKey];
 
 	[super dealloc];
 }
@@ -123,10 +125,11 @@ static NSMutableArray *controllers = nil;
 												 name:XeeRefreshImageNotification
 											   object:nil];
 
-	[[NSNotificationCenter defaultCenter] addObserver:self
-											 selector:@selector(actualSizeUnitDidChangeNotification:)
-												 name:XeeActualSizeUnitDidChangeNotification
-											   object:nil];
+	// Set from the View menu or the General settings.
+	[[NSUserDefaults standardUserDefaults] addObserver:self
+											forKeyPath:XeeActualSizeInPointsKey
+											   options:0
+											   context:NULL];
 
 	NSToolbar *toolbar = [[NSToolbar alloc] initWithIdentifier:@"BrowserToolbar"];
 	toolbar.delegate = self;
@@ -264,9 +267,13 @@ static NSMutableArray *controllers = nil;
 	[imageview invalidate];
 }
 
-- (void)actualSizeUnitDidChangeNotification:(NSNotification *)notification
+// The unit of 100% changed: show the picture again at the same zoom.
+- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change context:(void *)context
 {
-	[self setZoom:zoom];
+	if (object == [NSUserDefaults standardUserDefaults] && [keyPath isEqualToString:XeeActualSizeInPointsKey])
+		[self setZoom:zoom];
+	else
+		[super observeValueForKeyPath:keyPath ofObject:object change:change context:context];
 }
 
 // Moved to a screen with another resolution: keep the zoom, so the picture

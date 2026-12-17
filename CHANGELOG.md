@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- View > Actual Size in Points: on a Retina screen, 100% then shows one image pixel per
+- View > Actual Size in Points, also in the General settings as "Actual size: One image
+  pixel per point (Retina)": on a Retina screen, 100% then shows one image pixel per
   point (two by two screen pixels) instead of one per screen pixel, so pictures appear at
   the size other apps show them. Off by default; switching it keeps the zoom level, and
   open windows change size at once. A window moved to a screen with another resolution

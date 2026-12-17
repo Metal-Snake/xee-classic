@@ -174,3 +174,9 @@
 
 /* Class = "NSSearchFieldCell"; placeholderString = "Search Formats and Extensions"; ObjectID = "fmF-lt-Cell"; */
 "fmF-lt-Cell.placeholderString" = "Formate und Endungen durchsuchen";
+
+/* Class = "NSTextFieldCell"; title = "Actual size:"; ObjectID = "aSz-lc-n01"; */
+"aSz-lc-n01.title" = "Originalgröße:";
+
+/* Class = "NSButtonCell"; title = "One image pixel per point (Retina)"; ObjectID = "aSz-cl-n01"; */
+"aSz-cl-n01.title" = "Ein Bildpixel pro Punkt (Retina)";

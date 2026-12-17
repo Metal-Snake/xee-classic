@@ -173,3 +173,9 @@
 
 /* Class = "NSSearchFieldCell"; placeholderString = "Search Formats and Extensions"; ObjectID = "fmF-lt-Cell"; */
 "fmF-lt-Cell.placeholderString" = "Hledat formáty a přípony";
+
+/* Class = "NSTextFieldCell"; title = "Actual size:"; ObjectID = "aSz-lc-n01"; */
+"aSz-lc-n01.title" = "Skutečná velikost:";
+
+/* Class = "NSButtonCell"; title = "One image pixel per point (Retina)"; ObjectID = "aSz-cl-n01"; */
+"aSz-cl-n01.title" = "Jeden obrazový bod na bod obrazovky (Retina)";

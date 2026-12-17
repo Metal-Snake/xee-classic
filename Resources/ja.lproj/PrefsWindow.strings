@@ -173,3 +173,9 @@
 
 /* Class = "NSSearchFieldCell"; placeholderString = "Search Formats and Extensions"; ObjectID = "fmF-lt-Cell"; */
 "fmF-lt-Cell.placeholderString" = "形式と拡張子を検索";
+
+/* Class = "NSTextFieldCell"; title = "Actual size:"; ObjectID = "aSz-lc-n01"; */
+"aSz-lc-n01.title" = "実際のサイズ:";
+
+/* Class = "NSButtonCell"; title = "One image pixel per point (Retina)"; ObjectID = "aSz-cl-n01"; */
+"aSz-cl-n01.title" = "1画像ピクセルを1ポイントで表示（Retina）";
