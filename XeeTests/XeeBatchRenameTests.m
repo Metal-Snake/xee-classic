@@ -257,6 +257,9 @@
 	[panel rename:nil];
 	XCTAssertNil([controller valueForKey:@"batchrenamepanel"]);
 	wait();
+	// The list is sorted again after the folder reports the change, which may take longer.
+	for (int tries = 0; tries < 8 && [source indexOfCurrentImage] != 2; tries++)
+		wait();
 
 	// In the order shown; the same picture is still shown.
 	XCTAssertEqualObjects(list(), (@[ @"Taken 1.txt", @"Taken 7.jpg", @"Taken 8.jpg", @"Taken 9.jpg" ]));

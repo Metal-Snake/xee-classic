@@ -21,11 +21,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - All pictures of a folder can be renamed from a pattern (File > Rename All Files, ⇧⌘Return),
   with numbers and the old names, and a preview. It is one step for undo.
 - Turned and flipped PNG, TIFF and HEIC pictures can be saved without loss (File > Save
-  Losslessly): only the orientation in the file changes. This needs the setting that Xee
-  turns pictures automatically. Not for cropped pictures and files with several pages.
+  Losslessly): only the orientation in the file changes. This needs the setting
+  "Automatically orient image". Not for cropped pictures and files with several pages.
+- The menu "Open in Editor" is now called "Open With" and also lists programs that can only
+  show the picture, under a heading of their own below the editors.
 
 ### Changed
 
+- Pictures are turned automatically by the orientation in the file, unless this was switched
+  off in the settings. Before, it had to be switched on.
 - When a moved or copied file replaces another one, the old file goes to the Trash.
 - Folders with many pictures open faster.
 
@@ -37,8 +41,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The shortcuts in the list of destination folders can be read in dark mode.
 - After full screen the window fits the picture chosen there, instead of returning to its
   old size.
-- PNG files with an orientation are shown turned like other pictures if Xee turns pictures
-  automatically.
+- PNG files with an orientation are turned automatically like other pictures.
+- Saving a JPEG with an invalid orientation in its EXIF data losslessly could read outside of
+  Xee's memory.
 - Pictures with broken colour information, for example some damaged PGM files, no longer
   crash Xee.
 

@@ -819,6 +819,9 @@
 /* Version property title */
 "Version" = "Версия";
 
+/* Heading in the Open With menu above the programs that can only show the image */
+"View Only" = "Только просмотр";
+
 /* Watermarked property title */
 "Watermarked" = "Водяной знак";
 

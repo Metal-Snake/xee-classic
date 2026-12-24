@@ -119,11 +119,11 @@
 /* Class = "NSMenuItem"; title = "Delete File"; ObjectID = "294"; */
 "294.title" = "Smazat soubor";
 
-/* Class = "NSMenuItem"; title = "Open in Editor"; ObjectID = "340"; */
-"340.title" = "Otevřít v editoru";
+/* Class = "NSMenuItem"; title = "Open With"; ObjectID = "340"; */
+"340.title" = "Otevřít v aplikaci";
 
-/* Class = "NSMenu"; title = "Open in Editor"; ObjectID = "341"; */
-"341.title" = "Otevřít v editoru";
+/* Class = "NSMenu"; title = "Open With"; ObjectID = "341"; */
+"341.title" = "Otevřít v aplikaci";
 
 /* Class = "NSMenuItem"; title = "Reveal in Finder"; ObjectID = "367"; */
 "367.title" = "Zobrazit ve Finderu";

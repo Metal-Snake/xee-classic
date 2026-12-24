@@ -119,11 +119,11 @@
 /* Class = "NSMenuItem"; title = "Delete File"; ObjectID = "294"; */
 "294.title" = "Datei löschen";
 
-/* Class = "NSMenuItem"; title = "Open in Editor"; ObjectID = "340"; */
-"340.title" = "Im Editor öffnen";
+/* Class = "NSMenuItem"; title = "Open With"; ObjectID = "340"; */
+"340.title" = "Öffnen mit";
 
-/* Class = "NSMenu"; title = "Open in Editor"; ObjectID = "341"; */
-"341.title" = "Im Editor öffnen";
+/* Class = "NSMenu"; title = "Open With"; ObjectID = "341"; */
+"341.title" = "Öffnen mit";
 
 /* Class = "NSMenuItem"; title = "Reveal in Finder"; ObjectID = "367"; */
 "367.title" = "Im Finder zeigen";

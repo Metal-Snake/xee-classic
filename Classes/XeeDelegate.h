@@ -53,6 +53,7 @@ extern NSString *XeeRefreshImageNotification;
 					  action:(SEL *)action;
 
 - (void)buildOpenMenu:(NSMenu *)menu;
+- (void)addApplicationsForFile:(NSString *)filename toMenu:(NSMenu *)menu;
 - (void)updateDefaultEditorItem;
 - (NSString *)defaultEditor;
 - (void)setDefaultEditor:(NSString *)app;

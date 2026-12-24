@@ -494,13 +494,6 @@ static NSArray<CSAction *> *XeeExtraActionsInSections(NSArray<CSAction *> *actio
 	return NO;
 }
 
-/*static int XeeAppCompare(id url1,id url2,void *context)
-{
-	NSString *app1=[[[url1 path] lastPathComponent] stringByDeletingPathExtension];
-	NSString *app2=[[[url2 path] lastPathComponent] stringByDeletingPathExtension];
-	return [app1 caseInsensitiveCompare:app2];
-}*/
-
 - (void)buildOpenMenu:(NSMenu *)menu
 {
 	while ([menu numberOfItems] > 2)
@@ -514,42 +507,72 @@ static NSArray<CSAction *> *XeeExtraActionsInSections(NSArray<CSAction *> *actio
 	if (!filename)
 		return;
 
-	NSArray *apps = [(NSArray *)LSCopyApplicationURLsForURL((CFURLRef)[NSURL fileURLWithPath:filename], kLSRolesEditor) autorelease];
-	NSMenu *defmenu = [[[NSMenu alloc] init] autorelease];
+	[self addApplicationsForFile:filename toMenu:menu];
+}
+
+// The paths of the programs that can open a file in a role, in the order of the system. Xee
+// itself is left out.
+- (NSArray *)applicationsForFile:(NSString *)filename role:(LSRolesMask)role
+{
+	NSArray *urls = [(NSArray *)LSCopyApplicationURLsForURL((CFURLRef)[NSURL fileURLWithPath:filename], role) autorelease];
+	NSString *ownidentifier = [[NSBundle mainBundle] bundleIdentifier];
+	NSMutableArray *apps = [NSMutableArray array];
+	for (NSURL *url in urls)
+		if (![[[NSBundle bundleWithURL:url] bundleIdentifier] isEqual:ownidentifier])
+			[apps addObject:[url path]];
+	return apps;
+}
+
+- (NSMenuItem *)menuItemForApplication:(NSString *)app action:(SEL)action
+{
+	NSString *name = [[app lastPathComponent] stringByDeletingPathExtension];
+	NSMenuItem *item = [[[NSMenuItem alloc] initWithTitle:name action:action keyEquivalent:@""] autorelease];
+	[item setImage:[[NSWorkspace sharedWorkspace] iconForFile:app]];
+	[item setRepresentedObject:app];
+	return item;
+}
+
+// First the editors, then under a heading the programs that can only show the file, and last
+// the submenu for choosing the default editor, which is not repeated in the lists.
+- (void)addApplicationsForFile:(NSString *)filename toMenu:(NSMenu *)menu
+{
 	NSString *defeditor = [self defaultEditor];
+	NSArray *editors = [self applicationsForFile:filename role:kLSRolesEditor];
+	NSMutableArray *viewers = [NSMutableArray arrayWithArray:[self applicationsForFile:filename role:kLSRolesViewer]];
+	[viewers removeObjectsInArray:editors];
+	if (defeditor)
+		[viewers removeObject:defeditor];
 
-	NSEnumerator *enumerator = [apps objectEnumerator];
-	//	NSEnumerator *enumerator=[[apps sortedArrayUsingFunction:XeeAppCompare context:nil] objectEnumerator];
-	NSURL *appurl;
-
-	while (appurl = [enumerator nextObject]) {
-		NSString *app = [appurl path];
-		NSString *name = [[app lastPathComponent] stringByDeletingPathExtension];
-		NSImage *image = [[NSWorkspace sharedWorkspace] iconForFile:app];
-
-		if (![app isEqual:defeditor]) {
-			NSMenuItem *mainitem = [[[NSMenuItem alloc] initWithTitle:name action:@selector(launchAppFromMenu:) keyEquivalent:@""] autorelease];
-			[mainitem setImage:image];
-			[mainitem setRepresentedObject:app];
-			[menu addItem:mainitem];
-		}
-
-		NSMenuItem *defitem = [[[NSMenuItem alloc] initWithTitle:name action:@selector(setDefaultEditorFromMenu:) keyEquivalent:@""] autorelease];
-		[defitem setImage:image];
-		[defitem setRepresentedObject:app];
+	NSMenu *defmenu = [[[NSMenu alloc] init] autorelease];
+	for (NSString *app in editors) {
+		NSMenuItem *defitem = [self menuItemForApplication:app action:@selector(setDefaultEditorFromMenu:)];
+		[defmenu addItem:defitem];
 		if ([app isEqual:defeditor])
 			[defitem setState:NSControlStateValueOn];
-		[defmenu addItem:defitem];
+		else
+			[menu addItem:[self menuItemForApplication:app action:@selector(launchAppFromMenu:)]];
 	}
 
-	[menu addItem:[NSMenuItem separatorItem]];
+	if ([viewers count]) {
+		if (![[[menu itemArray] lastObject] isSeparatorItem])
+			[menu addItem:[NSMenuItem separatorItem]];
 
+		NSString *heading = NSLocalizedString(@"View Only", @"Heading in the Open With menu above the programs that can only show the image");
+		if (@available(macOS 14.0, *))
+			[menu addItem:[NSMenuItem sectionHeaderWithTitle:heading]];
+		else
+			[menu addItem:[[[NSMenuItem alloc] initWithTitle:heading action:NULL keyEquivalent:@""] autorelease]];
+
+		for (NSString *app in viewers)
+			[menu addItem:[self menuItemForApplication:app action:@selector(launchAppFromMenu:)]];
+	}
+
+	if (![[[menu itemArray] lastObject] isSeparatorItem])
+		[menu addItem:[NSMenuItem separatorItem]];
 	NSMenuItem *defmenuitem = [[[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Set Default Editor", @"Title of the default editor submenu")
-														  action:@selector(launchApp:)
+														  action:@selector(dummy:)
 												   keyEquivalent:@""] autorelease];
-
 	[defmenuitem setSubmenu:defmenu];
-	[defmenuitem setAction:@selector(dummy:)];
 	[menu addItem:defmenuitem];
 }
 

@@ -833,6 +833,9 @@
 /* Version property title */
 "Version" = "Versión";
 
+/* Heading in the Open With menu above the programs that can only show the image */
+"View Only" = "Solo ver";
+
 /* Watermarked property title */
 "Watermarked" = "Marca de agua";
 

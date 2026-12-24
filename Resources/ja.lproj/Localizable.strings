@@ -819,6 +819,9 @@
 /* Version property title */
 "Version" = "バージョン";
 
+/* Heading in the Open With menu above the programs that can only show the image */
+"View Only" = "表示のみ";
+
 /* Watermarked property title */
 "Watermarked" = "透かしあり";
 

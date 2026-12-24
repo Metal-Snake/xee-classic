@@ -819,6 +819,9 @@
 /* Version property title */
 "Version" = "Verze";
 
+/* Heading in the Open With menu above the programs that can only show the image */
+"View Only" = "Pouze zobrazit";
+
 /* Watermarked property title */
 "Watermarked" = "S vodoznakem";
 

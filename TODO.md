@@ -81,9 +81,3 @@ Other work on archives:
   passwords, and how to restart the helper after a crash. Xee's loaders also use XADMaster's
   file handles (`CSHandle`) and its PDF and SWF parsers directly; these stay in the app or have
   to move as well.
-
-Ideas from the fork [kahlil88mph/xee](https://github.com/kahlil88mph/xee), in the order
-to do them. Its code can serve as a start (commits in brackets).
-
-- "Open With" also lists programs that can only view the picture; today only those that can
-  edit it (`f7b3b35`).

@@ -832,6 +832,9 @@
 /* Version property title */
 "Version" = "版本";
 
+/* Heading in the Open With menu above the programs that can only show the image */
+"View Only" = "仅查看";
+
 /* Watermarked property title */
 "Watermarked" = "水印";
 

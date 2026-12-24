@@ -319,4 +319,34 @@
 		XCTAssertNil([XeePropertiesController webAddressIn:bad], @"%@", bad);
 }
 
+// "Open With": editors, then the programs that can only show the file, no program twice
+- (void)testOpenWithMenuSeparatesViewers
+{
+	NSString *picture = [[@__FILE__ stringByDeletingLastPathComponent] stringByAppendingPathComponent:@"jpeg/files/aligned.jpg"];
+	XeeDelegate *application = (XeeDelegate *)[NSApp delegate];
+	NSMenu *menu = [[[NSMenu alloc] init] autorelease];
+	[application addApplicationsForFile:picture toMenu:menu];
+
+	NSArray *editors = [(NSArray *)LSCopyApplicationURLsForURL((CFURLRef)[NSURL fileURLWithPath:picture], kLSRolesEditor) autorelease];
+	NSArray *editorpaths = [editors valueForKey:@"path"];
+	NSInteger heading = [menu indexOfItemWithTitle:NSLocalizedString(@"View Only", nil)];
+	XCTAssertGreaterThan(heading, 0, @"Safari at least can only show pictures");
+	XCTAssertTrue([[menu itemAtIndex:heading - 1] isSeparatorItem]);
+	XCTAssertFalse([[menu itemAtIndex:heading] isEnabled] && [[menu itemAtIndex:heading] action]);
+
+	NSMutableSet *seen = [NSMutableSet set];
+	for (NSMenuItem *item in [menu itemArray]) {
+		NSString *app = [item representedObject];
+		if (!app)
+			continue;
+		XCTAssertFalse([seen containsObject:app], @"%@", app);
+		[seen addObject:app];
+		XCTAssertEqual([editorpaths containsObject:app], [menu indexOfItem:item] < heading, @"%@", app);
+		XCTAssertNotEqualObjects([[NSBundle bundleWithPath:app] bundleIdentifier], [[NSBundle mainBundle] bundleIdentifier]);
+	}
+	// Only editors can become the default editor.
+	for (NSMenuItem *item in [[[[menu itemArray] lastObject] submenu] itemArray])
+		XCTAssertTrue([editorpaths containsObject:[item representedObject]]);
+}
+
 @end
