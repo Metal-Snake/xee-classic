@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   moved. Folders that are missing are shown dimmed.
 - All pictures of a folder can be renamed from a pattern (File > Rename All Files, ⇧⌘Return),
   with numbers and the old names, and a preview. It is one step for undo.
+- Turned and flipped PNG, TIFF and HEIC pictures can be saved without loss (File > Save
+  Losslessly): only the orientation in the file changes. This needs the setting that Xee
+  turns pictures automatically. Not for cropped pictures and files with several pages.
 
 ### Changed
 
@@ -34,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The shortcuts in the list of destination folders can be read in dark mode.
 - After full screen the window fits the picture chosen there, instead of returning to its
   old size.
+- PNG files with an orientation are shown turned like other pictures if Xee turns pictures
+  automatically.
 - Pictures with broken colour information, for example some damaged PGM files, no longer
   crash Xee.
 

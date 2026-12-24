@@ -1,4 +1,5 @@
 #import "XeePNGLoader.h"
+#import "XeeOrientationSaving.h"
 
 int is_png_gray_palette(png_structp png, png_infop info);
 
@@ -68,6 +69,27 @@ static CGColorSpaceRef XeeCreatePNGColorSpace(png_structp png, png_infop info, B
 	return CGColorSpaceCreateCalibratedRGB(whitepoint, blackpoint, gammas, matrix);
 }
 
+// The orientation from the EXIF data or else the XMP metadata, as ImageIO does it: only from
+// chunks before the pixels.
+static XeeTransformation XeePNGOrientation(png_structp png, png_infop info)
+{
+	png_uint_32 exiflength;
+	png_bytep exif;
+	if (png_get_eXIf_1(png, info, &exiflength, &exif)) {
+		XeeTransformation orientation = XeeOrientationInTIFF([NSData dataWithBytes:exif length:exiflength]);
+		if (orientation != XeeUnknownTransformation)
+			return orientation;
+	}
+
+	png_textp texts;
+	int count = png_get_text(png, info, &texts, NULL);
+	for (int i = 0; i < count; i++) {
+		if (strcmp(texts[i].key, "XML:com.adobe.xmp") == 0 && texts[i].text)
+			return XeeOrientationInXMP([NSData dataWithBytes:texts[i].text length:strlen(texts[i].text)]);
+	}
+	return XeeUnknownTransformation;
+}
+
 static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 {
 	[(CSHandle *)png_get_io_ptr(png) readBytes:len toBuffer:buf];
@@ -83,6 +105,26 @@ static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 	if ([block length] > 8 && png_sig_cmp((png_const_bytep)[block bytes], 0, 8) == 0)
 		return YES;
 	return NO;
+}
+
+- (XeeSaveFormatFlags)losslessSaveFlags
+{
+	return [self orientationSaveFlags];
+}
+
+- (NSString *)losslessFormat
+{
+	return @"PNG";
+}
+
+- (NSString *)losslessExtension
+{
+	return @"png";
+}
+
+- (BOOL)losslessSaveTo:(NSString *)path flags:(XeeSaveFormatFlags)flags
+{
+	return [self saveOrientationTo:path];
 }
 
 - (SEL)initLoader
@@ -145,6 +187,10 @@ static void XeePNGReadData(png_structp png, png_bytep buf, png_size_t len)
 	}
 
 	[self setFormat:@"PNG"];
+
+	XeeTransformation fileorientation = XeePNGOrientation(png, info);
+	if (fileorientation != XeeUnknownTransformation)
+		[self setCorrectOrientation:fileorientation];
 
 	current_line = 0;
 	current_pass = 0;

@@ -42,6 +42,7 @@ typedef NS_OPTIONS(unsigned int, XeeSaveFormatFlags) {
 	BOOL transparent;
 	NSColor *back;
 	XeeTransformation orientation, correctorientation;
+	BOOL savingorientation; // see XeeOrientationSaving
 	NSInteger crop_x, crop_y, crop_width, crop_height;
 	NSMutableArray *properties;
 

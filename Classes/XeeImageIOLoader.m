@@ -1,4 +1,5 @@
 #import "XeeImageIOLoader.h"
+#import "XeeOrientationSaving.h"
 #import "XeeCGImage.h"
 
 @implementation XeeImageIOImage
@@ -43,6 +44,42 @@ static void XeeImageIOReleaseInfo(void *info)
 	return floor(NSAppKitVersionNumber) > NSAppKitVersionNumber10_3;
 }
 
+// The formats whose orientation XeeOrientationSaving can change. In files with several images
+// it would have to be told which ones to turn.
++ (NSString *)extensionForSavingOrientationOfSource:(CGImageSourceRef)source
+{
+	if (CGImageSourceGetCount(source) != 1)
+		return nil;
+	NSString *type = (NSString *)CGImageSourceGetType(source);
+	return [@{ @"public.tiff" : @"tiff", @"public.heic" : @"heic", @"public.heif" : @"heif" } objectForKey:type ?: @""];
+}
+
+// Turning the thumbnail inside the file does not turn the image.
+- (BOOL)savesOrientation
+{
+	return orientationextension && [self currentSubImage] && currindex == 0;
+}
+
+- (XeeSaveFormatFlags)losslessSaveFlags
+{
+	return [self savesOrientation] ? [self orientationSaveFlags] : [super losslessSaveFlags];
+}
+
+- (NSString *)losslessFormat
+{
+	return [self savesOrientation] ? [self format] : [super losslessFormat];
+}
+
+- (NSString *)losslessExtension
+{
+	return [self savesOrientation] ? orientationextension : [super losslessExtension];
+}
+
+- (BOOL)losslessSaveTo:(NSString *)path flags:(XeeSaveFormatFlags)flags
+{
+	return [self savesOrientation] ? [self saveOrientationTo:path] : [super losslessSaveTo:path flags:flags];
+}
+
 - (SEL)initLoader
 {
 	source = NULL;
@@ -57,6 +94,10 @@ static void XeeImageIOReleaseInfo(void *info)
 		if (type)
 			[options setObject:type forKey:(NSString *)kCGImageSourceTypeIdentifierHint];
 	}
+
+	[[self handle] seekToFileOffset:0];
+	BOOL bigtiff = XeeIsBigTIFF([[self handle] readDataOfLengthAtMost:4]);
+	[[self handle] seekToFileOffset:0];
 
 	CGDataProviderSequentialCallbacks callbacks =
 		{0,
@@ -83,6 +124,9 @@ static void XeeImageIOReleaseInfo(void *info)
 
 	[self setDepthForImage:self properties:cgproperties];
 	[self setFormat:[self formatForType:(NSString *)CGImageSourceGetType(source)]];
+
+	if (!bigtiff)
+		orientationextension = [XeeImageIOImage extensionForSavingOrientationOfSource:source]; // a constant
 
 	NSNumber *orientnum = [cgproperties objectForKey:(NSString *)kCGImagePropertyOrientation];
 	if (orientnum) {
@@ -251,6 +295,8 @@ static void XeeImageIOReleaseInfo(void *info)
 	if (!formatdict)
 		formatdict = [[NSDictionary alloc] initWithObjectsAndKeys:
 											   @"TIFF", @"public.tiff",
+											   @"HEIC", @"public.heic",
+											   @"HEIF", @"public.heif",
 											   @"BMP", @"com.microsoft.bmp",
 											   @"GIF", @"com.compuserve.gif",
 											   @"JPEG", @"public.jpeg",

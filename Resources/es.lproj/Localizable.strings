@@ -28,7 +28,7 @@
 /* File size property value (%@ is shortened filesize, %qu is exact) */
 "%@ (%qu bytes)" = "%1$@ (%2$qu bytes)";
 
-/* Save panel format name for lossless saving (%@ is the format name, currently always JPEG) */
+/* Save panel format name for lossless saving (%@ is the format name, for example JPEG) */
 "%@, Without Recompressing" = "%@, Sin Recompresión";
 
 /* A file size in bytes */

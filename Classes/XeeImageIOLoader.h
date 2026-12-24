@@ -5,6 +5,7 @@
 @interface XeeImageIOImage : XeeMultiImage {
 	CGImageSourceRef source;
 	int current_image;
+	NSString *orientationextension; // of a format whose orientation can be saved, otherwise nil
 }
 
 + (NSArray *)fileTypes;

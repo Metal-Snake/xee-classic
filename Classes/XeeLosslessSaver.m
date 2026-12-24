@@ -46,7 +46,7 @@
 - (NSString *)format
 {
 	return [NSString stringWithFormat:
-						 NSLocalizedString(@"%@, Without Recompressing", @"Save panel format name for lossless saving (%@ is the format name, currently always JPEG)"),
+						 NSLocalizedString(@"%@, Without Recompressing", @"Save panel format name for lossless saving (%@ is the format name, for example JPEG)"),
 						 [image losslessFormat]];
 }
 
