@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- libjpeg-turbo, which reads JPEG files, is updated to 3.2.2.
+
 ## [0.4.1] - 2026-12-24
 
 ### Fixed

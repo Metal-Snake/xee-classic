@@ -18,8 +18,8 @@
 # (XeeJPEGLoaderTests) and commit Vendor/libjpeg-turbo together with this script.
 set -eu
 
-VERSION=3.2.1
-SHA256=c27ad72a68da151177929aa969ae773a2da5ac2af9ce946079314fdac8cece7f
+VERSION=3.2.2
+SHA256=6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a
 DEPLOYMENT_TARGET=12.0
 
 repository=$(cd "$(dirname "$0")/.." && pwd)
