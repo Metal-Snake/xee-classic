@@ -232,6 +232,12 @@
 /* Title of the rename error dialog */
 "Couldn't rename file" = "Imposible renombrar archivo";
 
+/* Title of the undo failure dialog */
+"Couldn't undo" = "Imposible deshacer";
+
+/* Title of the redo failure dialog */
+"Couldn't redo" = "Imposible rehacer";
+
 /* Content of the file saving failure dialog */
 "Couldn't save the file \"%@\"." = "Imposible renombrar \"%@\".";
 
@@ -499,6 +505,9 @@
    Move file toolbar button */
 
 "Move" = "Mover";
+
+/* Name of the action that moves a file to the trash in undo list */
+"Move to Trash" = "Trasladar a la papelera";
 
 /* Move file toolbar button label */
 "Move file" = "Mover archivo";

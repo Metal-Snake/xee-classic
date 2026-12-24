@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A strip with thumbnails of all pictures of the folder, archive or document below the
   picture (View > Show Thumbnails, ⌘T). A click shows the picture. It works for all formats
   Xee reads. In full screen it is shown or hidden separately.
+- Moving files to the Trash, moving, copying and renaming them can be undone and redone
+  (Edit > Undo, ⌘Z), also after going on to other pictures. Undo never overwrites a file.
+
+### Changed
+
+- When a moved or copied file replaces another one, the old file goes to the Trash.
 
 ### Fixed
 

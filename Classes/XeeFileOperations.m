@@ -1,0 +1,170 @@
+// This file is compiled with ARC, unlike most others (see the project's compiler flags).
+
+#import "XeeFileOperations.h"
+#import "XeeSafeFileOperations.h"
+
+typedef NS_ENUM(int, XeeTransferKind) {
+	XeeRenameTransfer,
+	XeeMoveTransfer,
+	XeeCopyTransfer
+};
+
+static NSString *XeeActionName(XeeTransferKind kind)
+{
+	switch (kind) {
+		case XeeRenameTransfer:
+			return NSLocalizedString(@"Rename", @"Rename file toolbar button");
+		case XeeMoveTransfer:
+			return NSLocalizedString(@"Move", @"Move button");
+		default:
+			return NSLocalizedString(@"Copy", @"Copy button and menuitem");
+	}
+}
+
+static NSString *XeeTrashActionName(void)
+{
+	return NSLocalizedString(@"Move to Trash", @"Name of the action that moves a file to the trash in undo list");
+}
+
+@implementation XeeFileOperations
+
+#pragma mark Trash
+
+- (NSURL *)moveToTrash:(NSString *)path error:(NSError **)error
+{
+	NSURL *trashed = nil;
+	if (![[NSFileManager defaultManager] trashItemAtURL:[NSURL fileURLWithPath:path] resultingItemURL:&trashed error:error])
+		return nil;
+	return trashed ?: [NSURL fileURLWithPath:path]; // undo then fails, as nothing is there
+}
+
+- (BOOL)trashFile:(NSString *)path error:(NSError **)error
+{
+	NSURL *trashed = [self moveToTrash:path error:error];
+	if (!trashed)
+		return NO;
+
+	[self registerUndoNamed:XeeTrashActionName()
+					handler:^(XeeFileOperations *operations) {
+						[operations takeFromTrash:trashed to:path];
+					}];
+	return YES;
+}
+
+- (void)takeFromTrash:(NSURL *)trashed to:(NSString *)path
+{
+	NSError *error = nil;
+	if (![[NSFileManager defaultManager] moveItemAtURL:trashed toURL:[NSURL fileURLWithPath:path] error:&error]) {
+		[self reportError:error];
+		return;
+	}
+
+	[self registerUndoNamed:XeeTrashActionName()
+					handler:^(XeeFileOperations *operations) {
+						NSError *redoerror = nil;
+						if (![operations trashFile:path error:&redoerror])
+							[operations reportError:redoerror];
+					}];
+	[_delegate fileOperations:self didRestoreFile:path];
+}
+
+#pragma mark Renaming, moving and copying
+
+- (BOOL)renameFile:(NSString *)path to:(NSString *)newpath error:(NSError **)error
+{
+	return [self transfer:XeeRenameTransfer file:path to:newpath replacing:NO error:error];
+}
+
+- (BOOL)moveFile:(NSString *)path to:(NSString *)destination error:(NSError **)error
+{
+	return [self transfer:XeeMoveTransfer file:path to:destination replacing:YES error:error];
+}
+
+- (BOOL)copyFile:(NSString *)path to:(NSString *)destination error:(NSError **)error
+{
+	return [self transfer:XeeCopyTransfer file:path to:destination replacing:YES error:error];
+}
+
+- (BOOL)transfer:(XeeTransferKind)kind file:(NSString *)path to:(NSString *)destination replacing:(BOOL)replacing error:(NSError **)error
+{
+	NSFileManager *manager = [NSFileManager defaultManager];
+	NSURL *replaced = nil; // the file that was at the destination, now in the Trash
+	BOOL success;
+
+	if (replacing) {
+		// Without following symbolic links. A folder is no file to replace; moving fails then.
+		NSString *type = [[manager attributesOfItemAtPath:destination error:NULL] fileType];
+		if (type && ![type isEqual:NSFileTypeDirectory] && !XeeIsSameFile(path, destination))
+			replaced = [self moveToTrash:destination error:NULL];
+
+		success = kind == XeeCopyTransfer ? XeeCopyFileReplacing(path, destination, error)
+										  : XeeMoveFileReplacing(path, destination, error);
+		// Does nothing when there is a file, as after moving to another volume when only
+		// removing the original failed.
+		if (!success && replaced)
+			[manager moveItemAtURL:replaced toURL:[NSURL fileURLWithPath:destination] error:NULL];
+	} else {
+		success = kind == XeeCopyTransfer ? [manager copyItemAtPath:path toPath:destination error:error]
+										  : [manager moveItemAtPath:path toPath:destination error:error];
+	}
+	if (!success)
+		return NO;
+
+	[self registerUndoNamed:XeeActionName(kind)
+					handler:^(XeeFileOperations *operations) {
+						[operations undoTransfer:kind file:path to:destination replaced:replaced];
+					}];
+	return YES;
+}
+
+- (void)undoTransfer:(XeeTransferKind)kind file:(NSString *)path to:(NSString *)destination replaced:(NSURL *)replaced
+{
+	NSFileManager *manager = [NSFileManager defaultManager];
+	NSError *error = nil;
+
+	// A copy goes to the Trash, as it may have been changed since.
+	BOOL success = kind == XeeCopyTransfer ? [self moveToTrash:destination error:&error] != nil
+										   : [manager moveItemAtPath:destination toPath:path error:&error];
+	if (!success) {
+		[self reportError:error];
+		return;
+	}
+	if (replaced && ![manager moveItemAtURL:replaced toURL:[NSURL fileURLWithPath:destination] error:&error])
+		[self reportError:error]; // the other half is undone, so it can still be redone
+
+	[self registerUndoNamed:XeeActionName(kind)
+					handler:^(XeeFileOperations *operations) {
+						// Only replaces a file again if there was one the first time.
+						NSError *redoerror = nil;
+						if (![operations transfer:kind file:path to:destination replacing:replaced != nil error:&redoerror])
+							[operations reportError:redoerror];
+						else if (kind == XeeRenameTransfer)
+							[operations.delegate fileOperations:operations didRestoreFile:destination];
+					}];
+	if (kind != XeeCopyTransfer)
+		[_delegate fileOperations:self didRestoreFile:path];
+}
+
+#pragma mark Undo
+
+// While undoing, this registers the redo.
+- (void)registerUndoNamed:(NSString *)name handler:(void (^)(XeeFileOperations *operations))handler
+{
+	[_undoManager registerUndoWithTarget:self handler:handler];
+	[_undoManager setActionName:name];
+}
+
+- (void)reportError:(NSError *)error
+{
+	NSString *title = [_undoManager isRedoing] ?
+						  NSLocalizedString(@"Couldn't redo", @"Title of the redo failure dialog") :
+						  NSLocalizedString(@"Couldn't undo", @"Title of the undo failure dialog");
+	NSMutableDictionary *info = [NSMutableDictionary dictionaryWithObject:title forKey:NSLocalizedDescriptionKey];
+	info[NSLocalizedRecoverySuggestionErrorKey] = [error localizedDescription];
+	info[NSUnderlyingErrorKey] = error;
+	[_delegate fileOperations:self didFailWithError:[NSError errorWithDomain:[error domain] ?: NSCocoaErrorDomain
+																		code:[error code]
+																	userInfo:info]];
+}
+
+@end

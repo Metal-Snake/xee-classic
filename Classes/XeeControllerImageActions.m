@@ -101,7 +101,7 @@ NSInteger XeeNumberOfZoomLevels = 21;
 - (void)finishSave:(XeeImage *)saveimage
 {
 	if (currimage == saveimage)
-		[undo removeAllActions];
+		[self forgetImageEdits];
 
 	[source endSavingImage:saveimage];
 	[saveimage release];
@@ -204,8 +204,15 @@ NSInteger XeeNumberOfZoomLevels = 21;
 	[self setResizeBlock:NO];
 }
 
+// Undo and redo go through the same methods as the edits themselves.
+- (void)countImageEdit
+{
+	imageedits += [undo isUndoing] ? -1 : 1;
+}
+
 - (void)setOrientation:(int)orientation
 {
+	[self countImageEdit];
 	[(XeeController *)[undo prepareWithInvocationTarget:self] setOrientation:[currimage orientation]];
 	[currimage setOrientation:orientation];
 }
@@ -286,6 +293,7 @@ NSInteger XeeNumberOfZoomLevels = 21;
 
 - (void)setCroppingRect:(NSRect)rect
 {
+	[self countImageEdit];
 	[[undo prepareWithInvocationTarget:self] setCroppingRect:[currimage croppingRect]];
 	[currimage setCroppingRect:rect];
 }

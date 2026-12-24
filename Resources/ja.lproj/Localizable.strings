@@ -229,6 +229,12 @@
 /* Title of the rename error dialog */
 "Couldn't rename file" = "ファイル名を変更できませんでした";
 
+/* Title of the undo failure dialog */
+"Couldn't undo" = "取り消せませんでした";
+
+/* Title of the redo failure dialog */
+"Couldn't redo" = "やり直せませんでした";
+
 /* Content of the file saving failure dialog */
 "Couldn't save the file \"%@\"." = "ファイル「%@」を保存できませんでした。";
 
@@ -491,6 +497,9 @@
 /* Move button
    Move file toolbar button */
 "Move" = "移動";
+
+/* Name of the action that moves a file to the trash in undo list */
+"Move to Trash" = "ゴミ箱に入れる";
 
 /* Move file toolbar button label */
 "Move file" = "ファイルを移動";

@@ -1,0 +1,35 @@
+#import <Foundation/Foundation.h>
+
+@class XeeFileOperations;
+
+@protocol XeeFileOperationsDelegate <NSObject>
+// Undo or redo brought a file back to this path.
+- (void)fileOperations:(XeeFileOperations *)operations didRestoreFile:(NSString *)path;
+// Undo or redo failed; nothing was overwritten.
+- (void)fileOperations:(XeeFileOperations *)operations didFailWithError:(NSError *)error;
+@end
+
+// Trashes, moves, renames and copies files so that it can be undone and redone. Undo never
+// overwrites a file; it fails when its place has been taken in the meantime.
+//
+// Based on the file operations by Kahlil (https://github.com/kahlil88mph/xee).
+@interface XeeFileOperations : NSObject
+
+// Neither is retained; both may be nil.
+@property (nonatomic, assign) NSUndoManager *undoManager;
+@property (nonatomic, assign) id<XeeFileOperationsDelegate> delegate;
+
+- (BOOL)trashFile:(NSString *)path error:(NSError **)error;
+
+// Fails when there is another file with the new name.
+- (BOOL)renameFile:(NSString *)path to:(NSString *)newpath error:(NSError **)error;
+
+// A file at the destination goes to the Trash and comes back with undo. On volumes without
+// a Trash it is replaced for good.
+- (BOOL)moveFile:(NSString *)path to:(NSString *)destination error:(NSError **)error;
+- (BOOL)copyFile:(NSString *)path to:(NSString *)destination error:(NSError **)error;
+
+// Returns where the file is in the Trash. Replaced by the tests.
+- (NSURL *)moveToTrash:(NSString *)path error:(NSError **)error;
+
+@end

@@ -22,7 +22,7 @@ extern NSString *XeeErrorDomain;
 #define XeeMoveError 5
 #define XeeNotSupportedError 6
 
-@class XeeListEntry, XeeImage;
+@class XeeListEntry, XeeImage, XeeFileOperations;
 @protocol XeeImageSourceDelegate;
 
 @interface XeeImageSource : NSObject {
@@ -39,6 +39,8 @@ extern NSString *XeeErrorDomain;
 		NSInteger next, prev;
 	} * rand_ordering;
 	NSInteger rand_size;
+
+	XeeFileOperations *fileoperations;
 }
 
 - (instancetype)init;
@@ -48,6 +50,8 @@ extern NSString *XeeErrorDomain;
 
 @property (assign) id<XeeImageSourceDelegate> delegate;
 @property (retain) NSImage *icon;
+// Carries out what the user does to the files. The window sets its own, so that it can be undone.
+@property (nonatomic, retain) XeeFileOperations *fileOperations;
 
 - (NSInteger)numberOfImages;
 - (NSInteger)indexOfCurrentImage;
@@ -79,6 +83,8 @@ extern NSString *XeeErrorDomain;
 
 - (void)pickImageAtIndex:(NSInteger)index;
 - (void)skip:(NSInteger)offset;
+// Shows the image of a file that has just come back, if it belongs to this source.
+- (void)showRestoredFile:(NSString *)path;
 - (void)pickFirstImage;
 - (void)pickLastImage;
 - (void)pickNextImageAtRandom;

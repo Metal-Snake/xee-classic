@@ -1,6 +1,7 @@
 #import <Cocoa/Cocoa.h>
 
 #import "XeeFSRef.h"
+#import "XeeFileOperations.h"
 #import "XeeImageSource.h"
 
 typedef NS_ENUM(int, XeeDrawerMode) {
@@ -17,7 +18,7 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 @class XeeMoveTool, XeeCropTool;
 
 @interface XeeController
-	: NSObject <XeeImageSourceDelegate, NSToolbarDelegate, NSWindowDelegate> {
+	: NSObject <XeeImageSourceDelegate, NSToolbarDelegate, NSWindowDelegate, XeeFileOperationsDelegate> {
 	XeeImageSource *source;
 	XeeImage *currimage;
 
@@ -32,7 +33,11 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 
 	NSDictionary *toolbaritems;
 	NSArray *toolbaridentifiers;
+	// Has both what was done to the image, with the controller as target, and what was done to
+	// files, with fileoperations as target. Only the latter outlasts a change of the image.
 	NSUndoManager *undo;
+	XeeFileOperations *fileoperations;
+	NSInteger imageedits; // changes of the shown image that have not been undone or saved
 
 	XeeFullScreenWindow *fullscreenwindow;
 	NSView *savedsuperview;
@@ -101,6 +106,7 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 
 - (void)setImageSource:(XeeImageSource *)newsource;
 - (void)setImage:(XeeImage *)image;
+- (void)forgetImageEdits;
 - (void)setZoom:(CGFloat)newzoom;
 - (void)setFrame:(NSInteger)frame;
 

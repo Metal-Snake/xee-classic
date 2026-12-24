@@ -232,6 +232,12 @@
 /* Title of the rename error dialog */
 "Couldn't rename file" = "无法重命名文件";
 
+/* Title of the undo failure dialog */
+"Couldn't undo" = "无法撤销";
+
+/* Title of the redo failure dialog */
+"Couldn't redo" = "无法重做";
+
 /* Content of the file saving failure dialog */
 "Couldn't save the file \"%@\"." = "无法保存该文件 \"%@\"。";
 
@@ -499,6 +505,9 @@
    Move button */
 
 "Move" = "移动";
+
+/* Name of the action that moves a file to the trash in undo list */
+"Move to Trash" = "移到废纸篓";
 
 /* Move file toolbar button label */
 "Move file" = "移动文件";

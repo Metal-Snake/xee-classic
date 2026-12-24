@@ -1,4 +1,5 @@
 #import "XeeFileSource.h"
+#import "XeeFileOperations.h"
 #import "XeeImage.h"
 #import "XeeStringAdditions.h"
 #import "XeeSafeFileOperations.h"
@@ -125,7 +126,7 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	}
 
 	NSError *theError;
-	if (![[NSFileManager defaultManager] moveItemAtPath:currpath toPath:newpath error:&theError]) {
+	if (![[self fileOperations] renameFile:currpath to:newpath error:&theError]) {
 		if (error) {
 			*error = [NSError errorWithDomain:XeeErrorDomain
 										 code:XeeRenameError
@@ -158,7 +159,7 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	if ([ref isRemote]) {
 		res = [[NSFileManager defaultManager] removeItemAtURL:urlPath error:&inErr];
 	} else {
-		res = [[NSFileManager defaultManager] trashItemAtURL:urlPath resultingItemURL:NULL error:&inErr];
+		res = [[self fileOperations] trashFile:path error:&inErr];
 	}
 
 	if (!res) {
@@ -189,7 +190,7 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	NSString *currpath = [(XeeFileEntry *)currentry path];
 	NSError *inErr = nil;
 
-	if (!XeeCopyFileReplacing(currpath, destination, &inErr)) {
+	if (![[self fileOperations] copyFile:currpath to:destination error:&inErr]) {
 		if (error) {
 			*error = [NSError errorWithDomain:XeeErrorDomain
 										 code:XeeCopyError
@@ -217,7 +218,7 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	NSString *currpath = [(XeeFileEntry *)currentry path];
 	NSError *inErr = nil;
 
-	if (!XeeMoveFileReplacing(currpath, destination, &inErr)) {
+	if (![[self fileOperations] moveFile:currpath to:destination error:&inErr]) {
 		if (error) {
 			*error = [NSError errorWithDomain:XeeErrorDomain
 										 code:XeeMoveError

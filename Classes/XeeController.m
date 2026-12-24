@@ -53,6 +53,9 @@ static NSMutableArray *controllers = nil;
 		toolbaritems = nil;
 		toolbaridentifiers = nil;
 		undo = [[NSUndoManager alloc] init];
+		fileoperations = [[XeeFileOperations alloc] init];
+		[fileoperations setUndoManager:undo];
+		[fileoperations setDelegate:self];
 
 		fullscreenwindow = nil;
 
@@ -81,7 +84,10 @@ static NSMutableArray *controllers = nil;
 
 	[toolbaritems release];
 	[toolbaridentifiers release];
+	[fileoperations setUndoManager:nil];
+	[fileoperations setDelegate:nil];
 	[undo release];
+	[fileoperations release];
 
 	[window release];
 	[fullscreenwindow release];
@@ -234,6 +240,7 @@ static NSMutableArray *controllers = nil;
 
 	[self removeThumbnailStrip:&thumbnailstrip];
 	[self removeThumbnailStrip:&fullscreenthumbnailstrip];
+	[undo removeAllActions];
 	statusbar = nil; // inhibit useless updates
 	[self setImage:nil];
 	[self release];
@@ -639,6 +646,7 @@ static NSMutableArray *controllers = nil;
 
 	source = [newsource retain];
 	[source setDelegate:self];
+	[source setFileOperations:fileoperations];
 	[thumbnailstrip setImageSource:source];
 	[fullscreenthumbnailstrip setImageSource:source];
 	[source start];
@@ -671,7 +679,30 @@ static NSMutableArray *controllers = nil;
 
 	[self updateStatusBar];
 
-	[undo removeAllActions];
+	[self forgetImageEdits];
+}
+
+- (void)forgetImageEdits
+{
+	[undo removeAllActionsWithTarget:self];
+	imageedits = 0;
+}
+
+- (void)fileOperations:(XeeFileOperations *)operations didRestoreFile:(NSString *)path
+{
+	// Showing another image clears its edits from the list, which must not happen during undo.
+	[self performSelector:@selector(showRestoredFile:) withObject:path afterDelay:0];
+}
+
+- (void)showRestoredFile:(NSString *)path
+{
+	if (statusbar) // otherwise the window has been closed
+		[source showRestoredFile:path];
+}
+
+- (void)fileOperations:(XeeFileOperations *)operations didFailWithError:(NSError *)error
+{
+	[self displayPossibleError:error];
 }
 
 - (void)setZoom:(CGFloat)newzoom
@@ -1170,7 +1201,7 @@ static NSMutableArray *controllers = nil;
 		return fullscreenwindow ? NO : YES;
 
 	else if (action == @selector(save:))
-		return [undo canUndo] && currimage && ![currimage needsLoading] &&
+		return imageedits > 0 && currimage && ![currimage needsLoading] &&
 			   ([currimage losslessSaveFlags] & (XeeCanOverwriteLosslesslyFlag | XeeNotActuallyLosslessFlag)) ==
 				   XeeCanOverwriteLosslesslyFlag &&
 			   [source canSaveCurrentImage];

@@ -229,6 +229,12 @@
 /* Title of the rename error dialog */
 "Couldn't rename file" = "Невозможно переименовать файл";
 
+/* Title of the undo failure dialog */
+"Couldn't undo" = "Невозможно отменить";
+
+/* Title of the redo failure dialog */
+"Couldn't redo" = "Невозможно повторить";
+
 /* Content of the file saving failure dialog */
 "Couldn't save the file \"%@\"." = "Невозможно сохранить файл \"%@\".";
 
@@ -491,6 +497,9 @@
 /* Move button
    Move file toolbar button */
 "Move" = "Переместить";
+
+/* Name of the action that moves a file to the trash in undo list */
+"Move to Trash" = "Переместить в Корзину";
 
 /* Move file toolbar button label */
 "Move file" = "Переместить файл";

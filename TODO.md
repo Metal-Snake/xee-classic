@@ -58,9 +58,6 @@
 Ideas from the fork [kahlil88mph/xee](https://github.com/kahlil88mph/xee), in the order
 to do them. Its code can serve as a start (commits in brackets).
 
-- Undo for moving to the Trash, moving, copying and renaming files; today only turning and
-  cropping can be undone (`f7b3b35`).
-
 - Sort by kind, and every order also in reverse (`2fd8e1b`). The same commit reads large
   folders faster by keeping the names it listed: 5,000 pictures in 0.08 instead of 0.35 s,
   by its own statement; measure it here first.
@@ -68,7 +65,8 @@ to do them. Its code can serve as a start (commits in brackets).
 - Destination folders that stay valid when the folder is renamed or moved: store bookmarks
   next to the paths, and show missing folders greyed (`2954b3a`).
 
-- Rename all files of a folder from a pattern (`22ee349`). Only after undo works for files.
+- Rename all files of a folder from a pattern (`22ee349`), as one step for undo
+  (`XeeFileOperations`).
 
 - Save turned and flipped PNG, TIFF and HEIC files without loss by setting the orientation
   in the file, as already done for JPEG (`6fe20ab`).

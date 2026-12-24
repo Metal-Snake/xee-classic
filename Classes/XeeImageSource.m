@@ -1,4 +1,5 @@
 #import "XeeImageSource.h"
+#import "XeeFileOperations.h"
 #import "XeePrefKeys.h"
 
 #import <pthread.h>
@@ -33,6 +34,7 @@ NSString *XeeErrorDomain = @"XeeErrorDomain";
 	free(rand_ordering);
 	[icon release];
 	[pendingimage release];
+	[fileoperations release];
 	[super dealloc];
 }
 
@@ -52,6 +54,24 @@ NSString *XeeErrorDomain = @"XeeErrorDomain";
 - (NSInteger)indexOfCurrentImage
 {
 	return 0;
+}
+
+- (XeeFileOperations *)fileOperations
+{
+	if (!fileoperations)
+		fileoperations = [[XeeFileOperations alloc] init]; // without undo
+	return fileoperations;
+}
+
+- (void)setFileOperations:(XeeFileOperations *)operations
+{
+	[operations retain];
+	[fileoperations release];
+	fileoperations = operations;
+}
+
+- (void)showRestoredFile:(NSString *)path
+{
 }
 
 - (XeeListEntry *)entryAtIndex:(NSInteger)index

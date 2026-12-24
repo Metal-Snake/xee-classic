@@ -322,6 +322,27 @@
 	scheduledimagerename = scheduledimagerefresh = scheduleddirrefresh = NO;
 }
 
+- (void)showRestoredFile:(NSString *)path
+{
+	XeeFSRef *ref = [XeeFSRef refForPath:path];
+	if (exiting || !ref || ![[ref parent] isEqual:dirref])
+		return;
+	if ([currentry matchesObject:ref]) // renamed back; keep the image with what was done to it
+		return;
+
+	// The folder has changed, but the notification about it may not have arrived yet.
+	[self startListUpdates];
+	[self readDirectory];
+	[self endListUpdates];
+
+	for (NSInteger index = 0; index < [entries count]; index++) {
+		if ([[entries objectAtIndex:index] matchesObject:ref]) {
+			[self pickImageAtIndex:index];
+			return;
+		}
+	}
+}
+
 - (void)removeCurrentEntryAndUpdate
 {
 	[self startListUpdates];
