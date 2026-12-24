@@ -3,11 +3,16 @@
 XADMaster could not read before December 2026.
 
     python3 XeeTests/archive/make-good.py
+
+Needs the program zstd, for example from Homebrew.
 """
 import io
+import lzma
 import os
 import struct
+import subprocess
 import tarfile
+import zipfile
 import zlib
 
 FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "good")
@@ -42,6 +47,68 @@ def zip_file(name, method, packed, data, attributes=0):
     entry = b"PK\3\4" + fields + name + packed
     directory = b"PK\1\2" + struct.pack("<H", 20) + fields + struct.pack("<HHHII", 0, 0, 0, attributes, 0) + name
     return entry + directory + struct.pack("<4sHHHHIIH", b"PK\5\6", 0, 0, 1, 1, len(directory), len(entry), 0)
+
+
+def zip_pictures(name, method, pack):
+    """The files of images.zip, packed by another method."""
+    files, directory, count = b"", b"", 0
+    with zipfile.ZipFile(os.path.join(FOLDER, "images.zip")) as images:
+        for path in images.namelist():
+            data = images.read(path)
+            stored = path.endswith("/")
+            packed = data if stored else pack(data)
+            encoded = path.encode()
+            fields = struct.pack("<HHHHHIIIHH", 63, 0, 0 if stored else method, 0, 0x21, zlib.crc32(data),
+                                 len(packed), len(data), len(encoded), 0)
+            directory += (b"PK\1\2" + struct.pack("<H", 63) + fields
+                          + struct.pack("<HHHII", 0, 0, 0, 0, len(files)) + encoded)
+            files += b"PK\3\4" + fields + encoded + packed
+            count += 1
+    write(name, files + directory
+          + struct.pack("<4sHHHHIIH", b"PK\5\6", 0, 0, count, count, len(directory), len(files), 0))
+
+
+def zstandard(data):
+    return subprocess.run(["zstd", "-q", "-19", "-c"], input=data, stdout=subprocess.PIPE, check=True).stdout
+
+
+def zip_zstandard_and_xz():
+    zip_pictures("zstd.zip", 93, zstandard)
+    zip_pictures("xz.zip", 95, lzma.compress)
+
+
+# --- Zstandard outside of ZIP ---
+
+def seven_zip_zstandard():
+    """One file, packed as by 7-Zip ZS. All numbers in the header stay below 128: one byte each."""
+    data = b"Zstandard in 7z. " * 6
+    packed = zstandard(data)
+    crc = struct.pack("<I", zlib.crc32(data))
+    name = "a.txt\0".encode("utf-16-le")
+    header = bytes([
+        1, 4,                                     # header, main streams
+        6, 0, 1, 9, len(packed), 0,               # one packed stream and its size
+        7, 11, 1, 0,                              # one folder, described here
+        1, 0x24, 0x04, 0xf7, 0x11, 0x01,          # one coder: an ID of 4 bytes, with properties
+        5, 1, 6, 19, 0, 0,                        # version 1.6, level 19
+        12, len(data), 10, 1]) + crc + bytes([0,  # unpacked size, checksum
+        8, 0, 0,                                  # one file in the folder
+        5, 1, 17, 1 + len(name), 0]) + name + bytes([0, 0])
+    assert len(packed) < 128
+    start = struct.pack("<QQI", len(packed), len(header), zlib.crc32(header))
+    write("zstd.7z", b"7z\xbc\xaf\x27\x1c\0\4" + struct.pack("<I", zlib.crc32(start)) + start + packed + header)
+
+
+def tar_zstandard():
+    # Two frames after each other, as made by joining files.
+    file = io.BytesIO()
+    with tarfile.open(fileobj=file, mode="w", format=tarfile.USTAR_FORMAT) as archive:
+        content = b"Zstandard"
+        info = tarfile.TarInfo("a.txt")
+        info.size = len(content)
+        archive.addfile(info, io.BytesIO(content))
+    data = file.getvalue()
+    write("frames.tar.zst", zstandard(data[:700]) + zstandard(data[700:]))
 
 
 def shrink(data):
@@ -252,5 +319,6 @@ def tar_with_rar():
 
 
 if __name__ == "__main__":
-    for make in (zip_shrink, zip_dos_attributes, arc_trim, tar_with_rar, cpio_with_rar, iso_with_rar):
+    for make in (zip_shrink, zip_dos_attributes, zip_zstandard_and_xz, seven_zip_zstandard, tar_zstandard,
+                 arc_trim, tar_with_rar, cpio_with_rar, iso_with_rar):
         make()

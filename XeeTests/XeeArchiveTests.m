@@ -129,7 +129,8 @@
 		@"page2.jpg" : [testDirectory stringByAppendingPathComponent:@"jpeg/files/aligned.jpg"],
 		@"page3.gif" : [testDirectory stringByAppendingPathComponent:@"gif/suite/static_transparent.gif"],
 	};
-	for (NSString *name in @[ @"images.zip", @"images.cbz", @"images.7z", @"split.7z.001", @"images.iso" ]) {
+	for (NSString *name in @[ @"images.zip", @"images.cbz", @"images.7z", @"split.7z.001", @"images.iso",
+							 @"xee_zstd.zip", @"xee_xz.zip" ]) {
 		NSString *path = [[[self class] archiveDirectory:@"good"] stringByAppendingPathComponent:name];
 		XeeArchiveSource *source = [[[XeeArchiveSource alloc] initWithArchive:path] autorelease];
 		XCTAssertNotNil(source, @"%@", name);
@@ -162,6 +163,8 @@
 		@"xee_rar5_inside.tar" : @[ @"a.rar", @"b.txt" ],
 		@"xee_rar5_inside.cpio" : @[ @"a.rar", @"b.txt" ],
 		@"xee_rar4_inside.iso" : @[ @"A.RAR", @"B.TXT" ],
+		@"xee_zstd.7z" : @[ @"a.txt" ],
+		@"xee_frames.tar.zst" : @[ @"xee_frames.tar" ],
 	};
 	// The Open dialog offers them.
 	for (NSString *extension in @[ @"zip", @"arc", @"tar", @"iso" ])

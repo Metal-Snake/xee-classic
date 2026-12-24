@@ -58,13 +58,6 @@
 Archive formats XADMaster cannot read yet, in the order to do them. The work belongs in our
 fork Metal-Snake/XADMaster, branch `xee`; each needs a test in `XeeArchiveTests`.
 
-- Zstandard with the official zstd library (BSD licence, decoder only): ZIP method 93,
-  `.tar.zst`, and the unofficial Zstandard method of 7z. Today such a ZIP opens, but its
-  pictures cannot be read.
-
-- XZ in ZIP (method 95). XADMaster already has the decoder (`XADXZHandle`); `XADZipParser`
-  only has to use it.
-
 - ACE 2.0 (the "blocked" compression with its EXE, DELTA, PIC and SOUND modes) and ACE with a
   password; `libxad/clients/Ace.c` only knows ACE 1. [acefile](https://github.com/droe/acefile)
   (Python, BSD licence) can serve as the model for a decoder in C. Needs test archives first.
@@ -74,6 +67,12 @@ fork Metal-Snake/XADMaster, branch `xee`; each needs a test in `XeeArchiveTests`
   filter of 7z, WIM, `.tar.lz4` and `.tar.lz`.
 
 Other work on archives:
+
+- Open an archive inside of a compressed file: `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`,
+  `.tgz` and so on. XADMaster unpacks all of them and marks the entry with `XADIsArchiveKey`, but
+  `XeeArchiveSource` ignores that, so Xee finds no pictures. Use
+  `archiveParserForEntryWithDictionary:archiveParser:wantChecksum:`; unpack the TAR to a file
+  first, as going back in a packed stream means unpacking it from the start. Add the file types.
 
 - Run XADMaster in a helper process (XPC service), so that a damaged archive can crash or hang
   only the helper and not Xee, and the helper can be sandboxed. Find out first: how to pass the

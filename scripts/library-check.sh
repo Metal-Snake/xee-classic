@@ -44,6 +44,13 @@ ours=$(awk '/#define GIFLIB_(MAJOR|MINOR|RELEASE)/ { version = version (version 
 latest=$(latest_tag https://git.code.sf.net/p/giflib/code 's/^\([0-9]*\.[0-9]*\.[0-9]*\)$/\1/p')
 report giflib "$ours" "$latest" https://sourceforge.net/p/giflib/code/ci/master/tree/NEWS
 
+# Zstandard: its decoder is in our fork of XADMaster; the version is read from the pinned commit.
+pinned=$(sed -n 's/^XADMASTER_COMMIT=\([0-9a-f]*\).*/\1/p' scripts/build-xadmaster.sh)
+ours=$(gh api "repos/Metal-Snake/XADMaster/contents/zstd/zstd.h?ref=$pinned" -H 'Accept: application/vnd.github.raw' |
+	awk '/#define ZSTD_VERSION_(MAJOR|MINOR|RELEASE)/ { version = version (version ? "." : "") $3 } END { print version }')
+latest=$(latest_tag https://github.com/facebook/zstd.git 's/^v\([0-9]*\.[0-9]*\.[0-9]*\)$/\1/p')
+report zstd "$ours" "$latest" https://github.com/facebook/zstd/releases
+
 # XADMaster, what our fork of it is based on, and UniversalDetector: pinned commits.
 for library in XADMASTER XADMASTER_BASE UNIVERSALDETECTOR; do
 	repository=$(sed -n "s|^${library}_REPOSITORY=https://github.com/\(.*\)\.git|\1|p" scripts/build-xadmaster.sh)

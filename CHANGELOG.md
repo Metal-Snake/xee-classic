@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   "Automatically orient image". Not for cropped pictures and files with several pages.
 - The menu "Open in Editor" is now called "Open With" and also lists programs that can only
   show the picture, under a heading of their own below the editors.
+- Pictures in ZIP archives packed with Zstandard or XZ open, as do those in 7z archives packed
+  with Zstandard.
 
 ### Changed
 
