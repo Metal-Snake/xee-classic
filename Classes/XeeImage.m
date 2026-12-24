@@ -525,6 +525,9 @@
 
 - (void)setCorrectOrientation:(XeeTransformation)transformation
 {
+	// The value comes from the file and may be anything.
+	if (transformation > XeeRotateCCWTransformation)
+		transformation = XeeUnknownTransformation;
 	correctorientation = transformation;
 
 	if (correctorientation) {
@@ -555,7 +558,7 @@
 
 - (void)resetTransformations
 {
-	if ([[NSUserDefaults standardUserDefaults] boolForKey:XeeUseOrientationKey]) {
+	if (correctorientation && [[NSUserDefaults standardUserDefaults] boolForKey:XeeUseOrientationKey]) {
 		orientation = correctorientation;
 	} else {
 		orientation = XeeNoTransformation;

@@ -304,6 +304,16 @@
 	XCTAssertLessThanOrEqual((int)[[self load:[self write:files[0] name:@"off.png"]] orientation], 1);
 }
 
+- (void)testMissingAndWrongOrientations
+{
+	XeeImage *image = [self load:[self write:[self pngWithChunksBefore:@[] after:@[]] name:@"a.png"]];
+	[image resetTransformations];
+	XCTAssertEqual([image orientation], XeeNoTransformation);
+	[image setCorrectOrientation:9];
+	XCTAssertEqual([image correctOrientation], XeeUnknownTransformation);
+	XCTAssertEqual([image orientation], XeeNoTransformation);
+}
+
 - (void)testTIFFChangesOnlyTheOrientation
 {
 	NSData *file = [self smallTIFFBigEndian:YES];
