@@ -158,6 +158,8 @@
 		8D15AC2F0486D014006FF6A4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C165FFE840EACC02AAC07 /* InfoPlist.strings */; };
 		8D15AC320486D014006FF6A4 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 2A37F4B0FDCFA73011CA2CEA /* main.m */; settings = {ATTRIBUTES = (); }; };
 		8D15AC340486D014006FF6A4 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7A7FEA54F5311CA2CBB /* Cocoa.framework */; };
+		0A989E4A0C03583794D85023 /* XeeSafeFileOperations.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A73008C94B217643102CBCD /* XeeSafeFileOperations.m */; };
+		607E35E0D45D09D0A089D46D /* XeeFileOperationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 43A9455C702801BF79EF4F24 /* XeeFileOperationTests.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -524,6 +526,9 @@
 		7FC411DD17DC0A8600626F23 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		8D15AC360486D014006FF6A4 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = ../Info.plist; sourceTree = "<group>"; };
 		8D15AC370486D014006FF6A4 /* Xee Classic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Xee Classic.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A73008C94B217643102CBCD /* XeeSafeFileOperations.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeSafeFileOperations.m; sourceTree = "<group>"; };
+		49B98398561A9BA340EF44F8 /* XeeSafeFileOperations.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeSafeFileOperations.h; sourceTree = "<group>"; };
+		43A9455C702801BF79EF4F24 /* XeeFileOperationTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeFileOperationTests.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -847,6 +852,8 @@
 				1BCA06970E9C3CDD0016D207 /* XeeListSource.m */,
 				1BFB0E470B139D260088CDB4 /* XeeFileSource.h */,
 				1BFB0E480B139D260088CDB4 /* XeeFileSource.m */,
+				49B98398561A9BA340EF44F8 /* XeeSafeFileOperations.h */,
+				1A73008C94B217643102CBCD /* XeeSafeFileOperations.m */,
 				1BFB0E4A0B139D370088CDB4 /* XeeDirectorySource.h */,
 				1BFB0E4B0B139D370088CDB4 /* XeeDirectorySource.m */,
 				1BFB0E4D0B139D420088CDB4 /* XeeArchiveSource.h */,
@@ -956,6 +963,7 @@
 			isa = PBXGroup;
 			children = (
 				EF56F7C028C2C801E6E0F70F /* XeeArchiveTests.m */,
+				43A9455C702801BF79EF4F24 /* XeeFileOperationTests.m */,
 				A1F1E5B7C0D24E6F8A9B0C12 /* XeeFileTypeTests.m */,
 				D4E6F8A0B2C34D5E9F102B32 /* XeeKeyboardShortcutsTests.m */,
 				C3D5E7F9A1B24C6D8E0F1A22 /* XeeLocalizationTests.m */,
@@ -1209,6 +1217,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				09000CF6A5912B76654F0212 /* XeeArchiveTests.m in Sources */,
+				607E35E0D45D09D0A089D46D /* XeeFileOperationTests.m in Sources */,
 				A1F1E5B7C0D24E6F8A9B0C11 /* XeeFileTypeTests.m in Sources */,
 				D4E6F8A0B2C34D5E9F102B31 /* XeeKeyboardShortcutsTests.m in Sources */,
 				C3D5E7F9A1B24C6D8E0F1A21 /* XeeLocalizationTests.m in Sources */,
@@ -1302,6 +1311,7 @@
 				1BFB0D000B1200AB0088CDB4 /* XeeJPEGLosslessSaving.m in Sources */,
 				1BFB0E0B0B126FD10088CDB4 /* XeeImageSource.m in Sources */,
 				1BFB0E490B139D260088CDB4 /* XeeFileSource.m in Sources */,
+				0A989E4A0C03583794D85023 /* XeeSafeFileOperations.m in Sources */,
 				1BFB0E4C0B139D370088CDB4 /* XeeDirectorySource.m in Sources */,
 				1BFB0E4F0B139D420088CDB4 /* XeeArchiveSource.m in Sources */,
 				1BFB0E520B139D4C0088CDB4 /* XeeClipboardSource.m in Sources */,

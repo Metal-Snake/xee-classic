@@ -1,6 +1,7 @@
 #import "XeeFileSource.h"
 #import "XeeImage.h"
 #import "XeeStringAdditions.h"
+#import "XeeSafeFileOperations.h"
 
 static NSString *findCoreAudioSoundNamed(NSString *name)
 {
@@ -56,7 +57,8 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 
 - (BOOL)isCurrentImageAtPath:(NSString *)path
 {
-	return [path isEqual:[(XeeFileEntry *)currentry path]];
+	NSString *currpath = [(XeeFileEntry *)currentry path];
+	return [path isEqual:currpath] || XeeIsSameFile(path, currpath);
 }
 
 - (void)setSortOrder:(XeeSortOrder)order
@@ -105,7 +107,8 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	if ([currpath isEqual:newpath])
 		return YES;
 
-	if ([[NSFileManager defaultManager] fileExistsAtPath:newpath]) {
+	// The same file under the new name: only upper and lower case change.
+	if ([[NSFileManager defaultManager] fileExistsAtPath:newpath] && !XeeIsSameFile(currpath, newpath)) {
 		if (error) {
 			*error = [NSError errorWithDomain:XeeErrorDomain
 										 code:XeeFileExistsError
@@ -186,10 +189,7 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	NSString *currpath = [(XeeFileEntry *)currentry path];
 	NSError *inErr = nil;
 
-	if ([[NSFileManager defaultManager] fileExistsAtPath:destination])
-		[[NSFileManager defaultManager] removeItemAtPath:destination error:NULL];
-
-	if (![[NSFileManager defaultManager] copyItemAtPath:currpath toPath:destination error:&inErr]) {
+	if (!XeeCopyFileReplacing(currpath, destination, &inErr)) {
 		if (error) {
 			*error = [NSError errorWithDomain:XeeErrorDomain
 										 code:XeeCopyError
@@ -217,10 +217,7 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	NSString *currpath = [(XeeFileEntry *)currentry path];
 	NSError *inErr = nil;
 
-	if ([[NSFileManager defaultManager] fileExistsAtPath:destination])
-		[[NSFileManager defaultManager] removeItemAtPath:destination error:NULL];
-
-	if (![[NSFileManager defaultManager] moveItemAtPath:currpath toPath:destination error:&inErr]) {
+	if (!XeeMoveFileReplacing(currpath, destination, &inErr)) {
 		if (error) {
 			*error = [NSError errorWithDomain:XeeErrorDomain
 										 code:XeeMoveError

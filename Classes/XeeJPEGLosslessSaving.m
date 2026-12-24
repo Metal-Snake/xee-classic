@@ -3,6 +3,7 @@
 #import "XeeJPEGUtilities.h"
 #import "XeeImageThumbnailing.h"
 #import "XeeTileImage.h"
+#import "XeeSafeFileOperations.h"
 
 #import "libjpeg/transupp.h"
 
@@ -64,8 +65,6 @@
 	overwriting = YES;
 
 	BOOL res = NO;
-	//	NSString *tmppath=[[path stringByDeletingLastPathComponent] stringByAppendingPathComponent:
-	//	[NSString stringWithFormat:@".xee__%@.tmp",[path lastPathComponent]]];
 
 	static JXFORM_CODE transform_table[9] =
 		{
@@ -142,7 +141,10 @@
 	struct XeeJPEGSource srcsrc;
 	jvirt_barray_ptr *src_coef_arrays;
 	jvirt_barray_ptr *dest_coef_arrays;
+	// The new file is built in memory, so that the old one stays whole if anything fails.
 	FILE *fh = NULL;
+	char *filebytes = NULL;
+	size_t filesize = 0;
 
 	src.err = XeeJPEGErrorManager(&srcerr);
 	dest.err = XeeJPEGErrorManager(&desterr);
@@ -174,11 +176,9 @@
 		// also find out which set of coefficient arrays will hold the output.
 		dest_coef_arrays = jtransform_adjust_parameters(&src, &dest, src_coef_arrays, &xform);
 
-		// /*Close input file and*/ open output file.
-		//		fh=fopen([tmppath fileSystemRepresentation],"wb");
-		fh = fopen([path fileSystemRepresentation], "wb");
+		fh = open_memstream(&filebytes, &filesize);
 		if (!fh)
-			@throw @"Couldn't open destination file";
+			@throw @"Couldn't allocate the output buffer";
 		jpeg_stdio_dest(&dest, fh);
 
 		// Start compressor (note no image data is actually written here)
@@ -215,7 +215,8 @@
 				}
 
 				int offs = [exif integerForTag:XeeThumbnailOffsetTag set:XeeStandardTagSet];
-				if (offs) {
+				// The bytes before the thumbnail are copied, so it has to start inside the marker.
+				if (offs > 0 && offs <= (int)marker->data_length - 6) {
 					NSInteger size = 160;
 					if ([subimages count] > 1) {
 						XeeImage *thumbimage = [subimages objectAtIndex:1];
@@ -258,18 +259,17 @@
 
 	jpeg_destroy_compress(&dest);
 	jpeg_destroy_decompress(&src);
-	if (fh)
-		fclose(fh);
+	if (fh && fclose(fh) != 0)
+		res = NO;
 
-	/*	if(res)
-	{
-		[[NSFileManager defaultManager] removeFileAtPath:path handler:nil];
-		[[NSFileManager defaultManager] movePath:tmppath toPath:path handler:nil];
+	if (res) {
+		NSError *error = nil;
+		NSData *filedata = [NSData dataWithBytesNoCopy:filebytes length:filesize freeWhenDone:NO];
+		res = XeeWriteDataSafely(filedata, path, &error);
+		if (!res)
+			NSLog(@"JPEG lossless saver error: %@", error);
 	}
-	else
-	{
-		[[NSFileManager defaultManager] removeFileAtPath:tmppath handler:nil];
-	}*/
+	free(filebytes);
 
 	overwriting = NO;
 
