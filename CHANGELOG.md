@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The list of destination folders keeps its order; it was reversed at every start.
 - Return copies or moves the picture to the chosen destination folder; it did nothing.
 - The shortcuts in the list of destination folders can be read in dark mode.
+- Pictures unpacked from an open archive are deleted from the temporary folder when Xee quits.
 - ZIP and TAR archives made on a Mac no longer show additional, unreadable pictures.
 - After full screen the window fits the picture chosen there, instead of returning to its
   old size.

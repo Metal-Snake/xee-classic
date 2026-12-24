@@ -208,8 +208,27 @@
 		tmpdir = [object_getIvar(source, class_getInstanceVariable([XeeArchiveSource class], "tmpdir")) copy];
 		XCTAssertEqualObjects([[NSFileManager defaultManager] contentsOfDirectoryAtPath:tmpdir error:NULL], @[]);
 	}
+	// The thread that loads pictures may hold the source a moment longer.
+	NSDate *latest = [NSDate dateWithTimeIntervalSinceNow:10];
+	while ([[NSFileManager defaultManager] fileExistsAtPath:tmpdir] && [latest timeIntervalSinceNow] > 0)
+		[NSThread sleepForTimeInterval:0.01];
 	XCTAssertFalse([[NSFileManager defaultManager] fileExistsAtPath:tmpdir]);
 	[tmpdir release];
+}
+
+// The unpacked pictures are deleted when Xee quits, although the archive is still open.
+- (void)testQuittingRemovesUnpackedPictures
+{
+	NSString *path = [[[self class] archiveDirectory:@"good"] stringByAppendingPathComponent:@"images.zip"];
+	XeeArchiveSource *source = [[[XeeArchiveSource alloc] initWithArchive:path] autorelease];
+	[source start];
+	NSArray *entries = object_getIvar(source, class_getInstanceVariable([XeeListSource class], "entries"));
+	NSString *picture = [[(XeeArchiveEntry *)entries[0] ref] path];
+	XCTAssertTrue([[NSFileManager defaultManager] fileExistsAtPath:picture]);
+
+	// Only for this source: the notification itself would reach all of Xee.
+	[source performSelector:@selector(removeTemporaryFolder:) withObject:nil];
+	XCTAssertFalse([[NSFileManager defaultManager] fileExistsAtPath:[picture stringByDeletingLastPathComponent]]);
 }
 
 // Malformed archives, and good ones cut short, may fail but must not crash or hang.

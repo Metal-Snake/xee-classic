@@ -77,6 +77,11 @@ static const int XeeMostInnerArchives = 4;
 			return nil;
 		}
 		tmpdir = [[[NSFileManager defaultManager] stringWithFileSystemRepresentation:template length:strlen(template)] retain];
+		// Open windows are not released when Xee quits, so dealloc is not enough.
+		[[NSNotificationCenter defaultCenter] addObserver:self
+												 selector:@selector(removeTemporaryFolder:)
+													 name:NSApplicationWillTerminateNotification
+												   object:nil];
 
 		[self setIcon:[[NSWorkspace sharedWorkspace] iconForFile:archivename]];
 		[icon setSize:NSMakeSize(16, 16)];
@@ -97,8 +102,8 @@ static const int XeeMostInnerArchives = 4;
 
 - (void)dealloc
 {
-	if (tmpdir)
-		[[NSFileManager defaultManager] removeItemAtPath:tmpdir error:NULL];
+	[[NSNotificationCenter defaultCenter] removeObserver:self];
+	[self removeTemporaryFolder:nil];
 
 	[parser release];
 	[innerarchive release];
@@ -106,6 +111,14 @@ static const int XeeMostInnerArchives = 4;
 	[filename release];
 
 	[super dealloc];
+}
+
+// A picture that is being unpacked meanwhile does no harm: without the folder no new file can be
+// created, and one that is open disappears when it is closed.
+- (void)removeTemporaryFolder:(NSNotification *)notification
+{
+	if (tmpdir)
+		[[NSFileManager defaultManager] removeItemAtPath:tmpdir error:NULL];
 }
 
 - (void)start

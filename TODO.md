@@ -68,10 +68,6 @@ fork Metal-Snake/XADMaster, branch `xee`; each needs a test in `XeeArchiveTests`
 
 Other work on archives:
 
-- Remove the unpacked pictures of open archives when Xee quits. `XeeArchiveSource` only deletes
-  its temporary folder when the window is closed, so quitting leaves `Xee-archive-*` behind until
-  macOS cleans up.
-
 - Run XADMaster in a helper process (XPC service), so that a damaged archive can crash or hang
   only the helper and not Xee, and the helper can be sandboxed. Find out first: how to pass the
   pictures without slowing down browsing (shared memory or a file handle), how to ask for
