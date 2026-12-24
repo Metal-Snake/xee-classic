@@ -79,6 +79,16 @@
 	first = nil;
 }
 
+- (void)stop
+{
+	[super stop];
+
+	// A pending update or the loader can keep the source alive for a while.
+	[[XeeKQueue defaultKQueue] removeObserver:self ref:dirref];
+	[[XeeKQueue defaultKQueue] removeObserver:self ref:imgref];
+	[NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(performScheduledTasks) object:nil];
+}
+
 - (NSString *)windowTitle
 {
 	return [currentry descriptiveName];
@@ -285,6 +295,9 @@
 
 - (void)performScheduledTasks
 {
+	if (exiting)
+		return; // for example when an image has been saved after its window was closed
+
 	if (scheduledimagerename) {
 		[[currentry image] triggerPropertyChangeAction];
 		if (sortorder == XeeNameSortOrder)

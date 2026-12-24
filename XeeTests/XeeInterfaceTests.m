@@ -12,7 +12,9 @@
 #import <sys/event.h>
 #import "XeeArchiveSource.h"
 #import "XeeBitmapImage.h"
+#import "XeeController.h"
 #import "XeeCropTool.h"
+#import "XeeDelegate.h"
 #import "XeeFSRef.h"
 #import "XeeImageSaver.h"
 #import "XeeKQueue.h"
@@ -177,6 +179,58 @@
 	dispatch_release(group);
 	[self runMainLoop];
 	[[NSFileManager defaultManager] removeItemAtPath:path error:NULL];
+}
+
+// A folder source lives on for a moment after its window has closed, for example while an
+// update of the list is pending. It must not call the window's controller any more.
+- (void)testFolderChangesAfterClosingTheWindow
+{
+	NSFileManager *files = [NSFileManager defaultManager];
+	NSString *picture = [[@__FILE__ stringByDeletingLastPathComponent] stringByAppendingPathComponent:@"pngsuite/basn2c08.png"];
+	XeeDelegate *application = (XeeDelegate *)[NSApp delegate];
+	NSMutableDictionary *controllers = object_getIvar(application, class_getInstanceVariable([XeeDelegate class], "controllers"));
+
+	// Change the folder just before closing (the update is pending then), just after it, or delete it.
+	for (int round = 0; round < 3; round++) {
+		NSString *folder = [NSTemporaryDirectory() stringByAppendingPathComponent:[[NSUUID UUID] UUIDString]];
+		NSString *added = [folder stringByAppendingPathComponent:@"b.png"];
+		[files createDirectoryAtPath:folder withIntermediateDirectories:YES attributes:nil error:NULL];
+		XCTAssertTrue([files copyItemAtPath:picture toPath:[folder stringByAppendingPathComponent:@"a.png"] error:NULL]);
+
+		XeeImageSource *source;
+		@autoreleasepool {
+			NSArray *before = [controllers allValues];
+			[application application:NSApp openFile:folder];
+			NSMutableArray *opened = [NSMutableArray arrayWithArray:[controllers allValues]];
+			[opened removeObjectsInArray:before];
+			XCTAssertEqual([opened count], 1);
+			XeeController *controller = [opened firstObject];
+			source = [object_getIvar(controller, class_getInstanceVariable([XeeController class], "source")) retain];
+		}
+		[self runMainLoop];
+		XCTAssertEqual([source numberOfImages], 1);
+
+		if (round == 0) {
+			[files copyItemAtPath:picture toPath:added error:NULL];
+			[[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.05]];
+		}
+		@autoreleasepool {
+			XeeController *controller = (XeeController *)[source delegate];
+			[[controller window] orderOut:nil];
+			[controller performSelector:@selector(dismantle)]; // what closing the window does
+		}
+		if (round == 1)
+			[files copyItemAtPath:picture toPath:added error:NULL];
+		if (round == 2)
+			[files removeItemAtPath:folder error:NULL];
+		[self runMainLoop];
+		[self runMainLoop];
+
+		XCTAssertNil([source delegate]);
+		XCTAssertEqual([source numberOfImages], 1, @"still watches the folder, round %d", round);
+		[source release];
+		[files removeItemAtPath:folder error:NULL];
+	}
 }
 
 #pragma mark Archives

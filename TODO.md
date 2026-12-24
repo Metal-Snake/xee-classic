@@ -70,11 +70,6 @@
     Pictures that then look like symbolic links are left out. Source: sesse, pull request
     #183.
 
-- A folder source can outlive its window: `-[XeeController dismantle]` does not clear the
-  source's delegate, and `XeeDirectorySource` keeps watching the folder after `stop`. A change
-  in the folder could then crash Xee (not reproduced yet). Source: kahlil88mph/xee, commit
-  dd1d3f6.
-
 - Review the new fork kahlil88mph/xee (branch `main`, 30 commits, December 2026; no licence
   file). Ideas that may be worth taking: animations through ImageIO, a thumbnail strip, undo
   for file operations, renaming all files of a folder from a pattern, lossless rotation of

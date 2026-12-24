@@ -204,6 +204,8 @@ static NSMutableArray *controllers = nil;
 
 	[maindelegate controllerWillExit:self];
 
+	// The source can outlive this controller, which it does not retain.
+	[source setDelegate:nil];
 	[source stop];
 
 	// kill slideshow timer
