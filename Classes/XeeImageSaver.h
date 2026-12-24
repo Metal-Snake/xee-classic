@@ -3,6 +3,10 @@
 #import "XeeImage.h"
 #import "XeeSimpleLayout.h"
 
+// Runs a block on the main thread and waits for it. Saving takes place in the background, but
+// the controls with its options may only be read on the main thread.
+void XeeRunOnMainThread(void (^block)(void));
+
 @interface XeeImageSaver : NSObject {
 	XeeImage *image;
 	XeeSLControl *control;

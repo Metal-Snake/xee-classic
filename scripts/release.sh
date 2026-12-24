@@ -148,6 +148,8 @@ xcodebuild -scheme Xee -configuration Release -derivedDataPath build \
 	-destination 'generic/platform=macOS' clean build >"$log_dir/build.log" 2>&1 ||
 	{ grep "error:" "$log_dir/build.log" | tail -20; fail "the build failed"; }
 codesign --verify --deep --strict "$app" || fail "the signature is broken"
+# With this entitlement, which Xcode adds for debugging, other programs may take over the app.
+if codesign -d --entitlements - "$app" 2>/dev/null | grep -q "get-task-allow"; then fail "the app allows debugging"; fi
 echo "Architectures: $(lipo -archs "$app/Contents/MacOS/$APP_NAME")"
 [ "$(plist_version "$app/Contents/Info.plist")" = "$version" ] || fail "the app has the wrong version"
 # The committer's email address must not end up in the app.

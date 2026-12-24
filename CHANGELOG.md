@@ -30,6 +30,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - IPTC properties: text that is not in UTF-8 shows instead of being left out, and repeated
   entries such as keywords stand under their own heading.
 - The Properties window showed the wrong year for dates in the days around New Year.
+- Save As: choosing another format changes the extension of the file name again. Before, a
+  PNG saved as JPEG kept its name and could replace the original. Saving as Photoshop file
+  works again; PICT and SGI are only offered when macOS can write them.
+- Cropping: the selection stays inside the picture, and leaving the crop tool without a
+  selection no longer moves a rotated or cropped picture out of view. The status bar shows
+  the right distance to the lower edge.
+- Zooming with the trackpad stops at the smallest and largest zoom level.
 
 ### Security
 
@@ -38,6 +45,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `.DS_Store` file in the parent of an opened folder.
 - Broken PCX, PNM, XBM, XPM, PSD, PDF and SWF files, JPEG metadata and IFF-ILBM colour
   cycling no longer crash Xee or keep it busy for ever.
+- A picture in an archive that unpacks to an enormous size no longer fills the disk: at
+  most 4 GB, and half of the free space, are written per picture.
+- Double-clicking an address in the Properties window only opens web pages (http and
+  https). Addresses come from the picture file and could open local files or programs.
+- Crashes when a folder changes while its pictures are being switched, and when saving.
+- The app no longer allows other programs to attach to it as debuggers do
+  (`get-task-allow`).
 
 ## [0.4.0] - 2026-12-17
 

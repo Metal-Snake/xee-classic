@@ -539,8 +539,8 @@
 	//	XeeMatrix inv=XeeInverseMatrix([self transformationMatrix]);
 	XeeMatrix inv = XeeInverseMatrix(XeeMatrixForTransformation(orientation, width, height));
 
-	NSRect newcrop = XeeTransformRect(inv, rect);
-	if (newcrop.size.width == width && newcrop.size.height == height) {
+	NSRect newcrop = NSIntersectionRect(XeeTransformRect(inv, rect), NSMakeRect(0, 0, width, height));
+	if (NSIsEmptyRect(newcrop) || (newcrop.size.width == width && newcrop.size.height == height)) {
 		crop_x = crop_y = 0;
 		crop_width = crop_height = 0;
 	} else {
@@ -696,6 +696,8 @@ NSMutableArray *imageclasses = nil;
 + (XeeImage *)imageForRef:(XeeFSRef *)ref
 {
 	NSString *filename = [ref path];
+	if (!filename)
+		return nil;
 
 	NSDictionary *attrs = [[NSFileManager defaultManager] attributesOfItemAtPath:filename error:NULL];
 	if (!attrs)

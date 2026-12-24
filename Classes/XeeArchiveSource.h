@@ -10,6 +10,8 @@
 }
 
 + (NSArray *)fileTypes;
+// The most a picture in an archive may unpack to, for the tests; 4 GB by default.
++ (void)setLargestExtractedSize:(uint64_t)size;
 
 - (instancetype)initWithArchive:(NSString *)archivename;
 - (void)dealloc;
@@ -32,6 +34,7 @@
 	NSString *path;
 	uint64_t size;
 	double time;
+	BOOL toolarge;
 }
 
 - (instancetype)initWithArchiveParser:(XADArchiveParser *)parent

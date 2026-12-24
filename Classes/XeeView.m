@@ -593,8 +593,10 @@ static id<MTLTexture> XeeResizeHandleTexture(void);
 	imgwidth = size.width;
 	imgheight = size.height;
 
-	focus.x *= (CGFloat)imgwidth / (CGFloat)oldwidth;
-	focus.y *= (CGFloat)imgheight / (CGFloat)oldheight;
+	if (oldwidth > 0 && oldheight > 0) { // not for the first picture
+		focus.x *= (CGFloat)imgwidth / (CGFloat)oldwidth;
+		focus.y *= (CGFloat)imgheight / (CGFloat)oldheight;
+	}
 
 	[self setFocus:focus];
 

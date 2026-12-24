@@ -51,20 +51,6 @@
   these ImageIO reads as well as Xee does (PSD, PICT on older macOS, PNM?), and fuzz the
   others with AddressSanitizer.
 
-## Findings of the code review of 0.4.0 (2026-12-24)
-
-What is left of it; data loss, memory errors, crashes and the PSD loader are fixed.
-"Reproduced" means shown with a crafted file, the rest was found by reading the code. Each
-fix gets a test in `XeeTests/`.
-
-### Threads and memory management
-
-- `XeeSavePanel saveTask` opens the saved file and shows its alert on a background thread.
-  `formats` and `view` are autoreleased and released again in `dealloc` (to be checked).
-- `XeeKQueue`: the event thread can use an event the main thread has just released.
-- Extracting archives has no size limit.
-
-### Not reviewed yet
-
-- The inside of XADMaster, the view and renderer, the crop tool, the properties panel.
-- Whether releases should use the hardened runtime and leave out `get-task-allow`.
+- Hardened runtime for releases: with today's ad-hoc signature the app does not start with
+  it, because macOS then refuses the embedded frameworks (tested 2026-12-24). It needs a
+  Developer ID, which would also allow notarisation. `get-task-allow` is already left out.

@@ -140,7 +140,8 @@ void XeePlayPoof(NSWindow *somewindow);
 
 - (void)keyDown:(NSEvent *)event
 {
-	unichar c = [[event characters] characterAtIndex:0];
+	NSString *characters = [event characters]; // empty for dead keys
+	unichar c = [characters length] ? [characters characterAtIndex:0] : 0;
 
 	if (c == 13 || c == 3) {
 		[[NSApplication sharedApplication] sendAction:@selector(destinationListClick:) to:nil from:self];
@@ -152,7 +153,10 @@ void XeePlayPoof(NSWindow *somewindow);
 - (NSMenu *)menuForEvent:(NSEvent *)event
 {
 	NSPoint clickpoint = [self convertPoint:[event locationInWindow] fromView:nil];
-	[self selectRowIndexes:[NSIndexSet indexSetWithIndex:[self rowAtPoint:clickpoint]] byExtendingSelection:NO];
+	NSInteger row = [self rowAtPoint:clickpoint];
+	if (row < 0)
+		return nil; // below the last row
+	[self selectRowIndexes:[NSIndexSet indexSetWithIndex:row] byExtendingSelection:NO];
 
 	return [super menuForEvent:event];
 }

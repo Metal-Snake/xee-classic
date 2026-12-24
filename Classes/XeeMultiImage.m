@@ -168,6 +168,9 @@
 
 - (NSInteger)frame
 {
+	if ([subimages count] == 0)
+		return 0;
+
 	NSInteger prevframes = 0;
 	for (NSInteger i = 0; i < currindex; i++)
 		prevframes += [[subimages objectAtIndex:i] frames];

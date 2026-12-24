@@ -5,9 +5,17 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+@class XeeKEvent, XeeKEventKey;
+
+// Watches files and folders and tells the observers on the main thread. A thread of its own
+// waits for the kernel's events. The kernel only knows a number for each observation, not the
+// object, as the object can go away between the event and its handling.
 @interface XeeKQueue : NSObject {
 	int queue;
-	NSMutableDictionary *observers;
+	// Both guarded by @synchronized(observers); they hold the same events.
+	NSMutableDictionary<XeeKEventKey *, XeeKEvent *> *observers;
+	NSMutableDictionary<NSNumber *, XeeKEvent *> *eventsByNumber;
+	uintptr_t lastnumber;
 }
 
 - (id)init;
@@ -28,21 +36,25 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface XeeKEvent : NSObject {
 	int fd;
+	uintptr_t number;
 	XeeFSRef *ref;
 	__unsafe_unretained id target;
 	SEL sel;
-	struct kevent ev;
+	int flags;
 }
 
 - (id)initWithFileDescriptor:(int)filedesc
+					  number:(uintptr_t)eventnumber
 					observer:(id)observer
 					selector:(SEL)selector
 						 ref:(XeeFSRef *)ref;
 
-@property (readonly) int fileDescriptor;
+@property (readonly) uintptr_t number;
 @property (readonly, retain) XeeFSRef *ref;
 @property (readonly) int flags;
-- (void)triggerForEvent:(struct kevent *)event;
+// Calls the observer, on the main thread, unless it was removed in the meantime.
+- (void)deliverFlags:(NSNumber *)newflags;
+- (void)stop;
 
 @end
 

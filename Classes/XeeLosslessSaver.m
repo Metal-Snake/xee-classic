@@ -57,12 +57,14 @@
 
 - (BOOL)save:(NSString *)filename
 {
-	int flags = 0;
+	__block int flags = 0;
 
-	if (untransformable && [untransformable value] == 0)
-		flags |= XeeRetainUntransformableBlocksFlag;
-	if (cropping && [cropping value] == 1)
-		flags |= XeeTrimCroppingFlag;
+	XeeRunOnMainThread(^{
+		if (untransformable && [untransformable value] == 0)
+			flags |= XeeRetainUntransformableBlocksFlag;
+		if (cropping && [cropping value] == 1)
+			flags |= XeeTrimCroppingFlag;
+	});
 
 	return [image losslessSaveTo:filename flags:flags];
 }

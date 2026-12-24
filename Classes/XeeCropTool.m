@@ -45,10 +45,8 @@ static void XeeVerticalLine(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFlo
 
 	[self findAreaForPosition:position];
 
-	//	NSPoint p=XeeTransformPoint([view viewToImageTransformMatrix],position);
-	NSPoint p = XeeTransformPoint(XeeInverseMatrix([view imageToViewTransformMatrix]), position);
-
-	int x = p.x, y = p.y;
+	NSPoint p = XeeTransformPoint([view viewToImageTransformMatrix], position);
+	NSInteger x = p.x, y = p.y;
 
 	NSRect crop = XeeTransformRect(
 		[view imageToViewTransformMatrix],
@@ -61,8 +59,9 @@ static void XeeVerticalLine(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFlo
 
 	switch (area) {
 		case XeeAreaOutside:
-			crop_x = start_x = x;
-			crop_y = start_y = y;
+			// A click next to the picture starts at its edge.
+			crop_x = start_x = MIN(MAX(x, 0), (NSInteger)[[view image] width] - 1);
+			crop_y = start_y = MIN(MAX(y, 0), (NSInteger)[[view image] height] - 1);
 			crop_width = 1;
 			crop_height = 1;
 			offs_x = offs_y = 0;
@@ -177,26 +176,13 @@ static void XeeVerticalLine(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFlo
 			position.x += offs_x;
 			position.y += offs_y;
 			p = XeeTransformPoint([view viewToImageTransformMatrix], position);
-			x = p.x;
-			y = p.y;
+			x = MIN(MAX((NSInteger)p.x, 0), img_w - 1);
+			y = MIN(MAX((NSInteger)p.y, 0), img_h - 1);
 
 			crop_x = MIN(start_x, x);
 			crop_y = MIN(start_y, y);
 			crop_width = labs(start_x - x) + 1;
 			crop_height = labs(start_y - y) + 1;
-
-			if (crop_x < 0) {
-				crop_width += crop_x;
-				crop_x = 0;
-			}
-			if (crop_y < 0) {
-				crop_height += crop_y;
-				crop_y = 0;
-			}
-			if (crop_x + crop_width > img_w)
-				crop_width = img_w - crop_x;
-			if (crop_y + crop_height > img_h)
-				crop_height = img_h - crop_y;
 
 			if (x >= start_x) {
 				if (y >= start_y)
@@ -217,18 +203,10 @@ static void XeeVerticalLine(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFlo
 		case XeeCropModeVerticalResize:
 			position.y += offs_y;
 			p = XeeTransformPoint([view viewToImageTransformMatrix], position);
-			y = p.y;
+			y = MIN(MAX((NSInteger)p.y, 0), img_h - 1);
 
 			crop_y = MIN(start_y, y);
 			crop_height = labs(start_y - y) + 1;
-
-			if (crop_y < 0) {
-				crop_height += crop_y;
-				crop_y = 0;
-			}
-			if (crop_y + crop_height > img_h) {
-				crop_height = img_h - crop_y;
-			}
 
 			[view invalidate];
 			break;
@@ -236,18 +214,10 @@ static void XeeVerticalLine(XeeRenderer *renderer, CGFloat x1, CGFloat y1, CGFlo
 		case XeeCropModeHorizontalResize:
 			position.x += offs_x;
 			p = XeeTransformPoint([view viewToImageTransformMatrix], position);
-			x = p.x;
+			x = MIN(MAX((NSInteger)p.x, 0), img_w - 1);
 
 			crop_x = MIN(start_x, x);
 			crop_width = labs(start_x - x) + 1;
-
-			if (crop_x < 0) {
-				crop_width += crop_x;
-				crop_x = 0;
-			}
-			if (crop_x + crop_width > img_w) {
-				crop_width = img_w - crop_x;
-			}
 
 			[view invalidate];
 			break;

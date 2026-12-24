@@ -81,19 +81,21 @@ NSInteger XeeNumberOfZoomLevels = 21;
 {
 	NSString *filename = [saveimage filename];
 	if (![saveimage losslessSaveTo:filename flags:XeeRetainUntransformableBlocksFlag]) {
-		NSAlert *alert = [[[NSAlert alloc] init] autorelease];
-		[alert setMessageText:NSLocalizedString(@"Image saving failed", @"Title of the file saving failure dialog")];
-		[alert setInformativeText:[NSString stringWithFormat:NSLocalizedString(@"Couldn't save the file \"%@\".",
-																			   @"Content of the file saving failure dialog"),
-															 [filename lastPathComponent]]];
-		[alert addButtonWithTitle:NSLocalizedString(@"OK", @"OK button")];
-		[alert performSelectorOnMainThread:@selector(runModal) withObject:nil waitUntilDone:NO];
+		[self performSelectorOnMainThread:@selector(showSavingFailed:) withObject:filename waitUntilDone:NO];
 
 		[source performSelectorOnMainThread:@selector(endSavingImage:) withObject:saveimage waitUntilDone:YES];
 		[saveimage release];
 	} else {
 		[self performSelectorOnMainThread:@selector(finishSave:) withObject:saveimage waitUntilDone:YES];
 	}
+}
+
+- (void)showSavingFailed:(NSString *)filename
+{
+	[self displayErrorMessage:NSLocalizedString(@"Image saving failed", @"Title of the file saving failure dialog")
+						 text:[NSString stringWithFormat:NSLocalizedString(@"Couldn't save the file \"%@\".",
+																		   @"Content of the file saving failure dialog"),
+														 [filename lastPathComponent]]];
 }
 
 - (void)finishSave:(XeeImage *)saveimage
@@ -118,7 +120,7 @@ NSInteger XeeNumberOfZoomLevels = 21;
 - (IBAction)frameSkipNext:(id)sender
 {
 	[self setResizeBlockFromSender:sender];
-	if (currimage) {
+	if ([currimage frames] > 1) {
 		NSInteger frame = [currimage frame];
 		NSInteger frames = [currimage frames];
 		[self setFrame:(frame + 1) % frames];
@@ -129,7 +131,7 @@ NSInteger XeeNumberOfZoomLevels = 21;
 - (IBAction)frameSkipPrev:(id)sender
 {
 	[self setResizeBlockFromSender:sender];
-	if (currimage) {
+	if ([currimage frames] > 1) {
 		NSInteger frame = [currimage frame];
 		NSInteger frames = [currimage frames];
 		[self setFrame:(frame + frames - 1) % frames];
@@ -303,10 +305,12 @@ NSInteger XeeNumberOfZoomLevels = 21;
 	if ([self isCropping]) {
 		NSRect currcrop = [currimage croppingRect];
 		NSRect newcrop = [croptool croppingRect];
-		newcrop.origin.x += currcrop.origin.x;
-		newcrop.origin.y += currcrop.origin.y;
-		[self setCroppingRect:newcrop];
-		[undo setActionName:NSLocalizedString(@"Crop", @"Name of crop action in undo list")];
+		if (!NSIsEmptyRect(newcrop)) { // empty when no area was chosen
+			newcrop.origin.x += currcrop.origin.x;
+			newcrop.origin.y += currcrop.origin.y;
+			[self setCroppingRect:newcrop];
+			[undo setActionName:NSLocalizedString(@"Crop", @"Name of crop action in undo list")];
+		}
 
 		[imageview setTool:movetool];
 		croptool = nil;

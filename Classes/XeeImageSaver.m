@@ -2,6 +2,14 @@
 #import "XeeImage.h"
 #import "XeeSimpleLayout.h"
 
+void XeeRunOnMainThread(void (^block)(void))
+{
+	if ([NSThread isMainThread])
+		block();
+	else
+		dispatch_sync(dispatch_get_main_queue(), block);
+}
+
 @implementation XeeImageSaver
 @synthesize control;
 

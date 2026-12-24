@@ -20,9 +20,9 @@
 	} else {
 		NSString *path = [image filename];
 		NSString *directory = [path stringByDeletingLastPathComponent];
-		NSString *filename = [panel updateExtension:[path lastPathComponent]];
-		panel.directoryURL = [NSURL fileURLWithPath:directory];
-		panel.nameFieldStringValue = filename;
+		if ([directory length]) // pictures from the clipboard have no file
+			panel.directoryURL = [NSURL fileURLWithPath:directory];
+		[panel setNameForChosenFormat:[path lastPathComponent]];
 
 		if ([controller fullScreenWindow]) {
 			[panel savePanelDidEnd:panel returnCode:[panel runModal] contextInfo:NULL];
@@ -38,8 +38,6 @@
 - (id)initWithImage:(XeeImage *)img controller:(XeeController *)cont
 {
 	if (self = [super init]) {
-		textview = nil;
-		textfield = nil;
 		image = [img retain];
 		controller = [cont retain];
 		formats = nil;
@@ -69,8 +67,8 @@
 			[names addObject:[saver format]];
 		}
 
-		formats = [[[XeeSLPages alloc] initWithTitle:NSLocalizedString(@"Format:", @"Format popup for saving images") pages:pages names:names defaultValue:def] autorelease];
-		view = [[[XeeSimpleLayout alloc] initWithControl:formats] autorelease];
+		formats = [[XeeSLPages alloc] initWithTitle:NSLocalizedString(@"Format:", @"Format popup for saving images") pages:pages names:names defaultValue:def];
+		view = [[XeeSimpleLayout alloc] initWithControl:formats];
 		[view setDelegate:self];
 
 		NSView *superview = [[[NSView alloc] initWithFrame:[view frame]] autorelease];
@@ -87,68 +85,60 @@
 	[controller release];
 	[savers release];
 	[formats release];
+	[view setDelegate:nil];
 	[view release];
 
 	[super dealloc];
 }
 
-- (BOOL)makeFirstResponder:(NSResponder *)responder
-{
-	if (!textview && !textfield) {
-		if (!textview && [responder isKindOfClass:[NSTextView class]])
-			textview = (NSTextView *)responder;
-		else if (!textfield && [responder isKindOfClass:[NSTextField class]])
-			textfield = (NSTextField *)responder;
-
-		if (textview || textfield)
-			[self performSelector:@selector(selectNamePart)
-					   withObject:nil
-					   afterDelay:0
-						  inModes:[NSArray arrayWithObjects:NSDefaultRunLoopMode, NSModalPanelRunLoopMode, nil]];
-	}
-
-	return [super makeFirstResponder:responder];
-}
-
 - (void)savePanelDidEnd:(NSSavePanel *)sheet returnCode:(NSInteger)res contextInfo:(void *)info
 {
 	if (res == NSModalResponseOK) {
+		NSString *filename = [[self URL] path];
+		NSDictionary *task = @{ @"filename" : filename, @"saver" : [savers objectAtIndex:[formats value]] };
 		[controller detachBackgroundTaskWithMessage:[NSString stringWithFormat:
 																  NSLocalizedString(@"Saving as \"%@\"...", @"Message when saving an image as"),
-																  [[self URL] lastPathComponent]]
-										   selector:@selector(saveTask)
+																  [filename lastPathComponent]]
+										   selector:@selector(saveTask:)
 											 target:self
-											 object:nil];
+											 object:task];
 	}
 
 	[image setAnimating:wasanimating];
 }
 
-- (void)saveTask
+// Runs in the background; everything that touches the interface is left to the main thread.
+- (void)saveTask:(NSDictionary *)task
 {
-	NSString *filename = [[self URL] path];
+	NSString *filename = [task objectForKey:@"filename"];
+	BOOL saved = [(XeeImageSaver *)[task objectForKey:@"saver"] save:filename];
+	[self performSelectorOnMainThread:saved ? @selector(openSavedFile:) : @selector(showSavingFailed:)
+						   withObject:filename
+						waitUntilDone:NO];
+}
 
-	NSInteger page = [formats value];
-	if ([[savers objectAtIndex:page] save:filename]) {
-		NSApplication *app = [NSApplication sharedApplication];
-		[[app delegate] application:app openFile:filename];
-	} else {
-		NSAlert *alert = [[[NSAlert alloc] init] autorelease];
-		[alert setMessageText:NSLocalizedString(@"Image saving failed", @"Title of the file saving failure dialog")];
-		[alert setInformativeText:[NSString stringWithFormat:NSLocalizedString(@"Couldn't save the file \"%@\".",
-																			   @"Content of the file saving failure dialog"),
-															 [filename lastPathComponent]]];
-		[alert addButtonWithTitle:NSLocalizedString(@"OK", @"OK button")];
-		[alert runModal];
-	}
+- (void)openSavedFile:(NSString *)filename
+{
+	NSApplication *app = [NSApplication sharedApplication];
+	[[app delegate] application:app openFile:filename];
+}
+
+- (void)showSavingFailed:(NSString *)filename
+{
+	NSAlert *alert = [[[NSAlert alloc] init] autorelease];
+	[alert setMessageText:NSLocalizedString(@"Image saving failed", @"Title of the file saving failure dialog")];
+	[alert setInformativeText:[NSString stringWithFormat:NSLocalizedString(@"Couldn't save the file \"%@\".",
+																		   @"Content of the file saving failure dialog"),
+														 [filename lastPathComponent]]];
+	[alert addButtonWithTitle:NSLocalizedString(@"OK", @"OK button")];
+	[alert runModal];
 }
 
 - (void)xeeSLUpdated:(XeeSimpleLayout *)alsoview
 {
 	NSSavePanel *panel = (NSSavePanel *)[view window];
 
-	[self setFilenameFieldContents:[self updateExtension:[self filenameFieldContents]]];
-	[self selectNamePart];
+	[self setNameForChosenFormat:[self nameFieldStringValue]];
 
 	NSView *superview = [[[NSView alloc] initWithFrame:[view frame]] autorelease];
 	[view retain];
@@ -159,42 +149,23 @@
 	[panel setAccessoryView:superview];
 }
 
-- (NSString *)updateExtension:(NSString *)filename
+- (void)setNameForChosenFormat:(NSString *)filename
 {
 	NSString *extension = [[savers objectAtIndex:[formats value]] extension];
+	UTType *type = [UTType typeWithFilenameExtension:extension];
 
-	if (filename && [filename length])
-		return [[filename stringByDeletingPathExtension] stringByAppendingPathExtension:extension];
-	else
-		return @"";
-}
+	// The panel leaves out the extension when it is hidden; what looks like one can then be a
+	// part of the name.
+	NSString *oldextension = [filename pathExtension];
+	UTType *oldtype = [oldextension length] ? [UTType typeWithFilenameExtension:oldextension] : nil;
+	if (oldtype && ([oldtype conformsToType:UTTypeImage] || [oldtype isEqual:type]))
+		filename = [filename stringByDeletingPathExtension];
 
-- (NSString *)filenameFieldContents
-{
-	if (textview)
-		return [textview string];
-	else
-		return [textfield stringValue];
-}
-
-- (void)setFilenameFieldContents:(NSString *)filename
-{
-	if (textview)
-		[textview setString:filename];
-	else
-		[textfield setStringValue:filename];
-}
-
-- (void)selectNamePart
-{
-	NSInteger length = [[[self filenameFieldContents] stringByDeletingPathExtension] length];
-	NSRange range = NSMakeRange(0, length);
-	if (textview)
-		[textview setSelectedRange:range];
-	else {
-		[self makeFirstResponder:textfield];
-		[[textfield currentEditor] setSelectedRange:range];
-	}
+	// The panel makes sure that the file gets the extension of this type.
+	if (type)
+		[self setAllowedContentTypes:@[ type ]];
+	if ([filename length])
+		[self setNameFieldStringValue:[filename stringByAppendingPathExtension:extension]];
 }
 
 @end

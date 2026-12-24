@@ -346,7 +346,7 @@ static NSMutableArray *controllers = nil;
 - (void)magnifyWithEvent:(NSEvent *)event
 {
 	CGFloat delta = [event magnification];
-	CGFloat newzoom = zoom * (delta + 1.0);
+	CGFloat newzoom = fmin(fmax(zoom * (delta + 1.0), XeeZoomLevels[0]), XeeZoomLevels[XeeNumberOfZoomLevels - 1]);
 	[self setZoom:newzoom];
 }
 
@@ -569,10 +569,10 @@ static NSMutableArray *controllers = nil;
 			BOOL matches = YES;
 			for (int i = 0; i < len; i++) {
 				unichar c = [namepart characterAtIndex:i];
-				if (i < 13 && !(c >= '0' || c <= '9')) {
+				if (i < 13 && !(c >= '0' && c <= '9')) {
 					matches = NO;
 				}
-				if (i >= 13 && !((c >= '0' && c <= '9') || (c >= 'a' || c <= 'f') || (c >= 'A' || c <= 'F'))) {
+				if (i >= 13 && !((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))) {
 					matches = NO;
 				}
 			}
@@ -659,17 +659,15 @@ static NSMutableArray *controllers = nil;
 {
 	if (!currimage)
 		return;
-	if (frame == [currimage frame])
-		return;
 	if ([currimage frames] == 0)
 		return;
 
-	if (frame < 0) {
+	if (frame >= [currimage frames])
+		frame = [currimage frames] - 1;
+	if (frame < 0)
 		frame = 0;
-	}
-	if (frame >= [currimage frames]) {
-		frame = [currimage frame] - 1;
-	}
+	if (frame == [currimage frame])
+		return;
 
 	[imageview setTool:movetool];
 	[currimage setFrame:frame];
@@ -808,7 +806,8 @@ static NSMutableArray *controllers = nil;
 - (NSSize)viewPixelSizeForZoom:(CGFloat)newzoom
 {
 	CGFloat scale = newzoom * [self actualSizeScale];
-	return NSMakeSize(floor(scale * (CGFloat)[currimage width] + 0.5), floor(scale * (CGFloat)[currimage height] + 0.5));
+	// At least one pixel: long thin pictures would vanish when zoomed out.
+	return NSMakeSize(fmax(1, floor(scale * (CGFloat)[currimage width] + 0.5)), fmax(1, floor(scale * (CGFloat)[currimage height] + 0.5)));
 }
 
 // The zoom at which the current image just fits into a view of the given
@@ -944,10 +943,15 @@ static NSMutableArray *controllers = nil;
 		}
 
 		[tasks performSelectorOnMainThread:@selector(removeObject:) withObject:task waitUntilDone:YES];
-		[self performSelectorOnMainThread:@selector(updateStatusBar) withObject:nil waitUntilDone:NO];
-
-		[self release];
+		// The last release takes down the window, so it must happen on the main thread, too.
+		[self performSelectorOnMainThread:@selector(finishBackgroundTask) withObject:nil waitUntilDone:NO];
 	}
+}
+
+- (void)finishBackgroundTask
+{
+	[self updateStatusBar];
+	[self release]; // retained in detachBackgroundTaskWithMessage:
 }
 
 - (NSToolbarItem *)toolbar:(NSToolbar *)toolbar itemForItemIdentifier:(NSString *)identifier willBeInsertedIntoToolbar:(BOOL)flag
@@ -1272,7 +1276,7 @@ static NSMutableArray *controllers = nil;
 		int right = [currimage fullWidth] - currcrop.size.width - crop.origin.x - currcrop.origin.x;
 		int top = crop.origin.y + currcrop.origin.y;
 		int height = currcrop.size.height;
-		int bottom = [currimage fullWidth] - currcrop.size.height - crop.origin.y - currcrop.origin.y;
+		int bottom = [currimage fullHeight] - currcrop.size.height - crop.origin.y - currcrop.origin.y;
 		[statusbar addEntry:[NSString stringWithFormat:@"\u2194%d \u2195%d \u21f1%d,%d \u21f2%d,%d",
 													   width, height, left, top, right, bottom]];
 	} else {

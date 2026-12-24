@@ -8,7 +8,7 @@
 		return NO;
 
 	CGImageRef cgimage = [img createCGImage];
-	if (!img)
+	if (!cgimage)
 		return NO;
 
 	size_t depth = CGImageGetBitsPerComponent(cgimage);
@@ -24,6 +24,19 @@
 	return depth == 8 && !floating; // save 8-bit images by default
 }
 
+// Newer versions of macOS no longer write some of the older formats; those are left out.
+- (id)initWithImage:(XeeImage *)img
+{
+	if (self = [super initWithImage:img]) {
+		NSArray *writabletypes = [(NSArray *)CGImageDestinationCopyTypeIdentifiers() autorelease];
+		if (![writabletypes containsObject:[self type]]) {
+			[self release];
+			return nil;
+		}
+	}
+	return self;
+}
+
 - (BOOL)save:(NSString *)filename
 {
 	NSURL *url = [NSURL fileURLWithPath:filename];
@@ -36,7 +49,12 @@
 
 	CGImageRef cgimage = [image createCGImage];
 	if (cgimage) {
-		CGImageDestinationAddImage(dest, cgimage, (CFDictionaryRef)[self properties]);
+		__block NSDictionary *properties = nil;
+		XeeRunOnMainThread(^{
+			properties = [[self properties] retain];
+		});
+		CGImageDestinationAddImage(dest, cgimage, (CFDictionaryRef)properties);
+		[properties release];
 
 		res = CGImageDestinationFinalize(dest);
 		CGImageRelease(cgimage);
@@ -314,7 +332,7 @@
 }
 - (NSString *)type
 {
-	return @"com.adobe.photoshop";
+	return @"com.adobe.photoshop-image";
 }
 
 @end

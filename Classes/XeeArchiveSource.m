@@ -1,9 +1,29 @@
 #import "XeeArchiveSource.h"
 #import "XeeImage.h"
 
-#import <unistd.h>
+#include <sys/param.h>
+#include <sys/mount.h>
+#include <unistd.h>
+
+// The most an archive entry may unpack to. A small archive can hold an entry that unpacks to
+// any size; it must not fill the disk.
+static uint64_t XeeLargestExtractedSize = 4ULL << 30;
+
+// The number of bytes that may be written to an open file: at most half of the free space.
+static uint64_t XeeExtractionLimit(int fd)
+{
+	struct statfs volume;
+	if (fstatfs(fd, &volume) != 0)
+		return XeeLargestExtractedSize;
+	return MIN(XeeLargestExtractedSize, (uint64_t)volume.f_bavail * volume.f_bsize / 2);
+}
 
 @implementation XeeArchiveSource
+
++ (void)setLargestExtractedSize:(uint64_t)size
+{
+	XeeLargestExtractedSize = size;
+}
 
 + (NSArray *)fileTypes
 {
@@ -45,11 +65,14 @@
 		filename = [archivename copy];
 
 		parser = nil;
-		tmpdir = [[NSTemporaryDirectory() stringByAppendingPathComponent:
-											  [NSString stringWithFormat:@"Xee-archive-%04lx%04lx%04lx", random() & 0xffff, random() & 0xffff, random() & 0xffff]]
-			retain];
-
-		[[NSFileManager defaultManager] createDirectoryAtPath:tmpdir withIntermediateDirectories:NO attributes:nil error:nil];
+		// Creates a new folder that only this user can open.
+		char template[PATH_MAX];
+		NSString *pattern = [NSTemporaryDirectory() stringByAppendingPathComponent:@"Xee-archive-XXXXXXXX"];
+		if (![pattern getFileSystemRepresentation:template maxLength:sizeof(template)] || !mkdtemp(template)) {
+			[self release];
+			return nil;
+		}
+		tmpdir = [[[NSFileManager defaultManager] stringWithFileSystemRepresentation:template length:strlen(template)] retain];
 
 		[self setIcon:[[NSWorkspace sharedWorkspace] iconForFile:archivename]];
 		[icon setSize:NSMakeSize(16, 16)];
@@ -70,10 +93,12 @@
 
 - (void)dealloc
 {
-	[[NSFileManager defaultManager] removeItemAtPath:tmpdir error:NULL];
+	if (tmpdir)
+		[[NSFileManager defaultManager] removeItemAtPath:tmpdir error:NULL];
 
 	[parser release];
 	[tmpdir release];
+	[filename release];
 
 	[super dealloc];
 }
@@ -179,8 +204,6 @@
 		NSDate *date = [dict objectForKey:XADLastModificationDateKey];
 		if (date)
 			time = [date timeIntervalSinceReferenceDate];
-		else
-			date = 0;
 	}
 	return self;
 }
@@ -219,7 +242,7 @@
 	// thread may extract another one, or the same one, so extractions from one archive
 	// take turns; a second caller for the same entry then finds it already extracted.
 	@synchronized(parser) {
-		if (!ref) {
+		if (!ref && !toolarge) {
 			int fh = open([path fileSystemRepresentation], O_WRONLY | O_CREAT | O_TRUNC, 0666);
 			if (fh == -1)
 				return nil;
@@ -229,18 +252,29 @@
 				if (!srchandle)
 					@throw @"Failed to get handle";
 
+				uint64_t limit = XeeExtractionLimit(fh);
+				toolarge = size > limit;
+
+				uint64_t written = 0;
 				uint8_t buf[65536];
-				for (;;) {
+				while (!toolarge) {
 					int actual = [srchandle readAtMost:sizeof(buf) toBuffer:buf];
 					if (actual == 0)
+						break;
+					written += actual;
+					toolarge = written > limit; // the archive may have given a smaller size, or none
+					if (toolarge)
 						break;
 					if (write(fh, buf, actual) != actual)
 						@throw @"Failed to write to file";
 				}
+				if (toolarge) // not tried again, as it can take long
+					@throw @"The file is too large";
 			}
 			@catch (id e) {
 				NSLog(@"Error extracting file %@ from archive %@: %@", [self descriptiveName], [parser filename], e);
 				close(fh);
+				unlink([path fileSystemRepresentation]);
 				return nil;
 			}
 
@@ -263,12 +297,12 @@
 	if (![other isKindOfClass:[XeeArchiveEntry class]]) {
 		return NO;
 	}
-	return parser == other->parser && dict == other->dict;
+	return [path isEqual:other->path]; // every entry has a file of its own, shared by its copies
 }
 
 - (NSUInteger)hash
 {
-	return (uintptr_t)parser ^ (uintptr_t)dict;
+	return [path hash];
 }
 
 @end

@@ -11,9 +11,6 @@
 	XeeSLPages *formats;
 	XeeSimpleLayout *view;
 
-	NSTextView *textview;
-	NSTextField *textfield;
-
 	BOOL wasanimating;
 }
 
@@ -27,9 +24,7 @@
 			contextInfo:(void *)info;
 - (void)xeeSLUpdated:(XeeSimpleLayout *)alsoview;
 
-- (NSString *)updateExtension:(NSString *)filename;
-- (NSString *)filenameFieldContents;
-- (void)setFilenameFieldContents:(NSString *)filename;
-- (void)selectNamePart;
+// Gives the name the extension of the chosen format, in place of another picture format's.
+- (void)setNameForChosenFormat:(NSString *)filename;
 
 @end

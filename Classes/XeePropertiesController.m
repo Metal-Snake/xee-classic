@@ -90,6 +90,22 @@
 	[self restoreCollapsedStatusForArray:dataarray];
 }
 
+// The web address a property holds, or nil. Properties come from the picture file, which can
+// come from anywhere: other kinds of addresses could start programs or open local files.
++ (NSURL *)webAddressIn:(id)value
+{
+	NSURL *url = nil;
+	if ([value isKindOfClass:[NSURL class]])
+		url = value;
+	else if ([value isKindOfClass:[NSString class]])
+		url = [NSURL URLWithString:value];
+
+	NSString *scheme = [[url scheme] lowercaseString];
+	if (([scheme isEqual:@"http"] || [scheme isEqual:@"https"]) && [[url host] length])
+		return url;
+	return nil;
+}
+
 - (IBAction)doubleClick:(id)sender
 {
 	XeePropertyItem *item = [outlineview itemAtRow:[outlineview selectedRow]];
@@ -100,11 +116,10 @@
 			[outlineview collapseItem:item];
 		else
 			[outlineview expandItem:item];
-	} else if ([value isKindOfClass:[NSURL class]]) {
-		[[NSWorkspace sharedWorkspace] openURL:value];
-	} else if ([value isKindOfClass:[NSString class]]) {
-		if ([value matchedByPattern:@"^http://"])
-			[[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:value]];
+	} else {
+		NSURL *url = [[self class] webAddressIn:value];
+		if (url)
+			[[NSWorkspace sharedWorkspace] openURL:url];
 	}
 }
 

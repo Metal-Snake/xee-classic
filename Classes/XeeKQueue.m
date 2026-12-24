@@ -1,5 +1,7 @@
 #import "XeeKQueue.h"
 
+#include <errno.h>
+#include <string.h>
 #include <unistd.h>
 
 @implementation XeeKQueue
@@ -8,6 +10,7 @@
 {
 	if (self = [super init]) {
 		observers = [[NSMutableDictionary alloc] init];
+		eventsByNumber = [[NSMutableDictionary alloc] init];
 
 		queue = kqueue();
 		if (queue == -1) {
@@ -24,6 +27,7 @@
 - (void)dealloc
 {
 	[observers release];
+	[eventsByNumber release];
 
 	if (queue > 0)
 		close(queue);
@@ -41,21 +45,25 @@
 
 - (void)addObserver:(id)observer selector:(SEL)selector ref:(XeeFSRef *)ref flags:(int)flags;
 {
-	int fd = open([[ref path] fileSystemRepresentation], O_EVTONLY, 0);
+	if (!observer || !ref)
+		return;
+	[self removeObserver:observer ref:ref];
+
+	int fd = open([[ref path] fileSystemRepresentation], O_EVTONLY | O_CLOEXEC, 0);
 	if (fd < 0)
 		return;
 
-	XeeKEvent *event = [[[XeeKEvent alloc] initWithFileDescriptor:fd observer:observer selector:selector ref:ref] autorelease];
+	@synchronized(observers) {
+		uintptr_t number = ++lastnumber;
+		XeeKEvent *event = [[[XeeKEvent alloc] initWithFileDescriptor:fd number:number observer:observer selector:selector ref:ref] autorelease];
+		[observers setObject:event forKey:[XeeKEventKey keyWithRef:ref target:observer]];
+		[eventsByNumber setObject:event forKey:@(number)];
 
-	struct kevent ev;
-	EV_SET(&ev, fd, EVFILT_VNODE, (EV_ADD | EV_ENABLE | EV_CLEAR), flags, 0, event);
-
-	if (kevent(queue, &ev, 1, NULL, 0, NULL) == -1) {
-		close(fd);
-		return;
+		struct kevent ev;
+		EV_SET(&ev, fd, EVFILT_VNODE, (EV_ADD | EV_ENABLE | EV_CLEAR), flags, 0, (void *)number);
+		if (kevent(queue, &ev, 1, NULL, 0, NULL) == -1)
+			[self removeObserver:observer ref:ref];
 	}
-
-	[observers setObject:event forKey:(id)[XeeKEventKey keyWithRef:ref target:observer]];
 }
 
 - (void)removeObserver:(id)observer ref:(XeeFSRef *)ref
@@ -63,30 +71,38 @@
 	if (!observer || !ref)
 		return;
 
-	id key = [XeeKEventKey keyWithRef:ref target:observer];
-	XeeKEvent *event = [observers objectForKey:key];
-	if (!event)
-		return;
+	@synchronized(observers) {
+		XeeKEventKey *key = [XeeKEventKey keyWithRef:ref target:observer];
+		XeeKEvent *event = [observers objectForKey:key];
+		if (!event)
+			return;
 
-	close([event fileDescriptor]);
-	[observers removeObjectForKey:key];
+		[event stop];
+		[eventsByNumber removeObjectForKey:@([event number])];
+		[observers removeObjectForKey:key];
+	}
 }
 
 - (void)eventLoop
 {
-	@autoreleasepool {
-		[NSThread currentThread].name = @"XeeKQueue";
+	[NSThread currentThread].name = @"XeeKQueue";
 
-		for (;;) {
+	for (;;) {
+		@autoreleasepool {
 			struct kevent ev;
-			int n = kevent(queue, NULL, 0, &ev, 1, NULL);
+			int count = kevent(queue, NULL, 0, &ev, 1, NULL);
+			if (count < 0 && errno != EINTR) {
+				NSLog(@"Can no longer watch files for changes: %s", strerror(errno));
+				return;
+			}
+			if (count < 1)
+				continue;
 
-			while (n) {
-				XeeKEvent *event = (XeeKEvent *)ev.udata;
-				[event triggerForEvent:&ev];
-
-				struct timespec spec = {0, 0};
-				n = kevent(queue, NULL, 0, &ev, 1, &spec);
+			@synchronized(observers) {
+				// Retains the event until it is delivered.
+				[[eventsByNumber objectForKey:@((uintptr_t)ev.udata)] performSelectorOnMainThread:@selector(deliverFlags:)
+																					   withObject:@(ev.fflags)
+																					waitUntilDone:NO];
 			}
 		}
 	}
@@ -94,23 +110,26 @@
 
 + (XeeKQueue *)defaultKQueue
 {
-	static XeeKQueue *kqueue = nil;
-	if (!kqueue) {
-		kqueue = [[XeeKQueue alloc] init];
-	}
-	return kqueue;
+	static XeeKQueue *defaultqueue = nil;
+	static dispatch_once_t once;
+	dispatch_once(&once, ^{
+		defaultqueue = [[XeeKQueue alloc] init];
+	});
+	return defaultqueue;
 }
 
 @end
 
 @implementation XeeKEvent
-@synthesize fileDescriptor = fd;
+@synthesize number;
 @synthesize ref;
+@synthesize flags;
 
-- (id)initWithFileDescriptor:(int)filedesc observer:(id)observer selector:(SEL)selector ref:(XeeFSRef *)fsref
+- (id)initWithFileDescriptor:(int)filedesc number:(uintptr_t)eventnumber observer:(id)observer selector:(SEL)selector ref:(XeeFSRef *)fsref
 {
 	if (self = [super init]) {
 		fd = filedesc;
+		number = eventnumber;
 		target = observer;
 		sel = selector;
 		ref = [fsref retain];
@@ -120,19 +139,25 @@
 
 - (void)dealloc
 {
+	[self stop];
 	[ref release];
 	[super dealloc];
 }
 
-- (int)flags
+- (void)deliverFlags:(NSNumber *)newflags
 {
-	return ev.fflags;
+	flags = [newflags intValue];
+	// The observer may be released while it handles the event.
+	id observer = [[target retain] autorelease];
+	[observer performSelector:sel withObject:self];
 }
 
-- (void)triggerForEvent:(struct kevent *)event
+- (void)stop
 {
-	ev = *event;
-	[target performSelectorOnMainThread:sel withObject:self waitUntilDone:NO];
+	target = nil;
+	if (fd >= 0)
+		close(fd); // ends the watching, too
+	fd = -1;
 }
 
 @end
@@ -149,10 +174,16 @@
 - (id)initWithRef:(XeeFSRef *)fsref target:(id)observer
 {
 	if (self = [super init]) {
-		ref = fsref;
+		ref = [fsref retain];
 		target = observer;
 	}
 	return self;
+}
+
+- (void)dealloc
+{
+	[ref release];
+	[super dealloc];
 }
 
 - (BOOL)isEqual:(XeeKEventKey *)other
