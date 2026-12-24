@@ -48,7 +48,8 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 	IBOutlet NSWindow *window;
 	IBOutlet XeeView *imageview;
 	IBOutlet XeeStatusBar *statusbar;
-	XeeThumbnailStrip *thumbnailstrip; // nil while it is hidden
+	XeeThumbnailStrip *thumbnailstrip;           // in the window, nil while it is hidden
+	XeeThumbnailStrip *fullscreenthumbnailstrip; // in the full screen window, likewise
 	IBOutlet NSView *destinationpane; // the destination list, shown in the inspector pane
 	NSSplitViewController *splitcontroller;
 	NSSplitViewItem *destinationitem;
@@ -150,7 +151,8 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 - (IBAction)toggleStatusBar:(id)sender;
 
 - (void)setThumbnailStripShown:(BOOL)shown;
-- (BOOL)isThumbnailStripShown;
+- (void)setFullScreenThumbnailStripShown:(BOOL)shown;
+- (BOOL)isThumbnailStripShown; // in full screen, whether it is shown there
 - (IBAction)toggleThumbnails:(id)sender;
 
 - (void)setDrawerEnableState;

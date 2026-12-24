@@ -104,6 +104,7 @@ static NSMutableArray *controllers = nil;
 	if (awake) {
 		[[NSUserDefaults standardUserDefaults] removeObserver:self forKeyPath:XeeActualSizeInPointsKey];
 		[[NSUserDefaults standardUserDefaults] removeObserver:self forKeyPath:XeeShowThumbnailsKey];
+		[[NSUserDefaults standardUserDefaults] removeObserver:self forKeyPath:XeeShowThumbnailsFullScreenKey];
 	}
 
 	[super dealloc];
@@ -135,6 +136,10 @@ static NSMutableArray *controllers = nil;
 											   context:NULL];
 	[[NSUserDefaults standardUserDefaults] addObserver:self
 											forKeyPath:XeeShowThumbnailsKey
+											   options:0
+											   context:NULL];
+	[[NSUserDefaults standardUserDefaults] addObserver:self
+											forKeyPath:XeeShowThumbnailsFullScreenKey
 											   options:0
 											   context:NULL];
 
@@ -222,7 +227,8 @@ static NSMutableArray *controllers = nil;
 	[slideshowtimer release];
 	slideshowtimer = nil;
 
-	[self removeThumbnailStrip];
+	[self removeThumbnailStrip:&thumbnailstrip];
+	[self removeThumbnailStrip:&fullscreenthumbnailstrip];
 	statusbar = nil; // inhibit useless updates
 	[self setImage:nil];
 	[self release];
@@ -286,6 +292,8 @@ static NSMutableArray *controllers = nil;
 		[self setZoom:zoom];
 	else if (object == [NSUserDefaults standardUserDefaults] && [keyPath isEqualToString:XeeShowThumbnailsKey])
 		[self setThumbnailStripShown:[[NSUserDefaults standardUserDefaults] boolForKey:XeeShowThumbnailsKey]];
+	else if (object == [NSUserDefaults standardUserDefaults] && [keyPath isEqualToString:XeeShowThumbnailsFullScreenKey])
+		[self setFullScreenThumbnailStripShown:[[NSUserDefaults standardUserDefaults] boolForKey:XeeShowThumbnailsFullScreenKey]];
 	else
 		[super observeValueForKeyPath:keyPath ofObject:object change:change context:context];
 }
@@ -404,14 +412,14 @@ static NSMutableArray *controllers = nil;
 
 	[self setImage:image];
 	[self updateStatusBar];
-	if (!fullscreenwindow)
-		[thumbnailstrip showCurrentImage];
+	[fullscreenwindow ? fullscreenthumbnailstrip : thumbnailstrip showCurrentImage];
 }
 
 - (void)xeeImageSource:(XeeImageSource *)source imageListDidChange:(int)num
 {
 	[self updateStatusBar];
 	[thumbnailstrip reloadImages];
+	[fullscreenthumbnailstrip reloadImages];
 }
 
 - (NSString *)xeeImageSourceDemandsPassword:(XeeImageSource *)source
@@ -627,6 +635,7 @@ static NSMutableArray *controllers = nil;
 	source = [newsource retain];
 	[source setDelegate:self];
 	[thumbnailstrip setImageSource:source];
+	[fullscreenthumbnailstrip setImageSource:source];
 	[source start];
 	//[source pickCurrentImage];
 
@@ -865,7 +874,7 @@ static NSMutableArray *controllers = nil;
 - (NSSize)maxViewSize
 {
 	if (fullscreenwindow) {
-		return [fullscreenwindow frame].size;
+		return [imageview bounds].size; // the screen without the thumbnail strip
 	} else if ([self isResizeBlocked]) {
 		return [imageview bounds].size;
 	} else {
@@ -1150,7 +1159,7 @@ static NSMutableArray *controllers = nil;
 	NSInteger curr = [source indexOfCurrentImage];
 	BOOL wrap = [[NSUserDefaults standardUserDefaults] boolForKey:XeeWrapImageBrowsingKey];
 
-	if (action == @selector(toggleStatusBar:) || action == @selector(toggleThumbnails:))
+	if (action == @selector(toggleStatusBar:))
 		return fullscreenwindow ? NO : YES;
 
 	else if (action == @selector(save:))
@@ -1348,12 +1357,12 @@ static NSMutableArray *controllers = nil;
 
 - (BOOL)isThumbnailStripShown
 {
-	return thumbnailstrip != nil;
+	return (fullscreenwindow ? fullscreenthumbnailstrip : thumbnailstrip) != nil;
 }
 
 - (void)setThumbnailStripShown:(BOOL)shown
 {
-	if (shown == [self isThumbnailStripShown] || !statusbar) // without one, the window is closing
+	if (shown == (thumbnailstrip != nil) || !statusbar) // without one, the window is closing
 		return;
 
 	BOOL usesstandardzoom = currimage && zoom == [self standardZoom];
@@ -1371,14 +1380,9 @@ static NSMutableArray *controllers = nil;
 	}
 
 	if (shown) {
-		NSView *contentview = [statusbar superview];
-		thumbnailstrip = [[XeeThumbnailStrip alloc] initWithFrame:
-														NSMakeRect(0, 0, [contentview bounds].size.width, stripheight)];
-		[thumbnailstrip setTarget:self];
-		[thumbnailstrip setAction:@selector(thumbnailClicked:)];
-		[contentview addSubview:thumbnailstrip];
+		thumbnailstrip = [self newThumbnailStripInView:[statusbar superview]];
 	} else {
-		[self removeThumbnailStrip];
+		[self removeThumbnailStrip:&thumbnailstrip];
 	}
 	[self layoutContentView];
 
@@ -1389,19 +1393,56 @@ static NSMutableArray *controllers = nil;
 	[thumbnailstrip setImageSource:source]; // last, as it scrolls to the current image
 }
 
-- (void)removeThumbnailStrip
+// The strip in full screen has a setting of its own. It takes its room from the image.
+- (void)setFullScreenThumbnailStripShown:(BOOL)shown
 {
-	[thumbnailstrip setTarget:nil];
-	[thumbnailstrip setImageSource:nil];
-	[thumbnailstrip removeFromSuperview];
-	[thumbnailstrip release];
-	thumbnailstrip = nil;
+	if (!fullscreenwindow || !statusbar || shown == (fullscreenthumbnailstrip != nil))
+		return;
+
+	BOOL usesstandardzoom = currimage && zoom == [self standardZoom];
+
+	NSView *contentview = [fullscreenwindow contentView];
+	NSRect imageframe = [contentview bounds];
+	if (shown) {
+		fullscreenthumbnailstrip = [self newThumbnailStripInView:contentview];
+		imageframe.origin.y += [XeeThumbnailStrip stripHeight];
+		imageframe.size.height -= [XeeThumbnailStrip stripHeight];
+	} else {
+		[self removeThumbnailStrip:&fullscreenthumbnailstrip];
+	}
+	[imageview setFrame:imageframe];
+
+	if (usesstandardzoom)
+		[self setStandardImageSize];
+
+	[fullscreenthumbnailstrip setImageSource:source]; // last, as it scrolls to the current image
+}
+
+// Adds a strip to the bottom of a view. It still needs an image source.
+- (XeeThumbnailStrip *)newThumbnailStripInView:(NSView *)view
+{
+	NSRect frame = NSMakeRect(0, 0, [view bounds].size.width, [XeeThumbnailStrip stripHeight]);
+	XeeThumbnailStrip *strip = [[XeeThumbnailStrip alloc] initWithFrame:frame];
+	[strip setTarget:self];
+	[strip setAction:@selector(thumbnailClicked:)];
+	[view addSubview:strip];
+	return strip;
+}
+
+- (void)removeThumbnailStrip:(XeeThumbnailStrip **)strip
+{
+	[*strip setTarget:nil];
+	[*strip setImageSource:nil];
+	[*strip removeFromSuperview];
+	[*strip release];
+	*strip = nil;
 }
 
 - (IBAction)toggleThumbnails:(id)sender
 {
-	// All windows observe this setting.
-	[[NSUserDefaults standardUserDefaults] setBool:![self isThumbnailStripShown] forKey:XeeShowThumbnailsKey];
+	// All windows observe these settings.
+	[[NSUserDefaults standardUserDefaults] setBool:![self isThumbnailStripShown]
+											forKey:fullscreenwindow ? XeeShowThumbnailsFullScreenKey : XeeShowThumbnailsKey];
 }
 
 - (void)thumbnailClicked:(XeeThumbnailStrip *)strip
@@ -1457,6 +1498,7 @@ static NSMutableArray *controllers = nil;
 
 		imageview.frame = [[fullscreenwindow contentView] bounds];
 		[fullscreenwindow setFrame:[[window screen] frame] display:NO];
+		[self setFullScreenThumbnailStripShown:[[NSUserDefaults standardUserDefaults] boolForKey:XeeShowThumbnailsFullScreenKey]];
 
 		NSMenu *menu = [[NSApplication sharedApplication] mainMenu];
 		[[menu itemAtIndex:0] setTitle:@"Xee"]; // eek, hack!
@@ -1472,6 +1514,7 @@ static NSMutableArray *controllers = nil;
 		[imageview setCursorShouldHide:YES];
 	} else {
 		[fullscreenwindow orderOut:nil];
+		[self removeThumbnailStrip:&fullscreenthumbnailstrip];
 
 		[imageview removeFromSuperview];
 		[savedsuperview addSubview:imageview];

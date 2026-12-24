@@ -22,7 +22,7 @@
 @interface XeeThumbnailTests : XCTestCase {
 	NSString *folder;
 	XeeController *controller;
-	id savedshown; // the setting of the user running the tests
+	id savedshown, savedfullscreen; // the settings of the user running the tests
 }
 @end
 
@@ -35,7 +35,10 @@ static id XeeInstanceVariable(id object, const char *name)
 
 - (void)setUp
 {
-	savedshown = [[[NSUserDefaults standardUserDefaults] persistentDomainForName:[[NSBundle mainBundle] bundleIdentifier]][XeeShowThumbnailsKey] retain];
+	NSDictionary *settings = [[NSUserDefaults standardUserDefaults] persistentDomainForName:[[NSBundle mainBundle] bundleIdentifier]];
+	savedshown = [settings[XeeShowThumbnailsKey] retain];
+	savedfullscreen = [settings[XeeShowThumbnailsFullScreenKey] retain];
+	[[NSUserDefaults standardUserDefaults] setBool:NO forKey:XeeShowThumbnailsFullScreenKey];
 	[self setShown:NO];
 	folder = [[NSTemporaryDirectory() stringByAppendingPathComponent:[[NSUUID UUID] UUIDString]] retain];
 	[[NSFileManager defaultManager] createDirectoryAtPath:folder withIntermediateDirectories:YES attributes:nil error:NULL];
@@ -49,7 +52,9 @@ static id XeeInstanceVariable(id object, const char *name)
 		[self runMainLoop:0.2];
 	}
 	[[NSUserDefaults standardUserDefaults] setObject:savedshown forKey:XeeShowThumbnailsKey]; // nil removes it
+	[[NSUserDefaults standardUserDefaults] setObject:savedfullscreen forKey:XeeShowThumbnailsFullScreenKey];
 	[savedshown release];
+	[savedfullscreen release];
 	[[NSFileManager defaultManager] removeItemAtPath:folder error:NULL];
 	[folder release];
 }
@@ -282,6 +287,54 @@ static id XeeInstanceVariable(id object, const char *name)
 		XCTAssertEqualObjects([thumbnails selectionIndexPaths], clicked);
 	}
 	XCTAssertFalse([thumbnails acceptsFirstResponder], @"takes the keyboard");
+}
+
+- (void)testStripInFullScreen
+{
+	for (int i = 0; i < 5; i++)
+		[self writePicture:[NSString stringWithFormat:@"%d.png", i] width:300 height:200 orientation:1];
+	[self setShown:YES];
+	[self openWindowWith:folder];
+	NSRect windowframe = [[controller window] frame];
+	XeeThumbnailStrip *windowstrip = [self strip];
+	XeeView *imageview = XeeInstanceVariable(controller, "imageview");
+	NSRect imageframe = [imageview frame];
+	CGFloat stripheight = [XeeThumbnailStrip stripHeight];
+
+	// Full screen has a setting of its own.
+	[controller fullScreen:nil];
+	NSRect screen = [[(NSWindow *)[controller fullScreenWindow] contentView] bounds];
+	XCTAssertFalse([controller isThumbnailStripShown]);
+	XCTAssertTrue(NSEqualRects([imageview frame], screen));
+	[controller toggleThumbnails:nil];
+	XCTAssertTrue([controller isThumbnailStripShown]);
+	XeeThumbnailStrip *strip = XeeInstanceVariable(controller, "fullscreenthumbnailstrip");
+	XCTAssertEqual([strip window], (NSWindow *)[controller fullScreenWindow]);
+	XCTAssertEqual(NSMinY([strip frame]), 0);
+	XCTAssertEqual(NSMinY([imageview frame]), stripheight);
+	XCTAssertEqual(NSMaxY([imageview frame]), NSMaxY(screen));
+	XCTAssertEqual([controller maxViewSize].height, screen.size.height - stripheight);
+	XCTAssertEqual([self strip], windowstrip, @"the one in the window stays");
+
+	[[controller imageSource] pickImageAtIndex:3];
+	[self runMainLoop:0.1];
+	NSSet *current = [NSSet setWithObject:[NSIndexPath indexPathForItem:3 inSection:0]];
+	XCTAssertEqualObjects([[strip collectionView] selectionIndexPaths], current);
+
+	// Back in the window everything is as it was, and its strip has followed.
+	[controller fullScreen:nil];
+	XCTAssertTrue(XeeInstanceVariable(controller, "fullscreenthumbnailstrip") == nil);
+	XCTAssertTrue(NSEqualRects([[controller window] frame], windowframe));
+	XCTAssertTrue(NSEqualRects([imageview frame], imageframe));
+	XCTAssertEqualObjects([[windowstrip collectionView] selectionIndexPaths], current);
+
+	// The setting is kept, and hiding gives the image the whole screen again.
+	[controller fullScreen:nil];
+	XCTAssertTrue([controller isThumbnailStripShown]);
+	[controller toggleThumbnails:nil];
+	XCTAssertTrue(NSEqualRects([imageview frame], screen));
+	[controller toggleThumbnails:nil];
+	[self runMainLoop:0.1]; // tearDown closes it in full screen
 }
 
 - (void)testArchivePagesNotYetViewed
