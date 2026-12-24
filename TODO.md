@@ -55,9 +55,8 @@
   it, because macOS then refuses the embedded frameworks (tested 2026-12-24). It needs a
   Developer ID, which would also allow notarisation. `get-task-allow` is already left out.
 
-- Offer the patches in `scripts/xadmaster-patches/` (`hangs-on-damaged-archives.patch`,
-  `memory-safety.patch`) to shunnag/XADMaster (and MacPaw), and drop them when the pinned
-  commit contains them.
+- Offer the corrections in our fork Metal-Snake/XADMaster (branch `xee`, one commit per group
+  of formats) to shunnag/XADMaster (and MacPaw).
 
 - Limit the archive formats Xee tries. XADMaster offers every file to all of its parsers,
   whatever its extension, including libxad with its Amiga disk formats, where the audit of

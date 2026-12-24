@@ -7,8 +7,9 @@
 # One line per library: name, the version in this repository, the latest release, and
 # "UPDATE" when they differ, followed by where to read the release notes. Pre-releases
 # (alpha, beta, rc; libjpeg-turbo's x.y.9x betas are not marked as releases on GitHub)
-# are left out. XADMaster and UniversalDetector are pinned to commits of cooViewer's forks;
-# for them the pinned commit is compared with the head of the fork's branch.
+# are left out. XADMaster (our fork) and UniversalDetector (cooViewer's) are pinned to commits;
+# the pinned commit is compared with the head of the branch, and so is the commit of
+# cooViewer's XADMaster that our fork is based on.
 #
 # Needs git and gh (logged in). Reads nothing but public tags and releases.
 set -eu
@@ -23,10 +24,10 @@ latest_tag() {
 report() {   # name, ours, latest, release notes
 	status=""
 	[ "$2" != "$3" ] && status="UPDATE"
-	printf '%-18s %-10s %-10s %-6s %s\n' "$1" "$2" "$3" "$status" "$4"
+	printf '%-28s %-10s %-10s %-6s %s\n' "$1" "$2" "$3" "$status" "$4"
 }
 
-printf '%-18s %-10s %-10s %-6s %s\n' library ours latest "" "release notes"
+printf '%-28s %-10s %-10s %-6s %s\n' library ours latest "" "release notes"
 
 # libjpeg-turbo: the version is in its build script.
 ours=$(sed -n 's/^VERSION=//p' scripts/build-libjpeg-turbo.sh)
@@ -43,12 +44,12 @@ ours=$(awk '/#define GIFLIB_(MAJOR|MINOR|RELEASE)/ { version = version (version 
 latest=$(latest_tag https://git.code.sf.net/p/giflib/code 's/^\([0-9]*\.[0-9]*\.[0-9]*\)$/\1/p')
 report giflib "$ours" "$latest" https://sourceforge.net/p/giflib/code/ci/master/tree/NEWS
 
-# XADMaster and UniversalDetector: pinned commits of cooViewer's forks.
-for library in XADMASTER UNIVERSALDETECTOR; do
+# XADMaster, what our fork of it is based on, and UniversalDetector: pinned commits.
+for library in XADMASTER XADMASTER_BASE UNIVERSALDETECTOR; do
 	repository=$(sed -n "s|^${library}_REPOSITORY=https://github.com/\(.*\)\.git|\1|p" scripts/build-xadmaster.sh)
 	ours=$(sed -n "s/^${library}_COMMIT=\([0-9a-f]*\).*/\1/p" scripts/build-xadmaster.sh)
 	branch=$(sed -n "s/^${library}_COMMIT=.*# \([^,]*\),.*/\1/p" scripts/build-xadmaster.sh)
 	latest=$(gh api "repos/$repository/branches/$branch" --jq .commit.sha)
-	report "$(basename "$repository")" "$(echo "$ours" | cut -c1-7)" "$(echo "$latest" | cut -c1-7)" \
+	report "$repository" "$(echo "$ours" | cut -c1-7)" "$(echo "$latest" | cut -c1-7)" \
 		"https://github.com/$repository/compare/$ours...$branch"
 done

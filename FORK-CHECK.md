@@ -20,10 +20,12 @@ user's own settings) reminds when the date above is more than a month old, or mi
   is one of its forks.
 - santazhang/xee is a copy of MaddTheSane/xee-1 pushed as a new repository, so it is not
   in any fork network.
-- Xee builds XADMaster.framework and UniversalDetector.framework from cooViewer's forks
-  (`shunnag/XADMaster` and `shunnag/universal-detector`, branch `cooviewer-modernization`,
-  pinned in `scripts/build-xadmaster.sh`). They are in MacPaw's fork networks, so watching
-  those networks covers them, MacPaw's own fixes and fixes in the other forks.
+- Xee builds XADMaster.framework from our own fork `Metal-Snake/XADMaster` (branch `xee`),
+  which is based on cooViewer's `shunnag/XADMaster`, and UniversalDetector.framework from
+  cooViewer's `shunnag/universal-detector` (both branch `cooviewer-modernization`). The
+  commits are pinned in `scripts/build-xadmaster.sh`. cooViewer's forks are in MacPaw's fork
+  networks, so watching those networks covers them, MacPaw's own fixes and fixes in the
+  other forks.
 
 ## How to check
 
@@ -42,10 +44,10 @@ user's own settings) reminds when the date above is more than a month old, or mi
    `git fetch upstream`), there is nothing new. Never build or run fork code without
    asking.
    For XADMaster: a moved `shunnag/XADMaster` `cooviewer-modernization` is a candidate for
-   a new pin in `scripts/build-xadmaster.sh` (read its `MODERNIZATION.md` table for what
-   changed). New commits on MacPaw's `master` arrive through the fork once it rebases; a
-   security fix there that the fork lacks, or a fix in another fork, goes into
-   `scripts/xadmaster-patches/` until the fork has it. Compare other forks' branches with
+   merging into our fork (read its `MODERNIZATION.md` table for what changed, and our
+   fork's `XEE.md` for how). New commits on MacPaw's `master` arrive through cooViewer's
+   fork; a security fix there that it lacks, or a fix in another fork, goes into the branch
+   `xee` of ours. Compare other forks' branches with
    `gh api repos/MacPaw/XADMaster/compare/master...<owner>:<repo>:<branch>`; most of
    the 64 forks only carry copies of old MacPaw branches.
 4. Worth taking: crash and bug fixes in the image loaders and the viewer; support for more
@@ -65,10 +67,11 @@ user's own settings) reminds when the date above is more than a month old, or mi
    larger than a small fix from a fork without a licence, prefer taking the idea and
    writing own code. Bundled libraries keep their own licences (e.g. libpng). XADMaster
    and UniversalDetector are LGPL 2.1 and stay separate, replaceable frameworks; patches
-   to them are LGPL too and their sources are in this repository.
+   to them are LGPL too, and their sources are in our public fork of XADMaster.
 6. `scripts/library-check.sh` compares the bundled libraries (libjpeg-turbo, libpng,
-   giflib) with their latest releases, and the pinned XADMaster and UniversalDetector
-   commits with the heads of cooViewer's branches. For each `UPDATE`, read the release
+   giflib) with their latest releases, the pinned XADMaster commit with the head of our
+   fork, and our fork's base and the pinned UniversalDetector commit with the heads of
+   cooViewer's branches. For each `UPDATE`, read the release
    notes: a security fix means updating soon (the build scripts and `Vendor/` folders say
    how), anything else can wait for the next release of Xee Classic. libpng's 1.7 line is
    still in beta; stay on 1.6 until it has a stable release.

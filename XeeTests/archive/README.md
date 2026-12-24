@@ -16,7 +16,7 @@
   `XADMasterTests/Stuffit/StuffitFixtures/1234567.sit.bin`), LGPL 2.1.
 - `broken/rar5_offset_outside.rar` and `broken/7z_huge_count.7z` are randomly damaged
   copies of files from `good/`; both made XADMaster hang before
-  `scripts/xadmaster-patches/hangs-on-damaged-archives.patch`.
+  they were corrected in our fork (`14aad29`).
 - `broken/xee_*` are made by `make-broken.py`. Each contains one error on purpose that made
   XADMaster crash, hang or read outside of its memory before
-  `scripts/xadmaster-patches/memory-safety.patch`; the script says which.
+  the audit of December 2026, corrected in our fork; the script says which.

@@ -47,9 +47,9 @@ sections = [
      fenced(comment_block('External Sources/KFTypeSelectTableView.h', 12, 40))),
     ('XADMaster', 'Opens images inside archives. Licensed under the GNU Lesser General Public '
      'License 2.1, included as a separate framework (XADMaster.framework) that can be '
-     'replaced. Built from https://github.com/shunnag/XADMaster (branch cooviewer-modernization, '
-     'commit 2a3fedc, a fork of https://github.com/MacPaw/XADMaster; any patches are in '
-     'scripts/xadmaster-patches of the Xee Classic sources).',
+     'replaced. Built from https://github.com/Metal-Snake/XADMaster (branch xee, commit 8144749), '
+     'which is based on https://github.com/shunnag/XADMaster, a fork of '
+     'https://github.com/MacPaw/XADMaster.',
      'The full licence text is in LGPL-2.1.txt next to this file.'),
     ('UniversalDetector', 'Detects the text encoding of file names in archives. Based on '
      "Mozilla's universalchardet (MPL 1.1 / GPL 2.0 / LGPL 2.1), used here under the GNU "

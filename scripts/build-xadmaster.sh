@@ -1,23 +1,27 @@
 #!/bin/sh
 # Builds XADMaster.framework and UniversalDetector.framework, which Xee uses to read
-# archives and as its file handle classes (CSHandle and friends), from the sources of
-# cooViewer's forks of MacPaw's libraries, as universal (arm64 + x86_64) frameworks, and puts them into the repository root, where
-# the Xcode project expects them.
+# archives and as its file handle classes (CSHandle and friends), as universal (arm64 +
+# x86_64) frameworks, and puts them into the repository root, where the Xcode project
+# expects them.
 #
 #   scripts/build-xadmaster.sh
+#   XADMASTER_SOURCE=../XADMaster scripts/build-xadmaster.sh   # commits not pushed yet
 #
-# Patches in scripts/xadmaster-patches/ are applied to the sources before building.
+# Needs git and Xcode. XADMaster comes from our own fork (branch xee, described in its
+# XEE.md): Xee's corrections on top of cooViewer's fork, which carries MacPaw's master plus
+# about 50 memory-safety fixes. UniversalDetector comes from cooViewer's fork directly.
 #
-# Needs git and Xcode. The forks (branch cooviewer-modernization of shunnag/XADMaster and
-# shunnag/universal-detector) carry MacPaw's master plus about 50 memory-safety fixes
-# from fuzzing and an audit; each change is listed in their MODERNIZATION.md. MacPaw's
-# last release tag (v1.10.8) is from 2023, so the sources are pinned to commits. To
-# update, change the commits below, run the script, run the tests (XeeArchiveTests and
-# the image loader tests) and commit both frameworks together with this script.
+# To change XADMaster, commit to the branch xee of the fork, never here. Then change the
+# commit below, run this script and the tests (XeeArchiveTests and the image loader tests)
+# and commit both frameworks together with this script. After merging cooViewer's branch
+# into the fork, change XADMASTER_BASE_COMMIT as well.
 set -eu
 
-XADMASTER_REPOSITORY=https://github.com/shunnag/XADMaster.git
-XADMASTER_COMMIT=2a3fedc0e0d23eb38817d37804cde46b32a9765f # cooviewer-modernization, 2026-08-31
+XADMASTER_REPOSITORY=https://github.com/Metal-Snake/XADMaster.git
+XADMASTER_COMMIT=8144749289ae906a19a0b0701870568f3d8f34b0 # xee, 2026-12-24
+# What the fork is based on; only read by library-check.sh.
+XADMASTER_BASE_REPOSITORY=https://github.com/shunnag/XADMaster.git
+XADMASTER_BASE_COMMIT=2a3fedc0e0d23eb38817d37804cde46b32a9765f # cooviewer-modernization, 2026-08-31
 UNIVERSALDETECTOR_REPOSITORY=https://github.com/shunnag/universal-detector.git
 UNIVERSALDETECTOR_COMMIT=a857fc6b83c7e7449a80f760375d4289a0c8dada # cooviewer-modernization, 2026-08-17
 DEPLOYMENT_TARGET=12.0
@@ -37,15 +41,8 @@ fetch() {
 	git -C "$work/$2" checkout -q "$3"
 	test "$(git -C "$work/$2" rev-parse HEAD)" = "$3"
 }
-fetch "$XADMASTER_REPOSITORY" XADMaster "$XADMASTER_COMMIT"
+fetch "${XADMASTER_SOURCE:-$XADMASTER_REPOSITORY}" XADMaster "$XADMASTER_COMMIT"
 fetch "$UNIVERSALDETECTOR_REPOSITORY" UniversalDetector "$UNIVERSALDETECTOR_COMMIT"
-
-# Fixes of our own that are not upstream yet (scripts/xadmaster-patches/*.patch).
-for patch in "$repository"/scripts/xadmaster-patches/*.patch; do
-	[ -e "$patch" ] || continue
-	git -C "$work/XADMaster" apply "$patch"
-	echo "applied $(basename "$patch")"
-done
 
 xcodebuild -project "$work/XADMaster/XADMaster.xcodeproj" -target XADMaster -configuration Release \
 	ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO MACOSX_DEPLOYMENT_TARGET="$DEPLOYMENT_TARGET" \

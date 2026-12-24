@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Makes the files broken/xee_*: small archives that each hit one error XADMaster had before
-scripts/xadmaster-patches/memory-safety.patch. The comments say what happened with them.
+the audit of December 2026. The comments say what happened with them.
 
     python3 XeeTests/archive/make-broken.py
 """
