@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   show the picture, under a heading of their own below the editors.
 - Pictures in ZIP archives packed with Zstandard or XZ open, as do those in 7z archives packed
   with Zstandard.
+- Packed TAR archives open: `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst` and their short forms
+  such as `.tgz`. The Open dialog offers them.
 
 ### Changed
 
@@ -41,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The list of destination folders keeps its order; it was reversed at every start.
 - Return copies or moves the picture to the chosen destination folder; it did nothing.
 - The shortcuts in the list of destination folders can be read in dark mode.
+- ZIP and TAR archives made on a Mac no longer show additional, unreadable pictures.
 - After full screen the window fits the picture chosen there, instead of returning to its
   old size.
 - PNG files with an orientation are turned automatically like other pictures.

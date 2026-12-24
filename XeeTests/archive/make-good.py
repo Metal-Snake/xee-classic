@@ -6,6 +6,8 @@ XADMaster could not read before December 2026.
 
 Needs the program zstd, for example from Homebrew.
 """
+import bz2
+import gzip
 import io
 import lzma
 import os
@@ -109,6 +111,38 @@ def tar_zstandard():
         archive.addfile(info, io.BytesIO(content))
     data = file.getvalue()
     write("frames.tar.zst", zstandard(data[:700]) + zstandard(data[700:]))
+
+
+def zip_by_finder():
+    """images.zip with what the Finder adds for a file with extended attributes: a companion file
+    in the format AppleDouble, here with an empty resource fork."""
+    companion = struct.pack(">II16xHIII", 0x00051607, 0x00020000, 1, 2, 38, 0)
+    file = io.BytesIO()
+    with zipfile.ZipFile(os.path.join(FOLDER, "images.zip")) as images, zipfile.ZipFile(file, "w") as archive:
+        for path in images.namelist():
+            if not path.endswith("/"):
+                archive.writestr(zipfile.ZipInfo(path), images.read(path))
+                folder, name = os.path.split(path)
+                archive.writestr(zipfile.ZipInfo("__MACOSX/" + folder + "/._" + name), companion)
+    write("mac.zip", file.getvalue())
+
+
+def packed_tars():
+    """The files of images.zip as a TAR, packed by the usual programs."""
+    file = io.BytesIO()
+    with zipfile.ZipFile(os.path.join(FOLDER, "images.zip")) as images:
+        with tarfile.open(fileobj=file, mode="w", format=tarfile.USTAR_FORMAT) as archive:
+            for path in images.namelist():
+                if not path.endswith("/"):
+                    info = tarfile.TarInfo(path)
+                    info.size = len(images.read(path))
+                    archive.addfile(info, io.BytesIO(images.read(path)))
+    data = file.getvalue()
+    write("images.tar.gz", gzip.compress(data, mtime=0))
+    write("images.tbz2", bz2.compress(data))
+    write("images.tar.xz", lzma.compress(data))
+    write("images.tar.zst", zstandard(data))
+    write("images.tzst", zstandard(data))
 
 
 def shrink(data):
@@ -320,5 +354,5 @@ def tar_with_rar():
 
 if __name__ == "__main__":
     for make in (zip_shrink, zip_dos_attributes, zip_zstandard_and_xz, seven_zip_zstandard, tar_zstandard,
-                 arc_trim, tar_with_rar, cpio_with_rar, iso_with_rar):
+                 packed_tars, zip_by_finder, arc_trim, tar_with_rar, cpio_with_rar, iso_with_rar):
         make()

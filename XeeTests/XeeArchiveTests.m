@@ -130,7 +130,8 @@
 		@"page3.gif" : [testDirectory stringByAppendingPathComponent:@"gif/suite/static_transparent.gif"],
 	};
 	for (NSString *name in @[ @"images.zip", @"images.cbz", @"images.7z", @"split.7z.001", @"images.iso",
-							 @"xee_zstd.zip", @"xee_xz.zip" ]) {
+							 @"xee_zstd.zip", @"xee_xz.zip", @"xee_images.tar.gz", @"xee_images.tbz2",
+							 @"xee_images.tar.xz", @"xee_images.tar.zst", @"xee_images.tzst", @"xee_mac.zip" ]) {
 		NSString *path = [[[self class] archiveDirectory:@"good"] stringByAppendingPathComponent:name];
 		XeeArchiveSource *source = [[[XeeArchiveSource alloc] initWithArchive:path] autorelease];
 		XCTAssertNotNil(source, @"%@", name);
@@ -167,7 +168,7 @@
 		@"xee_frames.tar.zst" : @[ @"xee_frames.tar" ],
 	};
 	// The Open dialog offers them.
-	for (NSString *extension in @[ @"zip", @"arc", @"tar", @"iso" ])
+	for (NSString *extension in @[ @"zip", @"arc", @"tar", @"iso", @"tgz", @"tbz2", @"xz", @"txz", @"zst", @"tzst" ])
 		XCTAssertTrue([[XeeArchiveSource fileTypes] containsObject:extension], @"%@", extension);
 	for (NSString *name in expected) {
 		NSString *path = [[[self class] archiveDirectory:@"good"] stringByAppendingPathComponent:name];
@@ -182,6 +183,33 @@
 		}
 		XCTAssertEqualObjects(found, expected[name], @"%@", name);
 	}
+}
+
+// An archive inside of a compressed file is unpacked within the same limit as a picture, and
+// nothing stays behind.
+- (void)testInnerArchives
+{
+	// The unpacked TAR is deleted at once, but its pictures can still be read, see
+	// testPicturesInArchives.
+	XeeArchiveSource *whole = [[[XeeArchiveSource alloc] initWithArchive:[[[self class] archiveDirectory:@"good"] stringByAppendingPathComponent:@"xee_images.tar.gz"]] autorelease];
+	[whole start];
+	NSString *wholefolder = object_getIvar(whole, class_getInstanceVariable([XeeArchiveSource class], "tmpdir"));
+	for (NSString *name in [[NSFileManager defaultManager] contentsOfDirectoryAtPath:wholefolder error:NULL])
+		XCTAssertFalse([name hasPrefix:@"archive"], @"%@", name);
+
+	NSString *path = [[[self class] archiveDirectory:@"good"] stringByAppendingPathComponent:@"xee_images.tar.zst"];
+	NSString *tmpdir;
+	@autoreleasepool {
+		XeeArchiveSource *source = [[[XeeArchiveSource alloc] initWithArchive:path] autorelease];
+		[XeeArchiveSource setLargestExtractedSize:5000];
+		[source start];
+		[XeeArchiveSource setLargestExtractedSize:4ULL << 30];
+		XCTAssertEqual([source numberOfImages], 0);
+		tmpdir = [object_getIvar(source, class_getInstanceVariable([XeeArchiveSource class], "tmpdir")) copy];
+		XCTAssertEqualObjects([[NSFileManager defaultManager] contentsOfDirectoryAtPath:tmpdir error:NULL], @[]);
+	}
+	XCTAssertFalse([[NSFileManager defaultManager] fileExistsAtPath:tmpdir]);
+	[tmpdir release];
 }
 
 // Malformed archives, and good ones cut short, may fail but must not crash or hang.

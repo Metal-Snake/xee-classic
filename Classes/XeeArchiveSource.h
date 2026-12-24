@@ -6,6 +6,7 @@
 	NSString *filename;
 	XADArchiveParser *parser;
 	NSString *tmpdir;
+	NSDictionary *innerarchive; // the first archive found inside of the one being parsed
 	int n;
 }
 

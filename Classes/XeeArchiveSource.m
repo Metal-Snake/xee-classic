@@ -18,6 +18,9 @@ static uint64_t XeeExtractionLimit(int fd)
 	return MIN(XeeLargestExtractedSize, (uint64_t)volume.f_bavail * volume.f_bsize / 2);
 }
 
+// How many archives inside of each other are opened, as in pictures.tar.gz.
+static const int XeeMostInnerArchives = 4;
+
 @implementation XeeArchiveSource
 
 + (void)setLargestExtractedSize:(uint64_t)size
@@ -30,10 +33,11 @@ static uint64_t XeeExtractionLimit(int fd)
 	static NSArray *types;
 	static dispatch_once_t onceToken;
 	dispatch_once(&onceToken, ^{
-		NSMutableArray *toAdd = [NSMutableArray arrayWithCapacity:27];
+		NSMutableArray *toAdd = [NSMutableArray arrayWithCapacity:35];
 		[toAdd addObjectsFromArray:
 				   @[ @"zip", @"cbz", @"rar", @"cbr", @"7z", @"cb7", @"lha", @"lzh",
-					  @"000", @"001", @"iso", @"bin", @"alz", @"sit", @"sitx", @"tar", @"arc" ]];
+					  @"000", @"001", @"iso", @"bin", @"alz", @"sit", @"sitx", @"tar", @"arc",
+					  @"tgz", @"tbz", @"tbz2", @"tb2", @"xz", @"txz", @"zst", @"tzst" ]];
 
 		// File types from HFS codes:
 		[toAdd addObject:NSFileTypeForHFSTypeCode('SIT!')];
@@ -97,6 +101,7 @@ static uint64_t XeeExtractionLimit(int fd)
 		[[NSFileManager defaultManager] removeItemAtPath:tmpdir error:NULL];
 
 	[parser release];
+	[innerarchive release];
 	[tmpdir release];
 	[filename release];
 
@@ -111,6 +116,13 @@ static uint64_t XeeExtractionLimit(int fd)
 		n = 0;
 		[parser setDelegate:self];
 		[parser parse];
+
+		// A compressed file such as pictures.tar.gz only contains another archive.
+		for (int level = 0; level < XeeMostInnerArchives && n == 0 && innerarchive; level++) {
+			if (![self openInnerArchive:level])
+				break;
+			[parser parse];
+		}
 	}
 	@catch (id e) {
 		NSLog(@"Error parsing archive file %@: %@", filename, e);
@@ -125,6 +137,35 @@ static uint64_t XeeExtractionLimit(int fd)
 	parser = nil;
 }
 
+// Unpacks the archive found inside of the current one and makes it the current one. It goes to
+// a file because jumping back to a picture in a packed stream means unpacking it all again.
+- (BOOL)openInnerArchive:(int)level
+{
+	NSDictionary *dict = [innerarchive autorelease];
+	innerarchive = nil;
+
+	// Some parsers look at the extension.
+	NSString *extension = [[[dict objectForKey:XADFileNameKey] string] pathExtension];
+	NSString *path = [tmpdir stringByAppendingPathComponent:[NSString stringWithFormat:@"archive%d", level]];
+	if ([extension length])
+		path = [path stringByAppendingPathExtension:extension];
+
+	XeeArchiveEntry *entry = [[[XeeArchiveEntry alloc] initWithArchiveParser:parser entry:dict realPath:path] autorelease];
+	if (![entry ref])
+		return NO;
+
+	XADArchiveParser *innerparser = [XADArchiveParser archiveParserForPath:path];
+	// The parser keeps the file open, so it can be read until then, but it does not stay behind
+	// when Xee quits.
+	unlink([path fileSystemRepresentation]);
+	if (!innerparser)
+		return NO;
+	[innerparser setDelegate:self];
+	[parser release];
+	parser = [innerparser retain];
+	return YES;
+}
+
 - (void)archiveParser:(XADArchiveParser *)dummy foundEntryWithDictionary:(NSDictionary *)dict
 {
 	NSNumber *isdir = [dict objectForKey:XADIsDirectoryKey];
@@ -133,6 +174,9 @@ static uint64_t XeeExtractionLimit(int fd)
 	if (isdir && [isdir boolValue])
 		return;
 	if (islink && [islink boolValue])
+		return;
+	// macOS stores extra data of a file as a second entry of the same name.
+	if ([[dict objectForKey:XADIsResourceForkKey] boolValue])
 		return;
 
 	NSString *name = [[dict objectForKey:XADFileNameKey] string];
@@ -149,6 +193,8 @@ static uint64_t XeeExtractionLimit(int fd)
 						   initWithArchiveParser:parser
 										   entry:dict
 										realPath:realpath] autorelease]];
+	} else if (!innerarchive && [[dict objectForKey:XADIsArchiveKey] boolValue]) {
+		innerarchive = [dict retain];
 	}
 }
 

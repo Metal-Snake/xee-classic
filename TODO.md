@@ -68,11 +68,9 @@ fork Metal-Snake/XADMaster, branch `xee`; each needs a test in `XeeArchiveTests`
 
 Other work on archives:
 
-- Open an archive inside of a compressed file: `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`,
-  `.tgz` and so on. XADMaster unpacks all of them and marks the entry with `XADIsArchiveKey`, but
-  `XeeArchiveSource` ignores that, so Xee finds no pictures. Use
-  `archiveParserForEntryWithDictionary:archiveParser:wantChecksum:`; unpack the TAR to a file
-  first, as going back in a packed stream means unpacking it from the start. Add the file types.
+- Remove the unpacked pictures of open archives when Xee quits. `XeeArchiveSource` only deletes
+  its temporary folder when the window is closed, so quitting leaves `Xee-archive-*` behind until
+  macOS cleans up.
 
 - Run XADMaster in a helper process (XPC service), so that a damaged archive can crash or hang
   only the helper and not Xee, and the helper can be sandboxed. Find out first: how to pass the
