@@ -341,7 +341,12 @@
 		[NSException raise:@"XeeListEntryException" format:@"Attempted to access image without using retainImage for file %@", self];
 	}
 	if (!savedimage) {
-		savedimage = [[self produceImage] retain];
+		@try {
+			savedimage = [[self produceImage] retain];
+		}
+		@catch (id e) {
+			NSLog(@"Couldn't create the image for %@: %@", self, e);
+		}
 	}
 	return savedimage;
 }

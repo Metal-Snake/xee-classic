@@ -51,6 +51,7 @@
 	CGColorSpaceRelease(srgbspace);
 	free(cmykbuffer);
 	free(rgbxbuffer);
+	free(yuvbuffer);
 	[super dealloc];
 }
 
@@ -203,11 +204,11 @@
 			[self setCorrectOrientation:[exif integerForTag:XeeOrientationTag set:XeeStandardTagSet]];
 
 			int offs = [exif integerForTag:XeeThumbnailOffsetTag set:XeeStandardTagSet];
-			if (offs) {
-				int len = [exif integerForTag:XeeThumbnailLengthTag set:XeeStandardTagSet];
-				thumbhandle = [[exifhandle subHandleFrom:offs length:len] retain];
-				[thumbhandle seekToFileOffset:0];
-			}
+			int len = [exif integerForTag:XeeThumbnailLengthTag set:XeeStandardTagSet];
+			// A wrong reference only costs the thumbnail. The thumbnail gets its own copy of
+			// the data, as it outlives the markers.
+			if (offs > 0 && len > 0 && offs < [data length] && len <= [data length] - offs)
+				thumbhandle = [[CSMemoryHandle memoryHandleForReadingData:[data subdataWithRange:NSMakeRange(offs, len)]] retain];
 
 			[properties addObjectsFromArray:[exif propertyArray]];
 			[exif release];
@@ -259,9 +260,13 @@
 			int y_width = (cinfo.output_width + 7) & ~7;
 			int y_rows = num_lines;
 			int cbcr_width = ((cinfo.output_width + 1) / 2 + 7) & ~7;
-			uint8_t y_buf[y_rows * y_width];
-			uint8_t cb_buf[DCTSIZE * cbcr_width];
-			uint8_t cr_buf[DCTSIZE * cbcr_width];
+			// Wide pictures need more than the coroutine's stack has.
+			yuvbuffer = malloc((size_t)y_rows * y_width + (size_t)2 * DCTSIZE * cbcr_width);
+			if (!yuvbuffer)
+				XeeImageLoaderDone(NO);
+			uint8_t *y_buf = yuvbuffer;
+			uint8_t *cb_buf = y_buf + (size_t)y_rows * y_width;
+			uint8_t *cr_buf = cb_buf + (size_t)DCTSIZE * cbcr_width;
 			JSAMPROW y_lines[y_rows], cb_lines[DCTSIZE], cr_lines[DCTSIZE];
 			JSAMPARRAY image[3] = {y_lines, cb_lines, cr_lines};
 

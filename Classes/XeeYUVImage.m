@@ -32,16 +32,18 @@ static void XeeBuildYUVConversionTables(void);
 
 - (BOOL)allocWithWidth:(NSInteger)pixelwidth height:(NSInteger)pixelheight
 {
-	int bprow = (2 * pixelwidth + 2) & ~3;
+	if (pixelwidth < 0 || pixelheight < 0 || pixelheight > INT_MAX || pixelwidth > (INT_MAX - 2) / 2)
+		return NO;
+	NSInteger bprow = (2 * pixelwidth + 2) & ~3;
 	void *newdata = malloc(pixelheight * bprow);
 
 	if (newdata) {
 		uint32_t *ptr = (uint32_t *)newdata;
 #ifdef __BIG_ENDIAN__
-		for (int i = 0; i < pixelheight * bprow / 4; i++)
+		for (NSInteger i = 0; i < pixelheight * bprow / 4; i++)
 			*ptr++ = 0x7f007f00;
 #else
-		for (int i = 0; i < pixelheight * bprow / 4; i++)
+		for (NSInteger i = 0; i < pixelheight * bprow / 4; i++)
 			*ptr++ = 0x007f007f;
 #endif
 

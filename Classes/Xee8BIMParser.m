@@ -27,12 +27,14 @@
 				if (type != '8BIM')
 					break;
 				int chunkid = [handle readUInt16BE];
-				int namelen = [handle readInt8];
+				int namelen = [handle readUInt8];
 				//NSData *name=[handle readDataOfLength:namelen];
 				//if((namelen&1)==0) [handle readInt8];
 				[handle skipBytes:namelen + 1 - (namelen & 1)];
 				int chunklen = [handle readUInt32BE];
-				off_t next = [handle offsetInFile] + ((chunklen + 1) & ~1);
+				if (chunklen < 0)
+					break; // broken; it would lead backwards
+				off_t next = [handle offsetInFile] + (((off_t)chunklen + 1) & ~1);
 
 				switch (chunkid) {
 					case 0x03f0: // Caption (?)

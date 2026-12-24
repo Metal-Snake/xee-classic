@@ -3,6 +3,7 @@
 
 @interface XeePhotoshopPICTImage : XeeMultiImage {
 	XeeBitmapImage *image;
+	uint8_t *rowbuffer;
 }
 
 + (NSArray *)fileTypes;

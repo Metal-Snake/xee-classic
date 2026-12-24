@@ -34,9 +34,9 @@
 
 				if (doc) {
 					[[doc rootElement] addNamespace:[NSXMLNode namespaceWithName:@"rdf" stringValue:@"http://www.w3.org/1999/02/22-rdf-syntax-ns#"]];
-					NSError *err;
+					NSError *err = nil;
 					NSArray *tags = [[doc rootElement] nodesForXPath:@"//rdf:RDF/rdf:Description/*" error:&err];
-					if (err)
+					if (!tags && err)
 						@throw err;
 
 					NSEnumerator *enumerator = [tags objectEnumerator];
@@ -143,9 +143,9 @@
 			else
 				path = @"rdf:li";
 
-			NSError *err;
+			NSError *err = nil;
 			NSArray *lis = [child nodesForXPath:path error:&err];
-			if (err)
+			if (!lis && err)
 				@throw err;
 
 			if ([lis count] == 0)

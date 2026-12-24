@@ -79,11 +79,13 @@ NSDictionary *CSParseDSStore(NSString *filename)
 
 	NSMutableDictionary *dict = [NSMutableDictionary dictionary];
 
-	for (int n = 0;; n++) {
+	// All offsets and lengths are 32-bit values from the file. NSInteger holds sums of them
+	// without overflow, so every check below sees the true value.
+	for (NSInteger n = 0; n < 256; n++) {
 		if (length < 24 + n * 4)
 			return nil; // Truncated file.
 
-		int offs = CSGetUInt32(bytes + 20 + n * 4);
+		NSInteger offs = CSGetUInt32(bytes + 20 + n * 4);
 		if (offs == 0)
 			return dict; // No more chunk sections, parsing is done.
 
@@ -94,17 +96,17 @@ NSDictionary *CSParseDSStore(NSString *filename)
 
 		//int val1=CSGetUInt32(bytes+offs);
 		int val2 = CSGetUInt32(bytes + offs + 4);
-		int numchunks = CSGetUInt32(bytes + offs + 8);
-		int chunk = offs + 12;
+		NSInteger numchunks = CSGetUInt32(bytes + offs + 8);
+		NSInteger chunk = offs + 12;
 
-		for (int i = 0; i < numchunks; i++) {
+		for (NSInteger i = 0; i < numchunks; i++) {
 			if (val2 & 2)
 				chunk += 4; // Extra four-byte value before each chunk.
 
 			if (length < chunk + 4)
 				goto end; // Truncated file.
 
-			int namelen = CSGetUInt32(bytes + chunk);
+			NSInteger namelen = CSGetUInt32(bytes + chunk);
 			if (length < chunk + 12 + namelen * 2)
 				goto end; // Truncated file.
 
@@ -140,9 +142,9 @@ NSDictionary *CSParseDSStore(NSString *filename)
 				{
 					if (length < chunk + 4)
 						goto end; // Truncated file.
-					int len = CSGetUInt32(bytes + chunk);
+					NSInteger len = CSGetUInt32(bytes + chunk);
 					if (length < chunk + 4 + len)
-						continue; // Truncated file.
+						goto end; // Truncated file.
 					value = [NSData dataWithBytes:bytes + chunk + 4 length:len];
 					chunk += 4 + len;
 				} break;
@@ -151,10 +153,10 @@ NSDictionary *CSParseDSStore(NSString *filename)
 				{
 					if (length < chunk + 4)
 						goto end; // Truncated file.
-					int len = CSGetUInt32(bytes + chunk);
+					NSInteger len = CSGetUInt32(bytes + chunk);
 					if (length < chunk + 4 + len * 2)
 						goto end; // Truncated file.
-					value = [[[NSString alloc] initWithBytes:bytes + chunk + 2
+					value = [[[NSString alloc] initWithBytes:bytes + chunk + 4
 													  length:len * 2
 													encoding:NSUTF16BigEndianStringEncoding] autorelease];
 					chunk += 4 + len * 2;
@@ -198,6 +200,9 @@ NSDictionary *CSParseDSStore(NSString *filename)
 					goto end; // Unknown chunk type, give up.
 			}
 
+			if (!filename || !attrname || !value)
+				continue;
+
 			NSMutableDictionary *filedict = [dict objectForKey:filename];
 			if (!filedict) {
 				filedict = [NSMutableDictionary dictionary];
@@ -208,4 +213,6 @@ NSDictionary *CSParseDSStore(NSString *filename)
 		}
 	end:;
 	}
+
+	return dict;
 }

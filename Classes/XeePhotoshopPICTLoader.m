@@ -1,6 +1,16 @@
 #import "XeePhotoshopPICTLoader.h"
 #import "XeeImageIOLoader.h"
 
+// Writes one pixel of the alpha channel and moves on. Pixels come in groups of four, so a
+// row can have more of them than the image is wide; those, and rows that are broken, are cut.
+static inline void WriteAlpha(uint32_t **pixel, uint32_t *rowend, uint8_t alpha)
+{
+	if (*pixel < rowend) {
+		**pixel = XeeMakeARGB8(alpha, 0, 0, 0);
+		(*pixel)++;
+	}
+}
+
 @implementation XeePhotoshopPICTImage
 
 + (NSArray *)fileTypes
@@ -31,6 +41,7 @@
 - (void)dealloc
 {
 	[image release];
+	free(rowbuffer);
 	[super dealloc];
 }
 
@@ -68,6 +79,9 @@
 	XeeImageLoaderHeaderDone();
 
 	image = [[XeeBitmapImage alloc] initWithType:XeeBitmapTypeARGB8 width:width height:height];
+
+	if (!image)
+		[self fallback];
 
 	for (int y = 0; y < height; y++) {
 		uint32_t *data = (uint32_t *)XeeImageDataRow(image, y);
@@ -144,11 +158,14 @@
 
 					for (int row = 0; row < numrows; row++) {
 						int skip = [fh readUInt8];
-						NSLog(@"%d: %d", row + startrow + last_alpha_y, skip);
 						if (skip == 0)
 							goto end;
 
-						uint32_t *data = (uint32_t *)XeeImageDataRow(image, row + startrow + last_alpha_y);
+						int y = row + startrow + last_alpha_y;
+						if (y >= height)
+							[self fallback];
+						uint32_t *data = (uint32_t *)XeeImageDataRow(image, y);
+						uint32_t *rowend = data + width;
 						data += skip - 1;
 
 						//NSLog(@"row %d",row);
@@ -163,18 +180,18 @@
 							else if (code < 0) {
 								[fh readBytes:4 toBuffer:pixels];
 								for (int i = 0; i < -code; i++) {
-									*data++ = XeeMakeARGB8(pixels[0], 0, 0, 0);
-									*data++ = XeeMakeARGB8(pixels[1], 0, 0, 0);
-									*data++ = XeeMakeARGB8(pixels[2], 0, 0, 0);
-									*data++ = XeeMakeARGB8(pixels[3], 0, 0, 0);
+									WriteAlpha(&data, rowend, pixels[0]);
+									WriteAlpha(&data, rowend, pixels[1]);
+									WriteAlpha(&data, rowend, pixels[2]);
+									WriteAlpha(&data, rowend, pixels[3]);
 								}
 							} else {
 								for (int i = 0; i < code; i++) {
 									[fh readBytes:4 toBuffer:pixels];
-									*data++ = XeeMakeARGB8(pixels[0], 0, 0, 0);
-									*data++ = XeeMakeARGB8(pixels[1], 0, 0, 0);
-									*data++ = XeeMakeARGB8(pixels[2], 0, 0, 0);
-									*data++ = XeeMakeARGB8(pixels[3], 0, 0, 0);
+									WriteAlpha(&data, rowend, pixels[0]);
+									WriteAlpha(&data, rowend, pixels[1]);
+									WriteAlpha(&data, rowend, pixels[2]);
+									WriteAlpha(&data, rowend, pixels[3]);
 								}
 							}
 						}
@@ -204,8 +221,10 @@
 
 				if (packtype != 0 || bits != 8 || comps != 1 || compsize != 8)
 					[self fallback];
+				if (top > bottom || left > right || bottom > height || right > width)
+					[self fallback];
 
-				uint8_t palette[3 * 256];
+				uint8_t palette[3 * 256] = {0};
 				[fh skipBytes:4];
 				int numcols = [fh readUInt16BE] + 1;
 				if (numcols > 256)
@@ -216,9 +235,9 @@
 					if (index >= numcols)
 						[fh skipBytes:6];
 					else {
-						palette[3 * i + 0] = [fh readInt16BE] >> 8;
-						palette[3 * i + 1] = [fh readInt16BE] >> 8;
-						palette[3 * i + 2] = [fh readInt16BE] >> 8;
+						palette[3 * index + 0] = [fh readInt16BE] >> 8;
+						palette[3 * index + 1] = [fh readInt16BE] >> 8;
+						palette[3 * index + 2] = [fh readInt16BE] >> 8;
 					}
 				}
 
@@ -304,6 +323,8 @@
 
 				if (packtype != 4 || bits != 32 || comps != 3 || compsize != 8)
 					[self fallback];
+				if (top > bottom || left > right || bottom > height || right > width)
+					[self fallback];
 
 				if ([fh readUInt16BE] != top)
 					[self fallback];
@@ -327,9 +348,14 @@
 				int rectheight = bottom - top;
 				int rectwidth = right - left;
 
+				// Too large for the coroutine's stack.
+				free(rowbuffer);
+				rowbuffer = calloc(rectwidth + 1, 3);
+				if (!rowbuffer)
+					[self fallback];
+
 				for (int y = 0; y < rectheight; y++) {
-					uint8_t buffer[rectwidth * 3];
-					uint8_t *ptr = buffer;
+					uint8_t *ptr = rowbuffer;
 
 					int bytes;
 					if (0)
@@ -363,8 +389,8 @@
 					data += left;
 
 					for (int x = 0; x < rectwidth; x++, data++) {
-						*data = XeeMakeARGB8(XeeGetAFromARGB8(*data), buffer[0 * rectwidth + x],
-											 buffer[1 * rectwidth + x], buffer[2 * rectwidth + x]);
+						*data = XeeMakeARGB8(XeeGetAFromARGB8(*data), rowbuffer[0 * rectwidth + x],
+											 rowbuffer[1 * rectwidth + x], rowbuffer[2 * rectwidth + x]);
 					}
 
 					[fh seekToFileOffset:nextline];
@@ -407,7 +433,7 @@
 
 	[self addSubImage:fallbackimage];
 	[self runLoaderOnSubImage:fallbackimage];
-	XeeImageLoaderDone(YES);
+	XeeImageLoaderDone([fallbackimage loaded]);
 }
 
 @end

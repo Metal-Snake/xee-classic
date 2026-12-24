@@ -150,9 +150,10 @@
 				tile_w = x2 - x1 + 1;
 				tile_h = y2 - y1 + 1;
 
-				//NSLog(@"%d %d %@",[subiff bytesLeft],tile_w*tile_h*numchannels,[self filename]);
+				if (x1 > x2 || y1 > y2 || x2 >= width || y2 >= height)
+					[NSException raise:@"XeeMayaException" format:@"Tile outside of the image"];
 
-				if ([subiff bytesLeft] >= tile_w * tile_h * numchannels * bytedepth) {
+				if ([subiff bytesLeft] >= (int64_t)tile_w * tile_h * numchannels * bytedepth) {
 					[self readUncompressedAtX:x1 y:y1 width:tile_w height:tile_h];
 				} else {
 					[self readRLECompressedAtX:x1 y:y1 width:tile_w height:tile_h];
@@ -226,7 +227,7 @@
 	}*/
 
 	uint8_t *data = [mainimage data];
-	int bprow = [mainimage bytesPerRow];
+	NSInteger bprow = [mainimage bytesPerRow];
 
 	int bytesperpixel = numchannels * bytedepth;
 
@@ -249,7 +250,7 @@
 - (void)readRLECompressedAtX:(int)x y:(int)y width:(int)w height:(int)h
 {
 	uint8_t *data = [mainimage data];
-	int bprow = [mainimage bytesPerRow];
+	NSInteger bprow = [mainimage bytesPerRow];
 
 	int bytesperpixel = numchannels * bytedepth;
 
@@ -257,13 +258,13 @@
 		for (int i = 0; i < numchannels; i++) {
 #ifdef __BIG_ENDIAN__
 			[self readRLECompressedTo:data + (height - y - 1) * bprow + x * bytesperpixel + (numchannels - i - 1) * bytedepth + j
-								  num:w * h
+								  num:(NSInteger)w * h
 							   stride:bytesperpixel
 								width:w
 						  bytesPerRow:bprow];
 #else
 			[self readRLECompressedTo:data + (height - y - 1) * bprow + x * bytesperpixel + (numchannels - i - 1) * bytedepth + bytedepth - j - 1
-								  num:w * h
+								  num:(NSInteger)w * h
 							   stride:bytesperpixel
 								width:w
 						  bytesPerRow:bprow];
@@ -271,7 +272,7 @@
 		}
 }
 
-- (void)readRLECompressedTo:(uint8_t *)buf num:(int)num stride:(int)stride width:(int)w bytesPerRow:(int)bprow
+- (void)readRLECompressedTo:(uint8_t *)buf num:(NSInteger)num stride:(int)stride width:(int)w bytesPerRow:(NSInteger)bprow
 {
 	int x = 0;
 	uint8_t *row = buf;

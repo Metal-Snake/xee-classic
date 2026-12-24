@@ -13,14 +13,14 @@
 		while (pos < len) {
 			if (pos + 2 >= len)
 				break; // truncated
-			int chunktype = XeeBEInt16(duckydata + pos);
+			int chunktype = XeeBEUInt16(duckydata + pos);
 			pos += 2;
 			if (!chunktype)
 				break; // end marker
 
 			if (pos + 2 >= len)
 				break; // truncated
-			int chunklen = XeeBEInt16(duckydata + pos);
+			int chunklen = XeeBEUInt16(duckydata + pos);
 			pos += 2;
 
 			int next = pos + chunklen;
@@ -29,13 +29,13 @@
 
 			switch (chunktype) {
 				case 1: // quality
-					if (len >= 4)
+					if (chunklen >= 4)
 						[props addObject:[XeePropertyItem itemWithLabel:
 															  NSLocalizedString(@"Save For Web JPEG quality", @"Save For Web JPEG quality property title")
 																  value:[NSString stringWithFormat:@"%d%%", XeeBEInt32(duckydata + pos)]]];
 					break;
 				case 2: // description
-					if (len >= 4)
+					if (chunklen >= 4)
 						[props addObjectsFromArray:[XeePropertyItem itemsWithLabel:
 																		NSLocalizedString(@"Description", @"Description property title")
 																		 textValue:[[[NSString alloc] initWithBytes:duckydata + pos + 4
@@ -43,7 +43,7 @@
 																										   encoding:NSUTF16BigEndianStringEncoding] autorelease]]];
 					break;
 				case 3: // copyright
-					if (len >= 4)
+					if (chunklen >= 4)
 						[props addObjectsFromArray:[XeePropertyItem itemsWithLabel:
 																		NSLocalizedString(@"Copyright", @"Copyright property title")
 																		 textValue:[[[NSString alloc] initWithBytes:duckydata + pos + 4

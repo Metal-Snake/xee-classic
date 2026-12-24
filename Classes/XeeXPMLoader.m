@@ -90,13 +90,16 @@ static int ConvertHex(int x)
 		height = [[props objectAtIndex:2] intValue];
 		numcolours = [[props objectAtIndex:3] intValue];
 		numchars = [[props objectAtIndex:4] intValue];
+		if (numchars < 1)
+			return;
 
 		[self setFormat:@"XPM"];
 		[self setDepthIndexed:numcolours];
 
 		XeeImageLoaderHeaderDone();
 
-		[self allocWithType:XeeBitmapTypeARGB8 width:width height:height];
+		if (![self allocWithType:XeeBitmapTypeARGB8 width:width height:height])
+			XeeImageLoaderDone(NO);
 
 		cols = [NSMutableDictionary dictionary];
 
@@ -153,7 +156,8 @@ static int ConvertHex(int x)
 
 		XeeImageLoaderHeaderDone();
 
-		[self allocWithType:XeeBitmapTypeARGB8 width:width height:height];
+		if (![self allocWithType:XeeBitmapTypeARGB8 width:width height:height])
+			XeeImageLoaderDone(NO);
 
 		cols = [NSMutableDictionary dictionary];
 

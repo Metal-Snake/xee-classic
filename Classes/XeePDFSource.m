@@ -133,7 +133,10 @@ static NSInteger XeePDFSortPages(id first, id second, void *context)
 		NSDictionary *root = [parser pagesRoot];
 		NSMutableArray *stack = [NSMutableArray arrayWithObject:[[root arrayForKey:@"Kids"] objectEnumerator]];
 		int page = 0;
-		while ([stack count]) {
+		int visited = 0;
+		// Broken files can have a page tree that contains itself. The order of the pages
+		// matters less than the images, so just stop there.
+		while ([stack count] && [stack count] < 100 && visited++ < 1000000) {
 			id curr = [[stack lastObject] nextObject];
 			if (!curr)
 				[stack removeLastObject];

@@ -82,7 +82,7 @@
 		@try {
 			[(XeeImage *)coro load];
 		}
-		@catch (NSException *e) {
+		@catch (id e) {
 			[CSCoroutine setCurrentCoroutine:currcoro];
 			NSLog(@"Exception during initial loading of \"%@\" (%@): %@", [self descriptiveFilename], [self class], e);
 			finished = YES;
@@ -166,7 +166,7 @@
 	@try {
 		[coro switchTo];
 	}
-	@catch (NSException *e) {
+	@catch (id e) {
 		[CSCoroutine setCurrentCoroutine:currcoro];
 		NSLog(@"Exception during loading of \"%@\" (%@): %@", [self descriptiveFilename], [self class], e);
 		finished = YES;

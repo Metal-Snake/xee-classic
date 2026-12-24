@@ -54,7 +54,8 @@
 	[self setDepthBitmap];
 	[self setFormat:@"XBM"];
 
-	[self allocWithType:XeeBitmapTypeLuma8 width:width height:height];
+	if (![self allocWithType:XeeBitmapTypeLuma8 width:width height:height])
+		XeeImageLoaderDone(NO);
 
 	int shortsperrow = (width + 15) / 16;
 	int intsperrow = shortsperrow * (shorts ? 1 : 2);

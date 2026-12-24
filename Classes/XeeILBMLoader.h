@@ -58,8 +58,8 @@
 	uint32_t *colours;
 	int *indexes;
 
-	float interval;
-	float next;
+	double interval;
+	double next;
 
 	__unsafe_unretained XeeILBMImage *image;
 }
@@ -68,7 +68,7 @@
 - (BOOL)allocBuffers:(int)length;
 - (void)setIndexesFrom:(int)start to:(int)end reverse:(BOOL)reverse;
 - (void)setup;
-- (BOOL)triggerCheck:(float)time;
+- (BOOL)triggerCheck:(double)time;
 - (void)cycle;
 
 @end

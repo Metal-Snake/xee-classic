@@ -160,6 +160,7 @@
 		8D15AC340486D014006FF6A4 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7A7FEA54F5311CA2CBB /* Cocoa.framework */; };
 		0A989E4A0C03583794D85023 /* XeeSafeFileOperations.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A73008C94B217643102CBCD /* XeeSafeFileOperations.m */; };
 		607E35E0D45D09D0A089D46D /* XeeFileOperationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 43A9455C702801BF79EF4F24 /* XeeFileOperationTests.m */; };
+		1B2C9588C04A65E928C9E1BE /* XeeBrokenFileTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 65D5D85883709B73FF3B79F6 /* XeeBrokenFileTests.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -529,6 +530,7 @@
 		1A73008C94B217643102CBCD /* XeeSafeFileOperations.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeSafeFileOperations.m; sourceTree = "<group>"; };
 		49B98398561A9BA340EF44F8 /* XeeSafeFileOperations.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeSafeFileOperations.h; sourceTree = "<group>"; };
 		43A9455C702801BF79EF4F24 /* XeeFileOperationTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeFileOperationTests.m; sourceTree = "<group>"; };
+		65D5D85883709B73FF3B79F6 /* XeeBrokenFileTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeBrokenFileTests.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -963,6 +965,7 @@
 			isa = PBXGroup;
 			children = (
 				EF56F7C028C2C801E6E0F70F /* XeeArchiveTests.m */,
+				65D5D85883709B73FF3B79F6 /* XeeBrokenFileTests.m */,
 				43A9455C702801BF79EF4F24 /* XeeFileOperationTests.m */,
 				A1F1E5B7C0D24E6F8A9B0C12 /* XeeFileTypeTests.m */,
 				D4E6F8A0B2C34D5E9F102B32 /* XeeKeyboardShortcutsTests.m */,
@@ -1217,6 +1220,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				09000CF6A5912B76654F0212 /* XeeArchiveTests.m in Sources */,
+				1B2C9588C04A65E928C9E1BE /* XeeBrokenFileTests.m in Sources */,
 				607E35E0D45D09D0A089D46D /* XeeFileOperationTests.m in Sources */,
 				A1F1E5B7C0D24E6F8A9B0C11 /* XeeFileTypeTests.m in Sources */,
 				D4E6F8A0B2C34D5E9F102B31 /* XeeKeyboardShortcutsTests.m in Sources */,

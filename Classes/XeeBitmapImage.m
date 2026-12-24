@@ -67,7 +67,7 @@ bppixel,bpcomponent,bprow,mode,alpha,flags); */
 		return NO;
 	if (alpha != XeeAlphaNone && bppixel != bpcomponent * (components + 1))
 		return NO;
-	if (bprow < pixelsize * width)
+	if (bprow < pixelsize * pixelwidth)
 		return NO;
 
 	BOOL premult = NO;
@@ -141,10 +141,13 @@ bppixel,bpcomponent,bprow,mode,alpha,flags); */
 	}
 
 	int bppixel = bpcomponent * (components + (alpha == XeeAlphaNone ? 0 : 1));
-	int bprow = ((bppixel / 8) * pixelwidth + 3) & ~3; // align to 4 bytes
-													   //	int bprow=((bppixel/8)*pixelwidth+15)&~15; // align to 16 bytes
 
-	void *newdata = calloc(bprow * pixelheight, 1);
+	// The sizes come from the file. Many loaders keep them and the bytes per row in an int.
+	if (pixelwidth < 0 || pixelheight < 0 || pixelheight > INT_MAX || pixelwidth > (INT_MAX - 3) / (bppixel / 8))
+		return NO;
+	NSInteger bprow = ((bppixel / 8) * pixelwidth + 3) & ~3; // align to 4 bytes
+
+	void *newdata = calloc(pixelheight, bprow);
 	if (newdata) {
 		if ([self setData:newdata
 						freeData:YES

@@ -186,7 +186,8 @@ static void WritePixel(XeeDreamcastImage *self, int x, int y, uint32_t col)
 
 	XeeImageLoaderHeaderDone();
 
-	[self allocWithType:XeeBitmapTypeARGB8 width:width height:height];
+	if (![self allocWithType:XeeBitmapTypeARGB8 width:width height:height])
+		XeeImageLoaderDone(NO);
 
 	switch (packingtype) {
 		case 0x01: // square twiddled
@@ -443,10 +444,14 @@ static void WritePixel(XeeDreamcastImage *self, int x, int y, uint32_t col)
 {
 	CSHandle *fh = [self handle];
 
-	uint32_t vqtab[entries][4];
+	// One byte selects an entry, whatever the number of entries in the file is.
+	uint32_t vqtab[256][4] = {{0}};
 	for (int i = 0; i < entries; i++)
-		for (int j = 0; j < 4; j++)
-			vqtab[i][j] = ExpandColour([fh readUInt16LE], pixelformat);
+		for (int j = 0; j < 4; j++) {
+			uint32_t colour = ExpandColour([fh readUInt16LE], pixelformat);
+			if (i < 256)
+				vqtab[i][j] = colour;
+		}
 
 	[fh skipBytes:offset];
 

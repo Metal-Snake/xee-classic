@@ -130,8 +130,8 @@ static void XeeImageIOReleaseInfo(void *info)
 
 	XeeBitmapImage *image = nil;
 
-	if (!CFEqual(colormodel, kCGImagePropertyColorModelCMYK) &&
-		!CFEqual(colormodel, kCGImagePropertyColorModelLab) &&
+	if (!(colormodel && CFEqual(colormodel, kCGImagePropertyColorModelCMYK)) &&
+		!(colormodel && CFEqual(colormodel, kCGImagePropertyColorModelLab)) &&
 		!(isindexed && [isindexed boolValue])) {
 		image = [[[XeeCGImage alloc] initWithCGImage:cgimage] autorelease];
 

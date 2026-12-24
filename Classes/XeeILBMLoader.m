@@ -85,7 +85,13 @@
 	int num, viewmode, col;
 	XeeILBMRange *range;
 
-	switch ([iff nextChunk]) {
+	uint32_t chunk = [iff nextChunk];
+
+	// Once the picture is loaded, its buffers have the size of the first header.
+	if (data && (chunk == 'BMHD' || chunk == 'BODY'))
+		return @selector(loadChunk);
+
+	switch (chunk) {
 		case 'BMHD':
 			realwidth = [iff readUInt16];
 			realheight = [iff readUInt16];
@@ -103,7 +109,9 @@
 				return NULL;
 			}
 
-			if (xasp > yasp) {
+			if (!xasp || !yasp) { // no aspect ratio given
+				xscale = yscale = 1;
+			} else if (xasp > yasp) {
 				xscale = (float)xasp / (float)yasp + 0.5;
 				yscale = 1;
 			} else {
@@ -206,6 +214,9 @@
 			break;
 
 		case 'BODY':
+			if (!realwidth || !realheight)
+				return NULL;
+
 			if (ham) {
 				[self setDepth:@"Amiga HAM"];
 				[self setDepthIconName:@"depth/amiga"];
@@ -233,7 +244,7 @@
 				}
 			}
 
-			if (masking) {
+			if (masking && trans < 256) {
 				int col = palette[trans];
 
 				[self setBackgroundColor:[NSColor
@@ -274,7 +285,7 @@
 	}
 
 	if (masking == 1) {
-		mask = malloc(rowbytes * realheight);
+		mask = calloc(realheight, rowbytes);
 		if (!mask) {
 			return NULL;
 		}
@@ -283,11 +294,10 @@
 	current_line = 0;
 
 	if (planes <= 8) {
-		image = malloc(realwidth * realheight);
+		image = calloc(realheight, realwidth);
 		if (!image) {
 			return NULL;
 		}
-		memset(image, 0, realwidth * realheight);
 
 		return @selector(loadPaletteImage);
 	} else {
@@ -297,7 +307,7 @@
 
 - (SEL)loadPaletteImage
 {
-	uint8_t *imageline = image + current_line * realwidth;
+	uint8_t *imageline = image + (size_t)current_line * realwidth;
 	uint8_t row[rowbytes];
 
 	@try {
@@ -591,7 +601,7 @@
 	BOOL triggered = NO;
 
 	for (XeeILBMRange *range in ranges) {
-		if ([range triggerCheck:(float)clock / 60.0]) {
+		if ([range triggerCheck:clock / 60.0]) {
 			triggered = YES;
 		}
 	}
@@ -761,53 +771,54 @@
 		}
 	}
 
+	// Fill the gaps with a gradient between the colours on both sides; a gap at one end
+	// has only one of them.
 	for (int i = 0; i < num; i++) {
-		if (colours[i] == EMPTY_COLOUR) {
-			uint32_t startindex, endindex;
-			int startcol, endcol;
+		if (colours[i] != EMPTY_COLOUR)
+			continue;
 
-			if (i != 0) {
-				startcol = colours[i - 1];
-			}
+		int startindex = i - 1;
+		int endindex = i + 1;
+		while (endindex < num && colours[endindex] == EMPTY_COLOUR)
+			endindex++;
 
-			startindex = i - 1;
-			endindex = i + 1;
+		uint32_t startcol, endcol;
+		if (startindex >= 0 && endindex < num) {
+			startcol = colours[startindex];
+			endcol = colours[endindex];
+		} else if (startindex >= 0) {
+			startcol = endcol = colours[startindex];
+		} else if (endindex < num) {
+			startcol = endcol = colours[endindex];
+		} else
+			startcol = endcol = BLACK_COLOUR;
 
-			while (endindex < num && colours[endindex] == EMPTY_COLOUR) {
-				endindex++;
-			}
+		int start_r = XeeGetRFromARGB8(startcol);
+		int start_g = XeeGetGFromARGB8(startcol);
+		int start_b = XeeGetBFromARGB8(startcol);
+		int end_r = XeeGetRFromARGB8(endcol);
+		int end_g = XeeGetGFromARGB8(endcol);
+		int end_b = XeeGetBFromARGB8(endcol);
+		int total = endindex - startindex;
 
-			if (endindex < num) {
-				endcol = colours[endindex];
-				startcol = colours[startindex];
-			} else {
-				endcol = startcol = colours[startindex];
-			}
+		for (int j = startindex + 1; j < endindex; j++) {
+			int step = j - startindex;
+			int r = start_r + ((end_r - start_r) * step) / total;
+			int g = start_g + ((end_g - start_g) * step) / total;
+			int b = start_b + ((end_b - start_b) * step) / total;
 
-			int start_r = XeeGetRFromARGB8(startcol);
-			int start_g = XeeGetGFromARGB8(startcol);
-			int start_b = XeeGetBFromARGB8(startcol);
-			int end_r = XeeGetRFromARGB8(endcol);
-			int end_g = XeeGetGFromARGB8(endcol);
-			int end_b = XeeGetBFromARGB8(endcol);
-			int total = endindex - startindex;
-
-			for (int j = startindex + 1; j < endindex; j++) {
-				int step = j - startindex;
-				int r = start_r + ((end_r - start_r) * step) / total;
-				int g = start_g + ((end_g - start_g) * step) / total;
-				int b = start_b + ((end_b - start_b) * step) / total;
-
-				colours[j] = XeeMakeARGB8(0xff, r, g, b);
-			}
-
-			i = endindex;
+			colours[j] = XeeMakeARGB8(0xff, r, g, b);
 		}
+
+		i = endindex;
 	}
 }
 
-- (BOOL)triggerCheck:(float)time
+- (BOOL)triggerCheck:(double)time
 {
+	// Zero, negative and tiny intervals from the file would never catch up with the time.
+	interval = MAX(interval, 1.0 / 1000.0);
+
 	if (time > next) {
 		while (time > next) {
 			[self cycle];

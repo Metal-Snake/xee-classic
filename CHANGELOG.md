@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Photoshop files: Xee crashed on every compressed PSD, which is what Photoshop normally
+  writes, and showed uncompressed ones without their layers. Layers, 16-bit files and
+  pictures up to 30,000 pixels wide show again.
+- Copying or moving a picture to a destination no longer deletes it when the destination is
+  the same file under another path (through a symbolic link, or a path that differs in upper
+  and lower case). A file that is to be replaced stays until the new one is complete.
+- Saving a JPEG losslessly no longer leaves the original cut off when writing fails, for
+  example on a full disk.
+- JPEG pictures wider than about 41,000 pixels no longer crash Xee.
+- JPEG pictures with a broken reference to their EXIF thumbnail can be rotated and cropped
+  losslessly again.
+- Renaming a picture so that only upper and lower case change works.
+- IFF-ILBM pictures without an aspect ratio no longer have a height of 0.
+
+### Security
+
+- Broken or malicious files could make Xee write or read outside of its memory: Maya IFF,
+  PNM, Photoshop PICT, IFF-ILBM, Dreamcast PVR and PSD pictures, JPEG metadata, and a
+  `.DS_Store` file in the parent of an opened folder.
+- Broken PCX, PNM, XBM, XPM, PSD, PDF and SWF files, JPEG metadata and IFF-ILBM colour
+  cycling no longer crash Xee or keep it busy for ever.
+
 ## [0.4.0] - 2026-12-17
 
 ### Added

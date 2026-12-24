@@ -97,6 +97,8 @@
 	currlen = tagval & 0x3f;
 	if (currlen == 0x3f)
 		currlen = [fh readUInt32LE];
+	if (currlen < 0)
+		[NSException raise:SWFNoMoreTagsException format:@"Invalid tag length in the SWF file."];
 
 	nexttag = [fh offsetInFile] + currlen;
 

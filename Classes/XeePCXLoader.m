@@ -49,7 +49,7 @@ struct pcx_header {
 	if ([block length] > 128) {
 		struct pcx_header *pcx = (struct pcx_header *)[block bytes];
 
-		if (pcx->manufacturer == 10 && (pcx->version == 0 || pcx->version == 2 || pcx->version == 3 || pcx->version == 4 || pcx->version == 5) && ((pcx->nplanes == 3 && pcx->bitsperpixel == 8) || (pcx->nplanes == 1 || pcx->bitsperpixel == 8) || (pcx->nplanes == 4 || pcx->bitsperpixel == 1) || (pcx->nplanes == 1 || pcx->bitsperpixel == 1)))
+		if (pcx->manufacturer == 10 && (pcx->version == 0 || pcx->version == 2 || pcx->version == 3 || pcx->version == 4 || pcx->version == 5) && ((pcx->nplanes == 3 && pcx->bitsperpixel == 8) || (pcx->nplanes == 1 && pcx->bitsperpixel == 8) || (pcx->nplanes == 4 && pcx->bitsperpixel == 1) || (pcx->nplanes == 1 && pcx->bitsperpixel == 1)))
 			return YES;
 	}
 
@@ -65,6 +65,9 @@ struct pcx_header {
 
 	width = XeeLEUInt16(pcx->xmax) - XeeLEUInt16(pcx->xmin) + 1;
 	height = XeeLEUInt16(pcx->ymax) - XeeLEUInt16(pcx->ymin) + 1;
+
+	if (width < 1 || height < 1)
+		return NULL;
 
 	if (pcx->nplanes == 3)
 		[self setDepthRGB:24];
@@ -124,7 +127,7 @@ struct pcx_header {
 
 	int bytesperline = XeeLEUInt16(pcx->bytesperline);
 	int totalbytes = pcx->nplanes * bytesperline;
-	uint8_t line[totalbytes];
+	uint8_t line[totalbytes]; // at most 4 planes of 64 KB, see canOpenFile
 	memset(line, 0, totalbytes);
 	int bytesread = 0;
 

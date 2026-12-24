@@ -1,0 +1,4 @@
+#define a_width 2147483647
+#define a_height 2147483647
+static char a_bits[] = {
+0x00,0x01,0x02};

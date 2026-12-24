@@ -330,23 +330,25 @@
 
 		if (floor(NSAppKitVersionNumber) > 949) {
 			NSData *lsvp = [[dsdict objectForKey:[dirref name]] objectForKey:@"lsvp"];
-			if (lsvp) {
+			if ([lsvp isKindOfClass:[NSData class]]) {
 				NSDictionary *properties = (NSDictionary *)[NSPropertyListSerialization
 					propertyListWithData:lsvp
 								 options:NSPropertyListMutableContainersAndLeaves
 								  format:nil
 								   error:nil];
 
-				NSString *sortcolumn = [properties objectForKey:@"sortColumn"];
+				NSString *sortcolumn = nil;
+				if ([properties isKindOfClass:[NSDictionary class]])
+					sortcolumn = [properties objectForKey:@"sortColumn"];
 
-				if ([sortcolumn isEqualToString:@"dateModified"])
+				if ([sortcolumn isEqual:@"dateModified"])
 					sortorder = XeeDateSortOrder;
-				else if ([sortcolumn isEqualToString:@"size"])
+				else if ([sortcolumn isEqual:@"size"])
 					sortorder = XeeSizeSortOrder;
 			}
 		} else {
 			NSData *lsvo = [[dsdict objectForKey:[dirref name]] objectForKey:@"lsvo"];
-			if (lsvo && [lsvo length] >= 11) {
+			if ([lsvo isKindOfClass:[NSData class]] && [lsvo length] >= 11) {
 				switch (XeeBEUInt32((uint8_t *)[lsvo bytes] + 7)) {
 					case 'phys':
 						sortorder = XeeSizeSortOrder;

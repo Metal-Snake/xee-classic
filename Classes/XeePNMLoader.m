@@ -44,7 +44,7 @@
 		}
 
 		int type = [fh readUInt8];
-		if (type < '0' || type > '6')
+		if (type < '1' || type > '6')
 			return;
 
 		int imgwidth = [self nextIntegerAfterWhiteSpace];
@@ -59,7 +59,7 @@
 				break;
 
 			case '2':
-				maxval = [self nextIntegerAfterWhiteSpace];
+				maxval = [self nextMaximumValue];
 
 				if (maxval <= 255)
 					image = [[[XeeBitmapImage alloc] initWithType:XeeBitmapTypeLuma8 width:imgwidth height:imgheight] autorelease];
@@ -68,7 +68,7 @@
 				break;
 
 			case '3':
-				maxval = [self nextIntegerAfterWhiteSpace];
+				maxval = [self nextMaximumValue];
 
 				if (maxval <= 255)
 					image = [[[XeeBitmapImage alloc] initWithType:XeeBitmapTypeRGB8 width:imgwidth height:imgheight] autorelease];
@@ -81,7 +81,7 @@
 				break;
 
 			case '5': {
-				maxval = [self nextIntegerAfterWhiteSpace];
+				maxval = [self nextMaximumValue];
 
 				int bitdepth = maxval >= 256 ? 16 : 8;
 				image = [[[XeeRawImage alloc] initWithHandle:fh
@@ -98,7 +98,7 @@
 			} break;
 
 			case '6': {
-				maxval = [self nextIntegerAfterWhiteSpace];
+				maxval = [self nextMaximumValue];
 
 				int bitdepth = maxval >= 256 ? 16 : 8;
 				image = [[[XeeRawImage alloc] initWithHandle:fh
@@ -164,9 +164,9 @@
 						if (maxval == 255) {
 							dest[i] = val;
 						} else if (maxval < 255) {
-							dest[i] = (255 * val) / maxval;
+							dest[i] = (255 * (int64_t)val) / maxval;
 						} else {
-							((uint16_t *)dest)[i] = (65535 * val) / maxval;
+							((uint16_t *)dest)[i] = (65535 * (int64_t)val) / maxval;
 						}
 					}
 					[(XeeBitmapImage *)image setCompletedRowCount:y + 1];
@@ -183,6 +183,15 @@
 	}
 }
 
+// The value that stands for full brightness; the samples are divided by it.
+- (int)nextMaximumValue
+{
+	int maxval = [self nextIntegerAfterWhiteSpace];
+	if (maxval < 1 || maxval > 65535)
+		[NSException raise:@"XeePNMException" format:@"Maximum value out of range"];
+	return maxval;
+}
+
 - (int)nextIntegerAfterWhiteSpace
 {
 	char c;
@@ -196,7 +205,9 @@
 
 	do {
 		if (c < '0' || c > '9')
-			@throw @"Error parsing PNM header";
+			[NSException raise:@"XeePNMException" format:@"Expected a number"];
+		if (val > (INT_MAX - 9) / 10)
+			[NSException raise:@"XeePNMException" format:@"Number too large"];
 		val = val * 10 + c - '0';
 		c = [self nextCharacterSkippingComments];
 	} while (c >= 0 && !isspace(c));
