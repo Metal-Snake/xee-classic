@@ -1,6 +1,6 @@
 # Fork check
 
-Last check: 2026-12-04
+Last check: 2026-12-24
 
 Once a month, [CocoaBob/xee](https://github.com/CocoaBob/xee) and
 [gco/xee](https://github.com/gco/xee) with all their forks - forks of forks too - plus
@@ -85,6 +85,17 @@ lists all branches with commits the fork network root's default branch lacks, ne
 first, without cloning.
 
 ## State
+
+As of 2026-12-24:
+
+- MacPaw/XADMaster: `master` and two new branches only changed GitHub workflows. Pull request
+  #203 (SHA-1 strict aliasing) is still open. cooViewer's branches have not moved, and nothing
+  moved in the universal-detector network.
+- Pull requests #170, #180, #181 and #183 of MacPaw/XADMaster were looked at again and are in
+  `TODO.md`.
+- The Xee networks: one new fork, kahlil88mph/xee, see `TODO.md`.
+- Libraries: libjpeg-turbo 3.2.2 (updated), libpng 1.6.59 and giflib 6.1.3 are the latest
+  releases.
 
 As of 2026-12-04:
 
