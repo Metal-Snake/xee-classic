@@ -106,6 +106,14 @@ As of 2026-11-28 (first check, every branch reviewed):
 
 ## Decided
 
+2026-12-24, audit of UniversalDetector (`a857fc6`):
+
+- No own fork: read completely, all state machines and tables checked by program, fuzzed with
+  AddressSanitizer, no error that an archive can trigger. The only finding is a leak of a few
+  bytes in `nsUniversalDetector::HandleData` when a detector is used again after `reset`
+  (`mCharSetProbers[2]` is replaced without being freed); neither XADMaster nor Xee calls
+  `reset`. Worth a pull request to cooViewer or MacPaw at most.
+
 2026-12-04, first check of XADMaster and universal-detector:
 
 - shunnag/XADMaster `cooviewer-modernization` (66 commits on MacPaw's master: about 50
