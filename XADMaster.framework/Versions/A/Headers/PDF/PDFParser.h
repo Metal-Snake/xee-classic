@@ -42,6 +42,7 @@ extern NSString *PDFParserException;
 	id passwordtarget;
 
 	int currchar;
+	int nestingdepth;
 }
 
 +(PDFParser *)parserWithHandle:(CSHandle *)handle;
@@ -88,6 +89,7 @@ extern NSString *PDFParserException;
 
 -(void)parsePDFCompressedObjectStream:(PDFStream *)stream;
 
+-(id)parseNestedPDFTypeWithParent:(PDFObjectReference *)parent;
 -(id)parsePDFTypeWithParent:(PDFObjectReference *)parent;
 -(NSNull *)parsePDFNull;
 -(NSNumber *)parsePDFBool;

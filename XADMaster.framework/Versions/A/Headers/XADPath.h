@@ -28,6 +28,7 @@
 @interface XADPath:NSObject <XADString,NSCopying>
 {
 	XADPath *parent;
+	int chaindepth;
 
 	NSArray *cachedcanonicalcomponents;
 	NSString *cachedencoding;
