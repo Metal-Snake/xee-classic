@@ -176,6 +176,9 @@
 /* Class = "NSMenuItem"; title = "隐藏状态栏"; ObjectID = "567"; */
 "567.title" = "隐藏状态栏";
 
+/* Class = "NSMenuItem"; title = "Show Thumbnails"; ObjectID = "1090"; */
+"1090.title" = "显示缩略图";
+
 /* Class = "NSMenuItem"; title = "键盘迅捷…"; ObjectID = "579"; */
 "579.title" = "键盘迅捷…";
 

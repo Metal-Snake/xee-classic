@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A strip with thumbnails of all pictures of the folder, archive or document below the
+  picture (View > Show Thumbnails, ⌘T). A click shows the picture. It works for all formats
+  Xee reads.
+
 ### Fixed
 
 - Pictures with broken colour information, for example some damaged PGM files, no longer

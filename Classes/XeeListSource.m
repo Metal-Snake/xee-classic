@@ -50,6 +50,15 @@
 	return [entries indexOfObject:currentry];
 }
 
+- (XeeListEntry *)entryAtIndex:(NSInteger)index
+{
+	[listlock lock];
+	XeeListEntry *entry = index >= 0 && index < [entries count] ? [entries objectAtIndex:index] : nil;
+	[[entry retain] autorelease];
+	[listlock unlock];
+	return entry;
+}
+
 - (NSString *)descriptiveNameOfCurrentImage
 {
 	return [currentry descriptiveName];
@@ -292,8 +301,10 @@
 - (id)init
 {
 	if (self = [super init]) {
+		static _Atomic uint64_t lastserialnumber = 0;
 		savedimage = nil;
 		imageretain = 0;
+		serialnumber = ++lastserialnumber;
 	}
 	return self;
 }
@@ -310,6 +321,16 @@
 }
 
 - (NSString *)descriptiveName
+{
+	return nil;
+}
+
+- (NSString *)thumbnailIdentifier
+{
+	return [NSString stringWithFormat:@"entry %llu", serialnumber];
+}
+
+- (NSString *)extractedPath
 {
 	return nil;
 }

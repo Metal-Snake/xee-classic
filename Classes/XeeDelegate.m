@@ -613,6 +613,9 @@ static NSArray<CSAction *> *XeeExtraActionsInSections(NSArray<CSAction *> *actio
 		[statusitem setTitle:[focus isStatusBarHidden] ?
 								 NSLocalizedString(@"Show Status Bar", @"Menu item text for showing the status bar") :
 								 NSLocalizedString(@"Hide Status Bar", @"Menu item text for hiding the status bar")];
+		[thumbnailsitem setTitle:[focus isThumbnailStripShown] ?
+									 NSLocalizedString(@"Hide Thumbnails", @"Menu item text for hiding the thumbnail strip") :
+									 NSLocalizedString(@"Show Thumbnails", @"Menu item text for showing the thumbnail strip")];
 	}
 }
 

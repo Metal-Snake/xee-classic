@@ -154,7 +154,10 @@ static uint64_t XeeExtractionLimit(int fd)
 
 - (void)archiveParserNeedsPassword:(XADArchiveParser *)dummy
 {
-	[parser setPassword:[self demandPassword]];
+	// Images are also extracted in advance and for thumbnails, on other threads. Only the main
+	// thread can ask; those extractions fail until it has.
+	if ([NSThread isMainThread])
+		[parser setPassword:[self demandPassword]];
 }
 
 - (NSString *)windowTitle

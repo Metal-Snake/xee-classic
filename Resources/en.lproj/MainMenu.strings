@@ -176,6 +176,9 @@
 /* Class = "NSMenuItem"; title = "Hide Status Bar"; ObjectID = "567"; */
 "567.title" = "Hide Status Bar";
 
+/* Class = "NSMenuItem"; title = "Show Thumbnails"; ObjectID = "1090"; */
+"1090.title" = "Show Thumbnails";
+
 /* Class = "NSMenuItem"; title = "Keyboard Shortcuts…"; ObjectID = "579"; */
 "579.title" = "Keyboard Shortcuts…";
 

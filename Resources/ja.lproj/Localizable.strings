@@ -389,6 +389,9 @@
 /* Menu item text for hiding the status bar */
 "Hide Status Bar" = "ステータスバーを隠す";
 
+/* Menu item text for hiding the thumbnail strip */
+"Hide Thumbnails" = "サムネールを隠す";
+
 /* Photoshop layer hue blending mode name property value */
 "Hue" = "色相";
 
@@ -704,6 +707,9 @@
 
 /* Menu item text for showing the status bar */
 "Show Status Bar" = "ステータスバーを表示";
+
+/* Menu item text for showing the thumbnail strip */
+"Show Thumbnails" = "サムネールを表示";
 
 /* Photoshop layer soft light blending mode name property value */
 "Soft light" = "ソフトライト";

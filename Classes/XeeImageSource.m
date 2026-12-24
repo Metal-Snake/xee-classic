@@ -54,6 +54,11 @@ NSString *XeeErrorDomain = @"XeeErrorDomain";
 	return 0;
 }
 
+- (XeeListEntry *)entryAtIndex:(NSInteger)index
+{
+	return nil;
+}
+
 - (NSString *)windowTitle
 {
 	return nil;

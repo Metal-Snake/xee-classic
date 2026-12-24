@@ -26,6 +26,7 @@ int main(int argc, char *argv[])
 										   @1, XeeScrollWheelFunctionKey,
 										   @NO, XeeWrapImageBrowsingKey,
 										   @NO, XeeAutoFullscreenKey,
+										   @NO, XeeShowThumbnailsKey,
 										   @NO, XeeRandomizeSlideshowKey,
 										   @5, XeeSlideshowDelayKey,
 										   @0, XeeSlideshowCustomDelayKey,

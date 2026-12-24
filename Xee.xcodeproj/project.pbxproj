@@ -89,6 +89,8 @@
 		1BCA06980E9C3CDD0016D207 /* XeeListSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BCA06970E9C3CDD0016D207 /* XeeListSource.m */; };
 		1BCA08E50E9D75BF0016D207 /* XeeSWFSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B0707840C9F3BC500FA8EBD /* XeeSWFSource.m */; };
 		1BDBF90E08EC663100C83392 /* XeeStatusBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BDBF90D08EC663100C83392 /* XeeStatusBar.m */; };
+		A7C10001D3E44F0100000003 /* XeeThumbnailStrip.m in Sources */ = {isa = PBXBuildFile; fileRef = A7C10001D3E44F0100000002 /* XeeThumbnailStrip.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
+		A7C10001D3E44F0100000005 /* XeeThumbnailTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A7C10001D3E44F0100000004 /* XeeThumbnailTests.m */; };
 		1BDC059A087EE3FF005E88BD /* XeeImage.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BDC0599087EE3FF005E88BD /* XeeImage.m */; };
 		1BDEDB8608D4B15F0065EA39 /* XeeImageSaver.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BDEDB8508D4B15F0065EA39 /* XeeImageSaver.m */; };
 		1BE4B80D08D7655400859EE2 /* KFTypeSelectTableView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4B80C08D7655400859EE2 /* KFTypeSelectTableView.m */; };
@@ -363,6 +365,9 @@
 		1BDBF88308E9E7E800C83392 /* Credits.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = Credits.rtf; sourceTree = "<group>"; };
 		1BDBF90C08EC663100C83392 /* XeeStatusBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeStatusBar.h; sourceTree = "<group>"; };
 		1BDBF90D08EC663100C83392 /* XeeStatusBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeStatusBar.m; sourceTree = "<group>"; };
+		A7C10001D3E44F0100000001 /* XeeThumbnailStrip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeThumbnailStrip.h; sourceTree = "<group>"; };
+		A7C10001D3E44F0100000002 /* XeeThumbnailStrip.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeThumbnailStrip.m; sourceTree = "<group>"; };
+		A7C10001D3E44F0100000004 /* XeeThumbnailTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeThumbnailTests.m; sourceTree = "<group>"; };
 		1BDC0598087EE3FF005E88BD /* XeeImage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeImage.h; sourceTree = "<group>"; };
 		1BDC0599087EE3FF005E88BD /* XeeImage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeImage.m; sourceTree = "<group>"; };
 		1BDEDB8408D4B15F0065EA39 /* XeeImageSaver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeImageSaver.h; sourceTree = "<group>"; };
@@ -774,6 +779,8 @@
 			children = (
 				1BDBF90C08EC663100C83392 /* XeeStatusBar.h */,
 				1BDBF90D08EC663100C83392 /* XeeStatusBar.m */,
+				A7C10001D3E44F0100000001 /* XeeThumbnailStrip.h */,
+				A7C10001D3E44F0100000002 /* XeeThumbnailStrip.m */,
 				1BE4B81008D765C300859EE2 /* XeeDestinationList.h */,
 				1BE4B81108D765C300859EE2 /* XeeDestinationList.m */,
 				1BE5E4AC0A8249BC00967AD2 /* XeeSegmentedItem.h */,
@@ -969,6 +976,7 @@
 				EF56F7C028C2C801E6E0F70F /* XeeArchiveTests.m */,
 				65D5D85883709B73FF3B79F6 /* XeeBrokenFileTests.m */,
 				65D5D85883709B73FF3B79F7 /* XeeInterfaceTests.m */,
+				A7C10001D3E44F0100000004 /* XeeThumbnailTests.m */,
 				43A9455C702801BF79EF4F24 /* XeeFileOperationTests.m */,
 				A1F1E5B7C0D24E6F8A9B0C12 /* XeeFileTypeTests.m */,
 				D4E6F8A0B2C34D5E9F102B32 /* XeeKeyboardShortcutsTests.m */,
@@ -1225,6 +1233,7 @@
 				09000CF6A5912B76654F0212 /* XeeArchiveTests.m in Sources */,
 				1B2C9588C04A65E928C9E1BE /* XeeBrokenFileTests.m in Sources */,
 				1B2C9588C04A65E928C9E1BF /* XeeInterfaceTests.m in Sources */,
+				A7C10001D3E44F0100000005 /* XeeThumbnailTests.m in Sources */,
 				607E35E0D45D09D0A089D46D /* XeeFileOperationTests.m in Sources */,
 				A1F1E5B7C0D24E6F8A9B0C11 /* XeeFileTypeTests.m in Sources */,
 				D4E6F8A0B2C34D5E9F102B31 /* XeeKeyboardShortcutsTests.m in Sources */,
@@ -1291,6 +1300,7 @@
 				1BE4BA1D08D9E3E500859EE2 /* XeeSimpleLayout.m in Sources */,
 				1BE4C47F08E5CA4200859EE2 /* XeeIFFHandle.m in Sources */,
 				1BDBF90E08EC663100C83392 /* XeeStatusBar.m in Sources */,
+				A7C10001D3E44F0100000003 /* XeeThumbnailStrip.m in Sources */,
 				1B3D33620937B89200345FD0 /* CSKeyboardShortcuts.m in Sources */,
 				1B00E3590A796D980094B997 /* XeeTileImage.m in Sources */,
 				1B00E36A0A7999070094B997 /* XeeYUVImage.m in Sources */,

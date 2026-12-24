@@ -13,7 +13,7 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 
 @class XeeImage, XeeImageSource, XeeView, XeeDisplayWindow, XeeFullScreenWindow;
 @class XeeCollisionPanel, XeeRenamePanel, XeePasswordPanel, XeeStatusBar,
-	XeeDestinationView;
+	XeeDestinationView, XeeThumbnailStrip;
 @class XeeMoveTool, XeeCropTool;
 
 @interface XeeController
@@ -48,6 +48,7 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 	IBOutlet NSWindow *window;
 	IBOutlet XeeView *imageview;
 	IBOutlet XeeStatusBar *statusbar;
+	XeeThumbnailStrip *thumbnailstrip; // nil while it is hidden
 	IBOutlet NSView *destinationpane; // the destination list, shown in the inspector pane
 	NSSplitViewController *splitcontroller;
 	NSSplitViewItem *destinationitem;
@@ -147,6 +148,10 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 - (BOOL)isStatusBarHidden;
 @property (getter=isStatusBarHidden) BOOL statusBarHidden;
 - (IBAction)toggleStatusBar:(id)sender;
+
+- (void)setThumbnailStripShown:(BOOL)shown;
+- (BOOL)isThumbnailStripShown;
+- (IBAction)toggleThumbnails:(id)sender;
 
 - (void)setDrawerEnableState;
 

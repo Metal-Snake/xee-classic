@@ -630,6 +630,11 @@ CA
                                     <action selector="toggleStatusBar:" target="-1" id="626"/>
                                 </connections>
                             </menuItem>
+                            <menuItem title="Show Thumbnails" keyEquivalent="t" id="1090">
+                                <connections>
+                                    <action selector="toggleThumbnails:" target="-1" id="1091"/>
+                                </connections>
+                            </menuItem>
                         </items>
                         <connections>
                             <outlet property="delegate" destination="239" id="630"/>
@@ -704,6 +709,7 @@ CA
                 <outlet property="slideshowmenu" destination="923" id="949"/>
                 <outlet property="sortmenu" destination="1047" id="1053"/>
                 <outlet property="statusitem" destination="567" id="632"/>
+                <outlet property="thumbnailsitem" destination="1090" id="1092"/>
                 <outlet property="viewmenu" destination="232" id="631"/>
             </connections>
         </customObject>

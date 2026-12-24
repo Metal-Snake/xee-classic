@@ -176,6 +176,9 @@
 /* Class = "NSMenuItem"; title = "Ocultar Barra de Estado"; ObjectID = "567"; */
 "567.title" = "Ocultar Barra de Estado";
 
+/* Class = "NSMenuItem"; title = "Show Thumbnails"; ObjectID = "1090"; */
+"1090.title" = "Mostrar Miniaturas";
+
 /* Class = "NSMenuItem"; title = "Atajos de Teclado..."; ObjectID = "579"; */
 "579.title" = "Atajos de Teclado...";
 

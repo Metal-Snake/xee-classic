@@ -47,12 +47,18 @@
 @interface XeeListEntry : NSObject <NSCopying> {
 	XeeImage *savedimage;
 	int imageretain;
+	uint64_t serialnumber; // no other entry has it
 }
 
 - (instancetype)init;
 - (instancetype)initAsCopyOf:(XeeListEntry *)other;
 
 - (NSString *)descriptiveName;
+// Differs for every image and every state of its file; names its thumbnail in the cache.
+- (NSString *)thumbnailIdentifier;
+// The file with the image, extracted from its archive if needed, or nil if the image has no
+// file of its own. Can take long.
+- (NSString *)extractedPath;
 - (BOOL)matchesObject:(id)obj;
 
 - (void)retainImage;

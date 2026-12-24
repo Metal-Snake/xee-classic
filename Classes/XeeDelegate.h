@@ -22,6 +22,7 @@ extern NSString *XeeRefreshImageNotification;
 	IBOutlet NSMenuItem *pasteitem;
 	IBOutlet NSMenuItem *cropitem;
 	IBOutlet NSMenuItem *statusitem;
+	IBOutlet NSMenuItem *thumbnailsitem;
 	IBOutlet NSMenuItem *runslidesitem;
 	IBOutlet NSMenuItem *otherdelayitem;
 

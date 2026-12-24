@@ -22,7 +22,7 @@ extern NSString *XeeErrorDomain;
 #define XeeMoveError 5
 #define XeeNotSupportedError 6
 
-@class XeeImage;
+@class XeeListEntry, XeeImage;
 @protocol XeeImageSourceDelegate;
 
 @interface XeeImageSource : NSObject {
@@ -51,6 +51,8 @@ extern NSString *XeeErrorDomain;
 
 - (NSInteger)numberOfImages;
 - (NSInteger)indexOfCurrentImage;
+// One image of the list, for making its thumbnail. Nil for a source without a list.
+- (XeeListEntry *)entryAtIndex:(NSInteger)index;
 - (NSString *)windowTitle;
 - (NSString *)windowRepresentedFilename;
 - (NSString *)descriptiveNameOfCurrentImage;

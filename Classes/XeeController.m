@@ -8,6 +8,7 @@
 #import "XeeImage.h"
 #import "XeeImageSource.h"
 #import "XeeStatusBar.h"
+#import "XeeThumbnailStrip.h"
 #import "XeeSegmentedItem.h"
 #import "XeeClipboardSource.h"
 #import "XeePropertiesController.h"
@@ -100,8 +101,10 @@ static NSMutableArray *controllers = nil;
 	[delaypanel release];
 
 	[[NSNotificationCenter defaultCenter] removeObserver:self];
-	if (awake)
+	if (awake) {
 		[[NSUserDefaults standardUserDefaults] removeObserver:self forKeyPath:XeeActualSizeInPointsKey];
+		[[NSUserDefaults standardUserDefaults] removeObserver:self forKeyPath:XeeShowThumbnailsKey];
+	}
 
 	[super dealloc];
 }
@@ -130,6 +133,10 @@ static NSMutableArray *controllers = nil;
 											forKeyPath:XeeActualSizeInPointsKey
 											   options:0
 											   context:NULL];
+	[[NSUserDefaults standardUserDefaults] addObserver:self
+											forKeyPath:XeeShowThumbnailsKey
+											   options:0
+											   context:NULL];
 
 	NSToolbar *toolbar = [[NSToolbar alloc] initWithIdentifier:@"BrowserToolbar"];
 	toolbar.delegate = self;
@@ -143,6 +150,8 @@ static NSMutableArray *controllers = nil;
 	[self setStatusBarHidden:[[NSUserDefaults standardUserDefaults] boolForKey:XeeHideStatusBarKey]];
 
 	[self setupDestinationPane];
+
+	[self setThumbnailStripShown:[[NSUserDefaults standardUserDefaults] boolForKey:XeeShowThumbnailsKey]];
 
 	[self updateWindowPosition];
 }
@@ -213,6 +222,7 @@ static NSMutableArray *controllers = nil;
 	[slideshowtimer release];
 	slideshowtimer = nil;
 
+	[self removeThumbnailStrip];
 	statusbar = nil; // inhibit useless updates
 	[self setImage:nil];
 	[self release];
@@ -274,6 +284,8 @@ static NSMutableArray *controllers = nil;
 {
 	if (object == [NSUserDefaults standardUserDefaults] && [keyPath isEqualToString:XeeActualSizeInPointsKey])
 		[self setZoom:zoom];
+	else if (object == [NSUserDefaults standardUserDefaults] && [keyPath isEqualToString:XeeShowThumbnailsKey])
+		[self setThumbnailStripShown:[[NSUserDefaults standardUserDefaults] boolForKey:XeeShowThumbnailsKey]];
 	else
 		[super observeValueForKeyPath:keyPath ofObject:object change:change context:context];
 }
@@ -392,11 +404,14 @@ static NSMutableArray *controllers = nil;
 
 	[self setImage:image];
 	[self updateStatusBar];
+	if (!fullscreenwindow)
+		[thumbnailstrip showCurrentImage];
 }
 
 - (void)xeeImageSource:(XeeImageSource *)source imageListDidChange:(int)num
 {
 	[self updateStatusBar];
+	[thumbnailstrip reloadImages];
 }
 
 - (NSString *)xeeImageSourceDemandsPassword:(XeeImageSource *)source
@@ -611,6 +626,7 @@ static NSMutableArray *controllers = nil;
 
 	source = [newsource retain];
 	[source setDelegate:self];
+	[thumbnailstrip setImageSource:source];
 	[source start];
 	//[source pickCurrentImage];
 
@@ -757,7 +773,8 @@ static NSMutableArray *controllers = nil;
 	window_focus_y = focus_y;
 }
 
-- (void)setStandardImageSize
+// The zoom a newly shown image gets, following the settings.
+- (CGFloat)standardZoom
 {
 	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 	NSSize maxsize = [self maxViewSize];
@@ -765,24 +782,24 @@ static NSMutableArray *controllers = nil;
 	BOOL shrink = [defaults boolForKey:XeeShrinkToFitKey];
 	BOOL enlarge = [defaults boolForKey:XeeEnlargeToFitKey];
 	BOOL remember = [defaults boolForKey:XeeRememberZoomKey];
-	BOOL rememberfocus = [defaults boolForKey:XeeRememberFocusKey];
 	CGFloat savedzoom = [defaults floatForKey:XeeSavedZoomKey];
 
 	CGFloat min_zoom = [self zoomToFitViewSize:maxsize];
+	CGFloat standardzoom = remember ? savedzoom : 1;
 
-	if (remember) {
-		zoom = savedzoom;
-	} else {
-		zoom = 1;
+	if (shrink && min_zoom < standardzoom) {
+		standardzoom = min_zoom;
 	}
+	if (enlarge && min_zoom > standardzoom) {
+		standardzoom = min_zoom;
+	}
+	return standardzoom;
+}
 
-	if (shrink && min_zoom < zoom) {
-		zoom = min_zoom;
-	}
-	if (enlarge && min_zoom > zoom) {
-		zoom = min_zoom;
-	}
-
+- (void)setStandardImageSize
+{
+	BOOL rememberfocus = [[NSUserDefaults standardUserDefaults] boolForKey:XeeRememberFocusKey];
+	zoom = [self standardZoom];
 	[self setImageSize:[self viewPixelSizeForZoom:zoom] resetFocus:!rememberfocus];
 }
 
@@ -1133,7 +1150,7 @@ static NSMutableArray *controllers = nil;
 	NSInteger curr = [source indexOfCurrentImage];
 	BOOL wrap = [[NSUserDefaults standardUserDefaults] boolForKey:XeeWrapImageBrowsingKey];
 
-	if (action == @selector(toggleStatusBar:))
+	if (action == @selector(toggleStatusBar:) || action == @selector(toggleThumbnails:))
 		return fullscreenwindow ? NO : YES;
 
 	else if (action == @selector(save:))
@@ -1288,28 +1305,29 @@ static NSMutableArray *controllers = nil;
 
 - (void)setStatusBarHidden:(BOOL)hidden
 {
-	NSRect imageframe = [imageview frame];
-	NSRect statusframe = [statusbar frame];
+	[statusbar setHidden:hidden];
+	[self layoutContentView];
+}
 
-	if ([statusbar isHidden]) {
-		if (hidden) {
-			return;
-		}
-		[statusbar setHidden:NO];
-		imageframe.size.height -= statusframe.size.height + 1;
-		imageframe.origin.y += statusframe.size.height + 1;
-		[imageview setFrame:imageframe];
-		[imageview setDrawResizeCorner:NO];
-	} else {
-		if (!hidden) {
-			return;
-		}
-		[statusbar setHidden:YES];
-		imageframe.size.height += statusframe.size.height + 1;
-		imageframe.origin.y -= statusframe.size.height + 1;
-		[imageview setFrame:imageframe];
-		[imageview setDrawResizeCorner:YES];
+// Places the parts of the window's content from the bottom up: the status bar, the
+// thumbnail strip, and the image in the rest.
+- (void)layoutContentView
+{
+	NSRect bounds = [[statusbar superview] bounds];
+	CGFloat bottom = [statusbar isHidden] ? 0 : [statusbar frame].size.height + 1;
+
+	if (thumbnailstrip) {
+		CGFloat stripheight = [XeeThumbnailStrip stripHeight];
+		[thumbnailstrip setFrame:NSMakeRect(0, bottom, bounds.size.width, stripheight)];
+		bottom += stripheight;
 	}
+
+	NSRect imageframe = NSMakeRect(0, bottom, bounds.size.width, MAX(bounds.size.height - bottom, 0));
+	if (fullscreenwindow)
+		savedframe = imageframe; // the image view is in the other window
+	else
+		[imageview setFrame:imageframe];
+	[imageview setDrawResizeCorner:bottom == 0];
 }
 
 - (BOOL)isStatusBarHidden
@@ -1326,6 +1344,74 @@ static NSMutableArray *controllers = nil;
 	[[NSNotificationCenter defaultCenter]
 		postNotificationName:XeeSetStatusBarHiddenNotification
 					  object:[NSNumber numberWithBool:newstate]];
+}
+
+- (BOOL)isThumbnailStripShown
+{
+	return thumbnailstrip != nil;
+}
+
+- (void)setThumbnailStripShown:(BOOL)shown
+{
+	if (shown == [self isThumbnailStripShown] || !statusbar) // without one, the window is closing
+		return;
+
+	BOOL usesstandardzoom = currimage && zoom == [self standardZoom];
+
+	// Make the window higher or lower by the strip, so that the image keeps its size.
+	CGFloat stripheight = [XeeThumbnailStrip stripHeight];
+	if (![self isResizeBlocked] && ![window isZoomed]) {
+		NSRect screenframe = [self availableScreenSpace];
+		NSRect windowframe = [window frame];
+		CGFloat top = NSMaxY(windowframe);
+		windowframe.size.height += shown ? stripheight : -stripheight;
+		windowframe.size.height = MIN(windowframe.size.height, screenframe.size.height);
+		windowframe.origin.y = MAX(top - windowframe.size.height, NSMinY(screenframe));
+		[window setFrame:windowframe display:NO];
+	}
+
+	if (shown) {
+		NSView *contentview = [statusbar superview];
+		thumbnailstrip = [[XeeThumbnailStrip alloc] initWithFrame:
+														NSMakeRect(0, 0, [contentview bounds].size.width, stripheight)];
+		[thumbnailstrip setTarget:self];
+		[thumbnailstrip setAction:@selector(thumbnailClicked:)];
+		[contentview addSubview:thumbnailstrip];
+	} else {
+		[self removeThumbnailStrip];
+	}
+	[self layoutContentView];
+
+	// At the edge of the screen the image got less room, or gets it back.
+	if (usesstandardzoom && zoom != [self standardZoom])
+		[self setStandardImageSize];
+
+	[thumbnailstrip setImageSource:source]; // last, as it scrolls to the current image
+}
+
+- (void)removeThumbnailStrip
+{
+	[thumbnailstrip setTarget:nil];
+	[thumbnailstrip setImageSource:nil];
+	[thumbnailstrip removeFromSuperview];
+	[thumbnailstrip release];
+	thumbnailstrip = nil;
+}
+
+- (IBAction)toggleThumbnails:(id)sender
+{
+	// All windows observe this setting.
+	[[NSUserDefaults standardUserDefaults] setBool:![self isThumbnailStripShown] forKey:XeeShowThumbnailsKey];
+}
+
+- (void)thumbnailClicked:(XeeThumbnailStrip *)strip
+{
+	NSInteger index = [strip clickedIndex];
+	if (index == [source indexOfCurrentImage])
+		return;
+	[self setResizeBlock:YES]; // keep the strip in place under the mouse, if the settings allow it
+	[source pickImageAtIndex:index];
+	[self setResizeBlock:NO];
 }
 
 - (void)setDrawerEnableState
@@ -1402,6 +1488,7 @@ static NSMutableArray *controllers = nil;
 		fullscreenwindow = nil;
 
 		[self setStandardImageSize];
+		[thumbnailstrip showCurrentImage]; // it did not follow the browsing in full screen
 		[window makeKeyAndOrderFront:nil];
 
 		[imageview setCursorShouldHide:NO];

@@ -176,6 +176,9 @@
 /* Class = "NSMenuItem"; title = "Спрятать строку состояния"; ObjectID = "567"; */
 "567.title" = "Спрятать строку состояния";
 
+/* Class = "NSMenuItem"; title = "Show Thumbnails"; ObjectID = "1090"; */
+"1090.title" = "Показать миниатюры";
+
 /* Class = "NSMenuItem"; title = "Клавиатурные сокращения..."; ObjectID = "579"; */
 "579.title" = "Клавиатурные сокращения...";
 

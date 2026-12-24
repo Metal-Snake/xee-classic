@@ -389,6 +389,9 @@
 /* Menu item text for hiding the status bar */
 "Hide Status Bar" = "Skrýt stavový řádek";
 
+/* Menu item text for hiding the thumbnail strip */
+"Hide Thumbnails" = "Skrýt miniatury";
+
 /* Photoshop layer hue blending mode name property value */
 "Hue" = "Odstín";
 
@@ -704,6 +707,9 @@
 
 /* Menu item text for showing the status bar */
 "Show Status Bar" = "Zobrazit stavový řádek";
+
+/* Menu item text for showing the thumbnail strip */
+"Show Thumbnails" = "Zobrazit miniatury";
 
 /* Photoshop layer soft light blending mode name property value */
 "Soft light" = "Měkké světlo";

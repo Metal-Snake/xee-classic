@@ -176,6 +176,9 @@
 /* Class = "NSMenuItem"; title = "ステータスバーを隠す"; ObjectID = "567"; */
 "567.title" = "ステータスバーを隠す";
 
+/* Class = "NSMenuItem"; title = "Show Thumbnails"; ObjectID = "1090"; */
+"1090.title" = "サムネールを表示";
+
 /* Class = "NSMenuItem"; title = "キーボードショートカット…"; ObjectID = "579"; */
 "579.title" = "キーボードショートカット…";
 

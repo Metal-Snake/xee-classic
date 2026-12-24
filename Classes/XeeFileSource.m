@@ -377,6 +377,11 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	return [[self ref] path];
 }
 
+- (NSString *)extractedPath
+{
+	return [[self ref] path]; // an archive entry extracts the file for its ref
+}
+
 - (NSString *)filename
 {
 	return nil;

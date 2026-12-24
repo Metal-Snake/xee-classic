@@ -505,6 +505,11 @@
 	return [ref path];
 }
 
+- (NSString *)thumbnailIdentifier
+{
+	return [NSString stringWithFormat:@"%@|%f|%llu", [ref path], [ref modificationTime], (unsigned long long)[ref dataSize]];
+}
+
 - (NSString *)filename
 {
 	return [ref name];

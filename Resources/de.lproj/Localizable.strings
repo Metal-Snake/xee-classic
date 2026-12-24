@@ -389,6 +389,9 @@
 /* Menu item text for hiding the status bar */
 "Hide Status Bar" = "Statusleiste ausblenden";
 
+/* Menu item text for hiding the thumbnail strip */
+"Hide Thumbnails" = "Vorschauleiste ausblenden";
+
 /* Photoshop layer hue blending mode name property value */
 "Hue" = "Farbton";
 
@@ -704,6 +707,9 @@
 
 /* Menu item text for showing the status bar */
 "Show Status Bar" = "Statusleiste einblenden";
+
+/* Menu item text for showing the thumbnail strip */
+"Show Thumbnails" = "Vorschauleiste einblenden";
 
 /* Photoshop layer soft light blending mode name property value */
 "Soft light" = "Weiches Licht";

@@ -389,6 +389,9 @@
 /* Menu item text for hiding the status bar */
 "Hide Status Bar" = "Спрятать панель статуса";
 
+/* Menu item text for hiding the thumbnail strip */
+"Hide Thumbnails" = "Спрятать миниатюры";
+
 /* Photoshop layer hue blending mode name property value */
 "Hue" = "Цветовой тон";
 
@@ -704,6 +707,9 @@
 
 /* Menu item text for showing the status bar */
 "Show Status Bar" = "Показать панель статуса";
+
+/* Menu item text for showing the thumbnail strip */
+"Show Thumbnails" = "Показать миниатюры";
 
 /* Photoshop layer soft light blending mode name property value */
 "Soft light" = "Мягкий свет";
