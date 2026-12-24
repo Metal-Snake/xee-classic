@@ -309,6 +309,8 @@
 	if (!destinationitem || open == [self isDestinationListOpen])
 		return;
 
+	if (open)
+		[XeeDestinationView refreshDestinations]; // folders renamed while the list was closed
 	[[destinationitem animator] setCollapsed:!open];
 
 	// The list takes the keyboard while it is open, so the arrow keys and Return pick a

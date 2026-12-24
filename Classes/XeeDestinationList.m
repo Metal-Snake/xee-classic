@@ -4,6 +4,7 @@
 #import "XeeGraphicsStuff.h"
 #import "CSKeyboardShortcuts.h"
 #import "XeeControllerFileActions.h"
+#import "XeePrefKeys.h"
 
 // Pasteboard type for reordering destinations by drag and drop. Dragging
 // sessions need a real UTI here.
@@ -15,10 +16,15 @@ NSString *const XeeDestinationUpdateNotification = @"XeeDestinationUpdate";
 
 void XeePlayPoof(NSWindow *somewindow);
 
+// The destination being dragged within the list. It is not in the list meanwhile, and the
+// pasteboard has only its path.
+static NSDictionary *draggeddestination = nil;
+
 @implementation XeeDestinationView
 
 - (void)dealloc
 {
+	[[NSNotificationCenter defaultCenter] removeObserver:self];
 	[super dealloc];
 }
 
@@ -39,6 +45,23 @@ void XeePlayPoof(NSWindow *somewindow);
 	[self setSearchColumnIdentifiers:[NSSet setWithObject:@"filename"]];
 
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(updateData:) name:XeeDestinationUpdateNotification object:nil];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(applicationDidBecomeActive:) name:NSApplicationDidBecomeActiveNotification object:nil];
+}
+
+// Folders are usually renamed in the Finder, so look again when coming back from there. A
+// closed list is left alone: looking can take long on a slow network volume.
+- (void)applicationDidBecomeActive:(NSNotification *)notification
+{
+	if ([self window] && ![self isHiddenOrHasHiddenAncestor])
+		[XeeDestinationView refreshDestinations];
+}
+
+// Dims destinations whose folder is gone, or on a volume that is not there.
+- (void)tableView:(NSTableView *)table willDisplayCell:(id)cell forTableColumn:(NSTableColumn *)column row:(NSInteger)row
+{
+	NSInteger index = [self indexForRow:row];
+	BOOL missing = index >= 0 && [[[destinations objectAtIndex:index] objectForKey:@"missing"] boolValue];
+	[cell setEnabled:!missing];
 }
 
 - (id)tableView:(NSTableView *)table objectValueForTableColumn:(NSTableColumn *)column row:(NSInteger)row
@@ -197,6 +220,8 @@ void XeePlayPoof(NSWindow *somewindow);
 			surpressshortcut = NO;
 			[dragimage unlockFocus];
 
+			[draggeddestination release];
+			draggeddestination = [dict retain];
 			[destinations removeObjectAtIndex:index];
 			droprow = row;
 			dropnum = 1;
@@ -224,6 +249,9 @@ void XeePlayPoof(NSWindow *somewindow);
 - (void)draggingSession:(NSDraggingSession *)session endedAtPoint:(NSPoint)screenPoint operation:(NSDragOperation)operation
 {
 	[NSCursor pop];
+
+	[draggeddestination release];
+	draggeddestination = nil;
 
 	if (operation != NSDragOperationMove)
 		XeePlayPoof([self window]);
@@ -316,10 +344,15 @@ void XeePlayPoof(NSWindow *somewindow);
 	NSInteger insindex = row - 1;
 
 	NSArray *files;
+	NSDictionary *bookmarks = nil;
 	if ([[pboard types] containsObject:NSPasteboardTypeFileURL]) {
 		files = XeeFilePathsFromPasteboard(pboard);
 	} else {
 		files = [NSArray arrayWithObject:[pboard stringForType:XeeDestinationPathPasteboardType]];
+		// A missing folder is only known by its bookmark, so moving it in the list must keep that.
+		NSData *bookmark = [draggeddestination objectForKey:@"bookmark"];
+		if (bookmark)
+			bookmarks = @{[draggeddestination objectForKey:@"path"] : bookmark};
 	}
 
 	for (NSString *file in files) {
@@ -332,7 +365,7 @@ void XeePlayPoof(NSWindow *somewindow);
 		}
 	}
 
-	[XeeDestinationView addDestinations:files index:insindex];
+	[XeeDestinationView addDestinations:files bookmarks:bookmarks index:insindex];
 	[XeeDestinationView saveArray];
 	[XeeDestinationView updateTables];
 
@@ -395,23 +428,21 @@ void XeePlayPoof(NSWindow *somewindow);
 
 - (IBAction)openInXee:(id)sender
 {
-	NSInteger index = [self indexForRow:[self selectedRow]];
-	if (index < 0) {
+	NSString *filename = [self pathForRow:[self selectedRow]];
+	if (!filename) {
 		return;
 	}
 
-	NSString *filename = [[destinations objectAtIndex:index] objectForKey:@"path"];
 	[[NSApp delegate] application:NSApp openFile:filename];
 }
 
 - (IBAction)openInFinder:(id)sender
 {
-	NSInteger index = [self indexForRow:[self selectedRow]];
-	if (index < 0) {
+	NSString *filename = [self pathForRow:[self selectedRow]];
+	if (!filename) {
 		return;
 	}
 
-	NSString *filename = [[destinations objectAtIndex:index] objectForKey:@"path"];
 	[[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:filename]];
 }
 
@@ -464,6 +495,11 @@ void XeePlayPoof(NSWindow *somewindow);
 	if (index < 0) {
 		return nil;
 	}
+	// The folder may have been renamed since the list was last refreshed.
+	if ([XeeDestinationView refreshDestinationAtIndex:index]) {
+		[XeeDestinationView saveArray];
+		[XeeDestinationView updateTables];
+	}
 	return [[destinations objectAtIndex:index] objectForKey:@"path"];
 }
 
@@ -506,50 +542,50 @@ void XeePlayPoof(NSWindow *somewindow);
 
 + (void)addDestinations:(NSArray<NSString *> *)directories index:(NSInteger)index
 {
+	[self addDestinations:directories bookmarks:nil index:index];
+}
+
++ (void)addDestinations:(NSArray<NSString *> *)directories
+			  bookmarks:(NSDictionary<NSString *, NSData *> *)bookmarks
+				  index:(NSInteger)index
+{
 	NSMutableArray *destinations = [self defaultArray];
 	for (NSString *directory in directories) {
-		NSString *dirname = [directory lastPathComponent];
-		NSImage *icon = [[NSWorkspace sharedWorkspace] iconForFile:directory];
-		NSColor *color = [NSColor clearColor];
-
-		NSURL *url = [NSURL fileURLWithPath:directory];
-
-#if __LP64__
-		NSColor *tmpClr = nil;
-
-		if ([url getResourceValue:&tmpClr forKey:NSURLLabelColorKey error:NULL]) {
-			color = [tmpClr colorWithAlphaComponent:0.2];
-		}
-#else
-		FSRef fsref;
-		FSSpec fsspec;
-		CFURLGetFSRef((CFURLRef)url, &fsref);
-		FSGetCatalogInfo(&fsref, kFSCatInfoNone, NULL, NULL, &fsspec, NULL);
-
-		IconRef dummyicon;
-		SInt16 label;
-		RGBColor rgbcol;
-		Str255 labelstr;
-		if (GetIconRefFromFile(&fsspec, &dummyicon, &label) == noErr) {
-			ReleaseIconRef(dummyicon);
-
-			if (label) {
-				if (GetLabel(label, &rgbcol, labelstr) == noErr) {
-					color = [NSColor colorWithCalibratedRed:rgbcol.red / 65280.0 green:rgbcol.green / 65280.0 blue:rgbcol.blue / 65280.0 alpha:0.2];
-				}
-			}
-		}
-#endif
-
-		NSDictionary *dict = [NSDictionary dictionaryWithObjectsAndKeys:
-											   directory, @"path", dirname, @"filename", icon, @"icon", color, @"color", nil];
+		NSDictionary *destination = [self destinationWithPath:directory bookmark:[bookmarks objectForKey:directory]];
 
 		if (index < [destinations count]) {
-			[destinations insertObject:dict atIndex:index];
+			[destinations insertObject:destination atIndex:index];
 		} else {
-			[destinations addObject:dict];
+			[destinations addObject:destination];
 		}
+		index++; // keeps the order of the folders
 	}
+}
+
+// The bookmark is only used if the folder is missing; otherwise it gets a new one.
++ (NSDictionary *)destinationWithPath:(NSString *)directory bookmark:(NSData *)bookmark
+{
+	NSURL *url = [NSURL fileURLWithPath:directory];
+	BOOL missing = ![[NSFileManager defaultManager] fileExistsAtPath:directory];
+	NSImage *icon;
+	if (missing) {
+		icon = [[NSWorkspace sharedWorkspace] iconForContentType:UTTypeFolder];
+	} else {
+		icon = [[NSWorkspace sharedWorkspace] iconForFile:directory];
+		bookmark = [url bookmarkDataWithOptions:0 includingResourceValuesForKeys:nil relativeToURL:nil error:NULL];
+	}
+
+	NSColor *color = nil;
+	[url getResourceValue:&color forKey:NSURLLabelColorKey error:NULL];
+
+	NSMutableDictionary *destination = [NSMutableDictionary dictionaryWithObjectsAndKeys:
+																directory, @"path", [directory lastPathComponent], @"filename",
+																icon, @"icon", @(missing), @"missing", nil];
+	if (color)
+		[destination setObject:[color colorWithAlphaComponent:0.2] forKey:@"color"];
+	if (bookmark)
+		[destination setObject:bookmark forKey:@"bookmark"];
+	return destination;
 }
 
 + (NSInteger)findDestination:(NSString *)directory
@@ -568,20 +604,101 @@ void XeePlayPoof(NSWindow *somewindow);
 
 + (void)loadArray
 {
-	NSArray *destarray = [[NSUserDefaults standardUserDefaults] objectForKey:@"destinations"];
-	[self addDestinations:destarray index:0];
+	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+	NSArray *destarray = [defaults stringArrayForKey:@"destinations"];
+	if (![destarray count])
+		return;
+
+	NSMutableDictionary *bookmarks = [NSMutableDictionary dictionary];
+	[[defaults dictionaryForKey:XeeDestinationBookmarksKey] enumerateKeysAndObjectsUsingBlock:^(NSString *path, id bookmark, BOOL *stop) {
+		if ([bookmark isKindOfClass:[NSData class]])
+			[bookmarks setObject:bookmark forKey:path];
+	}];
+
+	[self addDestinations:destarray bookmarks:bookmarks index:0];
+	for (NSInteger i = 0; i < [destarray count]; i++)
+		[self refreshDestinationAtIndex:i];
+	[self saveArray]; // a list from an older version has no bookmarks yet
+}
+
+// Where the folder of a bookmark is now; nil if it is gone or in the Trash.
++ (NSString *)pathOfBookmark:(NSData *)bookmark
+{
+	if (!bookmark)
+		return nil;
+
+	NSURL *url = [NSURL URLByResolvingBookmarkData:bookmark
+										   options:NSURLBookmarkResolutionWithoutUI | NSURLBookmarkResolutionWithoutMounting
+									 relativeToURL:nil
+							   bookmarkDataIsStale:NULL
+											 error:NULL];
+	NSFileManager *manager = [NSFileManager defaultManager];
+	BOOL isdirectory = NO;
+	if (!url || ![manager fileExistsAtPath:[url path] isDirectory:&isdirectory] || !isdirectory)
+		return nil;
+
+	NSURLRelationship relationship;
+	if ([manager getRelationship:&relationship ofDirectory:NSTrashDirectory inDomain:0 toItemAtURL:url error:NULL] && relationship != NSURLRelationshipOther)
+		return nil;
+
+	return [url path];
+}
+
+// Looks where the folder is now. Returns whether the entry changed. As long as there is a
+// folder at the old path, that one counts, even if it is another one.
++ (BOOL)refreshDestinationAtIndex:(NSInteger)index
+{
+	NSMutableArray *destinations = [self defaultArray];
+	NSDictionary *destination = [destinations objectAtIndex:index];
+	NSString *path = [destination objectForKey:@"path"];
+	NSData *bookmark = [destination objectForKey:@"bookmark"];
+	BOOL missing = ![[NSFileManager defaultManager] fileExistsAtPath:path];
+
+	if (missing) {
+		NSString *newpath = [self pathOfBookmark:bookmark];
+		if (newpath && [self findDestination:newpath] == NSNotFound) {
+			path = newpath;
+			missing = NO;
+		}
+	}
+
+	if (missing == [[destination objectForKey:@"missing"] boolValue] && [path isEqual:[destination objectForKey:@"path"]])
+		return NO;
+
+	[destinations replaceObjectAtIndex:index withObject:[self destinationWithPath:path bookmark:bookmark]];
+	return YES;
+}
+
++ (void)refreshDestinations
+{
+	BOOL changed = NO;
+	NSInteger count = [[self defaultArray] count];
+	for (NSInteger i = 0; i < count; i++) {
+		if ([self refreshDestinationAtIndex:i])
+			changed = YES;
+	}
+	if (changed) {
+		[self saveArray];
+		[self updateTables];
+	}
 }
 
 + (void)saveArray
 {
 	NSMutableArray *destinations = [self defaultArray];
 	NSMutableArray *array = [NSMutableArray arrayWithCapacity:[destinations count]];
+	NSMutableDictionary *bookmarks = [NSMutableDictionary dictionary];
 
 	for (NSDictionary *destination in destinations) {
-		[array addObject:[destination objectForKey:@"path"]];
+		NSString *path = [destination objectForKey:@"path"];
+		[array addObject:path];
+		NSData *bookmark = [destination objectForKey:@"bookmark"];
+		if (bookmark)
+			[bookmarks setObject:bookmark forKey:path];
 	}
 
-	[[NSUserDefaults standardUserDefaults] setObject:array forKey:@"destinations"];
+	[[NSUserDefaults standardUserDefaults] setObject:array forKey:@"destinations"]; // also read by older versions
+	[[NSUserDefaults standardUserDefaults] setObject:bookmarks forKey:XeeDestinationBookmarksKey];
 }
 
 + (NSMutableArray *)defaultArray

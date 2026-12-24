@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (Edit > Undo, ⌘Z), also after going on to other pictures. Undo never overwrites a file.
 - Pictures can be sorted by kind, and every sort order can be reversed (Sort Order menu; the
   default is in the Advanced settings).
+- The destination folders for copying and moving follow their folder when it is renamed or
+  moved. Folders that are missing are shown dimmed.
 
 ### Changed
 
@@ -24,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The list of destination folders keeps its order; it was reversed at every start.
+- Return copies or moves the picture to the chosen destination folder; it did nothing.
+- The shortcuts in the list of destination folders can be read in dark mode.
 - After full screen the window fits the picture chosen there, instead of returning to its
   old size.
 - Pictures with broken colour information, for example some damaged PGM files, no longer

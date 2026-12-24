@@ -1605,6 +1605,9 @@ static NSMutableArray *controllers = nil;
 {
 	if ([self isCropping]) {
 		[self crop:nil];
+	} else if (destinationtable && [window firstResponder] == destinationtable) {
+		// Return is a shortcut for this action, so it never gets to the list itself.
+		[self destinationListClick:destinationtable];
 	}
 }
 

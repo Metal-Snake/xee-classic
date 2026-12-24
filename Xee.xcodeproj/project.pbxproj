@@ -163,6 +163,7 @@
 		0A989E4A0C03583794D85023 /* XeeSafeFileOperations.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A73008C94B217643102CBCD /* XeeSafeFileOperations.m */; };
 		A7C10001D3E44F0200000003 /* XeeFileOperations.m in Sources */ = {isa = PBXBuildFile; fileRef = A7C10001D3E44F0200000002 /* XeeFileOperations.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		A7C10001D3E44F0200000005 /* XeeFileUndoTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A7C10001D3E44F0200000004 /* XeeFileUndoTests.m */; };
+		A7C10001D3E44F0200000015 /* XeeDestinationListTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A7C10001D3E44F0200000014 /* XeeDestinationListTests.m */; };
 		607E35E0D45D09D0A089D46D /* XeeFileOperationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 43A9455C702801BF79EF4F24 /* XeeFileOperationTests.m */; };
 		1B2C9588C04A65E928C9E1BE /* XeeBrokenFileTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 65D5D85883709B73FF3B79F6 /* XeeBrokenFileTests.m */; };
 		1B2C9588C04A65E928C9E1BF /* XeeInterfaceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 65D5D85883709B73FF3B79F7 /* XeeInterfaceTests.m */; };
@@ -540,6 +541,7 @@
 		A7C10001D3E44F0200000001 /* XeeFileOperations.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeFileOperations.h; sourceTree = "<group>"; };
 		A7C10001D3E44F0200000002 /* XeeFileOperations.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeFileOperations.m; sourceTree = "<group>"; };
 		A7C10001D3E44F0200000004 /* XeeFileUndoTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeFileUndoTests.m; sourceTree = "<group>"; };
+		A7C10001D3E44F0200000014 /* XeeDestinationListTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeDestinationListTests.m; sourceTree = "<group>"; };
 		43A9455C702801BF79EF4F24 /* XeeFileOperationTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeFileOperationTests.m; sourceTree = "<group>"; };
 		65D5D85883709B73FF3B79F6 /* XeeBrokenFileTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeBrokenFileTests.m; sourceTree = "<group>"; };
 		65D5D85883709B73FF3B79F7 /* XeeInterfaceTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeInterfaceTests.m; sourceTree = "<group>"; };
@@ -984,6 +986,7 @@
 				65D5D85883709B73FF3B79F6 /* XeeBrokenFileTests.m */,
 				65D5D85883709B73FF3B79F7 /* XeeInterfaceTests.m */,
 				A7C10001D3E44F0200000004 /* XeeFileUndoTests.m */,
+				A7C10001D3E44F0200000014 /* XeeDestinationListTests.m */,
 				A7C10001D3E44F0100000004 /* XeeThumbnailTests.m */,
 				43A9455C702801BF79EF4F24 /* XeeFileOperationTests.m */,
 				A1F1E5B7C0D24E6F8A9B0C12 /* XeeFileTypeTests.m */,
@@ -1242,6 +1245,7 @@
 				1B2C9588C04A65E928C9E1BE /* XeeBrokenFileTests.m in Sources */,
 				1B2C9588C04A65E928C9E1BF /* XeeInterfaceTests.m in Sources */,
 				A7C10001D3E44F0200000005 /* XeeFileUndoTests.m in Sources */,
+				A7C10001D3E44F0200000015 /* XeeDestinationListTests.m in Sources */,
 				A7C10001D3E44F0100000005 /* XeeThumbnailTests.m in Sources */,
 				607E35E0D45D09D0A089D46D /* XeeFileOperationTests.m in Sources */,
 				A1F1E5B7C0D24E6F8A9B0C11 /* XeeFileTypeTests.m in Sources */,

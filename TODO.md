@@ -55,11 +55,35 @@
   it, because macOS then refuses the embedded frameworks (tested 2026-12-24). It needs a
   Developer ID, which would also allow notarisation. `get-task-allow` is already left out.
 
+Archive formats XADMaster cannot read yet, in the order to do them. The work belongs in our
+fork Metal-Snake/XADMaster, branch `xee`; each needs a test in `XeeArchiveTests`.
+
+- Zstandard with the official zstd library (BSD licence, decoder only): ZIP method 93,
+  `.tar.zst`, and the unofficial Zstandard method of 7z. Today such a ZIP opens, but its
+  pictures cannot be read.
+
+- XZ in ZIP (method 95). XADMaster already has the decoder (`XADXZHandle`); `XADZipParser`
+  only has to use it.
+
+- ACE 2.0 (the "blocked" compression with its EXE, DELTA, PIC and SOUND modes) and ACE with a
+  password; `libxad/clients/Ace.c` only knows ACE 1. [acefile](https://github.com/droe/acefile)
+  (Python, BSD licence) can serve as the model for a decoder in C. Needs test archives first.
+
+- Rare for pictures: RAR 7 (`XADRAR5Parser` ignores the version of the compression, so it reads
+  the dictionary size wrongly; do not use code of UnRAR, its licence is not free), the ARM64
+  filter of 7z, WIM, `.tar.lz4` and `.tar.lz`.
+
+Other work on archives:
+
+- Run XADMaster in a helper process (XPC service), so that a damaged archive can crash or hang
+  only the helper and not Xee, and the helper can be sandboxed. Find out first: how to pass the
+  pictures without slowing down browsing (shared memory or a file handle), how to ask for
+  passwords, and how to restart the helper after a crash. Xee's loaders also use XADMaster's
+  file handles (`CSHandle`) and its PDF and SWF parsers directly; these stay in the app or have
+  to move as well.
+
 Ideas from the fork [kahlil88mph/xee](https://github.com/kahlil88mph/xee), in the order
 to do them. Its code can serve as a start (commits in brackets).
-
-- Destination folders that stay valid when the folder is renamed or moved: store bookmarks
-  next to the paths, and show missing folders greyed (`2954b3a`).
 
 - Rename all files of a folder from a pattern (`22ee349`), as one step for undo
   (`XeeFileOperations`).

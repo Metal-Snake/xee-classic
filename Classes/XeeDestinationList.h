@@ -40,7 +40,15 @@
 + (void)suggestInsertion:(NSString *)directory;
 + (void)addDestinations:(NSArray<NSString *> *)directories
 				  index:(NSInteger)index;
++ (void)addDestinations:(NSArray<NSString *> *)directories
+			  bookmarks:(NSDictionary<NSString *, NSData *> *)bookmarks
+				  index:(NSInteger)index;
++ (NSDictionary *)destinationWithPath:(NSString *)directory bookmark:(NSData *)bookmark;
 + (NSInteger)findDestination:(NSString *)directory;
+// Destinations follow their folders when these are renamed or moved.
++ (void)refreshDestinations;
++ (BOOL)refreshDestinationAtIndex:(NSInteger)index;
++ (NSString *)pathOfBookmark:(NSData *)bookmark;
 + (void)loadArray;
 + (void)saveArray;
 + (NSMutableArray<NSDictionary *> *)defaultArray;

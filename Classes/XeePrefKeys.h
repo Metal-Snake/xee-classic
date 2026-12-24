@@ -31,6 +31,7 @@
 #define XeeRandomizeSlideshowKey @"randomizeSlideshow"
 #define XeeSlideshowDelayKey @"slideshowDelay"
 #define XeeSlideshowCustomDelayKey @"slideshowCustomDelay"
+#define XeeDestinationBookmarksKey @"destinationBookmarks"
 #define XeeDefaultSortingOrderKey @"defaultSortingOrder"
 #define XeeDefaultSortReversedKey @"defaultSortReversed"
 #define XeeOpenFilePanelOnLaunchKey @"openFilePanelOnLaunch"
