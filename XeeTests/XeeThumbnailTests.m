@@ -337,6 +337,28 @@ static id XeeInstanceVariable(id object, const char *name)
 	[self runMainLoop:0.1]; // tearDown closes it in full screen
 }
 
+// Also without the strip: the window has to fit the image that was chosen in full screen.
+- (void)testWindowFitsTheImageAfterFullScreen
+{
+	[self writePicture:@"1.png" width:600 height:400 orientation:1];
+	[self writePicture:@"2.png" width:700 height:900 orientation:1];
+	[self openWindowWith:folder];
+	[[controller imageSource] pickImageAtIndex:1];
+	[self runMainLoop:0.1];
+	NSSize expected = [[controller window] frame].size;
+	[[controller imageSource] pickImageAtIndex:0];
+	[self runMainLoop:0.1];
+	XCTAssertFalse(NSEqualSizes([[controller window] frame].size, expected));
+
+	[controller fullScreen:nil];
+	[self runMainLoop:0.3];
+	[[controller imageSource] pickImageAtIndex:1];
+	[self runMainLoop:0.1];
+	[controller fullScreen:nil];
+	[self runMainLoop:0.1];
+	XCTAssertEqualObjects(NSStringFromSize([[controller window] frame].size), NSStringFromSize(expected));
+}
+
 - (void)testArchivePagesNotYetViewed
 {
 	for (int i = 0; i < 6; i++)

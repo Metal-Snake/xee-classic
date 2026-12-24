@@ -125,6 +125,11 @@ static NSMutableArray *controllers = nil;
 											   object:nil];
 
 	[[NSNotificationCenter defaultCenter] addObserver:self
+											 selector:@selector(screenParametersDidChange:)
+												 name:NSApplicationDidChangeScreenParametersNotification
+											   object:nil];
+
+	[[NSNotificationCenter defaultCenter] addObserver:self
 											 selector:@selector(refreshImageNotification:)
 												 name:XeeRefreshImageNotification
 											   object:nil];
@@ -726,6 +731,8 @@ static NSMutableArray *controllers = nil;
 	if (fullscreenwindow) {
 		return;
 	}
+
+	fitafterscreenchange = NO; // the user went on browsing or zooming
 
 	NSRect screenframe = [self availableScreenSpace];
 	NSRect windowframe = [window frame];
@@ -1534,9 +1541,25 @@ static NSMutableArray *controllers = nil;
 		[thumbnailstrip showCurrentImage]; // it did not follow the browsing in full screen
 		[window makeKeyAndOrderFront:nil];
 
+		// When the menu bar and the Dock are back a moment later, AppKit returns the window to
+		// the frame it had before full screen, which may not fit the image shown now.
+		fitafterscreenchange = YES;
+		[self performSelector:@selector(stopWaitingForScreenChange) withObject:nil afterDelay:2];
+
 		[imageview setCursorShouldHide:NO];
 	}
 	autofullscreen = NO;
+}
+
+- (void)screenParametersDidChange:(NSNotification *)notification
+{
+	if (fitafterscreenchange && !fullscreenwindow)
+		[self setStandardImageSize];
+}
+
+- (void)stopWaitingForScreenChange
+{
+	fitafterscreenchange = NO;
 }
 
 - (void)autoFullScreen

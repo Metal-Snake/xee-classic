@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- After full screen the window fits the picture chosen there, instead of returning to its
+  old size.
 - Pictures with broken colour information, for example some damaged PGM files, no longer
   crash Xee.
 

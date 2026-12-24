@@ -37,6 +37,7 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 	XeeFullScreenWindow *fullscreenwindow;
 	NSView *savedsuperview;
 	NSRect savedframe;
+	BOOL fitafterscreenchange; // just left full screen, the menu bar is about to come back
 
 	NSTimer *slideshowtimer;
 	int slideshowcount;
