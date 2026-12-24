@@ -556,7 +556,7 @@
 	NSMutableArray *array = [NSMutableArray array];
 	for (int i = 0; i < requiredchannels; i++) {
 		CSHandle *fh = [self handleForChannel:i];
-		if (!handle) {
+		if (!fh) {
 			return nil;
 		}
 		[array addObject:fh];

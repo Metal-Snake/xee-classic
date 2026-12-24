@@ -153,6 +153,8 @@
 
 				for (int i = 0; i < numanno; i++) {
 					uint32_t annolen = [fh readUInt32BE];
+					if (annolen < 8)
+						break; // the length includes itself and the type
 					off_t nextanno = [fh offsetInFile] + annolen - 4;
 					if ([fh readUInt32BE] == 'txtA') {
 						[fh skipBytes:46];
@@ -333,7 +335,9 @@
 	XeePhotoshopLayerParser *layer;
 	while (layer = [enumerator nextObject]) {
 		XeeImage *image = [layer image];
-		[self addSubImage:image];
+		// Groups and adjustment layers have no pixels, and a broken layer no image.
+		if ([image width] && [image height])
+			[self addSubImage:image];
 	}
 
 	[self setFormat:@"PSD"];
@@ -428,15 +432,19 @@
 
 - (id)initWithHandle:(CSHandle *)handle rows:(int)numrows bytesPerRow:(int)bpr channel:(int)channel of:(int)numchannels previousSize:(off_t)prevsize
 {
-	if (self = [super initWithParentHandle:handle]) {
+	if (self = [super initWithInputBufferForHandle:handle]) {
 		rows = numrows;
 		bytesperrow = bpr;
 
 		totalsize = 0;
-		offsets = malloc(sizeof(off_t) * rows);
-		off_t firstrow = numchannels * rows * 2 + prevsize;
+		offsets = rows >= 0 ? calloc(MAX(rows, 1), sizeof(off_t)) : NULL; // empty layers have 0 rows
+		if (!offsets) {
+			[self release];
+			return nil;
+		}
+		off_t firstrow = (off_t)numchannels * rows * 2 + prevsize;
 
-		CSInputSkipBytes(input, 2 * rows * channel);
+		CSInputSkipBytes(input, (off_t)2 * rows * channel);
 		//[parent skipBytes:2*rows*channel];
 		for (int i = 0; i < rows; i++) {
 			offsets[i] = firstrow + totalsize;
@@ -454,6 +462,9 @@
 
 - (uint8_t)produceByteAtOffset:(off_t)pos
 {
+	if (bytesperrow < 1 || pos / bytesperrow >= rows)
+		CSByteStreamEOF(self); // more data wanted than the picture has
+
 	if (pos % bytesperrow == 0) {
 		CSInputSeekToBufferOffset(input, offsets[pos / bytesperrow]);
 		spanleft = 0;
@@ -491,7 +502,7 @@
 
 - (id)initWithHandle:(CSHandle *)handle depth:(int)bitdepth columns:(int)columns
 {
-	if (self = [super initWithParentHandle:handle]) {
+	if (self = [super initWithInputBufferForHandle:handle]) {
 		depth = bitdepth;
 		cols = columns;
 	}

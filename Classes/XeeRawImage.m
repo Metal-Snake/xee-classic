@@ -231,6 +231,8 @@ static inline uint16_t clamp16(int a)
 	if (![self allocWithType:type width:width height:height])
 		XeeImageLoaderDone(NO);
 
+	if (width * channels > INT_MAX / (bitdepth / 8))
+		XeeImageLoaderDone(NO);
 	int bytesperinputrow = (bitdepth / 8) * width * channels;
 
 	if (needsbuffer) {
@@ -262,7 +264,7 @@ static inline uint16_t clamp16(int a)
 				if (n) {
 					uint16_t *p16 = (uint16_t *)ptr;
 					uint16_t a = *p16;
-					*p16 = (a >> 8) || (a << 8);
+					*p16 = (a >> 8) | (a << 8);
 				}
 			} else if (bitdepth == 32) {
 				uint32_t *rowptr = (uint32_t *)datarow;

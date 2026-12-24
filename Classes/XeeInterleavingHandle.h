@@ -2,7 +2,9 @@
 
 @interface XeeInterleavingHandle : CSHandle {
 	NSArray<CSHandle *> *handles;
-	int n2, bits;
+	int channels, bits;
+	uint8_t *planes; // what was read from the handles, one channel after the other
+	int planesize;
 }
 
 - (instancetype)initWithHandles:(NSArray<CSHandle *> *)handlearray
