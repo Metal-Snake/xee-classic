@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Makes the files good/xee_*: small archives in rare formats, or with a rare detail, that
+XADMaster could not read before December 2026.
+
+    python3 XeeTests/archive/make-good.py
+"""
+import io
+import os
+import struct
+import tarfile
+import zlib
+
+FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "good")
+
+
+def write(name, data):
+    with open(os.path.join(FOLDER, "xee_" + name), "wb") as file:
+        file.write(data)
+
+
+def pseudo_random(count, seed=1):
+    for _ in range(count):
+        seed = (seed * 1103515245 + 12345) & 0x7fffffff
+        yield seed >> 16
+
+
+def sample_text(length):
+    """Text with many repetitions, but enough variety to fill the table of a compressor."""
+    words = ["comic", "page", "Xee", "archive", "shrink", "leaf", "tree", "old", "method", "\n"]
+    text = ""
+    for number in pseudo_random(length):
+        text += words[number % len(words)] + (str(number % 977) if number % 3 == 0 else " ")
+        if len(text) >= length:
+            break
+    return text[:length].encode()
+
+
+# --- ZIP ---
+
+def zip_file(name, method, packed, data, attributes=0):
+    fields = struct.pack("<HHHHHIIIHH", 20, 0, method, 0, 0x21, zlib.crc32(data), len(packed), len(data), len(name), 0)
+    entry = b"PK\3\4" + fields + name + packed
+    directory = b"PK\1\2" + struct.pack("<H", 20) + fields + struct.pack("<HHHII", 0, 0, 0, attributes, 0) + name
+    return entry + directory + struct.pack("<4sHHHHIIH", b"PK\5\6", 0, 0, 1, 1, len(directory), len(entry), 0)
+
+
+def shrink(data):
+    """ZIP method 1: LZW with codes of 9 to 13 bits, where clearing only removes the leaves."""
+    control, first_free, table_size = 256, 257, 8192
+    codes, parents = {}, {}  # (code, next byte) -> code, code -> (code before it, last byte)
+    bits, bit_count, code_size = 0, 0, 9
+
+    def put(code):
+        nonlocal bits, bit_count
+        bits |= code << bit_count
+        bit_count += code_size
+
+    next_free, clearings = first_free, 0
+    current = data[0]
+    for byte in data[1:]:
+        if (current, byte) in codes:
+            current = codes[current, byte]
+            continue
+        while current >= 1 << code_size:
+            put(control)
+            put(1)
+            code_size += 1
+        put(current)
+
+        while next_free < table_size and next_free in parents:
+            next_free += 1
+        if next_free < table_size:
+            codes[current, byte] = next_free
+            parents[next_free] = (current, byte)
+        else:
+            put(control)
+            put(2)
+            clearings += 1
+            used = {parent for parent, _ in parents.values()}
+            for code in [code for code in parents if code not in used]:
+                codes.pop(parents.pop(code), None)
+            # The decoder adds a symbol for the code above and this one, so do the same. If the
+            # code above is gone now, the new symbol means nothing and must not be used.
+            next_free = min(code for code in range(first_free, table_size) if code not in parents)
+            if current < control or current in parents:
+                codes[current, byte] = next_free
+            parents[next_free] = (current, byte)
+        current = byte
+    put(current)
+    return bits.to_bytes((bit_count + 7) // 8, "little"), clearings
+
+
+def zip_shrink():
+    data = sample_text(90000)
+    packed, clearings = shrink(data)
+    assert clearings >= 2
+    write("shrink.zip", zip_file(b"a.txt", 1, packed, data))
+
+
+def zip_dos_attributes():
+    # Garbage in the upper half of the attributes, which looks like a symbolic link.
+    write("dos_attributes.zip", zip_file(b"a.txt", 0, b"not a link", b"not a link", 0xa5c30020))
+
+
+# --- ARC by SEA ARC 7 ---
+
+class AdaptiveTree:
+    """The adaptive Huffman tree of LZHUF. Nodes are numbered by falling frequency."""
+
+    LEAVES = 314
+
+    def __init__(self):
+        count = 2 * self.LEAVES - 1
+        self.frequency = [0] * (self.LEAVES - 1) + [1] * self.LEAVES
+        self.content = [None] * count  # the value of a leaf, or the pair of nodes below
+        self.parent = [None] * count
+        for value in range(self.LEAVES):
+            self.content[count - 1 - value] = value
+        for node in reversed(range(self.LEAVES - 1)):
+            self.content[node] = (2 * node + 1, 2 * node + 2)
+            self.parent[2 * node + 1] = self.parent[2 * node + 2] = node
+            self.frequency[node] = self.frequency[2 * node + 1] + self.frequency[2 * node + 2]
+
+    def encode(self, value):
+        node = self.content.index(value)
+        code = []
+        leaf = node
+        while self.parent[node] is not None:
+            code.append(1 if self.content[self.parent[node]][0] == node else 0)
+            node = self.parent[node]
+        self.update(leaf)
+        return code[::-1]
+
+    def update(self, node):
+        while node is not None:
+            self.frequency[node] += 1
+            target = node
+            while target > 0 and self.frequency[target - 1] < self.frequency[node]:
+                target -= 1
+            if target != node:
+                self.swap(node, target)
+            node = self.parent[target]
+
+    def swap(self, first, second):
+        # The contents change places, the nodes and their parents stay.
+        for table in (self.content, self.frequency):
+            table[first], table[second] = table[second], table[first]
+        for node in (first, second):
+            if isinstance(self.content[node], tuple):
+                for child in self.content[node]:
+                    self.parent[child] = node
+
+
+def trim(data):
+    """ARC method 10 of SEA ARC 7: RLE90, then LZHUF with a stop code."""
+    packed = data.replace(b"\x90", b"\x90\0")  # no runs, only the escaped marker
+    offset_lengths = [3] + [4] * 3 + [5] * 8 + [6] * 12 + [7] * 24 + [8] * 16
+    offset_codes, code = [], 0
+    for index, length in enumerate(offset_lengths):
+        offset_codes.append([code >> 8 - length + bit & 1 for bit in reversed(range(length))])
+        code += 1 << 8 - length
+
+    tree, bits, position = AdaptiveTree(), [], 0
+    while position < len(packed):
+        length = 0
+        for candidate in range(min(59, len(packed) - position), 2, -1):
+            start = packed.rfind(packed[position:position + candidate], max(0, position - 4000), position + candidate - 1)
+            if 0 <= start < position:
+                length = candidate
+                break
+        if length:
+            offset = position - start - 1
+            bits += tree.encode(256 + length - 2)
+            bits += offset_codes[offset >> 6] + [offset >> bit & 1 for bit in reversed(range(6))]
+            position += length
+        else:
+            bits += tree.encode(packed[position])
+            position += 1
+    bits += tree.encode(256)
+    bits += [0] * (-len(bits) % 8)
+    return bytes(int("".join(map(str, bits[i:i + 8])), 2) for i in range(0, len(bits), 8))
+
+
+def crc16(data):
+    crc = 0
+    for byte in data:
+        crc ^= byte
+        for _ in range(8):
+            crc = crc >> 1 ^ (0xa001 if crc & 1 else 0)
+    return crc
+
+
+def arc_entry(method, name, packed, data):
+    return struct.pack("<BB13sIHHHI", 0x1a, method, name, len(packed), 0x21, 0, crc16(data), len(data)) + packed
+
+
+def arc_trim():
+    data = sample_text(6000) + bytes(range(256))
+    write("trim.arc", arc_entry(0x14, b"", b"information", b"") + arc_entry(0x0a, b"A.TXT", trim(data), data) + b"\x1a\0")
+
+
+# --- TAR with a RAR 5 archive inside, which was opened in its place ---
+
+def tar_with_rar():
+    archive = io.BytesIO()
+    with tarfile.open(fileobj=archive, mode="w", format=tarfile.USTAR_FORMAT) as tar:
+        for name, data in (("a.rar", b"Rar!\x1a\x07\x01\0" + bytes(100)), ("b.txt", b"second file")):
+            entry = tarfile.TarInfo(name)
+            entry.size = len(data)
+            tar.addfile(entry, io.BytesIO(data))
+    write("rar5_inside.tar", archive.getvalue())
+
+
+if __name__ == "__main__":
+    for make in (zip_shrink, zip_dos_attributes, arc_trim, tar_with_rar):
+        make()

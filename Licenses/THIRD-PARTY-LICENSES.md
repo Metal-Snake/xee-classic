@@ -414,7 +414,7 @@ Copyright (c) 2005, Ken Ferry All rights reserved.
 
 ## XADMaster
 
-Opens images inside archives. Licensed under the GNU Lesser General Public License 2.1, included as a separate framework (XADMaster.framework) that can be replaced. Built from https://github.com/Metal-Snake/XADMaster (branch xee, commit 8144749), which is based on https://github.com/shunnag/XADMaster, a fork of https://github.com/MacPaw/XADMaster.
+Opens images inside archives. Licensed under the GNU Lesser General Public License 2.1, included as a separate framework (XADMaster.framework) that can be replaced. Built from https://github.com/Metal-Snake/XADMaster (branch xee, commit ddb5950), which is based on https://github.com/shunnag/XADMaster, a fork of https://github.com/MacPaw/XADMaster.
 
 The full licence text is in LGPL-2.1.txt next to this file.
 

@@ -91,8 +91,8 @@ As of 2026-12-24:
 - MacPaw/XADMaster: `master` and two new branches only changed GitHub workflows. Pull request
   #203 (SHA-1 strict aliasing) is still open. cooViewer's branches have not moved, and nothing
   moved in the universal-detector network.
-- Pull requests #170, #180, #181 and #183 of MacPaw/XADMaster were looked at again and are in
-  `TODO.md`.
+- Pull requests #170, #180, #181 and #183 of MacPaw/XADMaster were looked at again and
+  their corrections taken into our fork.
 - The Xee networks: one new fork, kahlil88mph/xee, see `TODO.md`.
 - Libraries: libjpeg-turbo 3.2.2 (updated), libpng 1.6.59 and giflib 6.1.3 are the latest
   releases.

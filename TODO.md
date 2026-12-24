@@ -55,20 +55,9 @@
   it, because macOS then refuses the embedded frameworks (tested 2026-12-24). It needs a
   Developer ID, which would also allow notarisation. `get-task-allow` is already left out.
 
-- XADMaster, to be corrected in our fork (found in the fork check of 2026-12-24; each was
-  reproduced with the current framework):
-  - ZIP with the old method Shrink: files fail to unpack once the table is cleared, as the
-    clear code must only remove the leaves. Example: `MAXI161.ZIP` from
-    [textfiles.com](http://cd.textfiles.com/garbo/PC/FORMAT/), 3 of 5 files fail. Source:
-    chasonr, MacPaw/XADMaster pull request #180.
-  - ARC archives by SEA ARC 7 are not recognised, and their method Trim is missing. Examples:
-    the `.ARC` files in [hof91/LANT](http://cd.textfiles.com/hof91/LANT/). Source: chasonr,
-    pull request #181.
-  - A TAR that contains a RAR 5 archive near its start is opened as that RAR archive, and the
-    other files in it are missing. Source: aonez, pull request #170.
-  - ZIP files by old MS-DOS programs can have garbage in the Unix part of the attributes.
-    Pictures that then look like symbolic links are left out. Source: sesse, pull request
-    #183.
+- An ISO image or cpio archive with an uncompressed RAR archive (4 or 5) near its start is opened
+  as that RAR archive, like a TAR with a RAR 5 was. In `XADArchiveParser.m` of our XADMaster
+  fork, the parsers for RAR inside of other files come before those for ISO 9660 and cpio.
 
 - Review the new fork kahlil88mph/xee (branch `main`, 30 commits, December 2026; no licence
   file). Ideas that may be worth taking: animations through ImageIO, a thumbnail strip, undo

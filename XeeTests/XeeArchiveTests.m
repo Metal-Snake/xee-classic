@@ -152,6 +152,30 @@
 	}
 }
 
+// Details XADMaster got wrong before December 2026, see archive/make-good.py.
+- (void)testRareArchives
+{
+	NSDictionary<NSString *, NSArray *> *expected = @{
+		@"xee_shrink.zip" : @[ @"a.txt" ],
+		@"xee_trim.arc" : @[ @"A.TXT" ],
+		@"xee_dos_attributes.zip" : @[ @"a.txt" ],
+		@"xee_rar5_inside.tar" : @[ @"a.rar", @"b.txt" ],
+	};
+	for (NSString *name in expected) {
+		NSString *path = [[[self class] archiveDirectory:@"good"] stringByAppendingPathComponent:name];
+		XeeTestArchiveDelegate *delegate = [[[XeeTestArchiveDelegate alloc] init] autorelease];
+		XADArchiveParser *parser = [XADArchiveParser archiveParserForPath:path];
+		[parser setDelegate:delegate];
+		[parser parse];
+		NSMutableArray *found = [NSMutableArray array];
+		for (NSDictionary *entry in delegate->entries) {
+			[found addObject:[entry[XADFileNameKey] string]];
+			XCTAssertFalse([entry[XADIsLinkKey] boolValue], @"%@", name);
+		}
+		XCTAssertEqualObjects(found, expected[name], @"%@", name);
+	}
+}
+
 // Malformed archives, and good ones cut short, may fail but must not crash or hang.
 - (void)testBrokenArchivesDoNotCrash
 {

@@ -142,6 +142,16 @@ def zip_jpeg():
     write("jpeg_tables.zip", entry + data + directory + end)
 
 
+def arc_crushed():
+    # A string with a number behind the end of the table, once numbers have 13 bits.
+    bits = [bit for index in range(4400) for bit in [0] + [index * 7 >> shift & 1 for shift in range(8)]]
+    bits += [1] * 200
+    bits += [0] * (-len(bits) % 8)
+    data = bytes(sum(bit << shift for shift, bit in enumerate(bits[i:i + 8])) for i in range(0, len(bits), 8))
+    header = struct.pack("<BB13sIHHHI", 0x1a, 10, b"A.TXT", len(data), 0x21, 0, 0, 100000)
+    write("crushed_number.arc", header + data + b"\x1a\0")
+
+
 def complete_code(symbols):
     """Code lengths for a prefix code without gaps, and the codes that belong to them."""
     longest = (symbols - 1).bit_length()
@@ -257,5 +267,5 @@ def rar3_filters():
 
 
 if __name__ == "__main__":
-    for make in (warc, lzh, tar, zip64, rar5, xz, seven_zip_circle, cabinet, zip_jpeg, rar3_filters):
+    for make in (warc, lzh, tar, zip64, rar5, xz, seven_zip_circle, cabinet, zip_jpeg, arc_crushed, rar3_filters):
         make()

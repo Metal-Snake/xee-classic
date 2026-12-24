@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- ARC archives made by SEA ARC 7 open.
+
 ### Changed
 
 - libjpeg-turbo, which reads JPEG files, is updated to 3.2.2.
@@ -14,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Xee no longer crashes when a folder changes just before its window is closed.
+- ARC archives with broken data compressed by the method Crushed could write outside of
+  Xee's memory.
+- ZIP archives with the old compression method Shrink unpack completely.
+- A TAR archive that contains a RAR 5 archive opens itself, not the archive inside.
+- Pictures in some ZIP archives made by old MS-DOS programs are no longer left out.
 
 ## [0.4.1] - 2026-12-24
 

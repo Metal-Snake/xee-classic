@@ -20,3 +20,5 @@
 - `broken/xee_*` are made by `make-broken.py`. Each contains one error on purpose that made
   XADMaster crash, hang or read outside of its memory before
   the audit of December 2026, corrected in our fork; the script says which.
+- `good/xee_*` are made by `make-good.py`: archives in rare formats, or with a rare detail,
+  that XADMaster could not read before our fork was corrected in December 2026.
