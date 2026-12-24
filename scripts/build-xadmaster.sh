@@ -18,7 +18,7 @@
 set -eu
 
 XADMASTER_REPOSITORY=https://github.com/Metal-Snake/XADMaster.git
-XADMASTER_COMMIT=ddb5950ee68826f477bf71e0dbe4707b409f95df # xee, 2026-12-24
+XADMASTER_COMMIT=987cbfb5ffd6b862f3eb4b3b51d31f2dfc92275d # xee, 2026-12-24
 # What the fork is based on; only read by library-check.sh.
 XADMASTER_BASE_REPOSITORY=https://github.com/shunnag/XADMaster.git
 XADMASTER_BASE_COMMIT=2a3fedc0e0d23eb38817d37804cde46b32a9765f # cooviewer-modernization, 2026-08-31

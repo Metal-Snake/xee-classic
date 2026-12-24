@@ -199,12 +199,52 @@ def arc_trim():
     write("trim.arc", arc_entry(0x14, b"", b"information", b"") + arc_entry(0x0a, b"A.TXT", trim(data), data) + b"\x1a\0")
 
 
-# --- TAR with a RAR 5 archive inside, which was opened in its place ---
+# --- Files with a RAR archive inside, which was opened in their place ---
+
+RAR5_FILES = (("a.rar", b"Rar!\x1a\x07\x01\0" + bytes(100)), ("b.txt", b"second file"))
+RAR4_FILES = (("a.rar", b"Rar!\x1a\x07\0" + bytes(100)), ("b.txt", b"second file"))
+
+
+def cpio_with_rar():
+    archive = b""
+    for name, data in RAR5_FILES + (("TRAILER!!!", b""),):
+        fields = (1, 0o100644, 0, 0, 1, 0, len(data), 0, 0, 0, 0, len(name) + 1, 0)
+        archive += b"070701" + b"".join(b"%08X" % field for field in fields) + name.encode() + b"\0"
+        archive += bytes(-len(archive) % 4) + data
+        archive += bytes(-len(archive) % 4)
+    write("rar5_inside.cpio", archive)
+
+
+def iso_with_rar():
+    def both(layout, value):  # numbers are stored in both byte orders
+        return struct.pack("<" + layout, value) + struct.pack(">" + layout, value)
+
+    def record(name, sector, length, flags):
+        name += bytes(1 - len(name) % 2)
+        size = len(name.rstrip(b"\0")) or 1
+        return (bytes([33 + len(name), 0]) + both("I", sector) + both("I", length) + bytes([124, 12, 24, 0, 0, 0, 0])
+                + bytes([flags, 0, 0]) + both("H", 1) + bytes([size]) + name)
+
+    def descriptor(kind, content=b""):
+        return (bytes([kind]) + b"CD001\1" + content).ljust(2048, b"\0")
+
+    root_sector, first_file_sector = 18, 19
+    root = record(b"\0", root_sector, 2048, 2)
+    folder = root + record(b"\1", root_sector, 2048, 2)
+    files = b""
+    for index, (name, data) in enumerate(RAR4_FILES):
+        folder += record(name.upper().encode() + b";1", first_file_sector + index, len(data), 0)
+        files += data.ljust(2048, b"\0")
+    sectors = first_file_sector + len(RAR4_FILES)
+    volume = b"\0" + b" " * 32 + b"XEE".ljust(32) + bytes(8) + both("I", sectors) + bytes(32)
+    volume += both("H", 1) + both("H", 1) + both("H", 2048) + bytes(24) + root
+    write("rar4_inside.iso", bytes(16 * 2048) + descriptor(1, volume) + descriptor(255) + folder.ljust(2048, b"\0") + files)
+
 
 def tar_with_rar():
     archive = io.BytesIO()
     with tarfile.open(fileobj=archive, mode="w", format=tarfile.USTAR_FORMAT) as tar:
-        for name, data in (("a.rar", b"Rar!\x1a\x07\x01\0" + bytes(100)), ("b.txt", b"second file")):
+        for name, data in RAR5_FILES:
             entry = tarfile.TarInfo(name)
             entry.size = len(data)
             tar.addfile(entry, io.BytesIO(data))
@@ -212,5 +252,5 @@ def tar_with_rar():
 
 
 if __name__ == "__main__":
-    for make in (zip_shrink, zip_dos_attributes, arc_trim, tar_with_rar):
+    for make in (zip_shrink, zip_dos_attributes, arc_trim, tar_with_rar, cpio_with_rar, iso_with_rar):
         make()

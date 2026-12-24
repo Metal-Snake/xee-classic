@@ -33,7 +33,7 @@ static uint64_t XeeExtractionLimit(int fd)
 		NSMutableArray *toAdd = [NSMutableArray arrayWithCapacity:27];
 		[toAdd addObjectsFromArray:
 				   @[ @"zip", @"cbz", @"rar", @"cbr", @"7z", @"cb7", @"lha", @"lzh",
-					  @"000", @"001", @"iso", @"bin", @"alz", @"sit", @"sitx" ]];
+					  @"000", @"001", @"iso", @"bin", @"alz", @"sit", @"sitx", @"tar", @"arc" ]];
 
 		// File types from HFS codes:
 		[toAdd addObject:NSFileTypeForHFSTypeCode('SIT!')];

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - ARC archives made by SEA ARC 7 open.
+- The Open dialog offers TAR and ARC archives.
 
 ### Changed
 
@@ -21,7 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ARC archives with broken data compressed by the method Crushed could write outside of
   Xee's memory.
 - ZIP archives with the old compression method Shrink unpack completely.
-- A TAR archive that contains a RAR 5 archive opens itself, not the archive inside.
+- TAR and cpio archives and ISO images that contain a RAR archive open themselves, not the
+  archive inside.
 - Pictures in some ZIP archives made by old MS-DOS programs are no longer left out.
 
 ## [0.4.1] - 2026-12-24

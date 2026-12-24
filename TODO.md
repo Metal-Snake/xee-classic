@@ -55,10 +55,6 @@
   it, because macOS then refuses the embedded frameworks (tested 2026-12-24). It needs a
   Developer ID, which would also allow notarisation. `get-task-allow` is already left out.
 
-- An ISO image or cpio archive with an uncompressed RAR archive (4 or 5) near its start is opened
-  as that RAR archive, like a TAR with a RAR 5 was. In `XADArchiveParser.m` of our XADMaster
-  fork, the parsers for RAR inside of other files come before those for ISO 9660 and cpio.
-
 - Review the new fork kahlil88mph/xee (branch `main`, 30 commits, December 2026; no licence
   file). Ideas that may be worth taking: animations through ImageIO, a thumbnail strip, undo
   for file operations, renaming all files of a folder from a pattern, lossless rotation of

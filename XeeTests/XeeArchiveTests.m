@@ -160,7 +160,12 @@
 		@"xee_trim.arc" : @[ @"A.TXT" ],
 		@"xee_dos_attributes.zip" : @[ @"a.txt" ],
 		@"xee_rar5_inside.tar" : @[ @"a.rar", @"b.txt" ],
+		@"xee_rar5_inside.cpio" : @[ @"a.rar", @"b.txt" ],
+		@"xee_rar4_inside.iso" : @[ @"A.RAR", @"B.TXT" ],
 	};
+	// The Open dialog offers them.
+	for (NSString *extension in @[ @"zip", @"arc", @"tar", @"iso" ])
+		XCTAssertTrue([[XeeArchiveSource fileTypes] containsObject:extension], @"%@", extension);
 	for (NSString *name in expected) {
 		NSString *path = [[[self class] archiveDirectory:@"good"] stringByAppendingPathComponent:name];
 		XeeTestArchiveDelegate *delegate = [[[XeeTestArchiveDelegate alloc] init] autorelease];
