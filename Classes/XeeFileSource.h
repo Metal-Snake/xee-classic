@@ -13,6 +13,7 @@
 - (BOOL)isCurrentImageAtPath:(NSString *)path;
 
 - (void)setSortOrder:(XeeSortOrder)order;
+- (void)setSortReversed:(BOOL)reversed;
 
 - (void)runSorter;
 - (void)sortFiles;
@@ -38,6 +39,7 @@
 @interface XeeFileEntry : XeeListEntry {
 	UniChar *pathbuf;
 	NSInteger pathlen;
+	NSString *kind; // while sorting by it
 }
 
 - (instancetype)init;
@@ -51,9 +53,11 @@
 @property (readonly) double time;
 
 - (void)prepareForSortingBy:(XeeSortOrder)sortorder;
+- (void)prepareKindForSorting;
 - (void)finishSorting;
 - (NSComparisonResult)comparePaths:(XeeFileEntry *)other;
 - (NSComparisonResult)compareSizes:(XeeFileEntry *)other;
 - (NSComparisonResult)compareTimes:(XeeFileEntry *)other;
+- (NSComparisonResult)compareKinds:(XeeFileEntry *)other;
 
 @end

@@ -32,6 +32,7 @@
 #define XeeSlideshowDelayKey @"slideshowDelay"
 #define XeeSlideshowCustomDelayKey @"slideshowCustomDelay"
 #define XeeDefaultSortingOrderKey @"defaultSortingOrder"
+#define XeeDefaultSortReversedKey @"defaultSortReversed"
 #define XeeOpenFilePanelOnLaunchKey @"openFilePanelOnLaunch"
 #define XeeUpsampleImageKey @"upsampleImage"
 #define XeeQuitOnCloseKey @"quitOnClose"

@@ -1244,7 +1244,7 @@ static NSMutableArray *controllers = nil;
 	else if (action == @selector(skipRandom:) ||
 			 action == @selector(skipRandomPrev:))
 		return count > 1;
-	else if (action == @selector(setSortOrder:))
+	else if (action == @selector(setSortOrder:) || action == @selector(toggleSortReversed:))
 		return [source canSort];
 
 	else if (action == @selector(revealInFinder:))

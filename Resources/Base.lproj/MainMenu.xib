@@ -370,6 +370,17 @@ CA
                                                 <action selector="setSortOrder:" target="-1" id="1059"/>
                                             </connections>
                                         </menuItem>
+                                        <menuItem title="By Kind" tag="4" id="1093">
+                                            <connections>
+                                                <action selector="setSortOrder:" target="-1" id="1094"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem isSeparatorItem="YES" tag="-1" id="1095"/>
+                                        <menuItem title="Reversed" tag="-1" id="1096">
+                                            <connections>
+                                                <action selector="toggleSortReversed:" target="-1" id="1097"/>
+                                            </connections>
+                                        </menuItem>
                                     </items>
                                     <connections>
                                         <outlet property="delegate" destination="239" id="1052"/>

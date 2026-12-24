@@ -675,6 +675,7 @@
                                                         <menuItem title="By Filename" tag="1" id="966"/>
                                                         <menuItem title="By Date" tag="2" id="967"/>
                                                         <menuItem title="By Size" tag="3" id="965"/>
+                                                        <menuItem title="By Kind" tag="4" id="1110"/>
                                                     </items>
                                                 </menu>
                                             </popUpButtonCell>
@@ -682,6 +683,17 @@
                                                 <binding destination="266" name="selectedTag" keyPath="values.defaultSortingOrder" id="971"/>
                                             </connections>
                                         </popUpButton>
+                                        <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1111">
+                                            <rect key="frame" x="366" y="275" width="123" height="18"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                            <buttonCell key="cell" type="check" title="Reversed" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="1112">
+                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                <font key="font" metaFont="system"/>
+                                            </buttonCell>
+                                            <connections>
+                                                <binding destination="266" name="value" keyPath="values.defaultSortReversed" id="1113"/>
+                                            </connections>
+                                        </button>
                                         <box verticalHuggingPriority="750" fixedFrame="YES" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="2wd-gi-L5V">
                                             <rect key="frame" x="12" y="112" width="479" height="5"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>

@@ -341,6 +341,12 @@
 /* Class = "NSMenuItem"; title = "サイズ"; ObjectID = "1050"; */
 "1050.title" = "サイズ";
 
+/* Class = "NSMenuItem"; title = "By Kind"; ObjectID = "1093"; */
+"1093.title" = "種類";
+
+/* Class = "NSMenuItem"; title = "Reversed"; ObjectID = "1096"; */
+"1096.title" = "逆順";
+
 /* Class = "NSMenuItem"; title = "不具合を報告…"; ObjectID = "1060"; */
 "1060.title" = "不具合を報告…";
 

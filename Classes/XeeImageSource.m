@@ -10,6 +10,7 @@ NSString *XeeErrorDomain = @"XeeErrorDomain";
 @synthesize delegate;
 @synthesize icon;
 @synthesize sortOrder = sortorder;
+@synthesize sortReversed = sortreversed;
 
 - (id)init
 {
@@ -17,6 +18,7 @@ NSString *XeeErrorDomain = @"XeeErrorDomain";
 		delegate = nil;
 		icon = nil;
 		sortorder = [[NSUserDefaults standardUserDefaults] integerForKey:XeeDefaultSortingOrderKey];
+		sortreversed = [[NSUserDefaults standardUserDefaults] boolForKey:XeeDefaultSortReversedKey];
 
 		actionsblocked = NO;
 		pendingimagechange = NO;

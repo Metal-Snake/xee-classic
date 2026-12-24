@@ -32,6 +32,7 @@ int main(int argc, char *argv[])
 										   @5, XeeSlideshowDelayKey,
 										   @0, XeeSlideshowCustomDelayKey,
 										   @0, XeeDefaultSortingOrderKey,
+										   @NO, XeeDefaultSortReversedKey,
 										   @YES, XeeOpenFilePanelOnLaunchKey,
 										   @NO, XeeUpsampleImageKey,
 										   @NO, XeeQuitOnCloseKey,

@@ -81,6 +81,11 @@
 	[source setSortOrder:[sender tag]];
 }
 
+- (IBAction)toggleSortReversed:(id)sender
+{
+	[source setSortReversed:![source sortReversed]];
+}
+
 - (void)stopSlideshow
 {
 	[slideshowtimer invalidate];

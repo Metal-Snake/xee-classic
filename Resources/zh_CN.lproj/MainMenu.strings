@@ -341,6 +341,12 @@
 /* Class = "NSMenuItem"; title = "按大小"; ObjectID = "1050"; */
 "1050.title" = "按大小";
 
+/* Class = "NSMenuItem"; title = "By Kind"; ObjectID = "1093"; */
+"1093.title" = "按种类";
+
+/* Class = "NSMenuItem"; title = "Reversed"; ObjectID = "1096"; */
+"1096.title" = "倒序";
+
 /* Class = "NSMenuItem"; title = "报告错误..."; ObjectID = "1060"; */
 "1060.title" = "报告错误...";
 

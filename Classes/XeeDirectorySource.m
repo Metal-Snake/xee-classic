@@ -300,7 +300,7 @@
 
 	if (scheduledimagerename) {
 		[[currentry image] triggerPropertyChangeAction];
-		if (sortorder == XeeNameSortOrder)
+		if ([self sortOrder] == XeeNameSortOrder || sortorder == XeeKindSortOrder)
 			[self sortFiles];
 	}
 
@@ -379,6 +379,8 @@
 					sortorder = XeeDateSortOrder;
 				else if ([sortcolumn isEqual:@"size"])
 					sortorder = XeeSizeSortOrder;
+				else if ([sortcolumn isEqual:@"kind"])
+					sortorder = XeeKindSortOrder;
 			}
 		} else {
 			NSData *lsvo = [[dsdict objectForKey:[dirref name]] objectForKey:@"lsvo"];
@@ -430,9 +432,9 @@
 			continue;
 
 		NSString *ext = [[name pathExtension] lowercaseString];
-		NSString *type = [subref HFSTypeCode];
 
-		if ([filetypes objectForKey:ext] || [filetypes objectForKey:type]) {
+		// The type of old Mac files takes time to find out, so only for those without a known extension.
+		if ([filetypes objectForKey:ext] || [filetypes objectForKey:[subref HFSTypeCode]]) {
 			XeeDirectoryEntry *entry = [oldentries objectForKey:subref];
 			if (!entry)
 				entry = [XeeDirectoryEntry entryWithRef:subref];
@@ -507,6 +509,9 @@
 			time = [ref modificationTime];
 			break;
 
+		case XeeKindSortOrder:
+			[self prepareKindForSorting];
+			// and the name:
 		default: {
 			NSString *name = [ref name] ?: @"";
 			pathlen = [name length];

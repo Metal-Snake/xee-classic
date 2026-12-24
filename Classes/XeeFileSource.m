@@ -2,6 +2,8 @@
 #import "XeeFileOperations.h"
 #import "XeeImage.h"
 #import "XeeStringAdditions.h"
+
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import "XeeSafeFileOperations.h"
 
 static NSString *findCoreAudioSoundNamed(NSString *name)
@@ -68,6 +70,12 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	[self sortFiles];
 }
 
+- (void)setSortReversed:(BOOL)reversed
+{
+	[super setSortReversed:reversed];
+	[self sortFiles];
+}
+
 - (void)runSorter
 {
 	NSEnumerator *enumerator = [entries objectEnumerator];
@@ -82,10 +90,16 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 		case XeeSizeSortOrder:
 			[entries sortUsingSelector:@selector(compareSizes:)];
 			break;
+		case XeeKindSortOrder:
+			[entries sortUsingSelector:@selector(compareKinds:)];
+			break;
 		default:
 			[entries sortUsingSelector:@selector(comparePaths:)];
 			break;
 	}
+
+	if (sortreversed)
+		[entries setArray:[[entries reverseObjectEnumerator] allObjects]];
 
 	[entries makeObjectsPerformSelector:@selector(finishSorting)];
 
@@ -360,6 +374,7 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 - (void)dealloc
 {
 	free(pathbuf);
+	[kind release];
 	[super dealloc];
 }
 
@@ -407,6 +422,9 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 		case XeeSizeSortOrder:
 			break;
 
+		case XeeKindSortOrder:
+			[self prepareKindForSorting];
+			// and the name:
 		default: {
 			NSString *path = [self descriptiveName];
 			pathlen = [path length];
@@ -416,8 +434,34 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	}
 }
 
+// The name of the kind as the Finder shows it, so that .jpg and .jpeg belong together.
++ (NSString *)kindOfFile:(NSString *)filename
+{
+	static NSMutableDictionary *kinds;
+	NSString *extension = [[filename pathExtension] lowercaseString] ?: @"";
+	@synchronized(self) {
+		if (!kinds)
+			kinds = [[NSMutableDictionary alloc] init];
+		NSString *kind = [kinds objectForKey:extension];
+		if (!kind) {
+			UTType *type = [extension length] ? [UTType typeWithFilenameExtension:extension] : nil;
+			kind = [type localizedDescription] ?: extension;
+			[kinds setObject:kind forKey:extension];
+		}
+		return [[kind retain] autorelease];
+	}
+}
+
+- (void)prepareKindForSorting
+{
+	[kind release];
+	kind = [[XeeFileEntry kindOfFile:[self filename]] retain];
+}
+
 - (void)finishSorting
 {
+	[kind release];
+	kind = nil;
 	free(pathbuf);
 	pathbuf = NULL;
 }
@@ -444,6 +488,12 @@ static NSString *findCoreAudioSoundNamed(NSString *name)
 	} else {
 		return NSOrderedDescending;
 	}
+}
+
+- (NSComparisonResult)compareKinds:(XeeFileEntry *)other
+{
+	NSComparisonResult result = [kind localizedStandardCompare:other->kind];
+	return result != NSOrderedSame ? result : [self comparePaths:other]; // by name within a kind
 }
 
 - (NSComparisonResult)compareTimes:(XeeFileEntry *)other

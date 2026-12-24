@@ -77,6 +77,12 @@
 /* Class = "NSMenuItem"; title = "Por Tamaño"; ObjectID = "965"; */
 "965.title" = "Por Tamaño";
 
+/* Class = "NSMenuItem"; title = "By Kind"; ObjectID = "1110"; */
+"1110.title" = "Por Tipo";
+
+/* Class = "NSButtonCell"; title = "Reversed"; ObjectID = "1112"; */
+"1112.title" = "Invertido";
+
 /* Class = "NSMenuItem"; title = "Por Nombre"; ObjectID = "966"; */
 "966.title" = "Por Nombre";
 

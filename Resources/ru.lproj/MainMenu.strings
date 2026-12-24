@@ -341,6 +341,12 @@
 /* Class = "NSMenuItem"; title = "По размеру"; ObjectID = "1050"; */
 "1050.title" = "По размеру";
 
+/* Class = "NSMenuItem"; title = "By Kind"; ObjectID = "1093"; */
+"1093.title" = "По типу";
+
+/* Class = "NSMenuItem"; title = "Reversed"; ObjectID = "1096"; */
+"1096.title" = "Обратный";
+
 /* Class = "NSMenuItem"; title = "Сообщить об ошибке..."; ObjectID = "1060"; */
 "1060.title" = "Сообщить об ошибке...";
 

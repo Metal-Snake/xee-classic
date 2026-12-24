@@ -14,10 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Xee reads. In full screen it is shown or hidden separately.
 - Moving files to the Trash, moving, copying and renaming them can be undone and redone
   (Edit > Undo, ⌘Z), also after going on to other pictures. Undo never overwrites a file.
+- Pictures can be sorted by kind, and every sort order can be reversed (Sort Order menu; the
+  default is in the Advanced settings).
 
 ### Changed
 
 - When a moved or copied file replaces another one, the old file goes to the Trash.
+- Folders with many pictures open faster.
 
 ### Fixed
 

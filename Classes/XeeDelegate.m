@@ -630,7 +630,9 @@ static NSArray<CSAction *> *XeeExtraActionsInSections(NSArray<CSAction *> *actio
 	NSInteger num = [sortmenu numberOfItems];
 	for (int i = 0; i < num; i++) {
 		NSMenuItem *item = [sortmenu itemAtIndex:i];
-		if ([item tag] == sortorder)
+		if ([item action] == @selector(toggleSortReversed:))
+			[item setState:[[controller imageSource] sortReversed] ? NSControlStateValueOn : NSControlStateValueOff];
+		else if ([item tag] == sortorder)
 			[item setState:NSControlStateValueOn];
 		else
 			[item setState:NSControlStateValueOff];

@@ -4,7 +4,8 @@ typedef NS_ENUM(NSInteger, XeeSortOrder) {
 	XeeDefaultSortOrder = 0,
 	XeeNameSortOrder = 1,
 	XeeDateSortOrder = 2,
-	XeeSizeSortOrder = 3
+	XeeSizeSortOrder = 3,
+	XeeKindSortOrder = 4
 };
 
 typedef NS_ENUM(uint32_t, XeeChange) {
@@ -30,6 +31,7 @@ extern NSString *XeeErrorDomain;
 	NSImage *icon;
 
 	XeeSortOrder sortorder;
+	BOOL sortreversed;
 
 	BOOL actionsblocked;
 	BOOL pendingimagechange, pendinglistchange;
@@ -76,6 +78,7 @@ extern NSString *XeeErrorDomain;
 - (BOOL)canSaveCurrentImage;
 
 @property (nonatomic) XeeSortOrder sortOrder;
+@property (nonatomic) BOOL sortReversed; // turns whichever order is chosen around
 
 - (void)setActionsBlocked:(BOOL)blocked;
 

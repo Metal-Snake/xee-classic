@@ -64,6 +64,53 @@
 	return source;
 }
 
+- (NSArray *)namesIn:(XeeDirectorySource *)source
+{
+	NSMutableArray *names = [NSMutableArray array];
+	for (NSInteger index = 0; index < [source numberOfImages]; index++)
+		[names addObject:[[source entryAtIndex:index] descriptiveName]];
+	return names;
+}
+
+- (void)testSortOrders
+{
+	// The names, sizes and dates all give another order; .jpg and .jpeg are one kind.
+	NSArray *files = @[ @"b.jpeg", @"c.png", @"d.jpg", @"e.gif" ];
+	NSArray *sizes = @[ @30, @10, @40, @20 ], *ages = @[ @300, @100, @200, @400 ];
+	for (NSUInteger i = 0; i < [files count]; i++) {
+		NSString *path = [[self path:@"destination"] stringByAppendingPathComponent:files[i]];
+		XCTAssertTrue([[NSMutableData dataWithLength:[sizes[i] integerValue]] writeToFile:path atomically:NO]);
+		NSDate *date = [NSDate dateWithTimeIntervalSinceNow:-[ages[i] doubleValue]];
+		[manager setAttributes:@{NSFileModificationDate : date} ofItemAtPath:path error:NULL];
+	}
+	XeeDirectorySource *source = [[[XeeDirectorySource alloc] initWithDirectory:[XeeFSRef refForPath:[self path:@"destination"]]] autorelease];
+	[source setSortReversed:NO]; // whatever the user running the tests has set
+	[source start];
+
+	NSDictionary *orders = @{
+		@(XeeNameSortOrder) : @[ @"b.jpeg", @"c.png", @"d.jpg", @"e.gif" ],
+		@(XeeDateSortOrder) : @[ @"c.png", @"d.jpg", @"b.jpeg", @"e.gif" ],
+		@(XeeSizeSortOrder) : @[ @"d.jpg", @"b.jpeg", @"e.gif", @"c.png" ],
+	};
+	for (NSNumber *order in orders) {
+		[source setSortOrder:[order integerValue]];
+		XCTAssertEqualObjects([self namesIn:source], orders[order]);
+		[source setSortReversed:YES];
+		XCTAssertEqualObjects([self namesIn:source], [[orders[order] reverseObjectEnumerator] allObjects]);
+		XCTAssertEqual([source sortOrder], [order integerValue]);
+		[source setSortReversed:NO];
+	}
+
+	// The names of the kinds, and so their order, depend on the language.
+	[source setSortOrder:XeeKindSortOrder];
+	NSArray *names = [self namesIn:source];
+	XCTAssertEqual([names count], 4);
+	XCTAssertEqual([names indexOfObject:@"d.jpg"], [names indexOfObject:@"b.jpeg"] + 1, @"%@", names);
+	[source setSortReversed:YES];
+	XCTAssertEqualObjects([self namesIn:source], [[names reverseObjectEnumerator] allObjects]);
+	[source stop];
+}
+
 - (void)testCopyAndMoveReplaceTheDestination
 {
 	NSData *picture = [self contents:@"source/a.jpg"];
