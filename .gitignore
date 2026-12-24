@@ -20,6 +20,7 @@ Crap
 *.profraw
 
 # Working files of the coding assistant
+NOTES.md
 scratchpad/
 
 # Claude Code: local skills and settings

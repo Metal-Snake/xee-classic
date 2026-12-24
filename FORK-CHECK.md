@@ -75,7 +75,8 @@ user's own settings) reminds when the date above is more than a month old, or mi
    notes: a security fix means updating soon (the build scripts and `Vendor/` folders say
    how), anything else can wait for the next release of Xee Classic. libpng's 1.7 line is
    still in beta; stay on 1.6 until it has a stable release.
-7. Write the findings as `TODO.md` items (naming the source) or into "Decided", update
+7. Write the findings as `TODO.md` items (naming the source) or, when not taken, into the local
+   `NOTES.md` (not in git), update
    "State" below, set "Last check", then `scripts/fork-check.sh snapshot`, and commit all
    three files.
 
@@ -94,70 +95,12 @@ As of 2026-12-04:
 - XADMaster and universal-detector added; first check, every branch reviewed (64 and 22
   forks). `scripts/fork-heads.tsv` now holds 648 branches in 128 repositories.
 - Open upstream: MacPaw/XADMaster pull request #203 and issue #202 (SHA-1 strict
-  aliasing, see "Decided").
+  aliasing).
 
 As of 2026-11-28 (first check, every branch reviewed):
 
 - `scripts/fork-heads.tsv` holds the heads of 98 branches in 41 repositories. They share
   only 17 distinct heads: almost every fork is a plain copy of MaddTheSane's branches.
 - Everything worth taking is in `TODO.md` (APNG) or already in this fork; the rest is
-  listed under "Decided". From now on only branches that move or appear need reading.
+  not worth taking. From now on only branches that move or appear need reading.
 - No pull requests or issues anywhere upstream.
-
-## Decided
-
-2026-12-24, audit of UniversalDetector (`a857fc6`):
-
-- No own fork: read completely, all state machines and tables checked by program, fuzzed with
-  AddressSanitizer, no error that an archive can trigger. The only finding is a leak of a few
-  bytes in `nsUniversalDetector::HandleData` when a detector is used again after `reset`
-  (`mCharSetProbers[2]` is replaced without being freed); neither XADMaster nor Xee calls
-  `reset`. Worth a pull request to cooViewer or MacPaw at most.
-
-2026-12-04, first check of XADMaster and universal-detector:
-
-- shunnag/XADMaster `cooviewer-modernization` (66 commits on MacPaw's master: about 50
-  memory-safety fixes from fuzzing, correctness fixes, performance work) and
-  shunnag/universal-detector `cooviewer-modernization` (2 fixes): taken as a whole, Xee
-  builds from them (bb607ec). They lack only MacPaw's last three commits (copyright
-  holder in file headers, a README badge), no code.
-- sc0w, MacPaw/XADMaster pull request #203 / issue #202 (SHA-1 strict-aliasing UB breaks
-  WinZip-AES at GCC -O2): not needed for now. An AES-256 ZIP made with 7-Zip extracts with
-  correct checksums from our clang build. Take it if the fork or MacPaw merges it, or if
-  a clang version starts to miscompile it.
-- Not taken, small or outside Xee's use: shuna `master` (NULL check after a failed malloc
-  in XADPrefixCode; the fork rewrote that function), chasonr pull requests #180/#181 (ZIP
-  Shrink clearing, ARC Trim; very old archives), aonez #170 (RAR5 signature only in
-  executables), sesse #183 (Unix permissions from MS-DOS archives; Xee does not write
-  files with them).
-- Not taken, not for Xee: MaddTheSane/XADMaster-2 and nickv2002 (ARC and Swift
-  migration), circulon (properties, Linux), kuanyui (Windows/Linux builds, Windows code
-  pages), mafiosso and SpongeData-cz (`.so` for Go), mihaip (StuffIt Finder icon
-  positions), tsdko (WARC HTTP decoding), and the copies of old MacPaw branches (CodeQL,
-  Xcode 10, linux/objc20, fix/tun-62) in most forks. universal-detector forks: only
-  Xcode project and deployment target changes besides shunnag's.
-
-2026-11-28, first check:
-
-- Already in this fork: the `madds` line of MaddTheSane/xee-1 (base of 0.1.0) and every
-  `master` branch in the CocoaBob/xee network (Leykion/xee, oulan/xee, AntonyM55/xee-1,
-  timofonic-mac/xee-1, d4rkie/xee `madds` and the rest are ancestors of our history).
-- MaddTheSane/xee-1 `aniPNGs` (11 commits, 2018-04): idea taken, code not. The branch
-  only counts APNG frames and imports a patched libpng 1.6.34 (28,000 changed lines);
-  `TODO.md` has APNG playback via ImageIO instead.
-- MaddTheSane/xee-1 `full64Bit` (39 commits without an equivalent here, 2017-03 to
-  2018-04) and its older state d4rkie/xee `full64Bit`: not taken. Mostly a migration to
-  ARC and properties, nibs to xibs, Swift helpers and a rebuild of XADMaster from source;
-  this fork stays with manual retain/release and the prebuilt XADMaster 3.10 framework
-  from 2022, which is newer. Its two real fixes are already here: the delegate release in
-  XeeSimpleLayout (93ae219) and the data source release in CSFileTypeList (1fe0e64, the
-  same under manual retain/release). The file type caching (7121101) saves next to
-  nothing. The CSCoroutine removal (7c345ae) was unfinished; this fork has its own stack
-  switching for arm64 and x86_64 instead.
-- MaddTheSane/xee-1 `noCSCoroutine` (2017) and `dieFSRef` (2018, 1 commit): not taken,
-  experiments that this fork solved differently (own coroutines; XeeFSRef is built on
-  NSURL here instead of the Carbon FSRef).
-- santazhang/xee `mojave` (2018-11): not taken. Coroutines on ucontext (deprecated on
-  macOS, x86_64 only) and dropping QuickTime, which our loader already skips on 64-bit.
-- gco/xee and its forks: only `LostXee` (one commit of code recovered after a 2006 disk
-  crash, historical) and wiki branches. Nothing to take.
