@@ -12,14 +12,17 @@
 
 #import <XCTest/XCTest.h>
 #import <ImageIO/ImageIO.h>
+#import <objc/runtime.h>
 #import <XADMaster/CSFileHandle.h>
 #import <XADMaster/CSMemoryHandle.h>
 #import "XeeBitmapImage.h"
 #import "XeeDirectorySource.h"
 #import "XeeFSRef.h"
 #import "XeeILBMLoader.h"
+#import "XeeIPTCParser.h"
 #import "XeeJPEGLoader.h"
 #import "XeePrefKeys.h"
+#import "XeeProperties.h"
 
 NSDictionary *CSParseDSStore(NSString *filename);
 
@@ -148,6 +151,67 @@ NSDictionary *CSParseDSStore(NSString *filename);
 	[layers setFrame:1];
 	XCTAssertEqual([layers width], 6);
 	[self assertColourOf:layers isRed:0x10 green:0x20 blue:0x30 name:@"layer"];
+}
+
+// Valid files that were shown with wrong colours, or not at all.
+- (void)testPixels
+{
+	XeeBitmapImage *(^bitmap)(XeeImage *) = ^(XeeImage *image) {
+		XCTAssertTrue([image loaded]);
+		return (XeeBitmapImage *)([image respondsToSelector:@selector(currentSubImage)] ? [(XeeMultiImage *)image currentSubImage] : image);
+	};
+
+	const uint8_t *data = [bitmap([self load:@"pnm_bitmap.pbm" with:@"XeePNMImage"]) data];
+	XCTAssertEqual(data[0], 0);
+	XCTAssertEqual(data[1], 255);
+
+	// 16-bit samples are kept in the byte order of the Mac.
+	const uint16_t *data16 = (const uint16_t *)[bitmap([self load:@"pnm_grey16.pgm" with:@"XeePNMImage"]) data];
+	XCTAssertEqual(data16[0], 0x1234);
+	XCTAssertEqual(data16[1], 0xfedc);
+	data16 = (const uint16_t *)[bitmap([self load:@"pnm_rgb16.ppm" with:@"XeePNMImage"]) data];
+	XCTAssertEqual(data16[0], 0x1234);
+	XCTAssertEqual(data16[1], 0x5678);
+	XCTAssertEqual(data16[2], 0xfedc);
+
+	XeeListSource *pdf = [self startedSource:@"XeePDFSource" file:@"pdf_grey16.pdf"];
+	NSArray *entries = object_getIvar(pdf, class_getInstanceVariable([XeeListSource class], "entries"));
+	XeeImage *picture = [(XeeListEntry *)[entries firstObject] image];
+	while (picture && [picture needsLoading])
+		[picture runLoader];
+	data16 = (const uint16_t *)[bitmap(picture) data];
+	XCTAssertEqual(data16[0], 0x1234);
+	XCTAssertEqual(data16[1], 0xfedc);
+
+	XeeBitmapImage *pcx = bitmap([self load:@"pcx_version_3.pcx" with:@"XeePCXImage"]);
+	const uint8_t blue[3] = {0, 0, 170}, white[3] = {255, 255, 255}, black[3] = {0, 0, 0};
+	XCTAssertEqual(memcmp([pcx data], blue, 3), 0);
+	XCTAssertEqual(memcmp([pcx data] + [pcx bytesPerRow], white, 3), 0);
+	pcx = bitmap([self load:@"pcx_version_3_mono.pcx" with:@"XeePCXImage"]);
+	XCTAssertEqual(memcmp([pcx data], black, 3), 0);
+	XCTAssertEqual(memcmp([pcx data] + [pcx bytesPerRow], white, 3), 0);
+
+	const uint32_t *pixels = (const uint32_t *)[bitmap([self load:@"xpm_comments.xpm" with:@"XeeXPMImage"]) data];
+	XCTAssertEqual(pixels[0], XeeMakeNRGB8(0xff, 0, 0));
+	XCTAssertEqual(pixels[1], XeeMakeNRGB8(0, 0, 0xff));
+
+	XeeImage *pict = [self load:@"pict_no_header.pict" with:@"XeePhotoshopPICTImage"];
+	XCTAssertTrue([pict loaded]);
+	XCTAssertEqual([pict width], 8);
+	XCTAssertEqual([pict height], 8);
+}
+
+- (void)testIPTC
+{
+	// Two bylines and two keywords, taking turns, with "é" as Latin-1 and as UTF-8.
+	const char iptc[] = "\x1c\2\x50\0\2A\xe9" "\x1c\2\x19\0\1k" "\x1c\2\x50\0\3B\xc3\xa9" "\x1c\2\x19\0\1l";
+	CSHandle *handle = [CSMemoryHandle memoryHandleForReadingData:[NSData dataWithBytes:iptc length:sizeof(iptc) - 1]];
+	NSArray *sections = [[[[XeeIPTCParser alloc] initWithHandle:handle] autorelease] propertyArray];
+	NSArray<XeePropertyItem *> *items = [(XeePropertyItem *)sections[0] value];
+	XCTAssertEqualObjects([items valueForKey:@"value"], (@[ @"A\u00e9", @"B\u00e9", @"k", @"l" ]));
+	XCTAssertEqualObjects([items valueForKey:@"label"], (@[ @"Byline:", @"", @"Keywords:", @"" ]));
+	XCTAssertEqual([items[1] heading], items[0]);
+	XCTAssertEqual([items[3] heading], items[2]);
 }
 
 - (void)testColourCycling

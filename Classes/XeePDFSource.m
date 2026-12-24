@@ -264,7 +264,7 @@ static NSInteger XeePDFSortPages(id first, id second, void *context)
 													 height:[dict intValueForKey:@"Height" default:0]
 													  depth:bpc
 												colourSpace:XeeGreyRawColourSpace
-													  flags:XeeNoAlphaRawFlag] autorelease];
+													  flags:XeeNoAlphaRawFlag | XeeBigEndianRawFlag] autorelease];
 
 		if (decode)
 			[(XeeRawImage *)newimage setZeroPoint:[[decode objectAtIndex:0] floatValue] onePoint:[[decode objectAtIndex:1] floatValue] forChannel:0];
@@ -280,7 +280,7 @@ static NSInteger XeePDFSortPages(id first, id second, void *context)
 													 height:[dict intValueForKey:@"Height" default:0]
 													  depth:bpc
 												colourSpace:XeeRGBRawColourSpace
-													  flags:XeeNoAlphaRawFlag] autorelease];
+													  flags:XeeNoAlphaRawFlag | XeeBigEndianRawFlag] autorelease];
 
 		if (decode) {
 			[(XeeRawImage *)newimage setZeroPoint:[[decode objectAtIndex:0] floatValue] onePoint:[[decode objectAtIndex:1] floatValue] forChannel:0];
@@ -298,7 +298,7 @@ static NSInteger XeePDFSortPages(id first, id second, void *context)
 													 height:[dict intValueForKey:@"Height" default:0]
 													  depth:bpc
 												colourSpace:XeeCMYKRawColourSpace
-													  flags:XeeNoAlphaRawFlag] autorelease];
+													  flags:XeeNoAlphaRawFlag | XeeBigEndianRawFlag] autorelease];
 
 		if (decode) {
 			[(XeeRawImage *)newimage setZeroPoint:[[decode objectAtIndex:0] floatValue] onePoint:[[decode objectAtIndex:1] floatValue] forChannel:0];
@@ -317,7 +317,7 @@ static NSInteger XeePDFSortPages(id first, id second, void *context)
 													 height:[dict intValueForKey:@"Height" default:0]
 													  depth:bpc
 												colourSpace:XeeLabRawColourSpace
-													  flags:XeeNoAlphaRawFlag] autorelease];
+													  flags:XeeNoAlphaRawFlag | XeeBigEndianRawFlag] autorelease];
 
 		if (decode) {
 			[(XeeRawImage *)newimage setZeroPoint:[[decode objectAtIndex:0] floatValue] onePoint:[[decode objectAtIndex:1] floatValue] forChannel:0];

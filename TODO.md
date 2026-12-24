@@ -57,15 +57,6 @@ What is left of it; data loss, memory errors, crashes and the PSD loader are fix
 "Reproduced" means shown with a crafted file, the rest was found by reading the code. Each
 fix gets a test in `XeeTests/`.
 
-### Wrong results
-
-- PNM: P1 pictures are inverted, 16-bit P5 and P6 pictures have their bytes swapped
-  (reproduced for P1 and P5); 16-bit pictures in PDF files probably too.
-- PCX version 3: the arguments of `memcpy` are swapped, the default palette is never used.
-- PICT without the 512-byte header is read at the wrong offset, ImageIO has to take over.
-- XPM: comments are not skipped properly.
-- IPTC: repeated tags can land under the wrong heading; Latin-1 text is dropped.
-
 ### Threads and memory management
 
 - `XeeSavePanel saveTask` opens the saved file and shows its alert on a background thread.

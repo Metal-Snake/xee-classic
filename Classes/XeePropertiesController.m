@@ -12,7 +12,7 @@
 {
 	dataarray = nil;
 	dateFormatter = [[NSDateFormatter alloc] init];
-	dateFormatter.dateFormat = @"Y-MM-dd HH:mm";
+	dateFormatter.dateFormat = @"yyyy-MM-dd HH:mm";
 
 	NSMutableParagraphStyle *sectpara = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
 	[sectpara setAlignment:NSTextAlignmentRight];

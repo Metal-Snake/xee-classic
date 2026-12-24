@@ -60,7 +60,8 @@ static inline void WriteAlpha(uint32_t **pixel, uint32_t *rowend, uint8_t alpha)
 	int headerop = [fh readUInt16BE];
 	int headerversion = [fh readUInt16BE];
 
-	if (versionop != 0x0011 || version != 0x02ff || headerop == 0x0c00 || headerversion != 0xfffe) {
+	// Files have 512 empty bytes in front of the picture, resources do not.
+	if (versionop != 0x0011 || version != 0x02ff || headerop != 0x0c00 || headerversion != 0xfffe) {
 		[fh skipBytes:512 - 18 + 2];
 		top = [fh readUInt16BE];
 		left = [fh readUInt16BE];

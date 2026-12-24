@@ -8,12 +8,26 @@
 
 static NSString *XeeLookupIPTCTag(int record, int dataset, int *type);
 
+// Files rarely say how their text is encoded: newer ones use UTF-8, older ones usually the
+// Windows or Latin-1 character set. Text in those is hardly ever valid UTF-8 by accident.
+static NSString *XeeIPTCText(NSData *data)
+{
+	for (NSNumber *encoding in @[ @(NSUTF8StringEncoding), @(NSWindowsCP1252StringEncoding), @(NSISOLatin1StringEncoding) ]) {
+		NSString *text = [[[NSString alloc] initWithData:data encoding:[encoding unsignedIntegerValue]] autorelease];
+		if (text)
+			return text;
+	}
+	return @"";
+}
+
 @implementation XeeIPTCParser
 
 - (id)initWithHandle:(CSHandle *)handle
 {
 	if (self = [super init]) {
-		NSMutableDictionary *prevdict = [NSMutableDictionary dictionary];
+		// The values of each tag, in the order the tags first appear; a tag can be repeated.
+		NSMutableArray<NSString *> *labels = [NSMutableArray array];
+		NSMutableDictionary<NSString *, NSMutableArray *> *values = [NSMutableDictionary dictionary];
 		props = [[NSMutableArray alloc] init];
 
 		@try {
@@ -36,8 +50,7 @@ static NSString *XeeLookupIPTCTag(int record, int dataset, int *type);
 					id value = @"";
 					switch (type) {
 						case XeeIPTCString:
-							value = [[[NSString alloc] initWithData:[handle readDataOfLength:size]
-														   encoding:NSUTF8StringEncoding] autorelease];
+							value = XeeIPTCText([handle readDataOfLength:size]);
 							break;
 
 						case XeeIPTCBinary:
@@ -49,24 +62,11 @@ static NSString *XeeLookupIPTCTag(int record, int dataset, int *type);
 							break;
 					}
 
-					NSNumber *preventry = [prevdict objectForKey:label];
-					if (preventry) {
-						int index = [preventry intValue];
-						XeePropertyItem *prev = [props objectAtIndex:index];
-						XeePropertyItem *heading = [prev heading];
-						if (!heading)
-							heading = prev;
-						[props insertObject:
-								   [XeePropertyItem itemWithLabel:@""
-															value:value
-														  heading:heading
-														 position:[prev position] + 1]
-									atIndex:index + 1];
-						[prevdict setObject:[NSNumber numberWithInt:index + 1] forKey:label];
-					} else {
-						[props addObject:[XeePropertyItem itemWithLabel:label value:value]];
-						[prevdict setObject:@([props count] - 1) forKey:label];
+					if (!values[label]) {
+						[labels addObject:label];
+						values[label] = [NSMutableArray array];
 					}
+					[values[label] addObject:value];
 				}
 
 				/*					case 0x040b: // Copyright URL
@@ -82,6 +82,9 @@ static NSString *XeeLookupIPTCTag(int record, int dataset, int *type);
 		@catch (id e) {
 			NSLog(@"Error parsing IPTC metadata: %@", e);
 		}
+
+		for (NSString *label in labels)
+			[props addObjectsFromArray:[XeePropertyItem itemsWithLabel:label valueArray:values[label]]];
 	}
 	return self;
 }

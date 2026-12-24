@@ -89,7 +89,7 @@
 													  height:imgheight
 													   depth:bitdepth
 												 colourSpace:XeeGreyRawColourSpace
-													   flags:0] autorelease];
+													   flags:XeeBigEndianRawFlag] autorelease];
 
 				if (maxval != 255 && maxval != 65535) {
 					float one = (float)((1 << bitdepth) - 1) / (float)maxval;
@@ -106,7 +106,7 @@
 													  height:imgheight
 													   depth:bitdepth
 												 colourSpace:XeeRGBRawColourSpace
-													   flags:0] autorelease];
+													   flags:XeeBigEndianRawFlag] autorelease];
 
 				if (maxval != 255 && maxval != 65535) {
 					float one = (float)((1 << bitdepth) - 1) / (float)maxval;
@@ -136,10 +136,7 @@
 							val = [fh readUInt8];
 						} while (val != '0' && val != '1');
 
-						if (val == '0')
-							dest[i] = 0;
-						else
-							dest[i] = 255;
+						dest[i] = val == '1' ? 0 : 255; // 1 is black
 					}
 					[(XeeBitmapImage *)image setCompletedRowCount:y + 1];
 					XeeImageLoaderYield();

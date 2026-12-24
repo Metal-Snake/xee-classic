@@ -108,11 +108,15 @@ struct pcx_header {
 		[fh readBytes:768 toBuffer:palette];
 
 		[fh seekToFileOffset:128];
-	} else if (pcx->version == 3) // no palette
-	{
-		uint8_t defaultpalette[48] = {0, 0, 0, 0, 0, 170, 0, 170, 0, 0, 170, 170, 170, 0, 0, 170, 0, 170, 170, 85, 0,
-									  170, 85, 85, 85, 85, 85, 0, 0, 255, 0, 255, 0, 0, 255, 255, 255, 0, 0, 255, 0, 255, 255, 255, 0, 255, 255, 255};
-		memcpy(defaultpalette, pcx->colormap, 48);
+	} else if (pcx->version == 3 && pcx->nplanes == 1 && pcx->bitsperpixel == 1) {
+		memset(palette, 0, 3);
+		memset(palette + 3, 255, 3); // no palette: black and white
+	} else if (pcx->version == 3) {
+		// No palette: the 16 standard colours of EGA
+		static const uint8_t defaultpalette[48] = {
+			0, 0, 0, 0, 0, 170, 0, 170, 0, 0, 170, 170, 170, 0, 0, 170, 0, 170, 170, 85, 0, 170, 170, 170,
+			85, 85, 85, 85, 85, 255, 85, 255, 85, 85, 255, 255, 255, 85, 85, 255, 85, 255, 255, 255, 85, 255, 255, 255};
+		memcpy(palette, defaultpalette, 48);
 	} else {
 		memcpy(palette, pcx->colormap, 48);
 	}

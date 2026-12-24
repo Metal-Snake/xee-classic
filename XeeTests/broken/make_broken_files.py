@@ -65,16 +65,24 @@ write("pnm_overflowing_number.pgm", b"P2 99999999999999999999 1 255 1\n")
 write("pnm_no_number.pgm", b"P5 x 1 255\n")
 write("pnm_maximum_0.pgm", b"P2 2 2 0 1 2 3 4\n")
 
+# Two pixels, black and white (P1), and the 16-bit values 0x1234 and 0xfedc
+write("pnm_bitmap.pbm", b"P1 2 1 10\n")
+write("pnm_grey16.pgm", b"P5 2 1 65535\n\x12\x34\xfe\xdc")
+write("pnm_rgb16.ppm", b"P6 1 1 65535\n\x12\x34\x56\x78\xfe\xdc")
+
 # --- PCX
 
 
-def pcx(bits, planes, bytes_per_line, data):
-    header = pack("<BBBB6H", 10, 4, 1, bits, 0, 0, 7, 1, 72, 72) + bytes(range(48))
+def pcx(bits, planes, bytes_per_line, data, version=4):
+    header = pack("<BBBB6H", 10, version, 1, bits, 0, 0, 7, 1, 72, 72) + bytes(range(48))
     header += pack("<BBHHHH", 0, planes, bytes_per_line, 1, 0, 0)
     return header.ljust(128, b"\0") + data
 
 
 write("pcx_good.pcx", pcx(1, 1, 2, b"\xaa\0" * 2))
+# Version 3 has no palette. Colour 1 (blue) in the first row and 15 (white) in the second
+write("pcx_version_3.pcx", pcx(1, 4, 2, (b"\xc1\xff\0" + b"\0" * 6) + b"\xc1\xff\0" * 4, 3))
+write("pcx_version_3_mono.pcx", pcx(1, 1, 2, b"\0\0" + b"\xc1\xff\0", 3))
 write("pcx_many_planes.pcx", pcx(8, 255, 65535, b"\xffA" * 1000))
 write("pcx_0_bits.pcx", pcx(0, 1, 2, b"\0" * 600))
 
@@ -92,6 +100,7 @@ def pict(top, left, bottom, right):
 
 
 write("pict_good.pict", pict(0, 0, 8, 8))
+write("pict_no_header.pict", pict(0, 0, 8, 8)[512:])
 write("pict_rectangle_outside.pict", pict(100, 0, 108, 8))
 write("pict_negative_rectangle.pict", pict(0, 8, 8, 0))
 
@@ -162,6 +171,9 @@ write("psd_indexed_1_bit.psd",
 
 write("xpm_0_characters.xpm", b'/* XPM */\nstatic char *a[] = {\n"8 8 1 0",\n" c #000000",\n'
       + b'"        ",\n' * 8 + b"};\n")
+# Comments with quotes in them, and a quote and a backslash as pixels
+write("xpm_comments.xpm", b'/* XPM */\nstatic char *a[] = {\n/* "one" * */\n"2 1 2 1",\n'
+      b'/* "two" **/ "\\" c #FF0000",\n"\\\\ c #0000FF",\n/* pixels */\n"\\"\\\\"\n};\n')
 write("xbm_huge.xbm", b"#define a_width 2147483647\n#define a_height 2147483647\n"
       b"static char a_bits[] = {\n0x00,0x01,0x02};\n")
 write("dreamcast_large_palette.pvr", b"PVRT" + pack("<IBBHHH", 0, 1, 0x10, 0, 8192, 8192)
@@ -190,6 +202,11 @@ write("pdf_good.pdf", pdf(b"<< /Type /Catalog /Pages 2 0 R >>",
       b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
       b"<< /Type /Page /Parent 2 0 R /Resources << /XObject << /A 4 0 R >> >> >>",
       IMAGE % b""))
+GREY16 = (b"<< /Type /XObject /Subtype /Image /Width 2 /Height 1 /BitsPerComponent 16 "
+          b"/ColorSpace /DeviceGray /Length 4 >>\nstream\n\x12\x34\xfe\xdc\nendstream")
+write("pdf_grey16.pdf", pdf(b"<< /Type /Catalog /Pages 2 0 R >>",
+      b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      b"<< /Type /Page /Parent 2 0 R /Resources << /XObject << /A 4 0 R >> >> >>", GREY16))
 write("pdf_page_cycle.pdf", pdf(b"<< /Type /Catalog /Pages 2 0 R >>",
       b"<< /Type /Pages /Kids [2 0 R 2 0 R] /Count 1 >>", IMAGE % b""))
 write("pdf_short_decode.pdf", pdf(b"<< /Type /Catalog /Pages 2 0 R >>",

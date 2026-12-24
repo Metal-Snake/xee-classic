@@ -443,7 +443,7 @@
 	if ([[NSUserDefaults standardUserDefaults] boolForKey:XeeUseOrientationKey]) {
 		XeeTransformation corr = [self correctOrientation];
 		if (corr) {
-			return corr == [self orientation];
+			return corr != [self orientation];
 		}
 	}
 	return XeeTransformationIsNonTrivial([self orientation]);

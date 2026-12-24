@@ -213,36 +213,37 @@ static int ConvertHex(int x)
 {
 	CSHandle *fh = [self handle];
 
+	// Look for the next string, skipping comments
 	char c, prev = 0;
 	for (;;) {
 		c = [fh readUInt8];
 
 		if (prev == '/' && c == '*') {
-			char c, prev = 0;
+			prev = 0;
 			for (;;) {
 				c = [fh readUInt8];
 				if (prev == '*' && c == '/')
 					break;
-				c = prev;
+				prev = c;
 			}
+			prev = 0;
+			continue;
 		} else if (c == '"')
 			break;
 
-		c = prev;
+		prev = c;
 	}
 
 	NSMutableString *str = [NSMutableString string];
 
 	for (;;) {
-		char c = [fh readUInt8];
+		c = [fh readUInt8];
 
 		if (c == '"')
 			break;
-		else if (c == '\\') {
-			[fh readUInt8];
-		} // we just skip escapes
-		else
-			[str appendFormat:@"%c", c];
+		if (c == '\\')
+			c = [fh readUInt8]; // the quote or backslash itself
+		[str appendFormat:@"%c", c];
 	}
 
 	return str;

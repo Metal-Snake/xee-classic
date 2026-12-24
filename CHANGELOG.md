@@ -22,6 +22,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   losslessly again.
 - Renaming a picture so that only upper and lower case change works.
 - IFF-ILBM pictures without an aspect ratio no longer have a height of 0.
+- Colours: black and white PNM pictures in text form (P1) are no longer inverted, 16-bit
+  PNM pictures and 16-bit pictures in PDF files no longer look like noise, and PCX
+  pictures of version 3 are no longer all black.
+- XPM pictures with comments, or with quotes or backslashes as pixel characters, show
+  correctly.
+- IPTC properties: text that is not in UTF-8 shows instead of being left out, and repeated
+  entries such as keywords stand under their own heading.
+- The Properties window showed the wrong year for dates in the days around New Year.
 
 ### Security
 
