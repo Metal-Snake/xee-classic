@@ -223,7 +223,7 @@ static void XeeImageIOReleaseInfo(void *info)
 
 - (void)setDepthForImage:(XeeImage *)image properties:(NSDictionary *)cgproperties
 {
-	CFStringRef colormodel = (CFStringRef)[cgproperties objectForKey:(NSString *)kCGImagePropertyColorModel];
+	NSString *colormodel = [cgproperties objectForKey:(NSString *)kCGImagePropertyColorModel]; // can be missing in broken files
 	NSNumber *indexednum = [cgproperties objectForKey:(NSString *)kCGImagePropertyIsIndexed];
 	NSNumber *floatnum = [cgproperties objectForKey:(NSString *)kCGImagePropertyIsFloat];
 	NSNumber *alphanum = [cgproperties objectForKey:(NSString *)kCGImagePropertyHasAlpha];
@@ -234,13 +234,13 @@ static void XeeImageIOReleaseInfo(void *info)
 
 	if (isindexed) {
 		[image setDepthIndexed:1 << framedepth];
-	} else if (CFEqual(colormodel, kCGImagePropertyColorModelGray)) {
+	} else if ([colormodel isEqual:(NSString *)kCGImagePropertyColorModelGray]) {
 		[image setDepthGrey:framedepth alpha:hasalpha floating:isfloat];
-	} else if (CFEqual(colormodel, kCGImagePropertyColorModelRGB)) {
+	} else if ([colormodel isEqual:(NSString *)kCGImagePropertyColorModelRGB]) {
 		[image setDepthRGB:framedepth alpha:hasalpha floating:isfloat];
-	} else if (CFEqual(colormodel, kCGImagePropertyColorModelCMYK)) {
+	} else if ([colormodel isEqual:(NSString *)kCGImagePropertyColorModelCMYK]) {
 		[image setDepthCMYK:framedepth alpha:hasalpha];
-	} else if (CFEqual(colormodel, kCGImagePropertyColorModelLab)) {
+	} else if ([colormodel isEqual:(NSString *)kCGImagePropertyColorModelLab]) {
 		[image setDepthLab:framedepth alpha:hasalpha];
 	}
 }

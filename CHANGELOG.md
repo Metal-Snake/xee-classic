@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Pictures with broken colour information, for example some damaged PGM files, no longer
+  crash Xee.
+
 ## [0.4.2] - 2026-12-24
 
 ### Added
