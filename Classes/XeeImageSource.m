@@ -133,6 +133,10 @@ NSString *XeeErrorDomain = @"XeeErrorDomain";
 {
 	return NO;
 }
+- (NSArray<NSString *> *)pathsOfRenamableImages
+{
+	return nil;
+}
 - (BOOL)canDeleteCurrentImage
 {
 	return NO;

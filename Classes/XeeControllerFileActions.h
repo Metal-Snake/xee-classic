@@ -5,6 +5,7 @@
 - (IBAction)revealInFinder:(id)sender;
 
 - (IBAction)renameFileFromMenu:(id)sender;
+- (IBAction)renameAllFiles:(id)sender;
 - (void)renamePanelEnd:(XeeRenamePanel *)panel
 			returnCode:(NSInteger)res
 			  filename:(NSString *)newname;

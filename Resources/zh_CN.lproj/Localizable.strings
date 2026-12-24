@@ -13,6 +13,9 @@
 /* Unknown JPEG quality property value */
 " (Unknown)" = " (未知)";
 
+/* Explanation below the name field in the panel for renaming all files */
+"# becomes a number (### gives 001), * the old name." = "# 变为编号（### 得到 001），* 变为原名称。";
+
 /* A file size in kilobytes with one decimal */
 "%.1f kB" = "%.1f kB";
 
@@ -81,6 +84,9 @@
 
 /* Property value for parsed APPx blocks */
 "(parsed)" = "(解析)";
+
+/* Problem shown while renaming all files */
+"A name must not be empty or start with a period." = "名称不能为空，也不能以句点开头。";
 
 /* Name of actual orientation action in undo list */
 "Actual Orientation" = "实际尺寸适应";
@@ -232,6 +238,9 @@
 /* Title of the rename error dialog */
 "Couldn't rename file" = "无法重命名文件";
 
+/* Title of the error dialog after renaming all files */
+"Couldn't rename the files" = "无法重命名文件";
+
 /* Title of the undo failure dialog */
 "Couldn't undo" = "无法撤销";
 
@@ -371,6 +380,9 @@
 
 /* First/Last toolbar segment label */
 "First Last" = "首个 末个";
+
+/* Label in the panel for renaming all files */
+"First number:" = "起始编号：";
 
 /* First/Last toolbar segment title */
 "First/Last" = "第一个/最后一个";
@@ -548,6 +560,12 @@
 /* Navigation toolbar segment title */
 "Navigation" = "导航";
 
+/* Column title in the panel for renaming all files */
+"New Name" = "新名称";
+
+/* Label in the panel for renaming all files */
+"New name:" = "新名称：";
+
 /* Next Frame toolbar button label */
 "Next Frame" = "下一帧";
 
@@ -559,6 +577,9 @@
 
 /* Default editor menu title when no default editor has been selected */
 "No Default Editor Selected" = "未选择默认编辑器";
+
+/* Added to the reason why renaming all files failed */
+"No file was renamed." = "没有文件被重命名。";
 
 /* Status bar message when no images are available */
 "No images available" = "无可用图像";
@@ -578,6 +599,9 @@
 /* OK button */
 
 "OK" = "好";
+
+/* Column title in the panel for renaming all files */
+"Old Name" = "原名称";
 
 /* Photoshop layer opacity property title */
 "Opacity" = "不透明度";
@@ -671,6 +695,9 @@
 /* Name of rotate 180 action in undo list
    Rotate 180 toolbar button label */
 
+/* Title of the panel for renaming all files */
+"Rename the %lu files in \"%@\" in the order shown" = "按显示顺序重命名 %lu 个文件（文件夹“%@”）";
+
 "Rotate 180" = "旋转 180º";
 
 /* Rotate Clockwise toolbar button label
@@ -724,6 +751,9 @@
 /* Title of the default editor submenu */
 "Set Default Editor" = "设置默认编辑器";
 
+/* Problem shown while renaming all files */
+"Several files would be named \"%@\". Add # for a number or * for the old name." = "多个文件将被命名为“%@”。请添加 #（编号）或 *（原名称）。";
+
 /* Alternate Paste menuitem for images */
 "Show Clipboard" = "显示剪贴板";
 
@@ -735,6 +765,9 @@
 
 /* Photoshop layer soft light blending mode name property value */
 "Soft light" = "柔光";
+
+/* Added to the reason why renaming all files failed */
+"Some files could not get their old names back." = "部分文件无法恢复原名称。";
 
 /* Standard JPEG type property value */
 "Standard" = "标准";
@@ -763,8 +796,14 @@
 /* Content of the rename error dialog */
 "The file \"%@\" could not be renamed." = "文件 \"%@\" 无法重命名。";
 
+/* Problem shown while renaming all files */
+"The names are too long." = "名称过长。";
+
 /* Content of the move/copy to same folder dialog */
 "The source and destination locations are the same." = "源文件和目标文件位置相同。";
+
+/* Problem shown while renaming all files */
+"There already is another file named \"%@\"." = "已有另一个名为“%@”的文件。";
 
 /* Text explaining that an entered keyboard shortcut is already in use */
 "This shortcut is already in use." = "该键盘迅捷已经被使用。";

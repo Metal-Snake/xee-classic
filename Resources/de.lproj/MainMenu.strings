@@ -140,6 +140,9 @@
 /* Class = "NSMenuItem"; title = "Rename File"; ObjectID = "421"; */
 "421.title" = "Datei umbenennen";
 
+/* Class = "NSMenuItem"; title = "Rename All Files…"; ObjectID = "1100"; */
+"1100.title" = "Alle Dateien umbenennen …";
+
 /* Class = "NSMenuItem"; title = "Previous Random Image"; ObjectID = "423"; */
 "423.title" = "Vorheriges Zufallsbild";
 

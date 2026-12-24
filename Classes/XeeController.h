@@ -13,7 +13,7 @@ typedef NS_ENUM(int, XeeDrawerMode) {
 extern NSString *const XeeFrontImageDidChangeNotification;
 
 @class XeeImage, XeeImageSource, XeeView, XeeDisplayWindow, XeeFullScreenWindow;
-@class XeeCollisionPanel, XeeRenamePanel, XeePasswordPanel, XeeStatusBar,
+@class XeeCollisionPanel, XeeRenamePanel, XeeBatchRenamePanel, XeePasswordPanel, XeeStatusBar,
 	XeeDestinationView, XeeThumbnailStrip;
 @class XeeMoveTool, XeeCropTool;
 
@@ -64,6 +64,7 @@ extern NSString *const XeeFrontImageDidChangeNotification;
 	IBOutlet NSButton *closebutton;
 	IBOutlet XeeCollisionPanel *collisionpanel;
 	IBOutlet XeeRenamePanel *renamepanel;
+	XeeBatchRenamePanel *batchrenamepanel; // while it is open
 	IBOutlet XeePasswordPanel *passwordpanel;
 	IBOutlet NSTextField *delayfield;
 	IBOutlet NSPanel *delaypanel;

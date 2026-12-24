@@ -140,6 +140,9 @@
 /* Class = "NSMenuItem"; title = "ファイル名を変更"; ObjectID = "421"; */
 "421.title" = "ファイル名を変更";
 
+/* Class = "NSMenuItem"; title = "Rename All Files…"; ObjectID = "1100"; */
+"1100.title" = "すべてのファイル名を変更…";
+
 /* Class = "NSMenuItem"; title = "前のランダムイメージ"; ObjectID = "423"; */
 "423.title" = "前のランダムイメージ";
 

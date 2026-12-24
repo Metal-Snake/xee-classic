@@ -168,6 +168,17 @@
 	return success;
 }
 
+- (NSArray<NSString *> *)pathsOfRenamableImages
+{
+	NSMutableArray *paths = [NSMutableArray arrayWithCapacity:[entries count]];
+	for (XeeDirectoryEntry *entry in entries) {
+		NSString *path = [entry path];
+		if (path) // it may have been deleted just now
+			[paths addObject:path];
+	}
+	return paths;
+}
+
 - (NSError *)renameCurrentImageTo:(NSString *)newname
 {
 	NSError *outErr = nil;

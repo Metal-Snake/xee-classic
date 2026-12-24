@@ -140,6 +140,9 @@
 /* Class = "NSMenuItem"; title = "Renombrar Archivo"; ObjectID = "421"; */
 "421.title" = "Renombrar Archivo";
 
+/* Class = "NSMenuItem"; title = "Rename All Files…"; ObjectID = "1100"; */
+"1100.title" = "Renombrar todos los archivos...";
+
 /* Class = "NSMenuItem"; title = "Imagen al Azar Anterior"; ObjectID = "423"; */
 "423.title" = "Imagen al Azar Anterior";
 

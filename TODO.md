@@ -85,9 +85,6 @@ Other work on archives:
 Ideas from the fork [kahlil88mph/xee](https://github.com/kahlil88mph/xee), in the order
 to do them. Its code can serve as a start (commits in brackets).
 
-- Rename all files of a folder from a pattern (`22ee349`), as one step for undo
-  (`XeeFileOperations`).
-
 - Save turned and flipped PNG, TIFF and HEIC files without loss by setting the orientation
   in the file, as already done for JPEG (`6fe20ab`).
 

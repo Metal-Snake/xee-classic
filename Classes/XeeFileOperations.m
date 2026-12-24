@@ -21,6 +21,11 @@ static NSString *XeeActionName(XeeTransferKind kind)
 	}
 }
 
+NSString *XeeNameKey(NSString *name)
+{
+	return [[name precomposedStringWithCanonicalMapping] lowercaseString];
+}
+
 static NSString *XeeTrashActionName(void)
 {
 	return NSLocalizedString(@"Move to Trash", @"Name of the action that moves a file to the trash in undo list");
@@ -143,6 +148,115 @@ static NSString *XeeTrashActionName(void)
 					}];
 	if (kind != XeeCopyTransfer)
 		[_delegate fileOperations:self didRestoreFile:path];
+}
+
+#pragma mark Renaming many files
+
+- (BOOL)renameFiles:(NSArray<NSString *> *)paths to:(NSArray<NSString *> *)newpaths error:(NSError **)error
+{
+	NSMutableArray<NSArray<NSString *> *> *steps = [NSMutableArray array]; // pairs of old and new path
+	NSError *failure = nil;
+	if (![self renameFiles:paths to:newpaths recordingSteps:steps error:&failure]) {
+		BOOL restored = YES;
+		for (NSArray<NSString *> *step in [steps reverseObjectEnumerator]) {
+			if (![[NSFileManager defaultManager] moveItemAtPath:step[1] toPath:step[0] error:NULL])
+				restored = NO;
+		}
+		if (error) {
+			NSString *result = restored ? NSLocalizedString(@"No file was renamed.", @"Added to the reason why renaming all files failed")
+										: NSLocalizedString(@"Some files could not get their old names back.", @"Added to the reason why renaming all files failed");
+			NSString *description = [NSString stringWithFormat:@"%@ %@", [failure localizedDescription], result];
+			*error = [NSError errorWithDomain:[failure domain]
+										 code:[failure code]
+									 userInfo:@{NSLocalizedDescriptionKey : description, NSUnderlyingErrorKey : failure}];
+		}
+		return NO;
+	}
+
+	if ([steps count]) {
+		[self registerUndoNamed:XeeActionName(XeeRenameTransfer)
+						handler:^(XeeFileOperations *operations) {
+							NSError *undoerror = nil;
+							if (![operations renameFiles:newpaths to:paths error:&undoerror])
+								[operations reportError:undoerror];
+						}];
+	}
+	return YES;
+}
+
+// A file whose new name still belongs to another one of the files has to wait for that one.
+// Only when files wait for each other in a circle, one of them gets a temporary name; giving
+// all of them one would lose all the old names if Xee or the Mac stopped in between.
+- (BOOL)renameFiles:(NSArray<NSString *> *)paths
+				 to:(NSArray<NSString *> *)newpaths
+	 recordingSteps:(NSMutableArray<NSArray<NSString *> *> *)steps
+			  error:(NSError **)error
+{
+	NSMutableArray<NSString *> *currentpaths = [paths mutableCopy];
+	NSMutableIndexSet *remaining = [NSMutableIndexSet indexSet];
+	NSCountedSet<NSString *> *occupied = [NSCountedSet set];			  // names of the remaining files
+	NSMutableDictionary<NSString *, NSNumber *> *waiting = [NSMutableDictionary dictionary]; // file by its new name
+	NSMutableArray<NSNumber *> *ready = [NSMutableArray array];
+
+	for (NSUInteger index = 0; index < [paths count]; index++) {
+		[occupied addObject:XeeNameKey(paths[index])];
+		if ([paths[index] isEqual:newpaths[index]])
+			continue; // its name stays occupied
+		[remaining addIndex:index];
+		waiting[XeeNameKey(newpaths[index])] = @(index);
+	}
+
+	BOOL (^isfree)(NSUInteger) = ^BOOL(NSUInteger index) {
+		NSString *key = XeeNameKey(newpaths[index]);
+		// Its own name, when only upper and lower case change, is not in the way.
+		return [occupied countForObject:key] == ([key isEqual:XeeNameKey(currentpaths[index])] ? 1 : 0);
+	};
+	__block NSError *moveerror = nil;
+	BOOL (^move)(NSUInteger, NSString *) = ^BOOL(NSUInteger index, NSString *path) {
+		NSString *oldpath = currentpaths[index];
+		if (![[NSFileManager defaultManager] moveItemAtPath:oldpath toPath:path error:&moveerror])
+			return NO;
+		[steps addObject:@[ oldpath, path ]];
+		currentpaths[index] = path;
+
+		// Another file may have waited for the old name.
+		[occupied removeObject:XeeNameKey(oldpath)];
+		NSNumber *next = waiting[XeeNameKey(oldpath)];
+		if (next && [next unsignedIntegerValue] != index && [remaining containsIndex:[next unsignedIntegerValue]] && isfree([next unsignedIntegerValue]))
+			[ready addObject:next];
+		return YES;
+	};
+
+	[remaining enumerateIndexesUsingBlock:^(NSUInteger index, BOOL *stop) {
+		if (isfree(index))
+			[ready addObject:@(index)];
+	}];
+
+	NSUInteger circle = [remaining firstIndex];
+	while ([remaining count] && !moveerror) {
+		if ([ready count]) {
+			NSUInteger index = [[ready lastObject] unsignedIntegerValue];
+			[ready removeLastObject];
+			[remaining removeIndex:index];
+			move(index, newpaths[index]);
+			continue;
+		}
+
+		circle = [remaining indexGreaterThanOrEqualToIndex:circle];
+		if (circle == NSNotFound) { // the new name of a file is that of one that stays
+			moveerror = [NSError errorWithDomain:NSCocoaErrorDomain code:NSFileWriteFileExistsError userInfo:nil];
+			break;
+		}
+		NSString *temporary = [NSString stringWithFormat:@".xee-rename-%@", [[NSUUID UUID] UUIDString]];
+		if (!move(circle, [[currentpaths[circle] stringByDeletingLastPathComponent] stringByAppendingPathComponent:temporary]))
+			break;
+		if (isfree(circle)) // only possible when the name was taken twice, as by "a" and "A"
+			[ready addObject:@(circle)];
+		circle++;
+	}
+	if (error)
+		*error = moveerror;
+	return !moveerror;
 }
 
 #pragma mark Undo

@@ -13,6 +13,9 @@
 /* Unknown JPEG quality property value */
 " (Unknown)" = "(Neznámý)";
 
+/* Explanation below the name field in the panel for renaming all files */
+"# becomes a number (### gives 001), * the old name." = "# se změní na číslo (### dá 001), * na starý název.";
+
 /* A file size in kilobytes with one decimal */
 "%.1f kB" = "%.1f kB";
 
@@ -81,6 +84,9 @@
 
 /* Property value for parsed APPx blocks */
 "(parsed)" = "(načteno)";
+
+/* Problem shown while renaming all files */
+"A name must not be empty or start with a period." = "Název nesmí být prázdný ani začínat tečkou.";
 
 /* Name of actual orientation action in undo list */
 "Actual Orientation" = "Aktuální orientace";
@@ -229,6 +235,9 @@
 /* Title of the rename error dialog */
 "Couldn't rename file" = "Nelze přejmenovat soubor";
 
+/* Title of the error dialog after renaming all files */
+"Couldn't rename the files" = "Nelze přejmenovat soubory";
+
 /* Title of the undo failure dialog */
 "Couldn't undo" = "Nelze vrátit zpět";
 
@@ -364,6 +373,9 @@
 
 /* First/Last toolbar segment label */
 "First Last" = "První poslední";
+
+/* Label in the panel for renaming all files */
+"First number:" = "První číslo:";
 
 /* First/Last toolbar segment title */
 "First/Last" = "První/poslední";
@@ -540,6 +552,12 @@
 /* Navigation toolbar segment title */
 "Navigation" = "Navigace";
 
+/* Column title in the panel for renaming all files */
+"New Name" = "Nový název";
+
+/* Label in the panel for renaming all files */
+"New name:" = "Nový název:";
+
 /* Next Frame toolbar button label */
 "Next Frame" = "Následující políčko";
 
@@ -551,6 +569,9 @@
 
 /* Default editor menu title when no default editor has been selected */
 "No Default Editor Selected" = "Není vybrán žádný výchozí editor";
+
+/* Added to the reason why renaming all files failed */
+"No file was renamed." = "Žádný soubor nebyl přejmenován.";
 
 /* Status bar message when no images are available */
 "No images available" = "Nejsou dostupné žádné obrázky";
@@ -570,6 +591,9 @@
 /* OK Button
    OK button */
 "OK" = "Budiž";
+
+/* Column title in the panel for renaming all files */
+"Old Name" = "Starý název";
 
 /* Photoshop layer opacity property title */
 "Opacity" = "Krytí";
@@ -659,6 +683,9 @@
    Rename file toolbar segment title */
 "Rename file" = "Přejmenovat soubor";
 
+/* Title of the panel for renaming all files */
+"Rename the %lu files in \"%@\" in the order shown" = "Přejmenovat soubory (%lu) ve složce „%@“ v zobrazeném pořadí";
+
 /* Name of rotate 180 action in undo list
    Rotate 180 toolbar button label */
 "Rotate 180" = "Natočit o 180°";
@@ -711,6 +738,9 @@
 /* Title of the default editor submenu */
 "Set Default Editor" = "Nastavit výchozí editor";
 
+/* Problem shown while renaming all files */
+"Several files would be named \"%@\". Add # for a number or * for the old name." = "Více souborů by se jmenovalo „%@“. Přidejte # pro číslo nebo * pro starý název.";
+
 /* Alternate Paste menuitem for images */
 "Show Clipboard" = "Zobrazit schránku";
 
@@ -722,6 +752,9 @@
 
 /* Photoshop layer soft light blending mode name property value */
 "Soft light" = "Měkké světlo";
+
+/* Added to the reason why renaming all files failed */
+"Some files could not get their old names back." = "Některým souborům nebylo možné vrátit starý název.";
 
 /* Standard JPEG type property value */
 "Standard" = "Standardní";
@@ -750,8 +783,14 @@
 /* Content of the rename error dialog */
 "The file \"%@\" could not be renamed." = "Soubor \"%@\" nelze přejmenovat.";
 
+/* Problem shown while renaming all files */
+"The names are too long." = "Názvy jsou příliš dlouhé.";
+
 /* Content of the move/copy to same folder dialog */
 "The source and destination locations are the same." = "Umístění zdroje a cíle jsou stejné.";
+
+/* Problem shown while renaming all files */
+"There already is another file named \"%@\"." = "Jiný soubor s názvem „%@“ již existuje.";
 
 /* Text explaining that an entered keyboard shortcut is already in use */
 "This shortcut is already in use." = "Tato zkratka je již používána.";

@@ -6,6 +6,8 @@
 #import "XeeDestinationList.h"
 #import "XeeCollisionPanel.h"
 #import "XeeRenamePanel.h"
+#import "XeeBatchRename.h"
+#import "XeeFileOperations.h"
 #import "XeeDelegate.h"
 #import "XeeStringAdditions.h"
 #import "XeeView.h"
@@ -53,6 +55,42 @@
 	}
 
 	[source setActionsBlocked:NO];
+}
+
+- (IBAction)renameAllFiles:(id)sender
+{
+	NSArray *paths = [self validateAction:_cmd] ? [source pathsOfRenamableImages] : nil;
+	if (![paths count] || batchrenamepanel) {
+		NSBeep();
+		return;
+	}
+
+	[source setActionsBlocked:YES];
+
+	batchrenamepanel = [[XeeBatchRenamePanel alloc] initWithPaths:paths];
+	[batchrenamepanel beginSheetForWindow:window
+						completionHandler:^(NSArray<NSString *> *newpaths) {
+							[batchrenamepanel autorelease];
+							batchrenamepanel = nil;
+							if (newpaths)
+								[self renameFiles:paths to:newpaths];
+							[source setActionsBlocked:NO];
+						}];
+}
+
+// The list follows by itself, as the folder is being watched.
+- (void)renameFiles:(NSArray<NSString *> *)paths to:(NSArray<NSString *> *)newpaths
+{
+	NSError *error = nil;
+	if ([[source fileOperations] renameFiles:paths to:newpaths error:&error])
+		return;
+
+	NSString *title = NSLocalizedString(@"Couldn't rename the files", @"Title of the error dialog after renaming all files");
+	[self displayPossibleError:[NSError errorWithDomain:XeeErrorDomain
+												   code:XeeRenameError
+											   userInfo:@{NSLocalizedDescriptionKey : title,
+														  NSLocalizedRecoverySuggestionErrorKey : [error localizedDescription],
+														  NSUnderlyingErrorKey : error}]];
 }
 
 - (IBAction)deleteFileFromMenu:(id)sender

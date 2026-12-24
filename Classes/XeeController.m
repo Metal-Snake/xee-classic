@@ -102,6 +102,7 @@ static NSMutableArray *controllers = nil;
 	[splitcontroller release];
 	[destinationitem release];
 	[renamepanel release];
+	[(id)batchrenamepanel release];
 	[collisionpanel release];
 	[passwordpanel release];
 	[delaypanel release];
@@ -1251,6 +1252,8 @@ static NSMutableArray *controllers = nil;
 		return [window representedFilename] ? YES : NO;
 	else if (action == @selector(renameFileFromMenu:))
 		return [source canRenameCurrentImage];
+	else if (action == @selector(renameAllFiles:))
+		return [source canRenameCurrentImage] && count > 0 && !fullscreenwindow;
 	else if (action == @selector(deleteFileFromMenu:) ||
 			 action == @selector(askAndDelete:))
 		return [source canDeleteCurrentImage];

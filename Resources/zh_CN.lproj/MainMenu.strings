@@ -140,6 +140,9 @@
 /* Class = "NSMenuItem"; title = "重命名文件"; ObjectID = "421"; */
 "421.title" = "重命名文件";
 
+/* Class = "NSMenuItem"; title = "Rename All Files…"; ObjectID = "1100"; */
+"1100.title" = "重命名所有文件…";
+
 /* Class = "NSMenuItem"; title = "向前随机浏览"; ObjectID = "423"; */
 "423.title" = "向前随机浏览";
 

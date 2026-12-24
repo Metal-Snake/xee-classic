@@ -13,6 +13,9 @@
 /* Unknown JPEG quality property value */
 " (Unknown)" = " (Desconocido)";
 
+/* Explanation below the name field in the panel for renaming all files */
+"# becomes a number (### gives 001), * the old name." = "# se convierte en un número (### da 001), * en el nombre antiguo.";
+
 /* A file size in kilobytes with one decimal */
 "%.1f kB" = "%.1f kB";
 
@@ -81,6 +84,9 @@
 
 /* Property value for parsed APPx blocks */
 "(parsed)" = "(analizado)";
+
+/* Problem shown while renaming all files */
+"A name must not be empty or start with a period." = "Un nombre no puede estar vacío ni empezar por un punto.";
 
 /* Name of actual orientation action in undo list */
 "Actual Orientation" = "Orientación Actual";
@@ -232,6 +238,9 @@
 /* Title of the rename error dialog */
 "Couldn't rename file" = "Imposible renombrar archivo";
 
+/* Title of the error dialog after renaming all files */
+"Couldn't rename the files" = "Imposible renombrar los archivos";
+
 /* Title of the undo failure dialog */
 "Couldn't undo" = "Imposible deshacer";
 
@@ -371,6 +380,9 @@
 
 /* First/Last toolbar segment label */
 "First Last" = "Primera Última";
+
+/* Label in the panel for renaming all files */
+"First number:" = "Primer número:";
 
 /* First/Last toolbar segment title */
 "First/Last" = "Primera/Última";
@@ -548,6 +560,12 @@
 /* Navigation toolbar segment title */
 "Navigation" = "Navegación";
 
+/* Column title in the panel for renaming all files */
+"New Name" = "Nombre nuevo";
+
+/* Label in the panel for renaming all files */
+"New name:" = "Nombre nuevo:";
+
 /* Next Frame toolbar button label */
 "Next Frame" = "Cuadro Siguiente";
 
@@ -559,6 +577,9 @@
 
 /* Default editor menu title when no default editor has been selected */
 "No Default Editor Selected" = "Sin Editor Preconfigurado";
+
+/* Added to the reason why renaming all files failed */
+"No file was renamed." = "No se ha renombrado ningún archivo.";
 
 /* Status bar message when no images are available */
 "No images available" = "Sin imágenes";
@@ -579,6 +600,9 @@
    OK button */
 
 "OK" = "OK";
+
+/* Column title in the panel for renaming all files */
+"Old Name" = "Nombre antiguo";
 
 /* Photoshop layer opacity property title */
 "Opacity" = "Opacidad";
@@ -672,6 +696,9 @@
 /* Name of rotate 180 action in undo list
    Rotate 180 toolbar button label */
 
+/* Title of the panel for renaming all files */
+"Rename the %lu files in \"%@\" in the order shown" = "Renombrar los %lu archivos de «%@» en el orden mostrado";
+
 "Rotate 180" = "Girar 180";
 
 /* Name of rotate clockwise action in undo list
@@ -725,6 +752,9 @@
 /* Title of the default editor submenu */
 "Set Default Editor" = "Configurar Editor";
 
+/* Problem shown while renaming all files */
+"Several files would be named \"%@\". Add # for a number or * for the old name." = "Varios archivos se llamarían «%@». Añada # para un número o * para el nombre antiguo.";
+
 /* Alternate Paste menuitem for images */
 "Show Clipboard" = "Portapapeles";
 
@@ -736,6 +766,9 @@
 
 /* Photoshop layer soft light blending mode name property value */
 "Soft light" = "Luz suave";
+
+/* Added to the reason why renaming all files failed */
+"Some files could not get their old names back." = "Algunos archivos no han podido recuperar su nombre antiguo.";
 
 /* Standard JPEG type property value */
 "Standard" = "Estándar";
@@ -764,8 +797,14 @@
 /* Content of the rename error dialog */
 "The file \"%@\" could not be renamed." = "El archivo \"%@\" no se puede renombrar.";
 
+/* Problem shown while renaming all files */
+"The names are too long." = "Los nombres son demasiado largos.";
+
 /* Content of the move/copy to same folder dialog */
 "The source and destination locations are the same." = "Origen y destino son el mismo.";
+
+/* Problem shown while renaming all files */
+"There already is another file named \"%@\"." = "Ya hay otro archivo llamado «%@».";
 
 /* Text explaining that an entered keyboard shortcut is already in use */
 "This shortcut is already in use." = "Atajo ya en uso.";

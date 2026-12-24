@@ -13,6 +13,9 @@
 /* Unknown JPEG quality property value */
 " (Unknown)" = " (不明)";
 
+/* Explanation below the name field in the panel for renaming all files */
+"# becomes a number (### gives 001), * the old name." = "# は番号（### は 001）、* は元の名前になります。";
+
 /* A file size in kilobytes with one decimal */
 "%.1f kB" = "%.1f kB";
 
@@ -81,6 +84,9 @@
 
 /* Property value for parsed APPx blocks */
 "(parsed)" = "（解析済み）";
+
+/* Problem shown while renaming all files */
+"A name must not be empty or start with a period." = "名前を空にしたり、ピリオドで始めたりすることはできません。";
 
 /* Name of actual orientation action in undo list */
 "Actual Orientation" = "実際の表示方向";
@@ -229,6 +235,9 @@
 /* Title of the rename error dialog */
 "Couldn't rename file" = "ファイル名を変更できませんでした";
 
+/* Title of the error dialog after renaming all files */
+"Couldn't rename the files" = "ファイル名を変更できませんでした";
+
 /* Title of the undo failure dialog */
 "Couldn't undo" = "取り消せませんでした";
 
@@ -364,6 +373,9 @@
 
 /* First/Last toolbar segment label */
 "First Last" = "最初 最後";
+
+/* Label in the panel for renaming all files */
+"First number:" = "最初の番号:";
 
 /* First/Last toolbar segment title */
 "First/Last" = "最初／最後";
@@ -540,6 +552,12 @@
 /* Navigation toolbar segment title */
 "Navigation" = "ナビゲーション";
 
+/* Column title in the panel for renaming all files */
+"New Name" = "新しい名前";
+
+/* Label in the panel for renaming all files */
+"New name:" = "新しい名前:";
+
 /* Next Frame toolbar button label */
 "Next Frame" = "次のフレーム";
 
@@ -551,6 +569,9 @@
 
 /* Default editor menu title when no default editor has been selected */
 "No Default Editor Selected" = "省略時のエディタが選択されていません";
+
+/* Added to the reason why renaming all files failed */
+"No file was renamed." = "名前を変更したファイルはありません。";
 
 /* Status bar message when no images are available */
 "No images available" = "表示できるイメージがありません";
@@ -570,6 +591,9 @@
 /* OK Button
    OK button */
 "OK" = "OK";
+
+/* Column title in the panel for renaming all files */
+"Old Name" = "元の名前";
 
 /* Photoshop layer opacity property title */
 "Opacity" = "不透明度";
@@ -659,6 +683,9 @@
    Rename file toolbar segment title */
 "Rename file" = "ファイル名を変更";
 
+/* Title of the panel for renaming all files */
+"Rename the %lu files in \"%@\" in the order shown" = "%lu個のファイルの名前を表示順に変更（フォルダ「%@」）";
+
 /* Name of rotate 180 action in undo list
    Rotate 180 toolbar button label */
 "Rotate 180" = "180° 回転";
@@ -711,6 +738,9 @@
 /* Title of the default editor submenu */
 "Set Default Editor" = "省略時のエディタを設定";
 
+/* Problem shown while renaming all files */
+"Several files would be named \"%@\". Add # for a number or * for the old name." = "複数のファイルが「%@」という名前になります。番号を付けるには #、元の名前を使うには * を追加してください。";
+
 /* Alternate Paste menuitem for images */
 "Show Clipboard" = "クリップボードを表示";
 
@@ -722,6 +752,9 @@
 
 /* Photoshop layer soft light blending mode name property value */
 "Soft light" = "ソフトライト";
+
+/* Added to the reason why renaming all files failed */
+"Some files could not get their old names back." = "一部のファイルは元の名前に戻せませんでした。";
 
 /* Standard JPEG type property value */
 "Standard" = "標準";
@@ -750,8 +783,14 @@
 /* Content of the rename error dialog */
 "The file \"%@\" could not be renamed." = "ファイル「%@」の名前を変更できませんでした。";
 
+/* Problem shown while renaming all files */
+"The names are too long." = "名前が長すぎます。";
+
 /* Content of the move/copy to same folder dialog */
 "The source and destination locations are the same." = "コピー元とコピー先が同じです。";
+
+/* Problem shown while renaming all files */
+"There already is another file named \"%@\"." = "「%@」という名前の別のファイルがすでにあります。";
 
 /* Text explaining that an entered keyboard shortcut is already in use */
 "This shortcut is already in use." = "このショートカットはすでに使われています。";

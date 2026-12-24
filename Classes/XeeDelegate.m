@@ -898,8 +898,22 @@ BOOL IsHoveredViewOfClass(NSEvent *event, Class class);
 
 @implementation XeeApplication
 
+// Command-A belongs to Automatic Orientation in the menu, so text fields never got it.
+- (BOOL)handleSelectAllInText:(NSEvent *)event
+{
+	NSEventModifierFlags modifiers = [event modifierFlags] & (CSCmd | CSShift | CSAlt | CSCtrl);
+	id responder = [[self keyWindow] firstResponder];
+	if (modifiers != CSCmd || ![[event charactersIgnoringModifiers] isEqual:@"a"] || ![responder isKindOfClass:[NSText class]])
+		return NO;
+	[responder selectAll:nil];
+	return YES;
+}
+
 - (void)sendEvent:(NSEvent *)event
 {
+	if ([event type] == NSEventTypeKeyDown && [self handleSelectAllInText:event])
+		return;
+
 	// Keyboard shortcuts of image windows. Only the first shortcut of a menu
 	// command is set as the menu item's key equivalent; this catches all the
 	// others and the actions without a menu item (Cancel, Confirm, Delete After

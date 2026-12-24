@@ -13,6 +13,9 @@
 /* Unknown JPEG quality property value */
 " (Unknown)" = " (unbekannt)";
 
+/* Explanation below the name field in the panel for renaming all files */
+"# becomes a number (### gives 001), * the old name." = "# wird zu einer Nummer (### ergibt 001), * zum alten Namen.";
+
 /* A file size in kilobytes with one decimal */
 "%.1f kB" = "%.1f kB";
 
@@ -81,6 +84,9 @@
 
 /* Property value for parsed APPx blocks */
 "(parsed)" = "(ausgewertet)";
+
+/* Problem shown while renaming all files */
+"A name must not be empty or start with a period." = "Ein Name darf nicht leer sein oder mit einem Punkt beginnen.";
 
 /* Name of actual orientation action in undo list */
 "Actual Orientation" = "Tatsächliche Ausrichtung";
@@ -229,6 +235,9 @@
 /* Title of the rename error dialog */
 "Couldn't rename file" = "Datei konnte nicht umbenannt werden";
 
+/* Title of the error dialog after renaming all files */
+"Couldn't rename the files" = "Dateien konnten nicht umbenannt werden";
+
 /* Title of the undo failure dialog */
 "Couldn't undo" = "Widerrufen nicht möglich";
 
@@ -364,6 +373,9 @@
 
 /* First/Last toolbar segment label */
 "First Last" = "Erstes Letztes";
+
+/* Label in the panel for renaming all files */
+"First number:" = "Erste Nummer:";
 
 /* First/Last toolbar segment title */
 "First/Last" = "Erstes/Letztes";
@@ -540,6 +552,12 @@
 /* Navigation toolbar segment title */
 "Navigation" = "Navigation";
 
+/* Column title in the panel for renaming all files */
+"New Name" = "Neuer Name";
+
+/* Label in the panel for renaming all files */
+"New name:" = "Neuer Name:";
+
 /* Next Frame toolbar button label */
 "Next Frame" = "Nächstes Einzelbild";
 
@@ -551,6 +569,9 @@
 
 /* Default editor menu title when no default editor has been selected */
 "No Default Editor Selected" = "Kein Standardeditor ausgewählt";
+
+/* Added to the reason why renaming all files failed */
+"No file was renamed." = "Es wurde keine Datei umbenannt.";
 
 /* Status bar message when no images are available */
 "No images available" = "Keine Bilder vorhanden";
@@ -570,6 +591,9 @@
 /* OK Button
    OK button */
 "OK" = "OK";
+
+/* Column title in the panel for renaming all files */
+"Old Name" = "Alter Name";
 
 /* Photoshop layer opacity property title */
 "Opacity" = "Deckkraft";
@@ -659,6 +683,9 @@
    Rename file toolbar segment title */
 "Rename file" = "Datei umbenennen";
 
+/* Title of the panel for renaming all files */
+"Rename the %lu files in \"%@\" in the order shown" = "Die %lu Dateien in „%@“ in der gezeigten Reihenfolge umbenennen";
+
 /* Name of rotate 180 action in undo list
    Rotate 180 toolbar button label */
 "Rotate 180" = "Um 180° drehen";
@@ -711,6 +738,9 @@
 /* Title of the default editor submenu */
 "Set Default Editor" = "Standardeditor festlegen";
 
+/* Problem shown while renaming all files */
+"Several files would be named \"%@\". Add # for a number or * for the old name." = "Mehrere Dateien würden „%@“ heißen. Füge # für eine Nummer oder * für den alten Namen ein.";
+
 /* Alternate Paste menuitem for images */
 "Show Clipboard" = "Zwischenablage anzeigen";
 
@@ -722,6 +752,9 @@
 
 /* Photoshop layer soft light blending mode name property value */
 "Soft light" = "Weiches Licht";
+
+/* Added to the reason why renaming all files failed */
+"Some files could not get their old names back." = "Einige Dateien konnten ihren alten Namen nicht zurückbekommen.";
 
 /* Standard JPEG type property value */
 "Standard" = "Standard";
@@ -750,8 +783,14 @@
 /* Content of the rename error dialog */
 "The file \"%@\" could not be renamed." = "Die Datei „%@“ konnte nicht umbenannt werden.";
 
+/* Problem shown while renaming all files */
+"The names are too long." = "Die Namen sind zu lang.";
+
 /* Content of the move/copy to same folder dialog */
 "The source and destination locations are the same." = "Quelle und Ziel sind derselbe Ort.";
+
+/* Problem shown while renaming all files */
+"There already is another file named \"%@\"." = "Es gibt schon eine andere Datei mit dem Namen „%@“.";
 
 /* Text explaining that an entered keyboard shortcut is already in use */
 "This shortcut is already in use." = "Dieser Kurzbefehl ist bereits belegt.";

@@ -2,6 +2,10 @@
 
 @class XeeFileOperations;
 
+// The same for names (or paths) that are the same on most Mac volumes, where upper and lower
+// case and the way of writing accents make no difference.
+extern NSString *XeeNameKey(NSString *name);
+
 @protocol XeeFileOperationsDelegate <NSObject>
 // Undo or redo brought a file back to this path.
 - (void)fileOperations:(XeeFileOperations *)operations didRestoreFile:(NSString *)path;
@@ -23,6 +27,10 @@
 
 // Fails when there is another file with the new name.
 - (BOOL)renameFile:(NSString *)path to:(NSString *)newpath error:(NSError **)error;
+
+// Renames many files as one step for undo. They may take each other's names. Fails when there
+// is any other file with one of the new names; the files then get their old names back.
+- (BOOL)renameFiles:(NSArray<NSString *> *)paths to:(NSArray<NSString *> *)newpaths error:(NSError **)error;
 
 // A file at the destination goes to the Trash and comes back with undo. On volumes without
 // a Trash it is replaced for good.

@@ -100,6 +100,9 @@ extern NSString *XeeErrorDomain;
 - (NSError *)moveCurrentImageTo:(NSString *)destination;
 - (NSError *)openCurrentImageInApp:(NSString *)app;
 
+// The files of all images in the order shown, if they can be renamed; otherwise nil.
+- (NSArray<NSString *> *)pathsOfRenamableImages;
+
 - (void)beginSavingImage:(XeeImage *)image;
 - (void)endSavingImage:(XeeImage *)image;
 

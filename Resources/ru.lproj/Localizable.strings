@@ -13,6 +13,9 @@
 /* Unknown JPEG quality property value */
 " (Unknown)" = " (неизвестное)";
 
+/* Explanation below the name field in the panel for renaming all files */
+"# becomes a number (### gives 001), * the old name." = "# заменяется номером (### даёт 001), * — старым именем.";
+
 /* A file size in kilobytes with one decimal */
 "%.1f kB" = "%.1f КБ";
 
@@ -81,6 +84,9 @@
 
 /* Property value for parsed APPx blocks */
 "(parsed)" = "(оработано)";
+
+/* Problem shown while renaming all files */
+"A name must not be empty or start with a period." = "Имя не может быть пустым или начинаться с точки.";
 
 /* Name of actual orientation action in undo list */
 "Actual Orientation" = "Актуальная ориентация";
@@ -229,6 +235,9 @@
 /* Title of the rename error dialog */
 "Couldn't rename file" = "Невозможно переименовать файл";
 
+/* Title of the error dialog after renaming all files */
+"Couldn't rename the files" = "Невозможно переименовать файлы";
+
 /* Title of the undo failure dialog */
 "Couldn't undo" = "Невозможно отменить";
 
@@ -364,6 +373,9 @@
 
 /* First/Last toolbar segment label */
 "First Last" = "Первое Последнее";
+
+/* Label in the panel for renaming all files */
+"First number:" = "Первый номер:";
 
 /* First/Last toolbar segment title */
 "First/Last" = "Первое/Последнее";
@@ -540,6 +552,12 @@
 /* Navigation toolbar segment title */
 "Navigation" = "Навигация";
 
+/* Column title in the panel for renaming all files */
+"New Name" = "Новое имя";
+
+/* Label in the panel for renaming all files */
+"New name:" = "Новое имя:";
+
 /* Next Frame toolbar button label */
 "Next Frame" = "Следующий кадр";
 
@@ -551,6 +569,9 @@
 
 /* Default editor menu title when no default editor has been selected */
 "No Default Editor Selected" = "Редактор по умолчанию не выбран";
+
+/* Added to the reason why renaming all files failed */
+"No file was renamed." = "Ни один файл не был переименован.";
 
 /* Status bar message when no images are available */
 "No images available" = "Изображения недоступны";
@@ -570,6 +591,9 @@
 /* OK Button
    OK button */
 "OK" = "OK";
+
+/* Column title in the panel for renaming all files */
+"Old Name" = "Старое имя";
 
 /* Photoshop layer opacity property title */
 "Opacity" = "Прозрачность";
@@ -659,6 +683,9 @@
    Rename file toolbar segment title */
 "Rename file" = "Переименовать файл";
 
+/* Title of the panel for renaming all files */
+"Rename the %lu files in \"%@\" in the order shown" = "Переименовать файлы (%lu) в папке «%@» в показанном порядке";
+
 /* Name of rotate 180 action in undo list
    Rotate 180 toolbar button label */
 "Rotate 180" = "Повернуть на 180º";
@@ -711,6 +738,9 @@
 /* Title of the default editor submenu */
 "Set Default Editor" = "Установить редактор по умолчанию";
 
+/* Problem shown while renaming all files */
+"Several files would be named \"%@\". Add # for a number or * for the old name." = "Несколько файлов получили бы имя «%@». Добавьте # для номера или * для старого имени.";
+
 /* Alternate Paste menuitem for images */
 "Show Clipboard" = "Показать буфер обмена";
 
@@ -722,6 +752,9 @@
 
 /* Photoshop layer soft light blending mode name property value */
 "Soft light" = "Мягкий свет";
+
+/* Added to the reason why renaming all files failed */
+"Some files could not get their old names back." = "Некоторым файлам не удалось вернуть старые имена.";
 
 /* Standard JPEG type property value */
 "Standard" = "Стандартный";
@@ -750,8 +783,14 @@
 /* Content of the rename error dialog */
 "The file \"%@\" could not be renamed." = "Файл file \"%@\" не может быть переименован.";
 
+/* Problem shown while renaming all files */
+"The names are too long." = "Имена слишком длинные.";
+
 /* Content of the move/copy to same folder dialog */
 "The source and destination locations are the same." = "Источник и конечное расположение одинаковы.";
+
+/* Problem shown while renaming all files */
+"There already is another file named \"%@\"." = "Другой файл с именем «%@» уже существует.";
 
 /* Text explaining that an entered keyboard shortcut is already in use */
 "This shortcut is already in use." = "Это клавиатурное сокращение уже используется.";

@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   default is in the Advanced settings).
 - The destination folders for copying and moving follow their folder when it is renamed or
   moved. Folders that are missing are shown dimmed.
+- All pictures of a folder can be renamed from a pattern (File > Rename All Files, ⇧⌘Return),
+  with numbers and the old names, and a preview. It is one step for undo.
 
 ### Changed
 
@@ -26,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- ⌘A selects all the text in a text field.
 - The list of destination folders keeps its order; it was reversed at every start.
 - Return copies or moves the picture to the chosen destination folder; it did nothing.
 - The shortcuts in the list of destination folders can be read in dark mode.
