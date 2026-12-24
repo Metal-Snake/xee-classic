@@ -47,6 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cycling no longer crash Xee or keep it busy for ever.
 - A picture in an archive that unpacks to an enormous size no longer fills the disk: at
   most 4 GB, and half of the free space, are written per picture.
+- Damaged RAR 5 archives no longer make Xee hang, and damaged 7z archives no longer use up
+  the memory.
 - Double-clicking an address in the Properties window only opens web pages (http and
   https). Addresses come from the picture file and could open local files or programs.
 - Crashes when a folder changes while its pictures are being switched, and when saving.

@@ -14,3 +14,6 @@
 - `good/password-1234567.sit.bin` is a MacBinary-wrapped StuffIt archive with the password
   "1234567", from the tests of XADMaster (https://github.com/MacPaw/XADMaster,
   `XADMasterTests/Stuffit/StuffitFixtures/1234567.sit.bin`), LGPL 2.1.
+- `broken/rar5_offset_outside.rar` and `broken/7z_huge_count.7z` are randomly damaged
+  copies of files from `good/`; both made XADMaster hang before
+  `scripts/xadmaster-patches/hangs-on-damaged-archives.patch`.

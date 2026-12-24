@@ -54,3 +54,6 @@
 - Hardened runtime for releases: with today's ad-hoc signature the app does not start with
   it, because macOS then refuses the embedded frameworks (tested 2026-12-24). It needs a
   Developer ID, which would also allow notarisation. `get-task-allow` is already left out.
+
+- Offer `scripts/xadmaster-patches/hangs-on-damaged-archives.patch` to shunnag/XADMaster (and
+  MacPaw), and drop it when the pinned commit contains it.
