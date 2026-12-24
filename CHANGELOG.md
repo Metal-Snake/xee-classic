@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-24
+
 ### Fixed
 
 - Photoshop files: Xee crashed on every compressed PSD, which is what Photoshop normally
@@ -317,7 +319,8 @@ By CocoaBob.
 - Changed the default background colour from black to grey.
 - Optimised the drawing of status bar icons.
 
-[Unreleased]: https://github.com/Metal-Snake/xee-classic/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Metal-Snake/xee-classic/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/Metal-Snake/xee-classic/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Metal-Snake/xee-classic/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/Metal-Snake/xee-classic/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/Metal-Snake/xee-classic/compare/v0.3.1...v0.3.2
