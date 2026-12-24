@@ -18,12 +18,13 @@
 - (SEL)loadImage;
 - (SEL)loadThumbnail;
 
-- (void)setDepthForImage:(XeeImage *)image
+// Also used by XeeAnimatedImage
++ (void)setDepthForImage:(XeeImage *)image
 			  properties:(NSDictionary *)properties;
-- (NSString *)formatForType:(NSString *)type;
++ (NSString *)formatForType:(NSString *)type;
 
-- (NSArray *)convertCGProperties:(NSDictionary *)cgproperties;
-- (NSArray *)convertCGPropertyValues:(NSDictionary *)cgproperties
++ (NSArray *)convertCGProperties:(NSDictionary *)cgproperties;
++ (NSArray *)convertCGPropertyValues:(NSDictionary *)cgproperties
 					   imageIOBundle:(NSBundle *)imageio;
 
 @end

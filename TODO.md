@@ -1,24 +1,5 @@
 # TODO
 
-- Play animated images with ImageIO: APNG and animated WebP (and HEIC sequences). Today
-  the PNG loader shows only the first frame. The idea comes from MaddTheSane/xee-1 branch
-  `aniPNGs` (2018, unfinished: it patches libpng and only counts the frames). Still PNGs
-  and GIFs stay with libpng and giflib. What ImageIO does with animations, tested
-  2026-12-02 on macOS 27.2 with GIFs:
-  - Delays: 0 and 10 ms become 100 ms, 20 ms and more stay (the raw value is in
-    UnclampedDelayTime). The SDK header claims everything under 100 ms is raised; it is
-    not.
-  - Frames come composited to the full canvas as RGBA, 4 bytes per pixel; decode them on
-    demand (CGImageSourceCreateImageAtIndex) rather than keeping all.
-  - Disposal "restore to background" with the background index as transparent index, in
-    a file whose first frame has no transparency: ImageIO fills the area with opaque black.
-  - Comments come as the undocumented keys "Comment 0", "Comment 1", ... in the
-    container's GIF dictionary.
-  - To measure: memory and speed for long animations, for ImageIO and for Xee's own GIF
-    loader, with the large GIFs of
-    [sampletestfiles.com](https://www.sampletestfiles.com/formats/gif/) (CC0, up to 568
-    frames; download once, their terms ask not to fetch at test time).
-
 - Beyond Display P3 (optional): the display works in Display P3 with 8 bits per channel,
   so colours outside P3 (the most saturated greens and cyans of Adobe RGB, Rec. 2020) are
   clipped to P3, and HDR pictures to SDR. Showing them needs an extended-range texture

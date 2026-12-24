@@ -122,8 +122,8 @@ static void XeeImageIOReleaseInfo(void *info)
 	width = [[cgproperties objectForKey:(NSString *)kCGImagePropertyPixelWidth] integerValue];
 	height = [[cgproperties objectForKey:(NSString *)kCGImagePropertyPixelHeight] integerValue];
 
-	[self setDepthForImage:self properties:cgproperties];
-	[self setFormat:[self formatForType:(NSString *)CGImageSourceGetType(source)]];
+	[XeeImageIOImage setDepthForImage:self properties:cgproperties];
+	[self setFormat:[XeeImageIOImage formatForType:(NSString *)CGImageSourceGetType(source)]];
 
 	if (!bigtiff)
 		orientationextension = [XeeImageIOImage extensionForSavingOrientationOfSource:source]; // a constant
@@ -133,7 +133,7 @@ static void XeeImageIOReleaseInfo(void *info)
 		[self setCorrectOrientation:[orientnum intValue]];
 	}
 
-	[properties addObjectsFromArray:[self convertCGProperties:cgproperties]];
+	[properties addObjectsFromArray:[XeeImageIOImage convertCGProperties:cgproperties]];
 
 	current_image = 0;
 
@@ -216,7 +216,7 @@ static void XeeImageIOReleaseInfo(void *info)
 		return @selector(loadImage);
 	}
 
-	[self setDepthForImage:image properties:cgproperties];
+	[XeeImageIOImage setDepthForImage:image properties:cgproperties];
 
 	NSNumber *orientnum = [cgproperties objectForKey:(NSString *)kCGImagePropertyOrientation];
 	if (orientnum) {
@@ -257,7 +257,7 @@ static void XeeImageIOReleaseInfo(void *info)
 		return NULL;
 	}
 
-	[self setDepthForImage:image properties:cgproperties];
+	[XeeImageIOImage setDepthForImage:image properties:cgproperties];
 	[self addSubImage:image];
 	[image setCompleted];
 
@@ -265,7 +265,7 @@ static void XeeImageIOReleaseInfo(void *info)
 	return NULL;
 }
 
-- (void)setDepthForImage:(XeeImage *)image properties:(NSDictionary *)cgproperties
++ (void)setDepthForImage:(XeeImage *)image properties:(NSDictionary *)cgproperties
 {
 	NSString *colormodel = [cgproperties objectForKey:(NSString *)kCGImagePropertyColorModel]; // can be missing in broken files
 	NSNumber *indexednum = [cgproperties objectForKey:(NSString *)kCGImagePropertyIsIndexed];
@@ -289,7 +289,7 @@ static void XeeImageIOReleaseInfo(void *info)
 	}
 }
 
-- (NSString *)formatForType:(NSString *)type
++ (NSString *)formatForType:(NSString *)type
 {
 	static NSDictionary *formatdict = nil;
 	if (!formatdict)
@@ -302,6 +302,10 @@ static void XeeImageIOReleaseInfo(void *info)
 											   @"JPEG", @"public.jpeg",
 											   @"PICT", @"com.apple.pict",
 											   @"PNG", @"public.png",
+											   @"WebP", @"org.webmproject.webp",
+											   @"AVIF", @"public.avif",
+											   @"AVIF", @"public.avis",
+											   @"HEIC", @"public.heics",
 											   @"QTIF", @"com.apple.quicktime-image",
 											   @"TGA", @"com.truevision.tga-image",
 											   @"SGI", @"com.sgi.sgi-image",
@@ -339,7 +343,7 @@ static void XeeImageIOReleaseInfo(void *info)
 	}
 }
 
-- (NSArray *)convertCGProperties:(NSDictionary *)cgproperties
++ (NSArray *)convertCGProperties:(NSDictionary *)cgproperties
 {
 	NSMutableArray *array = [NSMutableArray array];
 	NSBundle *imageio = [NSBundle bundleWithIdentifier:@"com.apple.ImageIO.framework"];
@@ -366,7 +370,7 @@ static void XeeImageIOReleaseInfo(void *info)
 	return array;
 }
 
-- (NSArray *)convertCGPropertyValues:(NSDictionary *)cgproperties imageIOBundle:(NSBundle *)imageio
++ (NSArray *)convertCGPropertyValues:(NSDictionary *)cgproperties imageIOBundle:(NSBundle *)imageio
 {
 	NSMutableArray *array = [NSMutableArray array];
 	for (NSString *key in cgproperties) {

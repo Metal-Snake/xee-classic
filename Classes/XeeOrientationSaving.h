@@ -17,6 +17,9 @@ extern BOOL XeeIsBigTIFF(NSData *firstbytes);
 // It is read back with ImageIO to be sure that other programs see the orientation too.
 extern NSData *XeeFileWithOrientation(NSData *file, XeeTransformation orientation, NSError **error);
 
+// Appends a chunk with its length and checksum. The type has 4 characters.
+extern void XeeAppendPNGChunk(NSMutableData *png, const char *type, NSData *contents);
+
 // For the image classes of these formats, to build their lossless saving on
 @interface XeeImage (OrientationSaving)
 

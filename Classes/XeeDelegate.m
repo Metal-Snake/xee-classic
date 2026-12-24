@@ -17,6 +17,7 @@
 
 #import "XeeImageIOLoader.h"
 #import "XeeJPEGLoader.h"
+#import "XeeAnimatedImage.h"
 #import "XeePNGLoader.h"
 #import "XeeGIFLoader.h"
 #import "XeePhotoshopLoader.h"
@@ -93,6 +94,7 @@ static NSArray<CSAction *> *XeeExtraActionsInSections(NSArray<CSAction *> *actio
 		[prefstabs removeTabViewItem:formattab];
 
 	[XeeImage registerImageClass:[XeeJPEGImage class]];
+	[XeeImage registerImageClass:[XeeAnimatedImage class]]; // before those for the same formats
 	[XeeImage registerImageClass:[XeePNGImage class]];
 	[XeeImage registerImageClass:[XeeGIFImage class]];
 	[XeeImage registerImageClass:[XeePhotoshopImage class]];

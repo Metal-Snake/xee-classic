@@ -181,7 +181,7 @@ static NSData *XeeTIFFWithOrientation(NSData *file, XeeTransformation orientatio
 
 static const uint8_t XeePNGSignature[8] = {0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n'};
 
-static void XeeAppendPNGChunk(NSMutableData *png, const char *type, NSData *contents)
+void XeeAppendPNGChunk(NSMutableData *png, const char *type, NSData *contents)
 {
 	uint8_t number[4];
 	XeeSetTIFFUInt(number, (uint32_t)[contents length], 4, YES);

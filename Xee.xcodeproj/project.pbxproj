@@ -20,6 +20,7 @@
 		AADCC7A2888F44EFEB49E7BC /* XeeJPEGLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C3C6437970341C62F36312AC /* XeeJPEGLoaderTests.m */; };
 		D49FA07BB05F5D6BF3338556 /* openbsd-reallocarray.c in Sources */ = {isa = PBXBuildFile; fileRef = C6B1114DB9A54B8BEE67CF99 /* openbsd-reallocarray.c */; };
 		340E9647F8A61973C6D062D2 /* XeeGIFLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */; };
+		A11A7ED10000000000000001 /* XeeAnimatedImageTests.m in Sources */ = {isa = PBXBuildFile; fileRef = A11A7ED10000000000000002 /* XeeAnimatedImageTests.m */; };
 		03D00B38A10FA220E1B5E0EB /* XeePNGLoaderTests.m in Sources */ = {isa = PBXBuildFile; fileRef = F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */; };
 		0B7EAFF2BCF54694A05E5705 /* arm_init.c in Sources */ = {isa = PBXBuildFile; fileRef = B0567C4CBD4D36510AC5A87F /* arm_init.c */; };
 		00E2FD45D05FF75CFFAA985F /* filter_neon_intrinsics.c in Sources */ = {isa = PBXBuildFile; fileRef = 7BF19322EDAE21667296B0C7 /* filter_neon_intrinsics.c */; };
@@ -37,6 +38,7 @@
 		1B1D4C320AFE97B6009AA7EB /* XeeJPEGLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BE5DEAF0A7E9B5D00967AD2 /* XeeJPEGLoader.m */; };
 		1B1D4D670AFECED5009AA7EB /* XeePNGLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C03B08E0DC5500859EE2 /* XeePNGLoader.m */; };
 		1B1D4DCC0AFED947009AA7EB /* XeeGIFLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B262C3908BE6A5900648EBC /* XeeGIFLoader.m */; };
+		A11A7ED00000000000000001 /* XeeAnimatedImage.m in Sources */ = {isa = PBXBuildFile; fileRef = A11A7ED00000000000000002 /* XeeAnimatedImage.m */; };
 		1B1D4E320AFEE7BE009AA7EB /* XeePCXLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C37B08E4C58300859EE2 /* XeePCXLoader.m */; };
 		1B1D4E460AFEEEA8009AA7EB /* XeeILBMLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BE4C37E08E4C5A300859EE2 /* XeeILBMLoader.m */; };
 		1B1D4F240AFFEC88009AA7EB /* XeeImageIOLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B00E45A0A7AEAE70094B997 /* XeeImageIOLoader.m */; };
@@ -245,6 +247,7 @@
 		2CEC9BEB0B14B3862EE38460 /* gif_hash.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gif_hash.h; sourceTree = "<group>"; };
 		5DCC457CEE62A6F5FCAC8FE0 /* COPYING */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = COPYING; sourceTree = "<group>"; };
 		96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeGIFLoaderTests.m; sourceTree = "<group>"; };
+		A11A7ED10000000000000002 /* XeeAnimatedImageTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeAnimatedImageTests.m; sourceTree = "<group>"; };
 		F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeePNGLoaderTests.m; sourceTree = "<group>"; };
 		A5BD87540C3C468C6B5496A2 /* pngdebug.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = pngdebug.h; sourceTree = "<group>"; };
 		B396360C1A7B6B3B61D132D9 /* pnginfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = pnginfo.h; sourceTree = "<group>"; };
@@ -292,7 +295,9 @@
 		1B1D534F0B0405F4009AA7EB /* XeeNSImage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeNSImage.h; sourceTree = "<group>"; };
 		1B1D53500B0405F4009AA7EB /* XeeNSImage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeNSImage.m; sourceTree = "<group>"; };
 		1B262C3808BE6A5900648EBC /* XeeGIFLoader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeGIFLoader.h; sourceTree = "<group>"; };
+		A11A7ED00000000000000003 /* XeeAnimatedImage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeAnimatedImage.h; sourceTree = "<group>"; };
 		1B262C3908BE6A5900648EBC /* XeeGIFLoader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeGIFLoader.m; sourceTree = "<group>"; };
+		A11A7ED00000000000000002 /* XeeAnimatedImage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XeeAnimatedImage.m; sourceTree = "<group>"; };
 		1B262E6308BF979E00648EBC /* en */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		1B2823C60C63F33800AA7D9C /* jpeg_quant.txt */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text; path = jpeg_quant.txt; sourceTree = "<group>"; };
 		1B28247A0C669EAF00AA7D9C /* XeeJPEGQuantizationDatabase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XeeJPEGQuantizationDatabase.h; sourceTree = "<group>"; };
@@ -756,7 +761,9 @@
 				1BE4C03A08E0DC5500859EE2 /* XeePNGLoader.h */,
 				1BE4C03B08E0DC5500859EE2 /* XeePNGLoader.m */,
 				1B262C3808BE6A5900648EBC /* XeeGIFLoader.h */,
+				A11A7ED00000000000000003 /* XeeAnimatedImage.h */,
 				1B262C3908BE6A5900648EBC /* XeeGIFLoader.m */,
+				A11A7ED00000000000000002 /* XeeAnimatedImage.m */,
 				1BE5DEB30A7E9B6900967AD2 /* XeePhotoshopLoader.h */,
 				1BE5DEB40A7E9B6900967AD2 /* XeePhotoshopLoader.m */,
 				1B2B5B3D0C7510B20057B42F /* XeePhotoshopLayerParser.h */,
@@ -1012,6 +1019,7 @@
 				557CBABF1E8AC3D4008A96AE /* XeeCoroutineTests.m */,
 				F6B9A76EC7227FACDBA64133 /* XeePNGLoaderTests.m */,
 				96B16B8F80E40E226BD0B9A0 /* XeeGIFLoaderTests.m */,
+				A11A7ED10000000000000002 /* XeeAnimatedImageTests.m */,
 				C3C6437970341C62F36312AC /* XeeJPEGLoaderTests.m */,
 				1364A105B1F045715E881A40 /* XeeTestHelpers.h */,
 				557CBAC11E8AC3D4008A96AE /* Info.plist */,
@@ -1272,6 +1280,7 @@
 				6A22C2DBF7FC92F7AF8B551D /* XeeEXIFParserTests.m in Sources */,
 				AADCC7A2888F44EFEB49E7BC /* XeeJPEGLoaderTests.m in Sources */,
 				340E9647F8A61973C6D062D2 /* XeeGIFLoaderTests.m in Sources */,
+				A11A7ED10000000000000001 /* XeeAnimatedImageTests.m in Sources */,
 				03D00B38A10FA220E1B5E0EB /* XeePNGLoaderTests.m in Sources */,
 				557CBAC01E8AC3D4008A96AE /* XeeCoroutineTests.m in Sources */,
 			);
@@ -1342,6 +1351,7 @@
 				1B1D4C320AFE97B6009AA7EB /* XeeJPEGLoader.m in Sources */,
 				1B1D4D670AFECED5009AA7EB /* XeePNGLoader.m in Sources */,
 				1B1D4DCC0AFED947009AA7EB /* XeeGIFLoader.m in Sources */,
+				A11A7ED00000000000000001 /* XeeAnimatedImage.m in Sources */,
 				1B1D4E320AFEE7BE009AA7EB /* XeePCXLoader.m in Sources */,
 				1B1D4E460AFEEEA8009AA7EB /* XeeILBMLoader.m in Sources */,
 				1B1D4F240AFFEC88009AA7EB /* XeeImageIOLoader.m in Sources */,

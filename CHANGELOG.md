@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with Zstandard.
 - Packed TAR archives open: `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst` and their short forms
   such as `.tgz`. The Open dialog offers them.
+- Animated PNG and WebP pictures play, as do HEIC and AVIF sequences. Turned animated PNGs can
+  be saved without loss and stay animated.
 
 ### Changed
 
